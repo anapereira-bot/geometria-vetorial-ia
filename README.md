@@ -1,2 +1,57 @@
-# geometria-vetorial-ia
-Projetos integradores, notebooks em Python e atividades de Geometria Analítica e Álgebra Linear aplicadas à inteligência artificial. MATPA2703 · UNIFEI, Campus Pouso Alegre.
+# A Geometria Vetorial da Inteligência Artificial
+
+**Geometria Analítica e Álgebra Linear · MATPA2703 · UNIFEI, Campus Pouso Alegre**
+
+Como um vetor ajuda a reconhecer a posição de um sensor? Por que a distância e o ângulo podem apontar para textos diferentes em uma busca? Explore essas perguntas com os projetos e notebooks da disciplina.
+
+[Caderno Digital no Zenodo](https://doi.org/10.5281/zenodo.25092556) · [Site do projeto](https://sites.google.com/unifei.edu.br/geometria-vetorial) · [Baixar todos os materiais](https://github.com/anapereira-bot/geometria-vetorial-ia/archive/refs/heads/main.zip)
+
+## Projetos integradores
+
+### Terras Raras no Sul de Minas
+
+Que quantidade de cada lote permite atingir as metas de neodímio, praseodímio e disprósio? Use os dados fictícios do roteiro para construir um sistema linear e comparar dois métodos de solução.
+
+[Ler o problema](projetos/terras-raras/PI_Parte1_Situacao_Problema_Terras_Raras.pdf) · [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/terras-raras/PI1_Terras_Raras_Aluno.ipynb) · [Consultar a rubrica](projetos/terras-raras/PI1_Rubrica_de_avaliacao.pdf)
+
+Para organizar a entrega, veja o [modelo geral de notebook](projetos/terras-raras/Modelo_GERAL_Notebook_PI_GAAL_2026_2.ipynb) e o [exemplo de relatório sobre pontuação de relevância](projetos/terras-raras/PI_Parte1_Exemplo_Preenchido_GAAL.ipynb).
+
+### Do sensor ao vetor
+
+Use as três componentes da aceleração para identificar a orientação de um micro:bit V2. Compare uma regra geométrica com o método dos vizinhos mais próximos.
+
+[Roteiro e rubricas](projetos/sensor-ao-vetor/PI2_Orientacoes_atividades_entregas_e_rubricas.pdf) · [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/sensor-ao-vetor/Notebook_Aluno_PI2_Sensor_IA_Microbit.ipynb) · [Instruções do kit](projetos/kit-microbit/LEIA_ME.txt)
+
+- **Com a placa**, use o [firmware guiado](projetos/kit-microbit/microbit_PI_GAAL_IA_FIRMWARE_GUIADO_COMPLETO.hex) e a [ficha de coleta](projetos/kit-microbit/PI2_Ficha_de_coleta_microbit_V2.pdf).
+- **Sem a placa**, faça uma demonstração com o [CSV de 840 leituras sintéticas](projetos/kit-microbit/PI2_840_leituras_SINTETICAS.csv). O [gerador em Python](projetos/kit-microbit/gerar_csv_sintetico.py) reproduz a base com a semente 2026. As leituras simuladas servem para testar os cálculos. Para avaliar o sensor, use dados experimentais.
+
+## Notebooks de estudo
+
+Antes de editar, salve uma cópia no Colab. Para usar o Jupyter, baixe o arquivo da coluna à direita.
+
+| Tema | Google Colab | Arquivo |
+| --- | --- | --- |
+| Matrizes e operações matriciais | [Abrir](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC01_Matrizes_Aluno.ipynb) | [Notebook](notebooks/AC01_Matrizes_Aluno.ipynb) |
+| Sistemas lineares | [Abrir](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC02_Sistemas_Aluno.ipynb) | [Notebook](notebooks/AC02_Sistemas_Aluno.ipynb) |
+| Inversa e determinantes | [Abrir](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC03_Inversa_Aluno.ipynb) | [Notebook](notebooks/AC03_Inversa_Aluno.ipynb) |
+| Embeddings e projeções · investigação | [Abrir](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/GAAL_Embeddings_Atividade.ipynb) | [Notebook](notebooks/GAAL_Embeddings_Atividade.ipynb) |
+| Embeddings reais · demonstração | [Abrir](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/GAAL_Cap06_Embeddings_Projecoes.ipynb) | [Notebook](notebooks/GAAL_Cap06_Embeddings_Projecoes.ipynb) |
+
+## Banco de atividades
+
+Examine seis respostas simuladas de IA. Para cada uma, identifique os passos que exigem verificação e justifique sua conclusão com cálculos ou contraexemplos.
+
+[Atividades em PDF](atividades/GAAL_Analise_Critica_IA_Atividades.pdf) · [Fonte LaTeX](atividades/GAAL_Analise_Critica_IA_Atividades.tex)
+
+## Para docentes
+
+Os roteiros incluem os critérios da aplicação original de 2026.2. Para uma aula sem equipamento, combine a base sintética com o notebook de análise. Para discutir similaridade, peça à turma que antecipe o resultado antes de executar a atividade de embeddings.
+
+## Como citar o caderno
+
+PEREIRA, Ana Paula de Paiva. *Geometria Analítica e Álgebra Linear: a geometria vetorial da inteligência artificial*. 1. ed. Zenodo, 2026. 291 p. [DOI 10.5281/zenodo.25092556](https://doi.org/10.5281/zenodo.25092556).
+
+**Coordenação e autoria** · [Profa. Ana P. P. Pereira](mailto:anapereira@unifei.edu.br) · [ORCID](https://orcid.org/0000-0001-7433-4319)  
+Projeto de Ensino · Edital nº 176/2026/UNIFEI/PRG
+
+A licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) aplica-se ao caderno e aos materiais que a indicam. Marcas institucionais, software e conteúdos de terceiros seguem seus próprios termos.

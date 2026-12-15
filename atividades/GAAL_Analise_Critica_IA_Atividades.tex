@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,tcolorbox,enumitem,fancyhdr,hyperref}
+\geometry{top=2.1cm,bottom=2.35cm,left=2cm,right=2cm,headheight=15pt}
+\definecolor{azul}{HTML}{153953}
+\definecolor{verde}{HTML}{197C89}
+\definecolor{ouro}{HTML}{B18B35}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=azul}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{label=\textbf{\alph*)},leftmargin=*,itemsep=5pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul} MATPA2703 -- GAAL}
+\fancyhead[R]{\small\color{azul} Banco de atividades didáticas}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyfoot[L]{\footnotesize Profa. Ana P. P. Pereira -- UNIFEI}
+\fancyfoot[R]{\footnotesize\thepage\ de 6}
+\newcommand{\cab}[4]{%
+{\small\bfseries\color{verde} #1 \hfill #2}\par\vspace{2pt}
+{\LARGE\bfseries\color{azul} #3}\par
+{\small\itshape #4}\par\vspace{3pt}{\color{ouro}\hrule height 1pt}\vspace{7pt}}
+\newtcolorbox{resposta}{colback=azul!5,colframe=azul,boxrule=.6pt,arc=1mm,title={Resposta de IA -- exemplo didático simulado},fonttitle=\bfseries\small,left=2mm,right=2mm,top=2mm,bottom=2mm}
+\newtcolorbox{criterio}{colback=verde!5,colframe=verde,boxrule=.5pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm}
+\newcommand{\origem}[1]{\par\smallskip{\footnotesize\color{azul} \textbf{Origem:} #1}}
+\newcommand{\licenca}{\vfill\noindent{\color{azul}\rule{\linewidth}{.35pt}}\par{\footnotesize Projeto de Ensino -- A Geometria Vetorial da Inteligência Artificial. Edital nº 176/2026/UNIFEI/PRG.\\
+© 2026 -- Ana P. P. Pereira, UNIFEI -- Campus Pouso Alegre. Conteúdo didático de autoria própria: \href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br}{CC BY-NC-SA 4.0}. Materiais e marcas de terceiros não estão abrangidos.}}
+\newcommand{\instrucao}{\textbf{Como trabalhar.} Identifique o que está correto e o que precisa ser corrigido na resposta apresentada. Registre os cálculos e as justificativas. Ao final, reescreva a resposta de modo matematicamente consistente. Não é necessário consultar uma ferramenta de IA.}
+\begin{document}
+
+\cab{AD02 -- Análise crítica}{Capítulo 1}{Matrizes e operações matriciais}{Ordens, produto e transposição}
+{\small Estudante: \rule{8cm}{.4pt}\hfill Turma: \rule{2cm}{.4pt}}
+
+\instrucao
+
+Considere as matrizes
+\[
+A=\begin{pmatrix}1&0&2&-1\\2&1&0&3\\0&-2&1&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&2\\0&-1\\2&1\\-1&0\end{pmatrix}.
+\]
+Uma ferramenta de IA é solicitada a calcular $AB$ e comentar as propriedades do produto.
+\begin{resposta}
+Como $A$ possui ordem $3\times4$ e $B$ possui ordem $4\times2$, o produto $AB$ possui ordem $3\times2$ e é dado por
+\[AB=\begin{pmatrix}6&4\\-1&3\\3&3\end{pmatrix}.\]
+O produto $BA$ também está definido, pois a multiplicação de matrizes pode ser realizada nas duas ordens. Além disso, $(AB)^T=A^TB^T$.
+\end{resposta}
+\begin{enumerate}
+\item A ordem atribuída ao produto $AB$ está correta? Justifique.
+\item Recalcule $AB$ e identifique o erro numérico.
+\item Verifique se $BA$ está definido, justificando pelas ordens.
+\item Corrija a propriedade da transposta do produto. Calcule $(AB)^T$ e $B^TA^T$ e compare.
+\item Classifique os erros encontrados: cálculo, compatibilidade de ordens ou aplicação de propriedade. Reescreva a resposta.
+\end{enumerate}
+\origem{Adaptada do Capítulo 1, exercício 9 do Caderno Digital.}
+\licenca
+
+\newpage
+\cab{AD03 -- Análise crítica}{Capítulo 2}{Sistemas de equações lineares}{Pivôs, variáveis livres e classificação}
+{\small Estudante: \rule{8cm}{.4pt}\hfill Turma: \rule{2cm}{.4pt}}
+
+\instrucao
+
+Considere a matriz aumentada reduzida de um sistema com incógnitas $x,y,z$:
+\[\left(\begin{array}{ccc|c}1&0&2&4\\0&1&-3&1\\0&0&0&0\end{array}\right).\]
+\begin{resposta}
+Como há um pivô em cada linha não nula, o sistema possui solução única. A linha nula permite escolher $z=0$, logo $(x,y,z)=(4,1,0)$.
+\end{resposta}
+\begin{enumerate}
+\item Identifique a premissa correta e o erro lógico da resposta.
+\item Explique por que é necessário examinar as colunas das incógnitas, e não apenas as linhas não nulas.
+\item Classifique corretamente o sistema.
+\item Parametrize todas as soluções e escreva o conjunto solução na forma vetorial.
+\item Verifique se $(4,1,0)$ é solução. Apresente uma segunda solução distinta.
+\item Reescreva a resposta da ferramenta em, no máximo, cinco linhas.
+\end{enumerate}
+\origem{Adaptada do Capítulo 2, seção 2.14 do Caderno Digital.}
+\licenca
+
+\newpage
+\cab{AD04 -- Análise crítica}{Capítulo 3}{Matriz inversa e determinantes}{Singularidade não é incompatibilidade}
+{\small Estudante: \rule{8cm}{.4pt}\hfill Turma: \rule{2cm}{.4pt}}
+
+\instrucao
+
+Considere a matriz quadrada
+\[A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\]
+e o sistema $A\mathbf{x}=\mathbf b$, em que $\mathbf{x},\mathbf b\in\mathbb R^2$.
+\begin{resposta}
+Se o determinante de $A$ é zero, então o sistema $A\mathbf{x}=\mathbf b$ não possui solução.
+\end{resposta}
+\begin{enumerate}
+\item Calcule $\det(A)$ e determine se $A$ possui inversa.
+\item Para $\mathbf b_1=(3,6)^T$, resolva o sistema por escalonamento. Classifique-o e escreva todas as soluções.
+\item Para $\mathbf b_2=(3,7)^T$, escalone a matriz aumentada e classifique o sistema.
+\item Explique o que o determinante nulo permite concluir e o que ele não permite concluir sobre as soluções de $A\mathbf{x}=\mathbf b$.
+\item Que informação adicional é necessária para distinguir os dois casos? Reescreva a resposta.
+\end{enumerate}
+\origem{Adaptada do Capítulo 3, exercício 16; vetores de termos independentes explicitados nesta coletânea.}
+\licenca
+
+\newpage
+\cab{AD05 -- Análise crítica}{Capítulo 4}{Vetores e similaridade do cosseno}{Direção, norma e distância euclidiana}
+{\small Estudante: \rule{8cm}{.4pt}\hfill Turma: \rule{2cm}{.4pt}}
+
+\instrucao
+
+Em um exemplo simplificado de recuperação de textos, uma consulta e dois documentos são representados por
+\[\mathbf q=(1,0),\qquad \mathbf a=(10,0),\qquad \mathbf b=(1,1).\]
+Para vetores não nulos, utilize
+\[\operatorname{sim}_{\cos}(\mathbf u,\mathbf v)=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|},\qquad d(\mathbf u,\mathbf v)=\|\mathbf u-\mathbf v\|.\]
+\begin{resposta}
+O documento A tem similaridade do cosseno igual a 1 com a consulta. Portanto, A é necessariamente o documento mais próximo pela distância euclidiana e representa exatamente o mesmo conteúdo da consulta.
+\end{resposta}
+\begin{enumerate}
+\item Calcule as duas pontuações de similaridade e ordene os documentos por similaridade decrescente.
+\item Calcule as distâncias euclidianas e ordene os documentos por distância crescente.
+\item As duas ordenações coincidem? Explique o papel da norma dos vetores.
+\item Normalize os três vetores e compare novamente as distâncias. Explique a mudança.
+\item O valor 1 da similaridade garante igualdade dos vetores ou equivalência semântica dos textos? Justifique e corrija a resposta.
+\end{enumerate}
+\origem{Atividade nova, elaborada a partir dos conceitos do Capítulo 4.}
+\licenca
+
+\newpage
+\cab{AD06 -- Análise crítica}{Capítulo 5}{Retas e planos}{Paralelismo, pertinência e interseção}
+{\small Estudante: \rule{8cm}{.4pt}\hfill Turma: \rule{2cm}{.4pt}}
+
+\instrucao
+
+Considere o plano $\pi:x+y+z=3$ e as retas
+\[r:(x,y,z)=(1,1,1)+t(1,-1,0),\quad t\in\mathbb R,\]
+\[s:(x,y,z)=(1,0,0)+t(1,-1,0),\quad t\in\mathbb R.\]
+\begin{resposta}
+O vetor diretor das duas retas é perpendicular ao vetor normal do plano. Logo, ambas são paralelas ao plano e nenhuma possui ponto de interseção com ele.
+\end{resposta}
+\begin{enumerate}
+\item Identifique um vetor normal ao plano e o vetor diretor das retas. Calcule o produto escalar entre eles.
+\item Substitua as equações paramétricas de $r$ na equação de $\pi$. O que ocorre para os diferentes valores de $t$?
+\item Repita o procedimento para $s$.
+\item Determine os conjuntos $r\cap\pi$ e $s\cap\pi$. Classifique a posição relativa em cada caso.
+\item Explique por que a ortogonalidade entre vetor diretor e vetor normal não basta para distinguir essas situações. Corrija a resposta.
+\end{enumerate}
+\origem{Atividade nova, elaborada a partir dos conceitos do Capítulo 5.}
+\licenca
+
+\newpage
+\cab{AD07 -- Análise crítica}{Capítulo 6}{Espaços vetoriais e embeddings}{Similaridade, independência linear e projeção}
+{\small Estudante: \rule{8cm}{.4pt}\hfill Turma: \rule{2cm}{.4pt}}
+
+\instrucao
+
+Considere duas representações vetoriais didáticas em $\mathbb R^3$:
+\[\mathbf u=(10,1,0),\qquad \mathbf v=(10,0,1).\]
+Seja $W=\operatorname{span}\{\mathbf u,\mathbf v\}$ e $L=\operatorname{span}\{(1,0,0)\}$.
+\begin{resposta}
+Os vetores têm similaridade do cosseno muito próxima de 1. Assim, são linearmente dependentes e geram um subespaço de dimensão 1. Além disso, suas projeções ortogonais sobre $L$ são iguais, o que confirma que os vetores originais representam o mesmo texto.
+\end{resposta}
+\begin{enumerate}
+\item Calcule a similaridade do cosseno entre $\mathbf u$ e $\mathbf v$.
+\item Investigue a independência linear resolvendo $\alpha\mathbf u+\beta\mathbf v=\mathbf0$.
+\item Determine uma base e a dimensão de $W$.
+\item Calcule as projeções ortogonais de $\mathbf u$ e $\mathbf v$ sobre $L$. Identifique as componentes descartadas.
+\item Explique por que a coincidência das projeções não garante igualdade dos vetores originais. A resposta permite concluir equivalência semântica? Reescreva-a.
+\end{enumerate}
+\origem{Atividade nova, elaborada a partir dos conceitos do Capítulo 6.}
+\licenca
+
+\end{document}

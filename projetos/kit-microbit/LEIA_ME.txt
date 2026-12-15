@@ -1,0 +1,39 @@
+PROJETO INTEGRADOR — PARTE 2 | DO SENSOR À INTELIGÊNCIA ARTIFICIAL
+GAAL · UNIFEI, Campus Pouso Alegre · 2026/2
+Profa. Ana P. P. Pereira
+Projeto de Ensino — Edital nº 176/2026/UNIFEI/PRG
+
+1. EXECUÇÃO COM A PLACA
+Use micro:bit V2, cabo USB para dados e suporte com duas pilhas AAA.
+Antes de reprogramar ou limpar a placa, exporte e preserve quaisquer registros
+existentes. Copie o arquivo .hex guiado para a unidade MICROBIT e siga a ficha
+PI2_Ficha_de_coleta_microbit_V2.pdf. Não desligue antes de FIM. Exporte o CSV
+por MY_DATA.HTM. Preserve o arquivo bruto; em caso de reinício, confira os
+blocos e registre eventuais descartes na análise.
+
+2. EXECUÇÃO SEM A PLACA — DEMONSTRAÇÃO
+Baixe PI2_840_leituras_SINTETICAS.csv. Abra o notebook do estudante, salve uma cópia,
+execute as células na ordem e selecione o CSV quando solicitado.
+Notebook do estudante: https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/sensor-ao-vetor/Notebook_Aluno_PI2_Sensor_IA_Microbit.ipynb
+
+O CSV sintético foi gerado em Python com semente 2026 e contém 840 linhas,
+42 blocos de 20 leituras: 600 básicas (seis classes, cinco repetições) e 240
+de desafios (12 posições intermediárias). As colunas reproduzem o protocolo:
+fase,codigo,repeticao,leitura,ax_mg,ay_mg,az_mg. Valores em mg, construídos
+em torno de direções ideais, com variação por bloco e por leitura.
+Os dados NÃO foram medidos e NÃO estimam o desempenho do sensor ou de um
+classificador em uma coleta real. Não substituem a coleta exigida dos alunos.
+O script gerar_csv_sintetico.py permite reproduzir exatamente essa base.
+
+3. METODOLOGIA
+Subtreino: repetições 1–3. Validação: repetição 4 (escolha de k).
+Treino final: 1–4. Teste: 5. Desafios: fora do treino, sem acurácia fictícia.
+A interpretação deve separar resultados de simulação e evidência experimental.
+
+4. FIRMWARE E LICENÇA
+O .hex é a cópia do firmware guiado utilizado no projeto. O código-fonte
+editável do firmware não está neste kit; o script de geração de CSV não é
+um programa para a placa. A reprodução física depende da placa e da ficha.
+Conteúdo didático de autoria própria: CC BY-NC-SA 4.0, quando indicado.
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+Marcas, software e componentes de terceiros seguem seus próprios termos.
