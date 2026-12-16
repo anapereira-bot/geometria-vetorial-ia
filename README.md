@@ -45,7 +45,18 @@ Examine seis respostas simuladas de IA. Para cada uma, identifique os passos que
 
 ## Para docentes
 
-Os roteiros incluem os critérios da aplicação original de 2026.2. Para uma aula sem equipamento, combine a base sintética com o notebook de análise. Para discutir similaridade, peça à turma que antecipe o resultado antes de executar a atividade de embeddings.
+| Projeto ou atividade | Executar | Consultar |
+| --- | --- | --- |
+| Terras Raras | [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/projetos/terras-raras/PI1_Terras_Raras_Resolvido.ipynb) | [Notebook resolvido](docente/projetos/terras-raras/PI1_Terras_Raras_Resolvido.ipynb) |
+| Do sensor ao vetor | [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/projetos/sensor-ao-vetor/PI2_Notebook_Resolvido_Professora_Sensor_IA.ipynb) | [Notebook resolvido](docente/projetos/sensor-ao-vetor/PI2_Notebook_Resolvido_Professora_Sensor_IA.ipynb) |
+| AC01 · Matrizes | [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/notebooks/AC01_Matrizes_RESOLVIDO_docente.ipynb) | [Notebook resolvido](docente/notebooks/AC01_Matrizes_RESOLVIDO_docente.ipynb) |
+| AC02 · Sistemas lineares | [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/notebooks/AC02_Sistemas_RESOLVIDO_docente.ipynb) | [Notebook resolvido](docente/notebooks/AC02_Sistemas_RESOLVIDO_docente.ipynb) |
+| AC03 · Inversa e determinantes | [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/notebooks/AC03_Inversa_RESOLVIDO_docente.ipynb) | [Notebook resolvido](docente/notebooks/AC03_Inversa_RESOLVIDO_docente.ipynb) |
+| Análise crítica de respostas de IA | [Fonte LaTeX](docente/atividades/GAAL_Analise_Critica_IA_Gabarito.tex) | [Gabarito comentado em PDF](docente/atividades/GAAL_Analise_Critica_IA_Gabarito.pdf) |
+
+Em **Terras Raras**, selecione um dos oito grupos para conferir a solução correspondente. Em **Do sensor ao vetor**, use o [CSV sintético de referência](projetos/kit-microbit/PI2_840_leituras_SINTETICAS.csv) para demonstrar a análise sem a placa.
+
+Os roteiros incluem os critérios da aplicação original de 2026.2. Para discutir similaridade, peça à turma que antecipe o resultado antes de executar a atividade de embeddings.
 
 ## Como citar o caderno
 

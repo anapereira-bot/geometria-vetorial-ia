@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,tcolorbox,enumitem,fancyhdr,hyperref}
+\geometry{top=2.1cm,bottom=2.35cm,left=2cm,right=2cm,headheight=15pt}
+\definecolor{azul}{HTML}{153953}
+\definecolor{verde}{HTML}{197C89}
+\definecolor{ouro}{HTML}{B18B35}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=azul}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{label=\textbf{\alph*)},leftmargin=*,itemsep=5pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul} MATPA2703 -- GAAL}
+\fancyhead[R]{\small\color{azul} Banco de atividades didáticas}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyfoot[L]{\footnotesize Profa. Ana P. P. Pereira -- UNIFEI}
+\fancyfoot[R]{\footnotesize\thepage\ de 6}
+\newcommand{\cab}[4]{%
+{\small\bfseries\color{verde} #1 \hfill #2}\par\vspace{2pt}
+{\LARGE\bfseries\color{azul} #3}\par
+{\small\itshape #4}\par\vspace{3pt}{\color{ouro}\hrule height 1pt}\vspace{7pt}}
+\newtcolorbox{resposta}{colback=azul!5,colframe=azul,boxrule=.6pt,arc=1mm,title={Resposta de IA -- exemplo didático simulado},fonttitle=\bfseries\small,left=2mm,right=2mm,top=2mm,bottom=2mm}
+\newtcolorbox{criterio}{colback=verde!5,colframe=verde,boxrule=.5pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm}
+\newcommand{\origem}[1]{\par\smallskip{\footnotesize\color{azul} \textbf{Origem:} #1}}
+\newcommand{\licenca}{\vfill\noindent{\color{azul}\rule{\linewidth}{.35pt}}\par{\footnotesize Projeto de Ensino -- A Geometria Vetorial da Inteligência Artificial. Edital nº 176/2026/UNIFEI/PRG.\\
+© 2026 -- Ana P. P. Pereira, UNIFEI -- Campus Pouso Alegre. Conteúdo didático de autoria própria: \href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br}{CC BY-NC-SA 4.0}. Materiais e marcas de terceiros não estão abrangidos.}}
+\newcommand{\instrucao}{\textbf{Como trabalhar.} Identifique o que está correto e o que precisa ser corrigido na resposta apresentada. Registre os cálculos e as justificativas. Ao final, reescreva a resposta de modo matematicamente consistente. Não é necessário consultar uma ferramenta de IA.}
+\begin{document}
+
+\cab{AD02 -- Análise crítica}{Capítulo 1}{Matrizes e operações matriciais}{Ordens, produto e transposição}
+{\small\bfseries\color{verde} Gabarito comentado -- referência docente}
+
+\begin{enumerate}
+\item A ordem está correta: $(3\times4)(4\times2)$ resulta em $3\times2$.
+\item O produto correto é
+\[AB=\begin{pmatrix}6&4\\-1&3\\1&3\end{pmatrix}.\]
+A entrada $(3,1)$ é $0\cdot1+(-2)\cdot0+1\cdot2+1\cdot(-1)=1$, não $3$.
+\item $BA$ não está definido, pois as ordens são $(4\times2)(3\times4)$ e $2\ne3$.
+\item A propriedade correta é $(AB)^T=B^TA^T$. Aqui,
+\[(AB)^T=B^TA^T=\begin{pmatrix}6&-1&1\\4&3&3\end{pmatrix}.\]
+O produto $A^TB^T$ nem sequer está definido: $(4\times3)(2\times4)$.
+\item Há um erro numérico na entrada $(3,1)$, um erro de compatibilidade em $BA$ e um erro na ordem dos fatores na propriedade da transposta.
+\end{enumerate}
+\begin{criterio}\textbf{Resposta reescrita.} O produto $AB$ existe e tem ordem $3\times2$, com entradas dadas pela matriz calculada acima. O produto $BA$ não existe para essas ordens. A transposta inverte a ordem dos fatores: $(AB)^T=B^TA^T$.\end{criterio}
+\textbf{O que observar na correção.} O estudante deve distinguir a validade de uma operação, o cálculo de suas entradas e a aplicação de uma propriedade geral.
+\origem{Adaptada do Capítulo 1, exercício 9 do Caderno Digital.}
+\licenca
+
+\newpage
+\cab{AD03 -- Análise crítica}{Capítulo 2}{Sistemas de equações lineares}{Pivôs, variáveis livres e classificação}
+{\small\bfseries\color{verde} Gabarito comentado -- referência docente}
+
+\begin{enumerate}
+\item Há, de fato, dois pivôs nas linhas não nulas, mas isso não implica solução única: há três incógnitas.
+\item As colunas de $x$ e $y$ possuem pivôs. A coluna de $z$ não possui pivô, de modo que $z$ é livre. A linha nula representa $0=0$ e não impõe $z=0$.
+\item Os postos da matriz dos coeficientes e da aumentada são iguais a 2, menores que o número de incógnitas (3). Portanto, o sistema é possível e indeterminado.
+\item Das equações $x+2z=4$ e $y-3z=1$, tomando $z=t$, resulta
+\[S=\{(4,1,0)+t(-2,3,1):t\in\mathbb R\}.\]
+\item Para $t=0$, obtemos $(4,1,0)$, que satisfaz ambas as equações. Para $t=1$, obtemos $(2,4,1)$, que também satisfaz $2+2=4$ e $4-3=1$.
+\item Uma reescrita possível é apresentada a seguir.
+\end{enumerate}
+\begin{criterio}\textbf{Resposta reescrita.} O sistema é consistente e tem dois pivôs para três incógnitas. A variável $z$ é livre. As soluções são $(4-2t,1+3t,t)$, com $t\in\mathbb R$. O ponto $(4,1,0)$ é uma delas, não a única.\end{criterio}
+\textbf{O que observar na correção.} A existência de uma solução particular não comprova unicidade. Exigir a parametrização e a identificação da variável livre.
+\origem{Adaptada do Capítulo 2, seção 2.14 do Caderno Digital.}
+\licenca
+
+\newpage
+\cab{AD04 -- Análise crítica}{Capítulo 3}{Matriz inversa e determinantes}{Singularidade não é incompatibilidade}
+{\small\bfseries\color{verde} Gabarito comentado -- referência docente}
+
+\begin{enumerate}
+\item $\det(A)=4-4=0$. A matriz é singular, portanto não é inversível.
+\item Com $\mathbf b_1$, a operação $L_2\leftarrow L_2-2L_1$ fornece
+\[\left(\begin{array}{cc|c}1&2&3\\2&4&6\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&3\\0&0&0\end{array}\right).\]
+Há infinitas soluções: $\mathbf x=(3,0)+t(-2,1)$, $t\in\mathbb R$.
+\item Com $\mathbf b_2$, a mesma operação fornece
+\[\left(\begin{array}{cc|c}1&2&3\\2&4&7\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&3\\0&0&1\end{array}\right).\]
+A última linha representa $0=1$. O sistema é impossível.
+\item Para uma matriz quadrada singular, não há solução única para nenhum vetor $\mathbf b$: se o sistema for consistente, há infinitas soluções; caso contrário, nenhuma.
+\item É necessário examinar a consistência do sistema, por exemplo comparando $\operatorname{posto}(A)$ e $\operatorname{posto}([A\mid\mathbf b])$.
+\end{enumerate}
+\begin{criterio}\textbf{Resposta reescrita.} O determinante nulo indica que a matriz é singular. O sistema pode ser impossível ou possível e indeterminado. A classificação depende também do vetor de termos independentes.\end{criterio}
+\textbf{O que observar na correção.} Os dois contraexemplos usam a mesma matriz $A$. O estudante deve separar a invertibilidade da consistência.
+\origem{Adaptada do Capítulo 3, exercício 16; vetores de termos independentes explicitados nesta coletânea.}
+\licenca
+
+\newpage
+\cab{AD05 -- Análise crítica}{Capítulo 4}{Vetores e similaridade do cosseno}{Direção, norma e distância euclidiana}
+{\small\bfseries\color{verde} Gabarito comentado -- referência docente}
+
+\begin{enumerate}
+\item $\operatorname{sim}_{\cos}(\mathbf q,\mathbf a)=1$ e $\operatorname{sim}_{\cos}(\mathbf q,\mathbf b)=1/\sqrt2$. A precede B pela similaridade.
+\item $d(\mathbf q,\mathbf a)=9$ e $d(\mathbf q,\mathbf b)=1$. B precede A pela distância.
+\item Não. A similaridade do cosseno compara a direção, sendo invariante a multiplicações por escalares positivos. A distância euclidiana também depende das magnitudes dos vetores.
+\item Os vetores unitários são
+\[\widehat{\mathbf q}=\widehat{\mathbf a}=(1,0),\qquad \widehat{\mathbf b}=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right).\]
+As distâncias são $0$ e $\sqrt{2-\sqrt2}$, respectivamente. Para vetores unitários,
+\[\|\widehat{\mathbf u}-\widehat{\mathbf v}\|^2=2-2\operatorname{sim}_{\cos}(\mathbf u,\mathbf v).\]
+Assim, a maior similaridade corresponde à menor distância após normalização.
+\item Similaridade 1 indica mesma direção e sentido, não necessariamente mesma norma. A equivalência semântica não é garantida por uma medida geométrica isolada.
+\end{enumerate}
+\begin{criterio}\textbf{Resposta reescrita.} A lidera o ranking pelo cosseno, mas B está mais próximo da consulta pela distância euclidiana original. Após normalização, os rankings coincidem. A pontuação de similaridade não comprova igualdade de conteúdo.\end{criterio}
+\textbf{O que observar na correção.} Diferenciar a geometria das representações da interpretação semântica.
+\origem{Atividade nova, elaborada a partir dos conceitos do Capítulo 4.}
+\licenca
+
+\newpage
+\cab{AD06 -- Análise crítica}{Capítulo 5}{Retas e planos}{Paralelismo, pertinência e interseção}
+{\small\bfseries\color{verde} Gabarito comentado -- referência docente}
+
+\begin{enumerate}
+\item Um vetor normal é $\mathbf n=(1,1,1)$, e o diretor é $\mathbf v=(1,-1,0)$. Temos $\mathbf n\cdot\mathbf v=1-1+0=0$.
+\item Para $r$, $x=1+t$, $y=1-t$ e $z=1$. Logo, $x+y+z=3$ para todo $t\in\mathbb R$. Todos os pontos de $r$ pertencem a $\pi$.
+\item Para $s$, $x=1+t$, $y=-t$ e $z=0$. Logo, $x+y+z=1$ para todo $t$. Nenhum ponto satisfaz a equação do plano.
+\item $r\cap\pi=r$, isto é, $r$ está contida no plano. $s\cap\pi=\varnothing$, isto é, $s$ é paralela ao plano e não está contida nele.
+\item Para uma reta $\mathbf p+t\mathbf v$ e um plano $\mathbf n\cdot\mathbf x=d$, a condição de interseção é
+\[\mathbf n\cdot\mathbf p+t(\mathbf n\cdot\mathbf v)=d.\]
+Quando $\mathbf n\cdot\mathbf v=0$, resta verificar se $\mathbf n\cdot\mathbf p=d$. Se sim, a reta está contida no plano; se não, não há interseção.
+\end{enumerate}
+\begin{criterio}\textbf{Resposta reescrita.} As duas retas têm direção paralela ao plano. A reta $r$ está contida em $\pi$, pois seu ponto inicial pertence ao plano; $s$ é paralela e disjunta de $\pi$.\end{criterio}
+\textbf{O que observar na correção.} Verificar a direção e a pertinência de um ponto, evitando concluir a posição relativa a partir de uma única condição.
+\origem{Atividade nova, elaborada a partir dos conceitos do Capítulo 5.}
+\licenca
+
+\newpage
+\cab{AD07 -- Análise crítica}{Capítulo 6}{Espaços vetoriais e embeddings}{Similaridade, independência linear e projeção}
+{\small\bfseries\color{verde} Gabarito comentado -- referência docente}
+
+\begin{enumerate}
+\item $\mathbf u\cdot\mathbf v=100$ e $\|\mathbf u\|=\|\mathbf v\|=\sqrt{101}$. Logo,
+\[\operatorname{sim}_{\cos}(\mathbf u,\mathbf v)=\frac{100}{101}\approx0{,}9901.\]
+\item A igualdade $\alpha\mathbf u+\beta\mathbf v=\mathbf0$ equivale a $(10\alpha+10\beta,\alpha,\beta)=(0,0,0)$. As duas últimas componentes dão $\alpha=\beta=0$. Os vetores são LI.
+\item Como são LI e geram $W$, $\{\mathbf u,\mathbf v\}$ é uma base de $W$ e $\dim(W)=2$.
+\item Para $\mathbf e_1=(1,0,0)$, temos
+\[\operatorname{proj}_L\mathbf u=(\mathbf u\cdot\mathbf e_1)\mathbf e_1=(10,0,0),\]
+\[\operatorname{proj}_L\mathbf v=(\mathbf v\cdot\mathbf e_1)\mathbf e_1=(10,0,0).\]
+As componentes descartadas são $(0,1,0)$ e $(0,0,1)$, respectivamente.
+\item A diferença $\mathbf u-\mathbf v=(0,1,-1)$ é não nula e pertence a $L^\perp$. A projeção elimina essa diferença. Não se pode concluir identidade semântica a partir da coincidência projetada.
+\end{enumerate}
+\begin{criterio}\textbf{Resposta reescrita.} Os vetores apresentam alta similaridade, mas são LI e geram um subespaço de dimensão 2. Suas projeções coincidem porque as diferenças estão nas direções descartadas. Isso não comprova igualdade dos vetores nem equivalência dos textos.\end{criterio}
+\textbf{O que observar na correção.} Distinguir similaridade alta de dependência linear exata e reconhecer a perda de informação pela projeção.
+\origem{Atividade nova, elaborada a partir dos conceitos do Capítulo 6.}
+\licenca
+
+\end{document}
