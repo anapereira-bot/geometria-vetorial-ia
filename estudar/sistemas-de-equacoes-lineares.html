@@ -19,6 +19,9 @@ html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>.it>li>p:first-child{display:inline}.qt table{border-collapse:collapse;margin:12px 0;font-size:.94em}.qt th,.qt td{border:1px solid light-dark(#d5dde6,#34414f);padding:6px 10px;text-align:center}.qt th{background:light-dark(#eef3f7,#1c2733)}.qt pre{overflow-x:auto;background:light-dark(#f4f6f8,#161d25);padding:10px;border-radius:6px;font-size:.88em}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
+<style>.it>li>p:first-child{display:inline}.qt table{border-collapse:collapse;margin:12px 0;font-size:.94em}.qt th,.qt td{border:1px solid light-dark(#d5dde6,#34414f);padding:6px 10px;text-align:center}.qt th{background:light-dark(#eef3f7,#1c2733)}.qt pre{overflow-x:auto;background:light-dark(#f4f6f8,#161d25);padding:10px;border-radius:6px;font-size:.88em}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
+<style>.it>li>p:first-child{display:inline}.qt table{border-collapse:collapse;margin:12px 0;font-size:.94em}.qt th,.qt td{border:1px solid light-dark(#d5dde6,#34414f);padding:6px 10px;text-align:center}.qt th{background:light-dark(#eef3f7,#1c2733)}.qt pre{overflow-x:auto;background:light-dark(#f4f6f8,#161d25);padding:10px;border-radius:6px;font-size:.88em}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
+<style>.it>li>p:first-child{display:inline}.qt table{border-collapse:collapse;margin:12px 0;font-size:.94em}.qt th,.qt td{border:1px solid light-dark(#d5dde6,#34414f);padding:6px 10px;text-align:center}.qt th{background:light-dark(#eef3f7,#1c2733)}.fig{margin:14px 0;text-align:center}.fig svg{height:auto}.qt ol[type=A]{margin:8px 0 8px 1.2em}.qt pre{overflow-x:auto;background:light-dark(#f4f6f8,#161d25);padding:10px;border-radius:6px;font-size:.88em}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
 </head>
 <body>
 
@@ -1314,7 +1317,7 @@ x-y=1,\\
 </ul></div></details></article>
 </div>
 <div class="set"><h3>Avaliação de 2026.2 <small>Avaliação Teórica 1, sem consulta</small></h3>
-<article class="qt"><h4>Questão 28 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão A · Q1</span> <span class="tag r">Resolução em revisão</span></h4><p>Considere o sistema \[\begin{cases}
+<article class="qt"><h4>Questão 28 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão A · Q1</span></h4><p>Considere o sistema \[\begin{cases}
         x+y+z+w=2,\\
         2x+3y+z+2w=5,\\
         x+2y+2z+3w=3.
@@ -1325,7 +1328,7 @@ x-y=1,\\
  \[\left(\begin{array}{cccc|c}1&1&1&1&2\\0&1&-1&0&1\\0&0&1&1&0\end{array}\right).\]
  Com \(L_2\leftarrow L_2+L_3\), \(L_1\leftarrow L_1-L_3\) e \(L_1\leftarrow L_1-L_2\):
  \[\left(\begin{array}{cccc|c}1&0&0&-1&1\\0&1&0&1&1\\0&0&1&1&0\end{array}\right).\]</div></details></li><li>A partir da matriz obtida, identifique as variáveis pivô e a(s) variável(is) livre(s), caso existam, e classifique o sistema quanto ao número de soluções.<details class="s"><summary>Resolução</summary><div>Variáveis pivô: \(x\), \(y\), \(z\). Variável livre: \(w\). Não há linha do tipo \((0\ 0\ 0\ 0\mid c)\) com \(c\neq0\), e há uma variável livre: o sistema é possível e indeterminado (infinitas soluções).</div></details></li><li>Escreva o conjunto solução na forma vetorial, utilizando parâmetro(s) real(is), caso existam.<details class="s"><summary>Resolução</summary><div>Tomando \(w=t\): \(x=1+t\), \(y=1-t\), \(z=-t\). \[S=\left\{\begin{pmatrix}1\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}1\\-1\\-1\\1\end{pmatrix}:t\in\mathbb R\right\}.\]</div></details></li><li>Considere o sistema homogêneo associado \(AX=0\). Sem realizar um novo escalonamento, determine se ele possui solução não trivial. Justifique e apresente uma, caso exista.<details class="s"><summary>Resolução</summary><div>Sim. O homogêneo tem a mesma matriz dos coeficientes, logo a mesma variável livre \(w\). Suas soluções são \(t(1,-1,-1,1)\); para \(t=1\), \((x,y,z,w)=(1,-1,-1,1)\) é uma solução não trivial.</div></details></li></ol></article>
-<article class="qt"><h4>Questão 29 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão B · Q1</span> <span class="tag r">Resolução em revisão</span></h4><p>Considere o sistema \[\begin{cases}
+<article class="qt"><h4>Questão 29 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão B · Q1</span></h4><p>Considere o sistema \[\begin{cases}
         x+y+w=3,\\
         2x-y+z+8w=2,\\
         x+2y-z-3w=5.
@@ -1400,7 +1403,7 @@ z=t.\]</p>
 \left\{
 t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
 \right\}.\]</p></div></details></article>
-<article class="qt"><h4>Análise 4 — Análise crítica de respostas geradas por IA <span class="tag o">AT1 · Q4 · versões A e B</span> <span class="tag r">Resolução em revisão</span></h4><p>Uma ferramenta de IA recebeu três consultas sobre sistemas lineares e produziu as respostas abaixo.</p>
+<article class="qt"><h4>Análise 4 — Análise crítica de respostas geradas por IA <span class="tag o">AT1 · Q4 · versões A e B</span></h4><p>Uma ferramenta de IA recebeu três consultas sobre sistemas lineares e produziu as respostas abaixo.</p>
 <ol>
 <li><p>Em \(AX=B\), a matriz \(A\) é quadrada \(3\times3\) e \(\det(A)=5\).<br />
 <em>Resposta da IA: “Como \(\det(A)\neq0\), a matriz \(A\) é invertível. Portanto, pode-se utilizar \(X=A^{-1}B\), e o sistema possui uma única solução.”</em></p></li>
