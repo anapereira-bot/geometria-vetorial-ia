@@ -1211,7 +1211,18 @@ t\begin{pmatrix}-1\\-1\\1\end{pmatrix}:t\in\mathbb{R}
 </div><details class="d"><summary>Dica</summary><div>Em cada campanha, compare \(\operatorname{posto}(A)\), \(\operatorname{posto}([A\mid B])\) e o número de incógnitas antes de interpretar qualquer valor numérico.</div></details></article>
 </div>
 <div class="set"><h3>Pré-avaliação <small>preparação para a Avaliação Teórica 1</small></h3>
-<article class="qt"><h4>Questão 24 — Escalonamento, pivôs e classificação <span class="tag o">Pré-avaliação 1 · Q1</span></h4><details class="d"><summary>Dica</summary><div>Depois de escalonar, conte os pivôs nas colunas de \(x\), \(y\) e \(z\). No item (e), compare a nova terceira linha com a combinação das duas primeiras.</div></details><details class="s"><summary>Resolução</summary><div><p>\[[A|B]=
+<article class="qt"><h4>Questão 24 — Escalonamento, pivôs e classificação <span class="tag o">Pré-avaliação 1 · Q1</span></h4><p>Considere \[\begin{cases}
+x+y-z=1,\\
+2x+3y+z=5,\\
+3x+4y=6.
+\end{cases}\]</p>
+<ol>
+<li><p>Escreva a matriz aumentada do sistema.</p></li>
+<li><p>Use Gauss–Jordan para obter a forma escalonada reduzida. Registre as operações elementares.</p></li>
+<li><p>Identifique as colunas de pivô e a variável livre. Classifique o sistema.</p></li>
+<li><p>Escreva o conjunto solução utilizando um parâmetro real.</p></li>
+<li><p>Se a terceira equação for substituída por \(3x+4y=7\), determine a nova classificação sem refazer todo o escalonamento. Justifique.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Depois de escalonar, conte os pivôs nas colunas de \(x\), \(y\) e \(z\). No item (e), compare a nova terceira linha com a combinação das duas primeiras.</div></details><details class="s"><summary>Resolução</summary><div><p>\[[A|B]=
 \begin{pmatrix}
 1&amp;1&amp;-1&amp;|&amp;1\\
 2&amp;3&amp;1&amp;|&amp;5\\
@@ -1230,7 +1241,19 @@ L_1\leftarrow L_1-L_2,\] e \[\begin{pmatrix}
 \end{pmatrix}.\]</p>
 <p>Pivôs nas colunas 1 e 2; \(z\) é livre. Tomando \(z=t\), \[x=-2+4t,\qquad y=3-3t,\] logo \[(x,y,z)=(-2,3,0)+t(4,-3,1).\]</p>
 <p>Com \(3x+4y=7\), surge uma linha equivalente a \[(0\;0\;0\mid1),\] portanto o sistema torna-se inconsistente.</p></div></details></article>
-<article class="qt"><h4>Questão 25 — Leitura de uma forma escalonada reduzida <span class="tag o">Pré-avaliação 1 · Q2</span></h4><details class="d"><summary>Dica</summary><div>As colunas sem pivô correspondem às variáveis livres; cada uma gera um vetor \(V\).</div></details><details class="s"><summary>Resolução</summary><div><p>Variáveis pivô: \(x_1,x_2\). Variáveis livres: \(x_3,x_4\).</p>
+<article class="qt"><h4>Questão 25 — Leitura de uma forma escalonada reduzida <span class="tag o">Pré-avaliação 1 · Q2</span></h4><p>Considere \[\left(
+\begin{array}{cccc|c}
+1&amp;0&amp;-1&amp;2&amp;4\\
+0&amp;1&amp;2&amp;-1&amp;1\\
+0&amp;0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<ol>
+<li><p>Identifique as variáveis pivô e as variáveis livres.</p></li>
+<li><p>Escreva as soluções na forma \[X=X_p+sV_1+tV_2,\qquad s,t\in\mathbb{R},\] identificando \(X_p\), \(V_1\) e \(V_2\).</p></li>
+<li><p>Classifique o sistema e explique por que aparecem dois parâmetros independentes.</p></li>
+<li><p>O sistema homogêneo associado possui soluções não triviais? Justifique e apresente uma delas.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>As colunas sem pivô correspondem às variáveis livres; cada uma gera um vetor \(V\).</div></details><details class="s"><summary>Resolução</summary><div><p>Variáveis pivô: \(x_1,x_2\). Variáveis livres: \(x_3,x_4\).</p>
 <p>Tomando \(x_3=s\) e \(x_4=t\): \[x_1=4+s-2t,\qquad
 x_2=1-2s+t.\]</p>
 <p>Assim, \[X=
@@ -1239,7 +1262,21 @@ x_2=1-2s+t.\]</p>
 +t\begin{pmatrix}-2\\1\\0\\1\end{pmatrix}.\]</p>
 <p>O sistema possui infinitas soluções e dois parâmetros porque há duas variáveis livres.</p>
 <p>No sistema homogêneo associado, existem soluções não triviais. Por exemplo, \[\begin{pmatrix}1\\-2\\1\\0\end{pmatrix}\] é uma delas.</p></div></details></article>
-<article class="qt"><h4>Questão 26 — Análise crítica <span class="tag o">Pré-avaliação 1 · Q5</span></h4><details class="d"><summary>Dica</summary><div>Resolva as duas primeiras equações e teste a solução na terceira.</div></details><details class="s"><summary>Resolução</summary><div><p>Das duas primeiras equações: \[x+y=3,\qquad x-y=1.\] Somando: \[2x=4\Rightarrow x=2,\] e então \(y=1\).</p>
+<article class="qt"><h4>Questão 26 — Análise crítica <span class="tag o">Pré-avaliação 1 · Q5</span></h4><p>Um estudante afirmou:</p>
+<blockquote>
+<p><em>“Um sistema com mais equações do que incógnitas não pode ter solução única.”</em></p>
+</blockquote>
+<p>Considere \[\begin{cases}
+x+y=3,\\
+x-y=1,\\
+2x=4.
+\end{cases}\]</p>
+<ol>
+<li><p>Resolva o sistema e classifique-o quanto ao número de soluções.</p></li>
+<li><p>Explique por que o sistema constitui um contraexemplo para a afirmação.</p></li>
+<li><p>Qual é o papel da terceira equação nesse sistema? Ela acrescenta uma nova restrição independente? Justifique.</p></li>
+<li><p>Explique quais informações da matriz aumentada escalonada devem ser observadas para decidir se um sistema tem solução única, infinitas soluções ou nenhuma solução.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Resolva as duas primeiras equações e teste a solução na terceira.</div></details><details class="s"><summary>Resolução</summary><div><p>Das duas primeiras equações: \[x+y=3,\qquad x-y=1.\] Somando: \[2x=4\Rightarrow x=2,\] e então \(y=1\).</p>
 <p>A terceira equação é satisfeita automaticamente: \[2x=4.\]</p>
 <p>Logo há uma única solução: \[(x,y)=(2,1).\]</p>
 <p>A afirmação é falsa: o número de equações, isoladamente, não determina o número de soluções. A terceira equação é redundante; ela não acrescenta uma nova restrição independente.</p>
@@ -1251,14 +1288,22 @@ x_2=1-2s+t.\]</p>
 </ul></div></details></article>
 </div>
 <div class="set"><h3>Avaliação de 2026.2 <small>Avaliação Teórica 1, sem consulta</small></h3>
-<article class="qt"><h4>Questão 27 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão A · Q1</span> <span class="tag r">Resolução em revisão</span></h4><details class="d"><summary>Dica</summary><div>Três equações e quatro incógnitas: pelo menos uma variável será livre, se o sistema for consistente.</div></details><ol class="it"><li>Escreva a matriz aumentada do sistema e utilize Gauss–Jordan até obter uma forma escalonada reduzida adequada à análise do sistema.<details class="s"><summary>Resolução</summary><div>\[[A\mid B]=\left(\begin{array}{cccc|c}1&1&1&1&2\\2&3&1&2&5\\1&2&2&3&3\end{array}\right).\]
+<article class="qt"><h4>Questão 27 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão A · Q1</span> <span class="tag r">Resolução em revisão</span></h4><p>Considere o sistema \[\begin{cases}
+        x+y+z+w=2,\\
+        2x+3y+z+2w=5,\\
+        x+2y+2z+3w=3.
+    \end{cases}\]</p><details class="d"><summary>Dica</summary><div>Três equações e quatro incógnitas: pelo menos uma variável será livre, se o sistema for consistente.</div></details><ol class="it"><li>Escreva a matriz aumentada do sistema e utilize Gauss–Jordan até obter uma forma escalonada reduzida adequada à análise do sistema.<details class="s"><summary>Resolução</summary><div>\[[A\mid B]=\left(\begin{array}{cccc|c}1&1&1&1&2\\2&3&1&2&5\\1&2&2&3&3\end{array}\right).\]
  Com \(L_2\leftarrow L_2-2L_1\) e \(L_3\leftarrow L_3-L_1\):
  \[\left(\begin{array}{cccc|c}1&1&1&1&2\\0&1&-1&0&1\\0&1&1&2&1\end{array}\right).\]
  Com \(L_3\leftarrow L_3-L_2\) e \(L_3\leftarrow \tfrac12L_3\):
  \[\left(\begin{array}{cccc|c}1&1&1&1&2\\0&1&-1&0&1\\0&0&1&1&0\end{array}\right).\]
  Com \(L_2\leftarrow L_2+L_3\), \(L_1\leftarrow L_1-L_3\) e \(L_1\leftarrow L_1-L_2\):
  \[\left(\begin{array}{cccc|c}1&0&0&-1&1\\0&1&0&1&1\\0&0&1&1&0\end{array}\right).\]</div></details></li><li>A partir da matriz obtida, identifique as variáveis pivô e a(s) variável(is) livre(s), caso existam, e classifique o sistema quanto ao número de soluções.<details class="s"><summary>Resolução</summary><div>Variáveis pivô: \(x\), \(y\), \(z\). Variável livre: \(w\). Não há linha do tipo \((0\ 0\ 0\ 0\mid c)\) com \(c\neq0\), e há uma variável livre: o sistema é possível e indeterminado (infinitas soluções).</div></details></li><li>Escreva o conjunto solução na forma vetorial, utilizando parâmetro(s) real(is), caso existam.<details class="s"><summary>Resolução</summary><div>Tomando \(w=t\): \(x=1+t\), \(y=1-t\), \(z=-t\). \[S=\left\{\begin{pmatrix}1\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}1\\-1\\-1\\1\end{pmatrix}:t\in\mathbb R\right\}.\]</div></details></li><li>Considere o sistema homogêneo associado \(AX=0\). Sem realizar um novo escalonamento, determine se ele possui solução não trivial. Justifique e apresente uma, caso exista.<details class="s"><summary>Resolução</summary><div>Sim. O homogêneo tem a mesma matriz dos coeficientes, logo a mesma variável livre \(w\). Suas soluções são \(t(1,-1,-1,1)\); para \(t=1\), \((x,y,z,w)=(1,-1,-1,1)\) é uma solução não trivial.</div></details></li></ol></article>
-<article class="qt"><h4>Questão 28 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão B · Q1</span> <span class="tag r">Resolução em revisão</span></h4><details class="d"><summary>Dica</summary><div>Três equações e quatro incógnitas: pelo menos uma variável será livre, se o sistema for consistente.</div></details><ol class="it"><li>Escreva a matriz aumentada do sistema e utilize Gauss–Jordan até obter uma forma escalonada reduzida adequada à análise do sistema.<details class="s"><summary>Resolução</summary><div>\[[A\mid B]=\left(\begin{array}{cccc|c}1&1&0&1&3\\2&-1&1&8&2\\1&2&-1&-3&5\end{array}\right).\]
+<article class="qt"><h4>Questão 28 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão B · Q1</span> <span class="tag r">Resolução em revisão</span></h4><p>Considere o sistema \[\begin{cases}
+        x+y+w=3,\\
+        2x-y+z+8w=2,\\
+        x+2y-z-3w=5.
+    \end{cases}\]</p><details class="d"><summary>Dica</summary><div>Três equações e quatro incógnitas: pelo menos uma variável será livre, se o sistema for consistente.</div></details><ol class="it"><li>Escreva a matriz aumentada do sistema e utilize Gauss–Jordan até obter uma forma escalonada reduzida adequada à análise do sistema.<details class="s"><summary>Resolução</summary><div>\[[A\mid B]=\left(\begin{array}{cccc|c}1&1&0&1&3\\2&-1&1&8&2\\1&2&-1&-3&5\end{array}\right).\]
  Com \(L_2\leftarrow L_2-2L_1\), \(L_3\leftarrow L_3-L_1\) e \(L_2\leftrightarrow L_3\):
  \[\left(\begin{array}{cccc|c}1&1&0&1&3\\0&1&-1&-4&2\\0&-3&1&6&-4\end{array}\right).\]
  Com \(L_3\leftarrow L_3+3L_2\) e \(L_3\leftarrow -\tfrac12L_3\):
@@ -1329,7 +1374,15 @@ z=t.\]</p>
 \left\{
 t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
 \right\}.\]</p></div></details></article>
-<article class="qt"><h4>Análise 4 — Análise crítica de respostas geradas por IA <span class="tag o">AT1 · Q4 · versões A e B</span> <span class="tag r">Resolução em revisão</span></h4><p>Analise criticamente cada resposta gerada pela IA. <i>Na versão A da prova, as mesmas afirmações foram atribuídas a estudantes.</i></p><details class="d"><summary>Dica</summary><div>O determinante decide se há solução única. Para separar “nenhuma” de “infinitas”, é preciso escalonar.</div></details><ol class="it"><li>No caso I, diga se a conclusão apresentada pela IA é válida e justifique a partir das informações fornecidas.<details class="s"><summary>Resolução</summary><div>Válida. Como \(\det(A)=5\neq0\), \(A\) é invertível. Multiplicando \(AX=B\) à esquerda por \(A^{-1}\), obtemos \(X=A^{-1}B\), e essa é a única solução, qualquer que seja \(B\).</div></details></li><li>No caso II, explique o erro na conclusão apresentada pela IA. Indique um método que permita classificar o sistema e diga quais resultados ainda são possíveis.<details class="s"><summary>Resolução</summary><div>O erro é concluir inconsistência a partir de \(\det(C)=0\). O determinante nulo diz apenas que \(C\) não é invertível, ou seja, que o sistema não tem solução única. Escalonando \([C\mid D]\): se aparecer uma linha \((0\ 0\ 0\mid c)\) com \(c\neq0\), o sistema é inconsistente; se não aparecer, há variável livre e o sistema tem infinitas soluções. Os dois resultados continuam possíveis.</div></details></li><li>No caso III, explique por que a conclusão da IA é prematura. Indique o que deve ser observado após o escalonamento para decidir entre os resultados possíveis.<details class="s"><summary>Resolução</summary><div>Com 3 equações e 4 incógnitas há no máximo 3 pivôs, então, <i>se o sistema for consistente</i>, sobra ao menos uma variável livre e há infinitas soluções. Mas o sistema pode ser inconsistente. É preciso escalonar \([E\mid F]\) e verificar se surge uma linha \((0\ 0\ 0\ 0\mid c)\) com \(c\neq0\): se surgir, não há solução; se não, há infinitas soluções.</div></details></li></ol></article>
+<article class="qt"><h4>Análise 4 — Análise crítica de respostas geradas por IA <span class="tag o">AT1 · Q4 · versões A e B</span> <span class="tag r">Resolução em revisão</span></h4><p>Uma ferramenta de IA recebeu três consultas sobre sistemas lineares e produziu as respostas abaixo.</p>
+<ol>
+<li><p>Em \(AX=B\), a matriz \(A\) é quadrada \(3\times3\) e \(\det(A)=5\).<br />
+<em>Resposta da IA: “Como \(\det(A)\neq0\), a matriz \(A\) é invertível. Portanto, pode-se utilizar \(X=A^{-1}B\), e o sistema possui uma única solução.”</em></p></li>
+<li><p>Em \(CY=D\), a matriz \(C\) é quadrada \(3\times3\) e \(\det(C)=0\).<br />
+<em>Resposta da IA: “Como \(C\) não possui inversa, então o sistema \(CY=D\) não possui solução.”</em></p></li>
+<li><p>Em \(EZ=F\), a matriz \(E\) possui \(3\) linhas e \(4\) colunas.<br />
+<em>Resposta da IA: “Como há mais incógnitas do que equações, o sistema necessariamente possui infinitas soluções.”</em></p></li>
+</ol><p>Analise criticamente cada resposta gerada pela IA. <i>Na versão A da prova, as mesmas afirmações foram atribuídas a estudantes.</i></p><details class="d"><summary>Dica</summary><div>O determinante decide se há solução única. Para separar “nenhuma” de “infinitas”, é preciso escalonar.</div></details><ol class="it"><li>No caso I, diga se a conclusão apresentada pela IA é válida e justifique a partir das informações fornecidas.<details class="s"><summary>Resolução</summary><div>Válida. Como \(\det(A)=5\neq0\), \(A\) é invertível. Multiplicando \(AX=B\) à esquerda por \(A^{-1}\), obtemos \(X=A^{-1}B\), e essa é a única solução, qualquer que seja \(B\).</div></details></li><li>No caso II, explique o erro na conclusão apresentada pela IA. Indique um método que permita classificar o sistema e diga quais resultados ainda são possíveis.<details class="s"><summary>Resolução</summary><div>O erro é concluir inconsistência a partir de \(\det(C)=0\). O determinante nulo diz apenas que \(C\) não é invertível, ou seja, que o sistema não tem solução única. Escalonando \([C\mid D]\): se aparecer uma linha \((0\ 0\ 0\mid c)\) com \(c\neq0\), o sistema é inconsistente; se não aparecer, há variável livre e o sistema tem infinitas soluções. Os dois resultados continuam possíveis.</div></details></li><li>No caso III, explique por que a conclusão da IA é prematura. Indique o que deve ser observado após o escalonamento para decidir entre os resultados possíveis.<details class="s"><summary>Resolução</summary><div>Com 3 equações e 4 incógnitas há no máximo 3 pivôs, então, <i>se o sistema for consistente</i>, sobra ao menos uma variável livre e há infinitas soluções. Mas o sistema pode ser inconsistente. É preciso escalonar \([E\mid F]\) e verificar se surge uma linha \((0\ 0\ 0\ 0\mid c)\) com \(c\neq0\): se surgir, não há solução; se não, há infinitas soluções.</div></details></li></ol></article>
 </div></section>
 </main>
 <style>
