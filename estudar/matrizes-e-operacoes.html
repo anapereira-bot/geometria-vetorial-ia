@@ -18,7 +18,7 @@ a{color:var(--teal)}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>.it>li>p:first-child{display:inline}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
+<style>.it>li>p:first-child{display:inline}.qt table{border-collapse:collapse;margin:12px 0;font-size:.94em}.qt th,.qt td{border:1px solid light-dark(#d5dde6,#34414f);padding:6px 10px;text-align:center}.qt th{background:light-dark(#eef3f7,#1c2733)}.qt pre{overflow-x:auto;background:light-dark(#f4f6f8,#161d25);padding:10px;border-radius:6px;font-size:.88em}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
 </head>
 <body>
 
@@ -120,9 +120,9 @@ details[open]>summary{margin-bottom:0}
 <main>
 <section class="blk" id="questoes"><div class="wrap">
 <h2>Questões</h2>
-<p class="lead">Na ordem do Caderno: primeiro as atividades de cada seção, depois os exercícios numéricos e a atividade computacional. Cada questão indica de onde veio.</p>
+<p class="lead">Na ordem do Caderno: primeiro as atividades de cada seção, depois os exercícios de consolidação e a atividade computacional. Cada questão indica de onde veio.</p>
 <div class="set"><h3>Atividades do Caderno <small>na ordem das seções do capítulo</small></h3>
-<article class="qt"><h4>Questão 1 — Da pergunta à matriz <i>one-hot</i> <span class="tag o">Caderno · Problema gerador</span> <span class="tag">Aplicação em IA</span></h4><p>No problema gerador do capítulo, a pergunta <i>“Como as matrizes são usadas em inteligência artificial?”</i> foi dividida em oito <i>tokens</i>. Cada <i>token</i> foi codificado como um vetor <i>one-hot</i> sobre um vocabulário simplificado de doze palavras, e os oito vetores, empilhados na ordem da frase, formaram a matriz \(X\).</p><details class="d"><summary>Dica</summary><div>Cada linha de \(X\) corresponde a um <i>token</i> da frase; cada coluna, a uma palavra do vocabulário.</div></details><ol class="it"><li>Por que a matriz \(X\) possui dimensão \(8\times 12\)?<details class="s"><summary>Resolução</summary><div>A matriz \(X\) possui dimensão \(8\times 12\) porque a pergunta foi decomposta em oito <em>tokens</em> e o vocabulário simplificado contém doze palavras.</div></details></li><li>O que mudaria em \(X\) se a palavra <code>matrizes</code> aparecesse duas vezes na frase?<details class="s"><summary>Resolução</summary><div>Se a palavra <code>matrizes</code> aparecesse duas vezes, a frase teria um <em>token</em> adicional. Consequentemente, \(X\) passaria a ter nove linhas e doze colunas.</div></details></li><li>Como vimos, cada <em>token</em> pode ser representado por um <em>embedding</em>, que é um vetor de \(d\) números reais. Se cada um dos oito <em>tokens</em> da nossa pergunta fosse representado por um <em>embedding</em> com \(d=4\) componentes, qual seria a dimensão da matriz que reuniria esses oito <em>embeddings</em>?<details class="s"><summary>Resolução</summary><div>A frase possui oito <em>tokens</em>. Se cada <em>token</em> fosse representado por um <em>embedding</em> com quatro componentes, a matriz que reuniria essas representações teria oito linhas e quatro colunas: \(H\in\mathbb{R}^{8\times 4}\).</div></details></li><li>A codificação <em>one-hot</em> permite afirmar que <code>inteligência</code> e <code>artificial</code> têm significados próximos? Justifique.<details class="s"><summary>Resolução</summary><div>Não. A codificação <em>one-hot</em> apenas marca, com um único \(1\), qual palavra está representada em cada posição. Como cada palavra recebe um vetor com o \(1\) em uma posição diferente das demais e zeros no restante, qualquer par de palavras diferentes produz vetores que não compartilham nenhuma componente. Assim, a representação <em>one-hot</em> não oferece nenhuma pista sobre a proximidade de significado entre <code>inteligência</code> e <code>artificial</code> — elas são tratadas como palavras igualmente distintas, assim como qualquer outro par de palavras do vocabulário.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 1 — Da pergunta à matriz <i>one-hot</i> <span class="tag o">Caderno · Problema gerador</span> <span class="tag">Aplicação em IA</span></h4><p>No problema gerador do capítulo, a pergunta <i>“Como as matrizes são usadas em inteligência artificial?”</i> foi dividida em oito <i>tokens</i>. Cada <i>token</i> foi codificado como um vetor <i>one-hot</i> sobre um vocabulário simplificado de doze palavras, e os oito vetores, empilhados na ordem da frase, formaram a matriz \(X\).</p><details class="d"><summary>Dica</summary><div>Cada linha de \(X\) corresponde a um <i>token</i> da frase; cada coluna, a uma palavra do vocabulário.</div></details><ol class="it"><li>Por que a matriz \(X\) possui dimensão \(8\times 12\)?<details class="s"><summary>Resolução</summary><div>A matriz \(X\) possui dimensão \(8\times 12\) porque a pergunta foi decomposta em oito <em>tokens</em> e o vocabulário simplificado contém doze palavras.</div></details></li><li>O que mudaria em \(X\) se a palavra <code>matrizes</code> aparecesse duas vezes na frase?<details class="s"><summary>Resolução</summary><div>Se a palavra <code>matrizes</code> aparecesse duas vezes, a frase teria um <em>token</em> adicional. Consequentemente, \(X\) passaria a ter nove linhas e doze colunas.</div></details></li><li>Como vimos, cada <em>token</em> pode ser representado por um <em>embedding</em>, que é um vetor de \(d\) números reais. Se cada um dos oito <em>tokens</em> da nossa pergunta fosse representado por um <em>embedding</em> com \(d=4\) componentes, qual seria a dimensão da matriz que reuniria esses oito <em>embeddings</em>?<details class="s"><summary>Resolução</summary><div>A frase possui oito <em>tokens</em>. Se cada <em>token</em> fosse representado por um <em>embedding</em> com quatro componentes, a matriz que reuniria essas representações teria oito linhas e quatro colunas: \(H\in\mathbb{R}^{8\times 4}\).</div></details></li><li>A codificação <em>one-hot</em> permite identificar alguma relação entre <code>inteligência</code> e <code>artificial</code>? Justifique.<details class="s"><summary>Resolução</summary><div>Não. A codificação <em>one-hot</em> apenas marca, com um único \(1\), qual palavra está representada em cada posição. Como cada palavra recebe um vetor com o \(1\) em uma posição diferente das demais e zeros no restante, qualquer par de palavras diferentes produz vetores que não compartilham nenhuma componente. Assim, a representação <em>one-hot</em> não oferece nenhuma pista sobre alguma relação entre <code>inteligência</code> e <code>artificial</code>, por exemplo, o fato de aparecerem com frequência nos mesmos contextos. Elas são tratadas como palavras igualmente distintas, assim como qualquer outro par de palavras do vocabulário.</div></details></li></ol></article>
 <article class="qt"><h4>Questão 2 — Identificando estruturas <span class="tag o">Caderno · Tipos especiais de matrizes</span></h4><p>Considere as matrizes \[A=
     \begin{pmatrix}
         1 &amp; 0 &amp; 0\\
@@ -666,7 +666,10 @@ details[open]>summary{margin-bottom:0}
 <p>\[(8\times \boxed{12})(\boxed{12}\times d)=8\times d.\]</p>
 <p>Logo,</p>
 <p>\[\boxed{XE\in\mathbb{R}^{8\times d}}.\]</p>
-<p>A matriz resultante possui oito linhas, uma para cada <em>token</em> da pergunta. Cada linha contém o vetor de <em>embedding</em>, com \(d\) componentes, associado ao <em>token</em> correspondente.</p></div></details></li></ol></article>
+<p>A matriz resultante possui oito linhas, uma para cada <em>token</em> da pergunta. Cada linha contém o vetor de <em>embedding</em>, com \(d\) componentes, associado ao <em>token</em> correspondente.</p></div></details></li><li>Com a mesma matriz \(E\) do item 5, calcule \[\begin{pmatrix}\tfrac13 &amp; \tfrac13 &amp; \tfrac13 &amp; 0\end{pmatrix}E\] e explique, em termos das linhas de \(E\), o que o resultado representa.<details class="s"><summary>Resolução</summary><div>A linha de pesos combina as três primeiras linhas de \(E\), cada uma com peso \(\tfrac13\): \[\tfrac13(0{,}2;\ 0{,}5)+\tfrac13(-0{,}1;\ 0{,}7)+\tfrac13(0{,}4;\ -0{,}3)
+    =\tfrac13(0{,}5;\ 0{,}9).\] Logo, \[\boxed{
+        \begin{pmatrix}\tfrac13 &amp; \tfrac13 &amp; \tfrac13 &amp; 0\end{pmatrix}E
+        =\left(\tfrac16;\ 0{,}3\right)\approx(0{,}167;\ 0{,}3).}\] O resultado é a <strong>média</strong> dos <em>embeddings</em> dos três primeiros elementos do vocabulário. Diferentemente de uma linha <em>one-hot</em>, essa linha de pesos não seleciona uma única linha de \(E\): ela produz uma combinação das linhas, como na representação de uma frase pela média dos <em>embeddings</em> de seus <em>tokens</em>.</div></details></li></ol></article>
 <article class="qt"><h4>Questão 6 — Transpondo matrizes <span class="tag o">Caderno · Operações com matrizes</span> <span class="tag">Aplicação em IA</span></h4><p>Considere</p>
 <p>\[A=
     \begin{pmatrix}
@@ -729,92 +732,7 @@ details[open]>summary{margin-bottom:0}
 <p>Portanto,</p>
 <p>\[\boxed{E^{T}E\in\mathbb{R}^{d\times d}}.\]</p>
 <p>Os dois produtos estão definidos, mas possuem, em geral, ordens diferentes.</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 7 — Analisando propriedades <span class="tag o">Caderno · Propriedades das operações</span></h4><p>Considere</p>
-<p>\[A=
-    \begin{pmatrix}
-        1 &amp; 1\\
-        0 &amp; 1
-    \end{pmatrix}
-    \qquad\text{e}\qquad
-    B=
-    \begin{pmatrix}
-        1 &amp; 0\\
-        1 &amp; 1
-    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Para mostrar que uma afirmação geral é falsa, basta um contraexemplo. Lembre que a transposta do produto inverte a ordem dos fatores.</div></details><ol class="it"><li>Calcule \(AB\) e \(BA\).<details class="s"><summary>Resolução</summary><div><p>Calculando \(AB\), obtemos</p>
-<p>\[\begin{aligned}
-        AB
-        &amp;=
-        \begin{pmatrix}
-            1 &amp; 1\\
-            0 &amp; 1
-        \end{pmatrix}
-        \begin{pmatrix}
-            1 &amp; 0\\
-            1 &amp; 1
-        \end{pmatrix}
-        \\[0.3cm]
-        &amp;=
-        \begin{pmatrix}
-            1\cdot 1+1\cdot 1 &amp; 1\cdot 0+1\cdot 1\\
-            0\cdot 1+1\cdot 1 &amp; 0\cdot 0+1\cdot 1
-        \end{pmatrix}
-        \\[0.3cm]
-        &amp;=
-        \begin{pmatrix}
-            2 &amp; 1\\
-            1 &amp; 1
-        \end{pmatrix}.
-    \end{aligned}\]</p>
-<p>Calculando \(BA\), temos</p>
-<p>\[\begin{aligned}
-        BA
-        &amp;=
-        \begin{pmatrix}
-            1 &amp; 0\\
-            1 &amp; 1
-        \end{pmatrix}
-        \begin{pmatrix}
-            1 &amp; 1\\
-            0 &amp; 1
-        \end{pmatrix}
-        \\[0.3cm]
-        &amp;=
-        \begin{pmatrix}
-            1\cdot 1+0\cdot 0 &amp; 1\cdot 1+0\cdot 1\\
-            1\cdot 1+1\cdot 0 &amp; 1\cdot 1+1\cdot 1
-        \end{pmatrix}
-        \\[0.3cm]
-        &amp;=
-        \begin{pmatrix}
-            1 &amp; 1\\
-            1 &amp; 2
-        \end{pmatrix}.
-    \end{aligned}\]</p>
-<p>Portanto,</p>
-<p>\[\boxed{
-        AB=
-        \begin{pmatrix}
-            2 &amp; 1\\
-            1 &amp; 1
-        \end{pmatrix}
-        \qquad\text{e}\qquad
-        BA=
-        \begin{pmatrix}
-            1 &amp; 1\\
-            1 &amp; 2
-    \end{pmatrix}}.\]</p></div></details></li><li>Os resultados confirmam ou contradizem a igualdade \(AB=BA\)?<details class="s"><summary>Resolução</summary><div><p>Os resultados contradizem a igualdade \(AB=BA\), pois</p>
-<p>\[\begin{pmatrix}
-        2 &amp; 1\\
-        1 &amp; 1
-    \end{pmatrix}
-    \neq
-    \begin{pmatrix}
-        1 &amp; 1\\
-        1 &amp; 2
-    \end{pmatrix}.\]</p>
-<p>Logo,</p>
-<p>\[\boxed{AB\neq BA}.\]</p>
-<p>Esse exemplo confirma que a multiplicação de matrizes não é, em geral, comutativa.</p></div></details></li><li>Calcule \((AB)^{T}\) e \(B^{T}A^{T}\). Compare os resultados.<details class="s"><summary>Resolução</summary><div><p>Como</p>
+<article class="qt"><h4>Questão 7 — Analisando e demonstrando propriedades <span class="tag o">Caderno · Propriedades das operações</span></h4><p>O quadro <i>O produto não é comutativo</i> do Caderno usa \[A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\qquad\text{e}\qquad B=\begin{pmatrix}1&0\\1&1\end{pmatrix}.\]</p>Considere as matrizes \(A\) e \(B\) do quadro <em>O produto não é comutativo</em>.<details class="d"><summary>Dica</summary><div>Para mostrar que uma afirmação geral é falsa, basta um contraexemplo. Nas demonstrações, compare as entradas na posição \((i,j)\) dos dois lados.</div></details><ol class="it"><li>Calcule \((AB)^{T}\) e \(B^{T}A^{T}\). Compare os resultados com a propriedade demonstrada.<details class="s"><summary>Resolução</summary><div><p>Como</p>
 <p>\[AB=
     \begin{pmatrix}
         2 &amp; 1\\
@@ -870,8 +788,7 @@ details[open]>summary{margin-bottom:0}
             2 &amp; 1\\
             1 &amp; 1
     \end{pmatrix}}.\]</p>
-<p>O cálculo confirma que, ao transpor um produto, devemos transpor os fatores e inverter sua ordem.</p></div></details></li><li><p>Simplifique a expressão</p>
-<p>\[AI_2+O_{2\times 2}.\]</p><details class="s"><summary>Resolução</summary><div><p>A matriz identidade é o elemento neutro da multiplicação, portanto,</p>
+<p>O cálculo confirma que, ao transpor um produto, devemos transpor os fatores e inverter sua ordem.</p></div></details></li><li>Simplifique a expressão \[AI_2+O_{2\times 2}.\]<details class="s"><summary>Resolução</summary><div><p>A matriz identidade é o elemento neutro da multiplicação, portanto,</p>
 <p>\[AI_2=A.\]</p>
 <p>A matriz nula é o elemento neutro da adição, logo,</p>
 <p>\[AI_2+O_{2\times 2}
@@ -932,10 +849,14 @@ details[open]>summary{margin-bottom:0}
 <p>Por definição, uma matriz quadrada \(A\) é simétrica quando</p>
 <p>\[A^{T}=A.\]</p>
 <p>Logo, se \(A\) é simétrica, sua transposta é igual à própria matriz.</p></li>
-</ol></div></details></li></ol></article>
+</ol></div></details></li><li>Demonstre que \((\alpha+\beta)A=\alpha A+\beta A\) para toda matriz \(A\) e quaisquer números reais \(\alpha\) e \(\beta\).<details class="s"><summary>Resolução</summary><div>Sejam \(A=(a_{ij})\) e \(\alpha,\beta\in\mathbb{R}\). As matrizes \((\alpha+\beta)A\) e \(\alpha A+\beta A\) têm a mesma ordem de \(A\) e, para cada posição \((i,j)\), \[\bigl((\alpha+\beta)A\bigr)_{ij}=(\alpha+\beta)a_{ij}
+    =\alpha a_{ij}+\beta a_{ij}
+    =(\alpha A)_{ij}+(\beta A)_{ij}
+    =(\alpha A+\beta A)_{ij},\] pela distributividade dos números reais. Logo, \(\boxed{(\alpha+\beta)A=\alpha A+\beta A}\).</div></details></li><li>Demonstre que \((A+B)^{T}=A^{T}+B^{T}\) para matrizes \(A\) e \(B\) de mesma ordem.<details class="s"><summary>Resolução</summary><div>Se \(A\) e \(B\) são \(m\times n\), então \((A+B)^{T}\) e \(A^{T}+B^{T}\) são \(n\times m\). Para cada posição \((i,j)\), \[\bigl((A+B)^{T}\bigr)_{ij}=(A+B)_{ji}=a_{ji}+b_{ji}
+    =(A^{T})_{ij}+(B^{T})_{ij}=(A^{T}+B^{T})_{ij}.\] Logo, \(\boxed{(A+B)^{T}=A^{T}+B^{T}}\).</div></details></li><li>Demonstre que, para qualquer matriz \(A\), a matriz \(A^{T}A\) é quadrada e simétrica.<details class="s"><summary>Resolução</summary><div>Se \(A\) é \(m\times n\), então \(A^{T}\) é \(n\times m\) e \(A^{T}A\) é \(n\times n\), portanto quadrada. Pela propriedade da transposta de um produto e por \((A^{T})^{T}=A\), \[(A^{T}A)^{T}=A^{T}(A^{T})^{T}=A^{T}A.\] Logo, \(A^{T}A\) é simétrica. Esse é o argumento que justifica o item (g) da atividade computacional e o item (f) do Exercício 5.</div></details></li></ol></article>
 </div>
-<div class="set"><h3>Exercícios numéricos <small>Caderno Digital</small></h3>
-<article class="qt"><h4>Questão 8 — Leitura, representação e igualdade de matrizes <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere a matriz</p>
+<div class="set"><h3>Exercícios de consolidação <small>Caderno Digital</small></h3>
+<article class="qt"><h4>Questão 8 — Leitura, representação e igualdade de matrizes <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Considere a matriz</p>
 <p>\[A=
     \begin{pmatrix}
         2 &amp; -1 &amp;  0 &amp;  4 &amp;  3\\
@@ -980,7 +901,7 @@ details[open]>summary{margin-bottom:0}
 <p>\[x=-1,\qquad y=-3,\qquad z=-1.\]</p>
 <p>Portanto,</p>
 <p>\[\boxed{x=-1,\quad y=-3,\quad z=-1}.\]</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 9 — Adição e multiplicação por escalar <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere as matrizes</p>
+<article class="qt"><h4>Questão 9 — Adição e multiplicação por escalar <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Considere as matrizes</p>
 <p>\[A=
     \begin{pmatrix}
         1 &amp;  0 &amp; -2 &amp; 3\\
@@ -1070,7 +991,7 @@ details[open]>summary{margin-bottom:0}
 <p>Calculando separadamente \(2A+2B\), obtemos a mesma matriz. Portanto,</p>
 <p>\[\boxed{2(A+B)=2A+2B}.\]</p>
 <p>O resultado verifica a propriedade distributiva da multiplicação por escalar em relação à adição de matrizes.</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 10 — Produtos de matrizes não quadradas <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<article class="qt"><h4>Questão 10 — Produtos de matrizes não quadradas <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Considere</p>
 <p>\[A=
     \begin{pmatrix}
         1 &amp;  2 &amp;  0 &amp; -1\\
@@ -1158,7 +1079,7 @@ details[open]>summary{margin-bottom:0}
         BA\in\mathbb{R}^{4\times 4}.\]</p>
 <p>Portanto,</p>
 <p>\[\boxed{AB\neq BA}.\]</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 11 — Associatividade e custo dos cálculos <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<article class="qt"><h4>Questão 11 — Associatividade e custo dos cálculos <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Considere</p>
 <p>\[A=
     \begin{pmatrix}
         1 &amp;  0 &amp;  2 &amp; -1\\
@@ -1243,7 +1164,7 @@ details[open]>summary{margin-bottom:0}
             \qquad\text{e}\qquad
             A(BC):\ 60\text{ multiplicações}}.\]</p>
 <p>O agrupamento \((AB)C\) é mais econômico, embora ambos produzam o mesmo resultado.</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 12 — Transposição e matrizes simétricas <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<article class="qt"><h4>Questão 12 — Transposição e matrizes simétricas <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Considere</p>
 <p>\[H=
     \begin{pmatrix}
         1 &amp;  0 &amp;  1\\
@@ -1296,7 +1217,7 @@ details[open]>summary{margin-bottom:0}
         =
         H^{T}H.\]</p>
 <p>Assim, a simetria pode ser demonstrada sem repetir os cálculos matriciais.</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 13 — Selecionando <em>embeddings</em> com uma matriz <em>one-hot</em> <span class="tag o">Caderno · Exercícios numéricos</span> <span class="tag">Aplicação em IA</span></h4><p>Considere o vocabulário ordenado</p>
+<article class="qt"><h4>Questão 13 — Selecionando <em>embeddings</em> com uma matriz <em>one-hot</em> <span class="tag o">Caderno · Exercícios de consolidação</span> <span class="tag">Aplicação em IA</span></h4><p>Considere o vocabulário ordenado</p>
 <p>\[\mathcal{V}
     =
     \bigl(
@@ -1371,7 +1292,7 @@ details[open]>summary{margin-bottom:0}
         \end{pmatrix}.\]</p>
 <p>Isso ocorre porque o primeiro e o quinto elementos da sequência são iguais a \(1\). As duas posições correspondem ao <em>token</em> “matrizes”.</p></div></details></li><li>Qual linha de \(E\) não foi selecionada por nenhuma linha de \(X\)? Qual <em>token</em> essa linha representa?<details class="s"><summary>Resolução</summary><div>A oitava linha de \(E\) não foi selecionada, pois o índice \(8\) não aparece na sequência \(s\). Essa linha representa o <em>token</em> “artificial”.</div></details></li><li>Explique por que o produto \(XE\) pode ser interpretado como uma seleção e reorganização das linhas de \(E\).<details class="s"><summary>Resolução</summary><div><p>Cada linha de \(X\) possui exatamente um elemento igual a \(1\). Ao ser multiplicada por \(E\), essa linha conserva somente a linha de \(E\) indicada pela posição do valor \(1\).</p>
 <p>Portanto, \(XE\) seleciona e reorganiza as linhas de \(E\) de acordo com a sequência de <em>tokens</em>.</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 14 — Informação posicional e transformação das representações <span class="tag o">Caderno · Exercícios numéricos</span> <span class="tag">Aplicação em IA</span></h4><p>Considere a matriz \(H\) obtida no exercício anterior e a matriz de informações posicionais</p>
+<article class="qt"><h4>Questão 14 — Informação posicional e transformação das representações <span class="tag o">Caderno · Exercícios de consolidação</span> <span class="tag">Aplicação em IA</span></h4><p>Considere a matriz \(H\) obtida no exercício anterior e a matriz de informações posicionais</p>
 <p>\[P=
     \begin{pmatrix}
         0 &amp; 0 &amp; 0\\
@@ -1430,7 +1351,7 @@ details[open]>summary{margin-bottom:0}
         \qquad\text{e}\qquad
         W\in\mathbb{R}^{3\times 4}.\]</p>
 <p>Como as matrizes não possuem a mesma ordem, a soma não está definida.</p></div></details></li></ol></article>
-<article class="qt"><h4>Questão 15 — Atualização de uma matriz de parâmetros <span class="tag o">Caderno · Exercícios numéricos</span> <span class="tag">Aplicação em IA</span></h4><p>Durante uma etapa simplificada de treinamento, uma matriz de parâmetros é atualizada por</p>
+<article class="qt"><h4>Questão 15 — Atualização de uma matriz de parâmetros <span class="tag o">Caderno · Exercícios de consolidação</span> <span class="tag">Aplicação em IA</span></h4><p>Durante uma etapa simplificada de treinamento, uma matriz de parâmetros é atualizada por</p>
 <p>\[W_{\mathrm{nova}}=W-\eta G,\]</p>
 <p>em que \(\eta\) é a taxa de aprendizagem. Considere</p>
 <p>\[W=
@@ -1487,160 +1408,160 @@ a_{ij}=\bigl((i+2j)\bmod 5\bigr)-2,\]</p>
 b_{jk}=\bigl((3j+k)\bmod 7\bigr)-3,\]</p>
 <p>em que \(r\bmod q\) representa o resto da divisão de \(r\) por \(q\), pertencente ao conjunto \(\{0,1,\ldots,q-1\}\). Nas fórmulas acima, os índices matemáticos começam em \(1\).</p>
 <p>Desenvolva as etapas seguintes utilizando Python e a biblioteca NumPy.</p><p>Use o <a href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC01_Matrizes_Aluno.ipynb" target="_blank" rel="noopener"><i>notebook</i> da atividade no Colab</a> e salve uma cópia antes de editar.</p><details class="d"><summary>Dica</summary><div>Os índices matemáticos começam em 1; os do NumPy, em 0. O elemento \(c_{45}\) é <code>C[3, 4]</code>.</div></details><ol class="it"><li>Construa as matrizes \(A\) e \(B\), apresente-as no <em>notebook</em> e verifique se suas ordens são as esperadas.<details class="s"><summary>Resolução</summary><div><p>Como os índices matemáticos começam em \(1\), os intervalos utilizados no código também devem começar em \(1\):</p>
-<pre><code>        import numpy as np
-        
-        A = np.array([
-        [((i + 2*j) 
-        for i in range(1, 13)
-        ])
-        
-        B = np.array([
-        [((3*j + k) 
-        for j in range(1, 9)
-        ])
-        
-        print(A)
-        print(B)
-        print(A.shape)
-        print(B.shape)</code></pre>
+<pre><code>            import numpy as np
+            
+            A = np.array([
+            [((i + 2*j) 
+            for i in range(1, 13)
+            ])
+            
+            B = np.array([
+            [((3*j + k) 
+            for j in range(1, 9)
+            ])
+            
+            print(A)
+            print(B)
+            print(A.shape)
+            print(B.shape)</code></pre>
 <p>As matrizes obtidas são</p>
 <p>\[A=
-    \begin{pmatrix}
-        1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
-        2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1\\
-        -2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2\\
-        -1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2\\
-        0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1\\
-        1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
-        2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1\\
-        -2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2\\
-        -1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2\\
-        0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1\\
-        1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
-        2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1
-    \end{pmatrix}\]</p>
+        \begin{pmatrix}
+            1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
+            2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1\\
+            -2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2\\
+            -1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2\\
+            0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1\\
+            1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
+            2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1\\
+            -2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2\\
+            -1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2\\
+            0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1\\
+            1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
+            2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1
+        \end{pmatrix}\]</p>
 <p>e</p>
 <p>\[B=
-    \begin{pmatrix}
-        1&amp; 2&amp; 3&amp;-3&amp;-2&amp;-1\\
-        -3&amp;-2&amp;-1&amp; 0&amp; 1&amp; 2\\
-        0&amp; 1&amp; 2&amp; 3&amp;-3&amp;-2\\
-        3&amp;-3&amp;-2&amp;-1&amp; 0&amp; 1\\
-        -1&amp; 0&amp; 1&amp; 2&amp; 3&amp;-3\\
-        2&amp; 3&amp;-3&amp;-2&amp;-1&amp; 0\\
-        -2&amp;-1&amp; 0&amp; 1&amp; 2&amp; 3\\
-        1&amp; 2&amp; 3&amp;-3&amp;-2&amp;-1
-    \end{pmatrix}.\]</p>
+        \begin{pmatrix}
+            1&amp; 2&amp; 3&amp;-3&amp;-2&amp;-1\\
+            -3&amp;-2&amp;-1&amp; 0&amp; 1&amp; 2\\
+            0&amp; 1&amp; 2&amp; 3&amp;-3&amp;-2\\
+            3&amp;-3&amp;-2&amp;-1&amp; 0&amp; 1\\
+            -1&amp; 0&amp; 1&amp; 2&amp; 3&amp;-3\\
+            2&amp; 3&amp;-3&amp;-2&amp;-1&amp; 0\\
+            -2&amp;-1&amp; 0&amp; 1&amp; 2&amp; 3\\
+            1&amp; 2&amp; 3&amp;-3&amp;-2&amp;-1
+        \end{pmatrix}.\]</p>
 <p>O comando para verificar as ordens retorna</p>
-<pre><code>        (12, 8)
-        (8, 6)</code></pre></div></details></li><li><p>Determine, <strong>antes de executar o código</strong>, se o produto</p>
+<pre><code>            (12, 8)
+            (8, 6)</code></pre></div></details></li><li><p>Determine, <strong>antes de executar o código</strong>, se o produto</p>
 <p>\[C=AB\]</p>
 <p>está definido e qual deve ser sua ordem. Registre a justificativa.</p><details class="s"><summary>Resolução</summary><div><p>Como</p>
 <p>\[A\in\mathbb{R}^{12\times 8}
-    \qquad\text{e}\qquad
-    B\in\mathbb{R}^{8\times 6},\]</p>
+        \qquad\text{e}\qquad
+        B\in\mathbb{R}^{8\times 6},\]</p>
 <p>temos</p>
 <p>\[(12\times\boxed{8})(\boxed{8}\times 6)=12\times 6.\]</p>
 <p>Logo,</p>
 <p>\[\boxed{C=AB\in\mathbb{R}^{12\times 6}}.\]</p></div></details></li><li>Calcule \(C\) utilizando o operador matricial apropriado e apresente a matriz obtida.<details class="s"><summary>Resolução</summary><div><p>O produto pode ser calculado por</p>
-<pre><code>        C = A @ B
-        print(C)</code></pre>
+<pre><code>            C = A @ B
+            print(C)</code></pre>
 <p>O resultado é</p>
 <p>\[\boxed{
-        C=
-        \begin{pmatrix}
-            20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
-            6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12\\
-            -8&amp; -1&amp; 13&amp; 13&amp; -1&amp; -8\\
-            -12&amp;-14&amp; -9&amp; 10&amp; 22&amp;  6\\
-            -6&amp;-12&amp;-11&amp; -3&amp;  5&amp; 20\\
-            20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
-            6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12\\
-            -8&amp; -1&amp; 13&amp; 13&amp; -1&amp; -8\\
-            -12&amp;-14&amp; -9&amp; 10&amp; 22&amp;  6\\
-            -6&amp;-12&amp;-11&amp; -3&amp;  5&amp; 20\\
-            20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
-            6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12
-    \end{pmatrix}}.\]</p></div></details></li><li><p>Registre separadamente os valores de</p>
+            C=
+            \begin{pmatrix}
+                20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
+                6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12\\
+                -8&amp; -1&amp; 13&amp; 13&amp; -1&amp; -8\\
+                -12&amp;-14&amp; -9&amp; 10&amp; 22&amp;  6\\
+                -6&amp;-12&amp;-11&amp; -3&amp;  5&amp; 20\\
+                20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
+                6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12\\
+                -8&amp; -1&amp; 13&amp; 13&amp; -1&amp; -8\\
+                -12&amp;-14&amp; -9&amp; 10&amp; 22&amp;  6\\
+                -6&amp;-12&amp;-11&amp; -3&amp;  5&amp; 20\\
+                20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
+                6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12
+        \end{pmatrix}}.\]</p></div></details></li><li><p>Registre separadamente os valores de</p>
 <p>\[c_{11},\qquad c_{45}
     \qquad\text{e}\qquad c_{12,6}.\]</p>
 <p>Tenha atenção à diferença entre os índices matemáticos e os índices do NumPy.</p><details class="s"><summary>Resolução</summary><div><p>Como os índices do NumPy começam em zero, usamos</p>
-<pre><code>        print(C[0, 0])
-        print(C[3, 4])
-        print(C[11, 5])</code></pre>
+<pre><code>            print(C[0, 0])
+            print(C[3, 4])
+            print(C[11, 5])</code></pre>
 <p>e obtemos</p>
 <p>\[\boxed{c_{11}=20,\qquad c_{45}=22,\qquad c_{12,6}=-12}.\]</p></div></details></li><li>Confirme manualmente o valor de \(c_{11}\), apresentando o produto entre a primeira linha de \(A\) e a primeira coluna de \(B\).<details class="s"><summary>Resolução</summary><div><p>A primeira linha de \(A\) é</p>
 <p>\[\begin{pmatrix}
-        1&amp;-2&amp;0&amp;2&amp;-1&amp;1&amp;-2&amp;0
-    \end{pmatrix},\]</p>
+            1&amp;-2&amp;0&amp;2&amp;-1&amp;1&amp;-2&amp;0
+        \end{pmatrix},\]</p>
 <p>e a primeira coluna de \(B\) é</p>
 <p>\[\begin{pmatrix}
-        1\\-3\\0\\3\\-1\\2\\-2\\1
-    \end{pmatrix}.\]</p>
+            1\\-3\\0\\3\\-1\\2\\-2\\1
+        \end{pmatrix}.\]</p>
 <p>Portanto,</p>
 <p>\[\begin{aligned}
-        c_{11}
-        &amp;=
-        1\cdot 1
-        +(-2)(-3)
-        +0\cdot 0
-        +2\cdot 3
-        +(-1)(-1)
-        +1\cdot 2
-        +(-2)(-2)
-        +0\cdot 1
-        \\
-        &amp;=1+6+0+6+1+2+4+0
-        \\
-        &amp;=20.
-    \end{aligned}\]</p></div></details></li><li><p>Verifique computacionalmente a propriedade</p>
+            c_{11}
+            &amp;=
+            1\cdot 1
+            +(-2)(-3)
+            +0\cdot 0
+            +2\cdot 3
+            +(-1)(-1)
+            +1\cdot 2
+            +(-2)(-2)
+            +0\cdot 1
+            \\
+            &amp;=1+6+0+6+1+2+4+0
+            \\
+            &amp;=20.
+        \end{aligned}\]</p></div></details></li><li><p>Verifique computacionalmente a propriedade</p>
 <p>\[(AB)^{T}=B^{T}A^{T}.\]</p>
 <p>Informe qual comando foi utilizado para testar a igualdade e explique por que ele é adequado neste caso.</p><details class="s"><summary>Resolução</summary><div><p>A propriedade pode ser testada por</p>
-<pre><code>        teste_transposta = np.array_equal(C.T, B.T @ A.T)
-        print(teste_transposta)</code></pre>
+<pre><code>            teste_transposta = np.array_equal(C.T, B.T @ A.T)
+            print(teste_transposta)</code></pre>
 <p>A saída é</p>
-<pre><code>        True</code></pre>
+<pre><code>            True</code></pre>
 <p>Logo,</p>
 <p>\[\boxed{(AB)^{T}=B^{T}A^{T}}.\]</p>
 <p>Como as matrizes possuem somente números inteiros, a comparação exata com <code>np.array_equal</code> é adequada. Para matrizes com números de ponto flutuante, seria preferível utilizar <code>np.allclose</code>.</p></div></details></li><li><p>Calcule</p>
 <p>\[D=A^{T}A\]</p>
 <p>e verifique computacionalmente se \(D\) é simétrica. Em seguida, justifique matematicamente por que esse resultado era esperado.</p><details class="s"><summary>Resolução</summary><div><p>O cálculo</p>
-<pre><code>        D = A.T @ A
-        print(D)</code></pre>
+<pre><code>            D = A.T @ A
+            print(D)</code></pre>
 <p>produz</p>
 <p>\[D=
-    \begin{pmatrix}
-        25&amp;-14&amp;  2&amp; -2&amp;-11&amp; 25&amp;-14&amp;  2\\
-        -14&amp; 25&amp;-11&amp; -2&amp;  2&amp;-14&amp; 25&amp;-11\\
-        2&amp;-11&amp; 21&amp;-12&amp;  0&amp;  2&amp;-11&amp; 21\\
-        -2&amp; -2&amp;-12&amp; 28&amp;-12&amp; -2&amp; -2&amp;-12\\
-        -11&amp;  2&amp;  0&amp;-12&amp; 21&amp;-11&amp;  2&amp;  0\\
-        25&amp;-14&amp;  2&amp; -2&amp;-11&amp; 25&amp;-14&amp;  2\\
-        -14&amp; 25&amp;-11&amp; -2&amp;  2&amp;-14&amp; 25&amp;-11\\
-        2&amp;-11&amp; 21&amp;-12&amp;  0&amp;  2&amp;-11&amp; 21
-    \end{pmatrix}.\]</p>
+        \begin{pmatrix}
+            25&amp;-14&amp;  2&amp; -2&amp;-11&amp; 25&amp;-14&amp;  2\\
+            -14&amp; 25&amp;-11&amp; -2&amp;  2&amp;-14&amp; 25&amp;-11\\
+            2&amp;-11&amp; 21&amp;-12&amp;  0&amp;  2&amp;-11&amp; 21\\
+            -2&amp; -2&amp;-12&amp; 28&amp;-12&amp; -2&amp; -2&amp;-12\\
+            -11&amp;  2&amp;  0&amp;-12&amp; 21&amp;-11&amp;  2&amp;  0\\
+            25&amp;-14&amp;  2&amp; -2&amp;-11&amp; 25&amp;-14&amp;  2\\
+            -14&amp; 25&amp;-11&amp; -2&amp;  2&amp;-14&amp; 25&amp;-11\\
+            2&amp;-11&amp; 21&amp;-12&amp;  0&amp;  2&amp;-11&amp; 21
+        \end{pmatrix}.\]</p>
 <p>A simetria pode ser verificada por</p>
-<pre><code>        teste_simetria = np.array_equal(D, D.T)
-        print(teste_simetria)</code></pre>
+<pre><code>            teste_simetria = np.array_equal(D, D.T)
+            print(teste_simetria)</code></pre>
 <p>A saída é</p>
-<pre><code>        True</code></pre>
+<pre><code>            True</code></pre>
 <p>Portanto,</p>
 <p>\[\boxed{D^{T}=D}.\]</p>
 <p>Esse resultado também decorre da propriedade</p>
 <p>\[(A^{T}A)^{T}
-    =
-    A^{T}(A^{T})^{T}
-    =
-    A^{T}A.\]</p></div></details></li><li><p>Compare, separadamente, os comandos</p>
+        =
+        A^{T}(A^{T})^{T}
+        =
+        A^{T}A.\]</p></div></details></li><li><p>Compare, separadamente, os comandos</p>
 <div class="center">
 <p><code>A * B</code> <code>A @ B</code>.</p>
 </div>
 <p>Explique a operação que cada um tenta realizar e interprete a mensagem obtida no primeiro caso. A mensagem de erro deve ser capturada no <em>notebook</em>, para que a execução das células seguintes não seja interrompida.</p><details class="s"><summary>Resolução</summary><div><p>O operador</p>
-<pre><code>        A * B</code></pre>
+<pre><code>            A * B</code></pre>
 <p>não representa a multiplicação matricial. Ele tenta multiplicar os elementos correspondentes das duas matrizes.</p>
 <p>Neste caso, \(A\) possui formato \((12,8)\) e \(B\) possui formato \((8,6)\). Como esses formatos não são compatíveis para a multiplicação elemento a elemento, o NumPy produz uma mensagem de erro de <em>broadcasting</em>.</p>
 <p>Já o operador</p>
-<pre><code>        A @ B</code></pre>
+<pre><code>            A @ B</code></pre>
 <p>representa o produto matricial. Ele verifica se a quantidade de colunas de \(A\) é igual à quantidade de linhas de \(B\) e produz corretamente uma matriz de ordem \(12\times 6\).</p></div></details></li><li>Em um parágrafo curto, explique por que o uso do <em>notebook</em> se torna útil quando as matrizes assumem ordens maiores que aquelas utilizadas nos cálculos manuais. Sua resposta deve mencionar também o que ainda precisa ser compreendido ou verificado pelo usuário.<details class="s"><summary>Resolução</summary><div>Quando as matrizes assumem ordens maiores, os cálculos manuais tornam-se demorados e sujeitos a erros. O <em>notebook</em> permite construir as matrizes, executar os produtos e verificar propriedades de maneira rápida e reprodutível. Entretanto, o uso do código não elimina a necessidade de compreender as ordens das matrizes e o significado das operações: essas verificações devem ser realizadas antes da execução computacional.</div></details></li><li><b>Síntese individual.</b> Sem consultar a saída do programa, responda: se \(A\) fosse substituída por uma matriz de ordem \(20\times 8\), mantendo-se \(B\), quais itens da atividade teriam seus resultados alterados? Justifique sem refazer os cálculos.<details class="d"><summary>Dica</summary><div>Pense em quais resultados dependem do número de linhas de \(A\).</div></details></li></ol></article>
 </div>
 <p class="note">O exercício 9 do Caderno está em <a href="#ia">Análise de respostas de IA</a>.</p>

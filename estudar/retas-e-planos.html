@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retas e Planos</title>
+<meta name="claude:search" content="Página de estudo do capítulo Retas e Planos, de Geometria Analítica e Álgebra Linear: equações de retas e planos, posições relativas, ângulos e distâncias por projeção, com aplicação a fronteiras de decisão para leituras de sensor. O estudante resolve as questões do Caderno e analisa respostas de IA, abrindo dicas e resoluções sob demanda. Visual azul-marinho e verde-azulado com fórmulas renderizadas, como uma lista de exercícios interativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#263238,#e4ecf2);--soft:light-dark(#5b6b7e,#a9b8c6);--navy:#123B5D;--teal:light-dark(#187A8A,#4fb7c6);--gold:#E3A72F;--card:light-dark(#ffffff,#132433);--line:light-dark(#d9e3ea,#24394b);--clara:light-dark(#EEF4F7,#16293a);--verde:light-dark(#EAF5F2,#13302f);--amarela:light-dark(#FFF7E2,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.it>li>p:first-child{display:inline}.qt table{border-collapse:collapse;margin:12px 0;font-size:.94em}.qt th,.qt td{border:1px solid light-dark(#d5dde6,#34414f);padding:6px 10px;text-align:center}.qt th{background:light-dark(#eef3f7,#1c2733)}.qt pre{overflow-x:auto;background:light-dark(#f4f6f8,#161d25);padding:10px;border-radius:6px;font-size:.88em}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;border-left:14px solid #187A8A;box-shadow:inset 6px 0 0 var(--gold)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:40px;padding-bottom:44px}
+.crumb{font-size:14px;color:#b9cde0;margin-bottom:14px}
+.crumb a{color:#b9cde0}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:900;margin-bottom:16px}
+.hero h1 span{color:#7fd3de}
+.q{font-size:18px;color:#dbe7f2;max-width:56ch;margin:0 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.p{background:var(--gold);color:#1d1a10}
+.btn.s{background:transparent;color:#fff;border:1.5px solid #7fd3de}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:420px}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="crumb"><a href="https://sites.google.com/unifei.edu.br/geometria-vetorial">Geometria Vetorial da IA</a> › <a href="https://sites.google.com/unifei.edu.br/geometria-vetorial/estudar">Estudar</a> › Retas e Planos</div>
+<h1>Retas <span>e Planos</span></h1>
+<p class="q">Como descrever infinitos pontos de uma reta ou de um plano usando apenas alguns pontos e vetores? Como decidir, por meio de equações, se duas figuras se encontram no espaço? E como medir quão longe um ponto está delas?</p>
+<div class="links"><a class="btn p" href="#questoes">Começar pelas questões</a><a class="btn s" href="https://anapereira-bot.github.io/geometria-vetorial-ia/caderno/05-retas-e-planos.pdf" target="_blank" rel="noopener">Ler este capítulo</a></div>
+</div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Vetor v, vetor u e a projeção de v sobre u, com uma nuvem de pontos projetados sobre uma reta">
+<g stroke="#5f7f9c" stroke-dasharray="4 4" stroke-width="1.2">
+<line x1="60" y1="196" x2="68" y2="230"/><line x1="96" y1="170" x2="108" y2="219"/><line x1="140" y1="236" x2="132" y2="212"/><line x1="236" y1="150" x2="250" y2="187"/><line x1="292" y1="214" x2="285" y2="176"/><line x1="330" y1="130" x2="342" y2="164"/><line x1="214" y1="92" x2="240" y2="190"/>
+</g>
+<line x1="20" y1="242" x2="410" y2="134" stroke="#7d9bb5" stroke-width="1.5"/>
+<g fill="#cfe0ee"><circle cx="60" cy="196" r="4"/><circle cx="96" cy="170" r="4"/><circle cx="140" cy="236" r="4"/><circle cx="236" cy="150" r="4"/><circle cx="292" cy="214" r="4"/><circle cx="330" cy="130" r="4"/></g>
+<g fill="#E3A72F"><circle cx="68" cy="230" r="3"/><circle cx="108" cy="219" r="3"/><circle cx="132" cy="212" r="3"/><circle cx="250" cy="187" r="3"/><circle cx="285" cy="176" r="3"/><circle cx="342" cy="164" r="3"/></g>
+<line x1="110" y1="218" x2="333" y2="156" stroke="#4fb7c6" stroke-width="4"/>
+<polygon points="350,151 328,149 335,164" fill="#4fb7c6"/>
+<line x1="110" y1="218" x2="230" y2="186" stroke="#E3A72F" stroke-width="5"/>
+<polygon points="246,182 226,178 230,193" fill="#E3A72F"/>
+<line x1="110" y1="218" x2="204" y2="102" stroke="#fff" stroke-width="4"/>
+<polygon points="214,90 196,98 209,108" fill="#fff"/>
+<circle cx="110" cy="218" r="5" fill="#fff"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="22"><text x="220" y="88" fill="#fff">v</text><text x="352" y="176" fill="#7fd3de">u</text><text x="160" y="250" fill="#E3A72F" font-size="18">proj<tspan font-size="12" dy="5">u</tspan><tspan dy="-5"> v</tspan></text></g>
+</svg>
+</div>
+</header>
+<style>
+.how{background:var(--clara);border-bottom:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:24px;padding-bottom:24px}
+.how b{display:block;color:var(--teal);font-size:18px}
+.how p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.how .wrap{grid-template-columns:1fr;gap:12px}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{flex:none;padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--clara)}
+</style>
+<section class="how" aria-label="Como estudar nesta página">
+<div class="wrap">
+<div><b>1. Tente primeiro</b><p>Resolva no papel, registrando cálculos e justificativas. Errar a previsão também ensina.</p></div>
+<div><b>2. Peça uma dica</b><p>Se travar, abra a dica do item. Ela indica o caminho sem entregar a resposta.</p></div>
+<div><b>3. Confira a resolução</b><p>Compare o raciocínio, não só o resultado final. Outras resoluções corretas também valem.</p></div>
+</div>
+</section>
+<nav class="nav" aria-label="Seções"><div class="wrap"><a href="#questoes">Questões</a><a href="#ia">Análise de respostas de IA</a></div></nav>
+
+<style>
+main section.blk{padding:44px 0 8px}
+.blk>.wrap>h2{font-size:clamp(28px,4vw,38px);color:light-dark(var(--navy),#fff)}
+.lead{color:var(--soft);max-width:66ch;margin:10px 0 26px}
+.set{margin:0 0 34px}
+.set>h3{font-size:22px;padding:10px 0;border-bottom:3px solid var(--teal);margin-bottom:18px}
+.set>h3 small{font-weight:400;color:var(--soft);font-size:15px;margin-left:6px}
+.qt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:0 0 20px}
+.qt h4{margin:0 0 10px;font-size:17px;color:var(--teal);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--verde);color:var(--teal)}
+.tag.o{background:var(--clara);color:var(--soft);font-weight:400}
+.tag.n{background:light-dark(#e8eefb,#1d2a45);color:light-dark(#2d4a8a,#a9c1f0)}
+.tag.r{background:var(--amarela);color:light-dark(#7a5300,#f0cf7c)}
+ol.it{list-style:none;padding:0;margin:12px 0 0;counter-reset:it}
+ol.it>li{counter-increment:it;padding:12px 0 4px;border-top:1px dashed var(--line)}
+ol.it>li::before{content:counter(it,lower-alpha) ") ";font-weight:900;color:var(--teal)}
+details{margin:8px 0 0;border-radius:6px}
+summary{cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;font-weight:700;font-size:15px;list-style:none;margin-right:6px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details.d>summary{background:var(--amarela);color:light-dark(#6b4a00,#f0cf7c)}
+details.s>summary{background:var(--clara);color:light-dark(var(--navy),#cfe3f2)}
+details.c>summary{background:transparent;color:var(--soft);border:1px solid var(--line)}
+details>div{padding:12px 16px;margin-top:6px;border-left:4px solid var(--line);background:var(--clara);border-radius:0 6px 6px 0;overflow-x:auto}
+details.d>div{border-color:var(--gold);background:var(--amarela)}
+details.s>div{border-color:var(--teal)}
+details.c>div{font-size:15px}
+details[open]>summary{margin-bottom:0}
+.ai{border:1.5px solid light-dark(var(--navy),#5f87ab);border-radius:8px;margin:12px 0;overflow:hidden}
+.ai b{display:block;background:light-dark(var(--navy),#1d3a55);color:#fff;font-size:14px;padding:6px 12px}
+.ai p{margin:0;padding:10px 14px;font-style:italic}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+<main>
+<section class="blk" id="questoes"><div class="wrap">
+<h2>Questões</h2>
+<p class="lead">Na ordem do Caderno: primeiro as atividades de cada seção, depois os exercícios de consolidação. Cada questão indica de onde veio.</p>
+<div class="set"><h3>Atividades do Caderno <small>na ordem das seções do capítulo</small></h3>
+<article class="qt"><h4>Questão 1 — Verificar antes de concluir <span class="tag o">Caderno · Retas: um ponto e uma direção</span></h4><p>Considere \(r:X=(2,-1,1)+t(1,2,-2)\). Determine dois pontos distintos de \(r\). Depois verifique se \(Q=(4,3,-3)\) e \(S=(4,3,-2)\) pertencem à reta. Registre explicitamente os valores do parâmetro obtidos em cada coordenada.</p><details class="d"><summary>Dica</summary><div>Um ponto pertence à reta quando o <b>mesmo</b> valor de \(t\) satisfaz as três coordenadas.</div></details><details class="s"><summary>Resolução</summary><div>Considere \(r:X=(2,-1,1)+t(1,2,-2)\), isto é, \[x=2+t,\qquad y=-1+2t,\qquad z=1-2t.\] Por exemplo, \(t=0\) e \(t=1\) fornecem os pontos distintos \(P_0=(2,-1,1)\) e \(P_1=(3,1,-1)\), ambos pertencentes a \(r\). Para \(Q=(4,3,-3)\), as três coordenadas produzem \[2+t=4\Rightarrow t=2,\qquad
+-1+2t=3\Rightarrow t=2,\qquad
+1-2t=-3\Rightarrow t=2.\] Portanto \(\boxed{Q\in r}\). Para \(S=(4,3,-2)\), as duas primeiras coordenadas exigem \(t=2\), enquanto a terceira exige \(t=3/2\). Como não existe um mesmo parâmetro, \(\boxed{S\notin r}\).</div></details></article>
+<article class="qt"><h4>Questão 2 — Dois modos de representar o mesmo plano <span class="tag o">Caderno · Planos: ponto e perpendicularidade</span></h4><p>Considere \(\pi:2x+y-z=4\). Encontre três pontos não colineares de \(\pi\) e construa uma parametrização \(X=P+s\vec u+t\vec v\). Verifique, por substituição, que todo ponto assim parametrizado satisfaz \(2x+y-z=4\).</p><details class="d"><summary>Dica</summary><div>Escolha valores para duas coordenadas e calcule a terceira pela equação do plano.</div></details><details class="s"><summary>Resolução</summary><div>Podem ser escolhidos \(P=(2,0,0)\), \(B=(3,-2,0)\) e \(C=(2,1,1)\). Todos satisfazem \(2x+y-z=4\). Os vetores \[\vec u=B-P=(1,-2,0),\qquad \vec v=C-P=(0,1,1)\] não são paralelos, pois não são proporcionais. Assim, uma parametrização é \[\boxed{X=(2,0,0)+s(1,-2,0)+t(0,1,1),\quad s,t\in\mathbb R.}\] Explicitamente, \(x=2+s\), \(y=-2s+t\), \(z=t\); logo, \(2x+y-z=2(2+s)+(-2s+t)-t=4\) para quaisquer \(s,t\).</div></details></article>
+<article class="qt"><h4>Questão 3 — Distâncias como projeções <span class="tag o">Caderno · Ângulos e distâncias</span></h4><details class="d"><summary>Dica</summary><div>A distância é o comprimento da parte de \(\overrightarrow{PQ}\) perpendicular à reta, ou da projeção sobre a normal do plano.</div></details><ol class="it"><li>Para \(r:X=(0,1,1)+t(2,1,2)\) e \(Q=(1,2,4)\), calcule \(\operatorname{proj}_{\vec v}\overrightarrow{PQ}\), o pé da perpendicular \(F\) e a distância \(d(Q,r)\). Confira o resultado com a fórmula do produto vetorial.<details class="s"><summary>Resolução</summary><div>Com \(P=(0,1,1)\) e \(\vec v=(2,1,2)\), \(\overrightarrow{PQ}=(1,1,3)\), \(\overrightarrow{PQ}\cdot\vec v=9\) e \(\|\vec v\|^2=9\). Logo \(\operatorname{proj}_{\vec v}\overrightarrow{PQ}=(2,1,2)\), \(F=P+(2,1,2)=\boxed{(2,2,3)}\) e \(\overrightarrow{PQ}-\operatorname{proj}_{\vec v}\overrightarrow{PQ}=(-1,0,1)\), perpendicular a \(\vec v\). Assim, \(\boxed{d(Q,r)=\sqrt2}\). Conferência: \(\overrightarrow{PQ}\times\vec v=(-1,4,-1)\), de norma \(\sqrt{18}=3\sqrt2\), e \(3\sqrt2/3=\sqrt2\).</div></details></li><li>Para \(\pi:2x-2y+z=5\) e \(Q=(6,-4,3)\), escolha um ponto \(P\in\pi\), calcule \(\operatorname{proj}_{\vec n}(Q-P)\), a distância \(d(Q,\pi)\) e o ponto \(F\) do plano mais próximo de \(Q\). Verifique que \(F\in\pi\).<details class="s"><summary>Resolução</summary><div>Por exemplo, \(P=(2,0,1)\in\pi\), pois \(4-0+1=5\). Com \(\vec n=(2,-2,1)\), \(Q-P=(4,-4,2)\), \(\vec n\cdot(Q-P)=18\) e \(\|\vec n\|^2=9\). Logo \(\operatorname{proj}_{\vec n}(Q-P)=2\vec n=(4,-4,2)\) e \(\boxed{d(Q,\pi)=\|(4,-4,2)\|=6}\). O ponto mais próximo é \(F=Q-(4,-4,2)=\boxed{(2,0,1)}\), que pertence a \(\pi\). Neste caso, \(F\) coincide com o \(P\) escolhido, porque \(Q-P\) já era paralelo à normal; com outro \(P\in\pi\), o resultado de \(d\) e de \(F\) é o mesmo.</div></details></li><li>Uma ferramenta de IA afirmou que a distância de \(Q\) ao plano do item (b) é \(|2(6)-2(-4)+3-5|=18\). Reescreva o plano como \(4x-4y+2z=10\), aplique o mesmo procedimento e use o resultado para explicar o erro.<details class="s"><summary>Resolução</summary><div>Na forma \(4x-4y+2z=10\), o mesmo procedimento, sem dividir pela norma da normal, daria \(|24+16+6-10|=36\), o dobro. Um mesmo plano não pode estar a duas distâncias diferentes de \(Q\). O erro foi omitir o denominador \(\|\vec n\|\): o número \(|\vec n\cdot Q-d|\) depende da escala da equação, e a divisão por \(\|\vec n\|\) corresponde a projetar sobre uma normal <em>unitária</em>. Corretamente, \(18/3=36/6=6\).</div></details></li></ol></article>
+<article class="qt"><h4>Questão 4 — Planos de decisão para o sensor <span class="tag o">Caderno · Aplicação integradora</span> <span class="tag">Aplicação em IA</span></h4><p>No capítulo de vetores, cada leitura do acelerômetro em repouso é um vetor \(\vec a=(a_1,a_2,a_3)\). A regra de classificação compara \(\vec a\) com as seis referências \(\pm\vec e_1\), \(\pm\vec e_2\), \(\pm\vec e_3\) e escolhe a de maior similaridade do cosseno. Por exemplo, ela prefere \(+Z\) a \(+X\) quando \(a_3>a_1\).</p>Considere a regra de classificação por similaridade e as leituras fictícias, em m/s\(^2\), \[\vec c_1=(1;\;2;\;9{,}5),\qquad \vec c_2=(0{,}5;\;6{,}6;\;7).\]<details class="d"><summary>Dica</summary><div>A fronteira entre duas classes é o conjunto das leituras igualmente semelhantes às duas referências.</div></details><ol class="it"><li>Mostre que as leituras igualmente semelhantes a \(+Z\) e a \(+Y\) formam um plano que passa pela origem. Escreva sua equação e um vetor normal.<details class="s"><summary>Resolução</summary><div>\(\operatorname{sim}_{\cos}(\vec a,\vec e_3)=\operatorname{sim}_{\cos}(\vec a,\vec e_2)\) equivale a \(a_3/\|\vec a\|=a_2/\|\vec a\|\), isto é, \(a_3=a_2\). O conjunto é o plano \(\boxed{-a_2+a_3=0}\), com normal \(\vec n=(0,-1,1)\); passa pela origem porque o termo independente é zero.</div></details></li><li>Classifique \(\vec c_1\) e \(\vec c_2\) entre \(+Z\) e \(+Y\) e calcule a distância de cada leitura a esse plano.<details class="s"><summary>Resolução</summary><div>\(\vec n\cdot\vec c_1=9{,}5-2=7{,}5&gt;0\) e \(\vec n\cdot\vec c_2=7-6{,}6=0{,}4&gt;0\): as duas leituras são classificadas como \(+Z\). As distâncias são \[d(\vec c_1)=\frac{7{,}5}{\sqrt2}\approx5{,}30,\qquad
+d(\vec c_2)=\frac{0{,}4}{\sqrt2}\approx0{,}28.\]</div></details></li><li>Uma variação de \(0{,}5\) m/s\(^2\) entre reposicionamentos é comum nas coletas do PI. Qual das duas classificações é frágil? Justifique com as distâncias do item (b).<details class="s"><summary>Resolução</summary><div>A classificação de \(\vec c_2\) é frágil: sua distância à fronteira, cerca de \(0{,}28\), é menor que a variação típica de \(0{,}5\) m/s\(^2\). Uma perturbação dessa ordem pode levar a leitura para o lado \(+Y\). A leitura \(\vec c_1\) está a mais de \(5\) unidades da fronteira, e a mesma variação não altera sua classe.</div></details></li><li>Admita que, em repouso, a leitura aponta na direção vertical. O plano da placa tem normal \(\vec e_3\) no referencial do sensor, e o plano horizontal tem normal \(\vec c_1\). Calcule o ângulo entre esses dois planos, que é a inclinação da placa.<details class="s"><summary>Resolução</summary><div>O ângulo \(\varphi\) entre os planos é o ângulo entre as normais \(\vec e_3\) e \(\vec c_1\): \[\cos\varphi=\frac{|\vec e_3\cdot\vec c_1|}{\|\vec e_3\|\,\|\vec c_1\|}
+=\frac{9{,}5}{\sqrt{95{,}25}}\approx0{,}973,
+\qquad \varphi\approx13{,}2^\circ.\] A conclusão vale sob a hipótese de repouso e com um sensor calibrado.</div></details></li><li>Uma ferramenta de IA afirmou: “como a leitura satisfaz \(a_3=a_2\), o sensor estava fisicamente apoiado sobre o plano \(z=y\) da sala”. Explique o erro.<details class="s"><summary>Resolução</summary><div>O plano \(a_3=a_2\) está no espaço das <em>leituras</em>: seus pontos são vetores de aceleração possíveis, e não posições na sala. A igualdade \(a_3=a_2\) informa apenas que a direção medida faz ângulos iguais com os eixos \(y\) e \(z\) da placa, isto é, que a leitura está exatamente na fronteira entre as classes \(+Y\) e \(+Z\). Ela não diz onde o sensor está nem sobre o que está apoiado.</div></details></li></ol></article>
+</div>
+<div class="set"><h3>Exercícios de consolidação <small>Caderno Digital</small></h3>
+<article class="qt"><h4>Questão 5 — Reta e pertinência <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Escreva a equação vetorial e as equações paramétricas da reta que passa por \(P=(2,-1,3)\) e tem diretor \(\vec v=(-1,2,1)\). Verifique se \(Q=(0,3,5)\) pertence a ela.</p><details class="d"><summary>Dica</summary><div>Igualando coordenada por coordenada, o valor de \(t\) precisa ser o mesmo nas três.</div></details><details class="s"><summary>Resolução</summary><div>Com \(P=(2,-1,3)\) e \(\vec v=(-1,2,1)\), \[\boxed{r:X=(2,-1,3)+t(-1,2,1),\quad t\in\mathbb R,}\] com equações \(x=2-t\), \(y=-1+2t\), \(z=3+t\). Para \(Q=(0,3,5)\), as coordenadas dão respectivamente \(t=2\), \(t=2\) e \(t=2\). Logo, \(\boxed{Q\in r}\).</div></details></article>
+<article class="qt"><h4>Questão 6 — Dois pontos <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Determine uma equação da reta que contém \(A=(0,2,-1)\) e \(B=(2,0,3)\). Encontre o ponto correspondente a \(t=\frac12\) na parametrização com origem em \(A\) e diretor \(B-A\).</p><details class="d"><summary>Dica</summary><div>Use \(A\) como ponto e \(B-A\) como vetor diretor.</div></details><details class="s"><summary>Resolução</summary><div>\(\overrightarrow{AB}=(2,-2,4)\) e a parametrização pedida é \[\boxed{r:X=(0,2,-1)+t(2,-2,4).}\] Para \(t=1/2\), obtemos \(\boxed{X=(0,2,-1)+(1,-1,2)=(1,1,1)}\), o ponto médio do segmento \(AB\).</div></details></article>
+<article class="qt"><h4>Questão 7 — Normal e plano <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Determine a equação do plano que contém \(P=(2,-1,0)\) e possui normal \(\vec n=(1,3,-2)\). Verifique se \(Q=(1,0,1)\) pertence a ele.</p><details class="d"><summary>Dica</summary><div>\(\vec n\cdot(X-P)=0\).</div></details><details class="s"><summary>Resolução</summary><div>A equação procurada é \[(1,3,-2)\cdot((x,y,z)-(2,-1,0))=0
+\ \Longleftrightarrow\ \boxed{x+3y-2z=-1}.\] Para \(Q=(1,0,1)\), \(1+0-2=-1\). Portanto \(\boxed{Q\in\pi}\).</div></details></article>
+<article class="qt"><h4>Questão 8 — Três pontos <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Determine a equação do plano que contém \(A=(0,0,0)\), \(B=(1,1,0)\) e \(C=(0,1,1)\). Explique por que os pontos determinam um único plano.</p><details class="d"><summary>Dica</summary><div>Uma normal é \(\overrightarrow{AB}\times\overrightarrow{AC}\).</div></details><details class="s"><summary>Resolução</summary><div>\(\overrightarrow{AB}=(1,1,0)\), \(\overrightarrow{AC}=(0,1,1)\) e \[\vec n=\overrightarrow{AB}\times\overrightarrow{AC}
+=(1,-1,1)\ne\vec0.\] Uma equação do plano, usando \(A=(0,0,0)\), é \(\boxed{x-y+z=0}\). A normal não nula garante que os dois vetores não são paralelos; logo, os três pontos não são colineares e determinam um único plano.</div></details></article>
+<article class="qt"><h4>Questão 9 — Reta e plano <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Para \(r:X=(1,1,0)+t(2,-1,1)\) e \(\pi:x+y+z=4\), identifique a posição relativa e, se houver, determine o ponto comum.</p><details class="d"><summary>Dica</summary><div>Calcule \(\vec n\cdot\vec v\) e depois substitua a parametrização da reta na equação do plano.</div></details><details class="s"><summary>Resolução</summary><div>Como \(\vec n\cdot\vec v=(1,1,1)\cdot(2,-1,1)=2\ne0\), a reta é <strong>transversal</strong>. Da reta, \(x=1+2t\), \(y=1-t\), \(z=t\). Substituindo no plano, \[(1+2t)+(1-t)+t=4\ \Longleftrightarrow\ 2+2t=4
+\ \Longleftrightarrow\ t=1.\] O único ponto comum é \(\boxed{I=(3,0,1)}\). Verificação: \(3+0+1=4\).</div></details></article>
+<article class="qt"><h4>Questão 10 — Retas no espaço <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Classifique o par \(r:X=(t,0,0)\) e \(s:X=(0,1,\lambda)\) e explique por que suas direções não paralelas não bastam para garantir um encontro.</p><details class="d"><summary>Dica</summary><div>Direções não paralelas: verifique se existe um ponto comum ou se o produto misto é diferente de zero.</div></details><details class="s"><summary>Resolução</summary><div>As direções são \((1,0,0)\) e \((0,0,1)\), não paralelas. Uma interseção exigiria \((t,0,0)=(0,1,\lambda)\) e produziria \(0=1\) na segunda coordenada. Portanto \(\boxed{\text{retas reversas}}\). A não proporcionalidade dos diretores não garante coplanaridade em \(\mathbb R^3\); o produto misto \((0,1,0)\cdot(0,-1,0)=-1\ne0\) confirma.</div></details></article>
+<article class="qt"><h4>Questão 11 — Dois planos <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Determine a reta de interseção entre \(\pi_1:x+y+z=2\) e \(\pi_2:x-y+z=0\). Indique o posto da matriz dos coeficientes e o da matriz ampliada.</p><details class="d"><summary>Dica</summary><div>Resolva o sistema formado pelas duas equações; haverá uma variável livre.</div></details><details class="s"><summary>Resolução</summary><div>Subtraindo as equações \(x+y+z=2\) e \(x-y+z=0\), obtemos \(2y=2\), isto é, \(y=1\). Substituindo, \(x+z=1\). Com \(x=t\) e \(z=1-t\), \[\boxed{r:(x,y,z)=(t,1,1-t),\quad t\in\mathbb R.}\] Equivalente: \(X=(0,1,1)+t(1,0,-1)\), e \((1,0,-1)\) é paralelo a \(\vec n_1\times\vec n_2=(2,0,-2)\). A substituição em ambos os planos fornece \(2\) e \(0\), respectivamente. As matrizes \[A=\begin{pmatrix}1&amp;1&amp;1\\1&amp;-1&amp;1\end{pmatrix},\qquad
+[A\,|\,B]=\left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;2\\1&amp;-1&amp;1&amp;0\end{array}\right)\] têm posto \(2\); com \(3\) variáveis, resta \(1\) variável livre, coerente com a interseção ser uma reta.</div></details></article>
+<article class="qt"><h4>Questão 12 — Distância a um plano <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Calcule a distância de \(Q=(0,0,5)\) ao plano \(2x-y+2z=6\) como o comprimento de uma projeção sobre a normal. Determine também o ponto do plano mais próximo de \(Q\).</p><details class="d"><summary>Dica</summary><div>\(d=\dfrac{|\vec n\cdot(Q-P)|}{\|\vec n\|}\), com \(P\) no plano.</div></details><details class="s"><summary>Resolução</summary><div>Com \(\vec n=(2,-1,2)\), \(\|\vec n\|=3\), e \(P=(3,0,0)\in\pi\), temos \(Q-P=(-3,0,5)\) e \(\vec n\cdot(Q-P)=-6+10=4\). Logo, \[\operatorname{proj}_{\vec n}(Q-P)=\frac49(2,-1,2),\qquad
+d(Q,\pi)=\frac49\cdot3=\boxed{\frac43}.\] Pela fórmula, \(|0-0+10-6|/3=4/3\). O ponto mais próximo é \[F=Q-\frac49(2,-1,2)=\boxed{\left(-\frac89,\ \frac49,\ \frac{37}{9}\right)},\] e \(2\left(-\frac89\right)-\frac49+2\cdot\frac{37}9=\frac{54}9=6\) confirma \(F\in\pi\).</div></details></article>
+<article class="qt"><h4>Questão 13 — Distância a uma reta <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Para \(r:X=t(1,1,0)\) e \(Q=(1,3,2)\), determine o ponto \(F\in r\) mais próximo de \(Q\) e a distância \(d(Q,r)\). Verifique que \(\overrightarrow{FQ}\) é perpendicular a \(r\).</p><details class="d"><summary>Dica</summary><div>O ponto mais próximo é \(F=P+\operatorname{proj}_{\vec v}\overrightarrow{PQ}\).</div></details><details class="s"><summary>Resolução</summary><div>Com \(P=(0,0,0)\) e \(\vec v=(1,1,0)\), \(\overrightarrow{PQ}=(1,3,2)\), \(\overrightarrow{PQ}\cdot\vec v=4\) e \(\|\vec v\|^2=2\). Logo \(\operatorname{proj}_{\vec v}\overrightarrow{PQ}=2(1,1,0)=(2,2,0)\) e \(\boxed{F=(2,2,0)}\). Então \(\overrightarrow{FQ}=(-1,1,2)\), com \((-1,1,2)\cdot(1,1,0)=0\), e \[\boxed{d(Q,r)=\|(-1,1,2)\|=\sqrt6}.\] Conferência: \(\overrightarrow{PQ}\times\vec v=(-2,2,-2)\), de norma \(2\sqrt3\), e \(2\sqrt3/\sqrt2=\sqrt6\).</div></details></article>
+<article class="qt"><h4>Questão 14 — Retas reversas <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Mostre que \(r:X=(1,0,0)+t(1,1,0)\) e \(s:X=(0,0,2)+\lambda(0,1,1)\) são reversas e calcule a distância entre elas.</p><details class="d"><summary>Dica</summary><div>Verifique que não são paralelas e que o produto misto é diferente de zero.</div></details><details class="s"><summary>Resolução</summary><div>\(\vec u\times\vec v=(1,1,0)\times(0,1,1)=(1,-1,1)\ne\vec0\), de modo que as retas não são paralelas. Com \(Q-P=(0,0,2)-(1,0,0)=(-1,0,2)\), \[(Q-P)\cdot(\vec u\times\vec v)=-1+0+2=1\ne0,\] logo as retas não são coplanares: são <strong>reversas</strong>. A distância é \[d(r,s)=\frac{|1|}{\|(1,-1,1)\|}=\boxed{\frac{1}{\sqrt3}=\frac{\sqrt3}{3}}.\]</div></details></article>
+<article class="qt"><h4>Questão 15 — Planos paralelos <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Mostre que \(\pi_1:x+2y+2z=3\) e \(\pi_2:x+2y+2z=12\) são paralelos distintos e calcule a distância entre eles. Explique por que basta calcular a distância de um único ponto de \(\pi_1\) a \(\pi_2\).</p><details class="d"><summary>Dica</summary><div>Normais iguais e termos independentes diferentes: escolha um ponto de \(\pi_1\) e calcule a distância a \(\pi_2\).</div></details><details class="s"><summary>Resolução</summary><div>As normais são iguais, \((1,2,2)\), e os termos independentes são diferentes; como as equações não são proporcionais, os planos são <strong>paralelos distintos</strong>. Todos os pontos de \(\pi_1\) estão à mesma distância de \(\pi_2\), porque a projeção sobre a normal comum não muda quando o ponto se desloca dentro de \(\pi_1\). Com \(P=(3,0,0)\in\pi_1\), \[d(\pi_1,\pi_2)=\frac{|3+0+0-12|}{\sqrt{1+4+4}}=\frac93=\boxed{3}.\] Equivalentemente, \(|d_2-d_1|/\|\vec n\|=|12-3|/3=3\).</div></details></article>
+</div>
+<p class="note">A atividade 3 e o exercício 9 do Caderno estão em <a href="#ia">Análise de respostas de IA</a>.</p>
+</div></section>
+<section class="blk" id="ia"><div class="wrap">
+<h2>Análise de respostas de IA</h2>
+<p class="lead">Identifique o que está correto e o que precisa ser corrigido. Registre cálculos e justificativas e, ao final, reescreva a resposta de modo matematicamente consistente. Não é preciso usar uma ferramenta de IA.</p>
+<article class="qt"><h4>Análise 1 — Uma resposta incorreta produzida por IA <span class="tag o">Caderno · Quando duas retas se encontram?</span></h4><p>Uma resposta automática afirma: “Em \(\mathbb R^3\), se duas retas têm vetores diretores não paralelos, elas se cruzam em um único ponto.” Identifique a hipótese que falta, forneça um contraexemplo e explique como a equação de interseção das duas retas ou o produto misto permite verificar a conclusão.</p><details class="d"><summary>Dica</summary><div>Em \(\mathbb R^3\), retas não paralelas podem não se encontrar. Que condição falta?</div></details><details class="s"><summary>Resolução</summary><div>Falta exigir que as retas sejam <strong>coplanares</strong>. O contraexemplo \[r:(x,y,z)=(t,0,0),\qquad s:(x,y,z)=(0,1,\lambda)\] tem vetores diretores \(\vec u=(1,0,0)\) e \(\vec v=(0,0,1)\), que não são paralelos. Entretanto, uma interseção exigiria \((t,0,0)=(0,1,\lambda)\) e, em particular, \(0=1\). Portanto, são retas <strong>reversas</strong>. Pelo produto misto, \(Q-P=(0,1,0)\) e \[(Q-P)\cdot(\vec u\times\vec v)
+=(0,1,0)\cdot(0,-1,0)=-1\ne0,\] confirmando que não são coplanares.</div></details></article>
+<article class="qt"><h4>Análise 2 — Validação de IA <span class="tag o">Caderno · Exercícios de consolidação</span></h4><p>Uma ferramenta fornece para os pontos \(A=(1,0,0)\), \(B=(0,1,0)\) e \(C=(0,0,1)\) a equação \(x+y+z=0\). Sem redesenhar a figura, identifique o erro por uma verificação mínima e apresente a equação correta.</p><details class="d"><summary>Dica</summary><div>Substituir um único ponto na equação já basta para encontrar o erro.</div></details><details class="s"><summary>Resolução</summary><div>A verificação mínima é substituir apenas um ponto: em \(A=(1,0,0)\), a expressão \(x+y+z=0\) exigiria \(1=0\), absurdo. Os vetores \(\overrightarrow{AB}=(-1,1,0)\) e \(\overrightarrow{AC}=(-1,0,1)\) produzem normal \((1,1,1)\). Como o plano passa por \(A\), \[\boxed{x+y+z=1}.\] A ferramenta acertou a normal, mas errou o termo independente: \(x+y+z=0\) é o plano paralelo que passa pela origem.</div></details></article>
+<article class="qt"><h4>Análise 3 — Paralela ao plano e sem interseção? <span class="tag o">Banco de atividades · AD06</span> <span class="tag">Aplicação em IA</span></h4><p>Considere o plano \(\pi:x+y+z=3\) e as retas \[r:(x,y,z)=(1,1,1)+t(1,-1,0),\quad t\in\mathbb R,\] \[s:(x,y,z)=(1,0,0)+t(1,-1,0),\quad t\in\mathbb R.\]</p>
+<blockquote>
+<p>O vetor diretor das duas retas é perpendicular ao vetor normal do plano. Logo, ambas são paralelas ao plano e nenhuma possui ponto de interseção com ele.</p>
+</blockquote><details class="d"><summary>Dica</summary><div>Diretor perpendicular à normal tem duas possibilidades: a reta está contida no plano ou é paralela a ele.</div></details><ol class="it"><li>Identifique um vetor normal ao plano e o vetor diretor das retas. Calcule o produto escalar entre eles.<details class="s"><summary>Resolução</summary><div>Um vetor normal é \(\mathbf n=(1,1,1)\), e o diretor é \(\mathbf v=(1,-1,0)\). Temos \(\mathbf n\cdot\mathbf v=1-1+0=0\).</div></details></li><li>Substitua as equações paramétricas de \(r\) na equação de \(\pi\). O que ocorre para os diferentes valores de \(t\)?<details class="s"><summary>Resolução</summary><div>Para \(r\), \(x=1+t\), \(y=1-t\) e \(z=1\). Logo, \(x+y+z=3\) para todo \(t\in\mathbb R\). Todos os pontos de \(r\) pertencem a \(\pi\).</div></details></li><li>Repita o procedimento para \(s\).<details class="s"><summary>Resolução</summary><div>Para \(s\), \(x=1+t\), \(y=-t\) e \(z=0\). Logo, \(x+y+z=1\) para todo \(t\). Nenhum ponto satisfaz a equação do plano.</div></details></li><li>Determine os conjuntos \(r\cap\pi\) e \(s\cap\pi\). Classifique a posição relativa em cada caso.<details class="s"><summary>Resolução</summary><div>\(r\cap\pi=r\), isto é, \(r\) está contida no plano. \(s\cap\pi=\varnothing\), isto é, \(s\) é paralela ao plano e não está contida nele.</div></details></li><li>Explique por que a ortogonalidade entre vetor diretor e vetor normal não basta para distinguir essas situações. Corrija a resposta.<details class="s"><summary>Resolução</summary><div><p>Para uma reta \(\mathbf p+t\mathbf v\) e um plano \(\mathbf n\cdot\mathbf x=d\), a condição de interseção é \[\mathbf n\cdot\mathbf p+t(\mathbf n\cdot\mathbf v)=d.\] Quando \(\mathbf n\cdot\mathbf v=0\), resta verificar se \(\mathbf n\cdot\mathbf p=d\). Se sim, a reta está contida no plano; se não, não há interseção.</p>
+<p><strong>Resposta reescrita.</strong> As duas retas têm direção paralela ao plano. A reta \(r\) está contida em \(\pi\), pois seu ponto inicial pertence ao plano; \(s\) é paralela e disjunta de \(\pi\).</p></div></details></li></ol></article>
+</div></section>
+</main>
+<style>
+footer{background:var(--navy);color:#cfdbe6;font-size:15px}
+footer .wrap{padding-top:28px;padding-bottom:30px;display:grid;gap:10px}
+footer a{color:#7fd3de}
+footer b{color:#fff}
+</style>
+<footer>
+<div class="wrap">
+<div><b>Geometria Vetorial da IA</b> · UNIFEI — Campus Pouso Alegre · Projeto de Ensino, Edital nº 176/2026/UNIFEI/PRG</div>
+<div><b>Como citar:</b> PEREIRA, Ana Paula de Paiva. <i>Geometria Analítica e Álgebra Linear: a geometria vetorial da inteligência artificial</i>. 1. ed. Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25092556">DOI 10.5281/zenodo.25092556</a>.</div>
+<div>Conteúdo didático sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Exercícios da 1ª edição do Caderno Digital e das avaliações de 2026.2.</div>
+</div>
+</footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+</body>
+</html>
