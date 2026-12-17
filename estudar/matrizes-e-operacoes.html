@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrizes e Operações</title>
+<meta name="claude:search" content="Página de estudo do capítulo Matrizes e Operações, de Geometria Analítica e Álgebra Linear: tipos de matrizes, adição, multiplicação por escalar, produto, transposição e propriedades, com aplicações a tokens, one-hot e embeddings. O estudante resolve a sequência de questões do Caderno e da atividade computacional e analisa uma resposta de IA, abrindo dicas e resoluções sob demanda. Visual azul-marinho e verde-azulado com fórmulas renderizadas, como uma lista de exercícios interativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#263238,#e4ecf2);--soft:light-dark(#5b6b7e,#a9b8c6);--navy:#123B5D;--teal:light-dark(#187A8A,#4fb7c6);--gold:#E3A72F;--card:light-dark(#ffffff,#132433);--line:light-dark(#d9e3ea,#24394b);--clara:light-dark(#EEF4F7,#16293a);--verde:light-dark(#EAF5F2,#13302f);--amarela:light-dark(#FFF7E2,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.it>li>p:first-child{display:inline}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;border-left:14px solid #187A8A;box-shadow:inset 6px 0 0 var(--gold)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:40px;padding-bottom:44px}
+.crumb{font-size:14px;color:#b9cde0;margin-bottom:14px}
+.crumb a{color:#b9cde0}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:900;margin-bottom:16px}
+.hero h1 span{color:#7fd3de}
+.q{font-size:18px;color:#dbe7f2;max-width:56ch;margin:0 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.p{background:var(--gold);color:#1d1a10}
+.btn.s{background:transparent;color:#fff;border:1.5px solid #7fd3de}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:420px}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="crumb"><a href="https://sites.google.com/unifei.edu.br/geometria-vetorial">Geometria Vetorial da IA</a> › <a href="https://sites.google.com/unifei.edu.br/geometria-vetorial/estudar">Estudar</a> › Matrizes e Operações</div>
+<h1>Matrizes <span>e Operações</span></h1>
+<p class="q">Como uma Inteligência Artificial processa uma pergunta escrita em linguagem natural, se computadores não operam diretamente com palavras?</p>
+<div class="links"><a class="btn p" href="#questoes">Começar pelas questões</a><a class="btn s" href="https://anapereira-bot.github.io/geometria-vetorial-ia/caderno/01-matrizes.pdf" target="_blank" rel="noopener">Ler este capítulo</a><a class="btn s" href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC01_Matrizes_Aluno.ipynb" target="_blank" rel="noopener">Abrir o notebook</a></div>
+</div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Vetor v, vetor u e a projeção de v sobre u, com uma nuvem de pontos projetados sobre uma reta">
+<g stroke="#5f7f9c" stroke-dasharray="4 4" stroke-width="1.2">
+<line x1="60" y1="196" x2="68" y2="230"/><line x1="96" y1="170" x2="108" y2="219"/><line x1="140" y1="236" x2="132" y2="212"/><line x1="236" y1="150" x2="250" y2="187"/><line x1="292" y1="214" x2="285" y2="176"/><line x1="330" y1="130" x2="342" y2="164"/><line x1="214" y1="92" x2="240" y2="190"/>
+</g>
+<line x1="20" y1="242" x2="410" y2="134" stroke="#7d9bb5" stroke-width="1.5"/>
+<g fill="#cfe0ee"><circle cx="60" cy="196" r="4"/><circle cx="96" cy="170" r="4"/><circle cx="140" cy="236" r="4"/><circle cx="236" cy="150" r="4"/><circle cx="292" cy="214" r="4"/><circle cx="330" cy="130" r="4"/></g>
+<g fill="#E3A72F"><circle cx="68" cy="230" r="3"/><circle cx="108" cy="219" r="3"/><circle cx="132" cy="212" r="3"/><circle cx="250" cy="187" r="3"/><circle cx="285" cy="176" r="3"/><circle cx="342" cy="164" r="3"/></g>
+<line x1="110" y1="218" x2="333" y2="156" stroke="#4fb7c6" stroke-width="4"/>
+<polygon points="350,151 328,149 335,164" fill="#4fb7c6"/>
+<line x1="110" y1="218" x2="230" y2="186" stroke="#E3A72F" stroke-width="5"/>
+<polygon points="246,182 226,178 230,193" fill="#E3A72F"/>
+<line x1="110" y1="218" x2="204" y2="102" stroke="#fff" stroke-width="4"/>
+<polygon points="214,90 196,98 209,108" fill="#fff"/>
+<circle cx="110" cy="218" r="5" fill="#fff"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="22"><text x="220" y="88" fill="#fff">v</text><text x="352" y="176" fill="#7fd3de">u</text><text x="160" y="250" fill="#E3A72F" font-size="18">proj<tspan font-size="12" dy="5">u</tspan><tspan dy="-5"> v</tspan></text></g>
+</svg>
+</div>
+</header>
+<style>
+.how{background:var(--clara);border-bottom:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:24px;padding-bottom:24px}
+.how b{display:block;color:var(--teal);font-size:18px}
+.how p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.how .wrap{grid-template-columns:1fr;gap:12px}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{flex:none;padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--clara)}
+</style>
+<section class="how" aria-label="Como estudar nesta página">
+<div class="wrap">
+<div><b>1. Tente primeiro</b><p>Resolva no papel, registrando cálculos e justificativas. Errar a previsão também ensina.</p></div>
+<div><b>2. Peça uma dica</b><p>Se travar, abra a dica do item. Ela indica o caminho sem entregar a resposta.</p></div>
+<div><b>3. Confira a resolução</b><p>Compare o raciocínio, não só o resultado final. Outras resoluções corretas também valem.</p></div>
+</div>
+</section>
+<nav class="nav" aria-label="Seções"><div class="wrap"><a href="#questoes">Questões</a><a href="#ia">Análise de respostas de IA</a></div></nav>
+
+<style>
+main section.blk{padding:44px 0 8px}
+.blk>.wrap>h2{font-size:clamp(28px,4vw,38px);color:light-dark(var(--navy),#fff)}
+.lead{color:var(--soft);max-width:66ch;margin:10px 0 26px}
+.set{margin:0 0 34px}
+.set>h3{font-size:22px;padding:10px 0;border-bottom:3px solid var(--teal);margin-bottom:18px}
+.set>h3 small{font-weight:400;color:var(--soft);font-size:15px;margin-left:6px}
+.qt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:0 0 20px}
+.qt h4{margin:0 0 10px;font-size:17px;color:var(--teal);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--verde);color:var(--teal)}
+.tag.o{background:var(--clara);color:var(--soft);font-weight:400}
+.tag.n{background:light-dark(#e8eefb,#1d2a45);color:light-dark(#2d4a8a,#a9c1f0)}
+.tag.r{background:var(--amarela);color:light-dark(#7a5300,#f0cf7c)}
+ol.it{list-style:none;padding:0;margin:12px 0 0;counter-reset:it}
+ol.it>li{counter-increment:it;padding:12px 0 4px;border-top:1px dashed var(--line)}
+ol.it>li::before{content:counter(it,lower-alpha) ") ";font-weight:900;color:var(--teal)}
+details{margin:8px 0 0;border-radius:6px}
+summary{cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;font-weight:700;font-size:15px;list-style:none;margin-right:6px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details.d>summary{background:var(--amarela);color:light-dark(#6b4a00,#f0cf7c)}
+details.s>summary{background:var(--clara);color:light-dark(var(--navy),#cfe3f2)}
+details.c>summary{background:transparent;color:var(--soft);border:1px solid var(--line)}
+details>div{padding:12px 16px;margin-top:6px;border-left:4px solid var(--line);background:var(--clara);border-radius:0 6px 6px 0;overflow-x:auto}
+details.d>div{border-color:var(--gold);background:var(--amarela)}
+details.s>div{border-color:var(--teal)}
+details.c>div{font-size:15px}
+details[open]>summary{margin-bottom:0}
+.ai{border:1.5px solid light-dark(var(--navy),#5f87ab);border-radius:8px;margin:12px 0;overflow:hidden}
+.ai b{display:block;background:light-dark(var(--navy),#1d3a55);color:#fff;font-size:14px;padding:6px 12px}
+.ai p{margin:0;padding:10px 14px;font-style:italic}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+<main>
+<section class="blk" id="questoes"><div class="wrap">
+<h2>Questões</h2>
+<p class="lead">Na ordem do Caderno: primeiro as atividades de cada seção, depois os exercícios numéricos e a atividade computacional. Cada questão indica de onde veio.</p>
+<div class="set"><h3>Atividades do Caderno <small>na ordem das seções do capítulo</small></h3>
+<article class="qt"><h4>Questão 1 — Da pergunta à matriz <i>one-hot</i> <span class="tag o">Caderno · Problema gerador</span> <span class="tag">Aplicação em IA</span></h4><p>No problema gerador do capítulo, a pergunta <i>“Como as matrizes são usadas em inteligência artificial?”</i> foi dividida em oito <i>tokens</i>. Cada <i>token</i> foi codificado como um vetor <i>one-hot</i> sobre um vocabulário simplificado de doze palavras, e os oito vetores, empilhados na ordem da frase, formaram a matriz \(X\).</p><details class="d"><summary>Dica</summary><div>Cada linha de \(X\) corresponde a um <i>token</i> da frase; cada coluna, a uma palavra do vocabulário.</div></details><ol class="it"><li>Por que a matriz \(X\) possui dimensão \(8\times 12\)?<details class="s"><summary>Resolução</summary><div>A matriz \(X\) possui dimensão \(8\times 12\) porque a pergunta foi decomposta em oito <em>tokens</em> e o vocabulário simplificado contém doze palavras.</div></details></li><li>O que mudaria em \(X\) se a palavra <code>matrizes</code> aparecesse duas vezes na frase?<details class="s"><summary>Resolução</summary><div>Se a palavra <code>matrizes</code> aparecesse duas vezes, a frase teria um <em>token</em> adicional. Consequentemente, \(X\) passaria a ter nove linhas e doze colunas.</div></details></li><li>Como vimos, cada <em>token</em> pode ser representado por um <em>embedding</em>, que é um vetor de \(d\) números reais. Se cada um dos oito <em>tokens</em> da nossa pergunta fosse representado por um <em>embedding</em> com \(d=4\) componentes, qual seria a dimensão da matriz que reuniria esses oito <em>embeddings</em>?<details class="s"><summary>Resolução</summary><div>A frase possui oito <em>tokens</em>. Se cada <em>token</em> fosse representado por um <em>embedding</em> com quatro componentes, a matriz que reuniria essas representações teria oito linhas e quatro colunas: \(H\in\mathbb{R}^{8\times 4}\).</div></details></li><li>A codificação <em>one-hot</em> permite afirmar que <code>inteligência</code> e <code>artificial</code> têm significados próximos? Justifique.<details class="s"><summary>Resolução</summary><div>Não. A codificação <em>one-hot</em> apenas marca, com um único \(1\), qual palavra está representada em cada posição. Como cada palavra recebe um vetor com o \(1\) em uma posição diferente das demais e zeros no restante, qualquer par de palavras diferentes produz vetores que não compartilham nenhuma componente. Assim, a representação <em>one-hot</em> não oferece nenhuma pista sobre a proximidade de significado entre <code>inteligência</code> e <code>artificial</code> — elas são tratadas como palavras igualmente distintas, assim como qualquer outro par de palavras do vocabulário.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 2 — Identificando estruturas <span class="tag o">Caderno · Tipos especiais de matrizes</span></h4><p>Considere as matrizes \[A=
+    \begin{pmatrix}
+        1 &amp; 0 &amp; 0\\
+        0 &amp; 1 &amp; 0\\
+        0 &amp; 0 &amp; 1
+    \end{pmatrix},
+    \qquad
+    B=
+    \begin{pmatrix}
+        2 &amp; -1 &amp; 4
+    \end{pmatrix},
+    \qquad
+    C=
+    \begin{pmatrix}
+        3 &amp; 0 &amp; 0\\
+        2 &amp; -1 &amp; 0\\
+        4 &amp; 5 &amp; 2
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Uma mesma matriz pode receber vários nomes. Verifique cada definição separadamente, olhando para os elementos fora da diagonal principal.</div></details><ol class="it"><li>Determine a ordem de cada matriz.<details class="s"><summary>Resolução</summary><div><p>As ordens das matrizes são:</p>
+<ul>
+<li><p>\(A\) possui três linhas e três colunas. Portanto, \(A\) é de ordem \(3\times 3\);</p></li>
+<li><p>\(B\) possui uma linha e três colunas. Portanto, \(B\) é de ordem \(1\times 3\);</p></li>
+<li><p>\(C\) possui três linhas e três colunas. Portanto, \(C\) é de ordem \(3\times 3\).</p></li>
+</ul></div></details></li><li>Classifique cada matriz usando todos os nomes algébricos apresentados nesta seção que se aplicam.<details class="s"><summary>Resolução</summary><div><p>As classificações algébricas são:</p>
+<ul>
+<li><p>\(A\) é uma matriz quadrada, diagonal, escalar, identidade, triangular superior e triangular inferior;</p></li>
+<li><p>\(B\) é uma matriz linha e retangular;</p></li>
+<li><p>\(C\) é uma matriz quadrada e triangular inferior.</p></li>
+</ul></div></details></li><li>Explique por que \(A\) é simultaneamente diagonal, escalar, triangular superior e triangular inferior.<details class="s"><summary>Resolução</summary><div><p>A matriz</p>
+<p>\[A=
+    \begin{pmatrix}
+        1 &amp; 0 &amp; 0\\
+        0 &amp; 1 &amp; 0\\
+        0 &amp; 0 &amp; 1
+    \end{pmatrix}\]</p>
+<p>é diagonal porque todos os elementos que não pertencem à diagonal principal são iguais a zero. Como todos os elementos da diagonal principal são iguais ao mesmo número, neste caso \(1\), ela também é uma matriz escalar.</p>
+<p>Além disso, todos os elementos abaixo da diagonal principal são nulos, o que faz de \(A\) uma matriz triangular superior. Todos os elementos acima da diagonal principal também são nulos, de modo que \(A\) é simultaneamente uma matriz triangular inferior.</p>
+<p>Como os elementos da diagonal principal são todos iguais a \(1\), \(A\) é, especificamente, a matriz identidade de ordem \(3\), indicada por \(I_3\).</p></div></details></li><li>A classificação de uma matriz como esparsa ou densa depende somente de sua ordem? Justifique.<details class="s"><summary>Resolução</summary><div><p>Não. A classificação de uma matriz como esparsa ou densa não depende somente de sua ordem, mas da quantidade e da proporção de elementos não nulos e do contexto computacional em que a matriz é utilizada.</p>
+<p>Duas matrizes de mesma ordem podem ter distribuições de elementos muito diferentes. Por exemplo,</p>
+<p>\[M=
+    \begin{pmatrix}
+        1 &amp; 0 &amp; 0\\
+        0 &amp; 0 &amp; 0\\
+        0 &amp; 0 &amp; 0
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    N=
+    \begin{pmatrix}
+        1 &amp; 2 &amp; 3\\
+        4 &amp; 5 &amp; 6\\
+        7 &amp; 8 &amp; 9
+    \end{pmatrix}\]</p>
+<p>possuem a mesma ordem, \(3\times 3\). Entretanto, \(M\) apresenta grande predominância de zeros, enquanto \(N\) não possui elementos nulos. Assim, \(M\) apresenta estrutura esparsa e \(N\) apresenta estrutura densa.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 3 — Somando e subtraindo matrizes <span class="tag o">Caderno · Operações com matrizes</span></h4><p>Considere as matrizes</p>
+<p>\[A=
+    \begin{pmatrix}
+        3 &amp; -2 &amp; 1\\
+        0 &amp;  4 &amp; 5
+    \end{pmatrix},
+    \qquad
+    B=
+    \begin{pmatrix}
+        -1 &amp; 3 &amp; 2\\
+        2 &amp; 0 &amp; 4
+    \end{pmatrix},
+    \qquad
+    C=
+    \begin{pmatrix}
+        1 &amp; 0\\
+        2 &amp; 3\\
+        4 &amp; 1
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Antes de somar, compare as ordens. A soma é feita posição a posição.</div></details><ol class="it"><li>Calcule \(A+B\).<details class="s"><summary>Resolução</summary><div><p>Somando os elementos correspondentes de \(A\) e \(B\), obtemos:</p>
+<p>\[\begin{aligned}
+        A+B
+        &amp;=
+        \begin{pmatrix}
+            3 &amp; -2 &amp; 1\\
+            0 &amp;  4 &amp; 5
+        \end{pmatrix}
+        +
+        \begin{pmatrix}
+            -1 &amp; 3 &amp; 2\\
+            2 &amp; 0 &amp; 4
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            3+(-1) &amp; -2+3 &amp; 1+2\\
+            0+2    &amp; 4+0  &amp; 5+4
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            2 &amp; 1 &amp; 3\\
+            2 &amp; 4 &amp; 9
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        A+B=
+        \begin{pmatrix}
+            2 &amp; 1 &amp; 3\\
+            2 &amp; 4 &amp; 9
+    \end{pmatrix}}\]</p></div></details></li><li>Calcule \(A-B\) e \(B-A\).<details class="s"><summary>Resolução</summary><div><p>Subtraindo os elementos correspondentes, temos:</p>
+<p>\[\begin{aligned}
+        A-B
+        &amp;=
+        \begin{pmatrix}
+            3 &amp; -2 &amp; 1\\
+            0 &amp;  4 &amp; 5
+        \end{pmatrix}
+        -
+        \begin{pmatrix}
+            -1 &amp; 3 &amp; 2\\
+            2 &amp; 0 &amp; 4
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            3-(-1) &amp; -2-3 &amp; 1-2\\
+            0-2    &amp; 4-0  &amp; 5-4
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            4 &amp; -5 &amp; -1\\
+            -2 &amp;  4 &amp;  1
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Invertendo a ordem da subtração:</p>
+<p>\[\begin{aligned}
+        B-A
+        &amp;=
+        \begin{pmatrix}
+            -1 &amp; 3 &amp; 2\\
+            2 &amp; 0 &amp; 4
+        \end{pmatrix}
+        -
+        \begin{pmatrix}
+            3 &amp; -2 &amp; 1\\
+            0 &amp;  4 &amp; 5
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            -1-3 &amp; 3-(-2) &amp; 2-1\\
+            2-0 &amp; 0-4    &amp; 4-5
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            -4 &amp;  5 &amp;  1\\
+            2 &amp; -4 &amp; -1
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Observe que</p>
+<p>\[B-A=-(A-B).\]</p>
+<p>Portanto, a subtração de matrizes não é comutativa: em geral, \(A-B\neq B-A\).</p></div></details></li><li>É possível calcular \(A+C\)? Justifique sem efetuar cálculos.<details class="s"><summary>Resolução</summary><div><p>Não é possível calcular \(A+C\). A matriz \(A\) possui ordem \(2\times 3\), enquanto a matriz \(C\) possui ordem \(3\times 2\).</p>
+<p>Embora ambas possuam seis elementos, suas entradas não ocupam posições correspondentes. A adição de matrizes está definida somente para matrizes de mesma ordem.</p></div></details></li><li>Determine a matriz \(X\) que satisfaz \(X+B=A\).<details class="s"><summary>Resolução</summary><div><p>Partindo da equação</p>
+<p>\[X+B=A,\]</p>
+<p>subtraímos \(B\) dos dois lados:</p>
+<p>\[X=A-B.\]</p>
+<p>Como o valor de \(A-B\) já foi calculado, temos:</p>
+<p>\[\boxed{
+        X=
+        \begin{pmatrix}
+            4 &amp; -5 &amp; -1\\
+            -2 &amp;  4 &amp;  1
+    \end{pmatrix}}\]</p>
+<p>De fato,</p>
+<p>\[\begin{pmatrix}
+        4 &amp; -5 &amp; -1\\
+        -2 &amp;  4 &amp;  1
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+        -1 &amp; 3 &amp; 2\\
+        2 &amp; 0 &amp; 4
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        3 &amp; -2 &amp; 1\\
+        0 &amp;  4 &amp; 5
+    \end{pmatrix}
+    =A.\]</p></div></details></li><li>Um estudante afirmou que duas matrizes podem ser somadas sempre que possuem a mesma quantidade de elementos. As matrizes \(A\) e \(C\) confirmam ou contradizem essa afirmação? Explique.<details class="s"><summary>Resolução</summary><div><p>As matrizes \(A\) e \(C\) contradizem a afirmação do estudante. Ambas possuem seis elementos, pois</p>
+<p>\[2\cdot 3=3\cdot 2=6.\]</p>
+<p>Entretanto, \(A\) possui ordem \(2\times 3\) e \(C\) possui ordem \(3\times 2\). Como suas ordens são diferentes, a soma \(A+C\) não está definida.</p>
+<p>Portanto, possuir a mesma quantidade de elementos não é suficiente. Para que duas matrizes possam ser somadas, elas devem possuir a mesma quantidade de linhas e a mesma quantidade de colunas.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 4 — Multiplicando matrizes por escalares <span class="tag o">Caderno · Operações com matrizes</span></h4><p>Considere as matrizes</p>
+<p>\[A=
+    \begin{pmatrix}
+        2 &amp; -1 &amp; 3\\
+        0 &amp;  4 &amp; -2
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    B=
+    \begin{pmatrix}
+        1 &amp; 3 &amp; -1\\
+        2 &amp; 0 &amp; 5
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>O escalar multiplica cada entrada; a ordem da matriz não muda.</div></details><ol class="it"><li>Calcule \(3A\), \(-\dfrac{1}{2}A\) e \(0A\).<details class="s"><summary>Resolução</summary><div><p>Multiplicando cada elemento de \(A\) pelo escalar indicado, obtemos:</p>
+<p>\[\begin{aligned}
+        3A
+        &amp;=
+        3
+        \begin{pmatrix}
+            2 &amp; -1 &amp; 3\\
+            0 &amp; 4 &amp; -2
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            3\cdot 2 &amp; 3\cdot(-1) &amp; 3\cdot 3\\
+            3\cdot 0 &amp; 3\cdot 4 &amp; 3\cdot(-2)
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            6 &amp; -3 &amp; 9\\
+            0 &amp; 12 &amp; -6
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Para o escalar \(-\dfrac{1}{2}\):</p>
+<p>\[\begin{aligned}
+        -\frac{1}{2}A
+        &amp;=
+        -\frac{1}{2}
+        \begin{pmatrix}
+            2 &amp; -1 &amp; 3\\
+            0 &amp; 4 &amp; -2
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            -1 &amp; \dfrac{1}{2} &amp; -\dfrac{3}{2}\\
+            0 &amp; -2 &amp; 1
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Multiplicando \(A\) pelo escalar zero:</p>
+<p>\[0A=
+    \begin{pmatrix}
+        0 &amp; 0 &amp; 0\\
+        0 &amp; 0 &amp; 0
+    \end{pmatrix}
+    =O_{2\times 3}.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        3A=
+        \begin{pmatrix}
+            6 &amp; -3 &amp; 9\\
+            0 &amp; 12 &amp; -6
+    \end{pmatrix}}\]</p>
+<p>\[\boxed{
+        -\frac{1}{2}A=
+        \begin{pmatrix}
+            -1 &amp; \dfrac{1}{2} &amp; -\dfrac{3}{2}\\
+            0 &amp; -2 &amp; 1
+    \end{pmatrix}}\]</p>
+<p>e</p>
+<p>\[\boxed{
+        0A=
+        \begin{pmatrix}
+            0 &amp; 0 &amp; 0\\
+            0 &amp; 0 &amp; 0
+    \end{pmatrix}}.\]</p></div></details></li><li>Calcule \(2(A+B)\) e \(2A+2B\). Compare os resultados.<details class="s"><summary>Resolução</summary><div><p>Calculando primeiro a soma das matrizes, temos:</p>
+<p>\[A+B
+    =
+    \begin{pmatrix}
+        2 &amp; -1 &amp; 3\\
+        0 &amp; 4 &amp; -2
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+        1 &amp; 3 &amp; -1\\
+        2 &amp; 0 &amp; 5
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        3 &amp; 2 &amp; 2\\
+        2 &amp; 4 &amp; 3
+    \end{pmatrix}.\]</p>
+<p>Assim,</p>
+<p>\[\begin{aligned}
+        2(A+B)
+        &amp;=
+        2
+        \begin{pmatrix}
+            3 &amp; 2 &amp; 2\\
+            2 &amp; 4 &amp; 3
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            6 &amp; 4 &amp; 4\\
+            4 &amp; 8 &amp; 6
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Calculando separadamente \(2A\) e \(2B\), obtemos:</p>
+<p>\[2A=
+    \begin{pmatrix}
+        4 &amp; -2 &amp; 6\\
+        0 &amp; 8 &amp; -4
+    \end{pmatrix}\]</p>
+<p>e</p>
+<p>\[2B=
+    \begin{pmatrix}
+        2 &amp; 6 &amp; -2\\
+        4 &amp; 0 &amp; 10
+    \end{pmatrix}.\]</p>
+<p>Portanto,</p>
+<p>\[\begin{aligned}
+        2A+2B
+        &amp;=
+        \begin{pmatrix}
+            4 &amp; -2 &amp; 6\\
+            0 &amp; 8 &amp; -4
+        \end{pmatrix}
+        +
+        \begin{pmatrix}
+            2 &amp; 6 &amp; -2\\
+            4 &amp; 0 &amp; 10
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            6 &amp; 4 &amp; 4\\
+            4 &amp; 8 &amp; 6
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Os resultados são iguais:</p>
+<p>\[\boxed{
+        2(A+B)=2A+2B=
+        \begin{pmatrix}
+            6 &amp; 4 &amp; 4\\
+            4 &amp; 8 &amp; 6
+    \end{pmatrix}}.\]</p>
+<p>Esse resultado confirma a propriedade distributiva da multiplicação por escalar em relação à adição de matrizes.</p></div></details></li><li>Determine a matriz \(X\) que satisfaz \(3X=A\).<details class="s"><summary>Resolução</summary><div><p>Partindo da equação</p>
+<p>\[3X=A,\]</p>
+<p>multiplicamos os dois lados por \(\dfrac{1}{3}\):</p>
+<p>\[X=\frac{1}{3}A.\]</p>
+<p>Logo,</p>
+<p>\[\begin{aligned}
+        X
+        &amp;=
+        \frac{1}{3}
+        \begin{pmatrix}
+            2 &amp; -1 &amp; 3\\
+            0 &amp; 4 &amp; -2
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            \dfrac{2}{3} &amp; -\dfrac{1}{3} &amp; 1\\
+            0 &amp; \dfrac{4}{3} &amp; -\dfrac{2}{3}
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        X=
+        \begin{pmatrix}
+            \dfrac{2}{3} &amp; -\dfrac{1}{3} &amp; 1\\
+            0 &amp; \dfrac{4}{3} &amp; -\dfrac{2}{3}
+    \end{pmatrix}}.\]</p></div></details></li><li>Sem efetuar todos os cálculos, explique por que \(-A\) possui a mesma ordem de \(A\).<details class="s"><summary>Resolução</summary><div><p>A matriz \(-A\) é obtida multiplicando cada elemento de \(A\) pelo escalar \(-1\):</p>
+<p>\[-A=(-1)A.\]</p>
+<p>Essa operação modifica apenas o sinal de cada elemento. Ela não acrescenta nem elimina linhas ou colunas. Portanto, como \(A\) possui ordem \(2\times 3\), a matriz \(-A\) também possui ordem \(2\times 3\).</p></div></details></li><li>Se \(A\) é uma matriz esparsa e \(\lambda\neq 0\), a matriz \(\lambda A\) possui elementos nulos nas mesmas posições de \(A\)? Justifique.<details class="s"><summary>Resolução</summary><div><p>Sim. Se \(\lambda\neq 0\), os elementos nulos de \(A\) permanecem nulos, pois</p>
+<p>\[\lambda\cdot 0=0.\]</p>
+<p>Além disso, um elemento não nulo não se torna nulo quando multiplicado por um escalar não nulo. Portanto, \(\lambda A\) possui elementos nulos exatamente nas mesmas posições de \(A\).</p>
+<p>Consequentemente, a quantidade e a distribuição dos elementos nulos são preservadas. Assim, se \(A\) apresenta estrutura esparsa, \(\lambda A\) também apresenta a mesma estrutura esparsa para \(\lambda\neq 0\).</p>
+<p>A condição \(\lambda\neq 0\) é necessária, pois, se \(\lambda=0\), todos os elementos da matriz tornam-se nulos.</p></div></details></li><li>Um estudante afirmou que multiplicar uma matriz por \(3\) significa triplicar sua quantidade de linhas. Essa afirmação está correta? Explique.<details class="s"><summary>Resolução</summary><div><p>A afirmação está incorreta. Multiplicar uma matriz por \(3\) significa multiplicar cada uma de suas entradas pelo número \(3\):</p>
+<p>\[3A=(3a_{ij}).\]</p>
+<p>Essa operação altera os valores dos elementos, mas não modifica a quantidade de linhas ou de colunas. Como \(A\) possui ordem \(2\times 3\), a matriz \(3A\) também possui ordem \(2\times 3\).</p>
+<p>Portanto, multiplicar uma matriz por \(3\) não significa repetir ou triplicar suas linhas; significa triplicar o valor de cada entrada.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 5 — Calculando produtos de matrizes <span class="tag o">Caderno · Operações com matrizes</span> <span class="tag">Aplicação em IA</span></h4><p>Considere as matrizes</p>
+<p>\[A=
+    \begin{pmatrix}
+        1 &amp; -1 &amp; 2\\
+        0 &amp; 3 &amp; 1
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    B=
+    \begin{pmatrix}
+        2 &amp; 1\\
+        1 &amp; 0\\
+        -1 &amp; 4
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Escreva as ordens lado a lado: \((m\times n)(n\times p)\). O produto existe quando os números internos coincidem, e o resultado tem a ordem dos externos. Em \(XE\), observe onde está o 1 em cada linha de \(X\).</div></details><ol class="it"><li>Verifique se o produto \(AB\) está definido e determine sua ordem.<details class="s"><summary>Resolução</summary><div><p>A matriz \(A\) possui ordem \(2\times 3\) e a matriz \(B\) possui ordem \(3\times 2\).</p>
+<p>Como a quantidade de colunas de \(A\) é igual à quantidade de linhas de \(B\), o produto \(AB\) está definido:</p>
+<p>\[(2\times \boxed{3})(\boxed{3}\times 2)=2\times 2.\]</p>
+<p>Portanto, \(AB\) possui ordem \(2\times 2\).</p></div></details></li><li>Calcule \(AB\).<details class="s"><summary>Resolução</summary><div><p>Calculamos cada elemento de \(AB\) combinando uma linha de \(A\) com uma coluna de \(B\):</p>
+<p>\[\begin{aligned}
+        AB
+        &amp;=
+        \begin{pmatrix}
+            1 &amp; -1 &amp; 2\\
+            0 &amp; 3 &amp; 1
+        \end{pmatrix}
+        \begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 0\\
+            -1 &amp; 4
+        \end{pmatrix}
+        \\[0.4cm]
+        &amp;=
+        \begin{pmatrix}
+            1\cdot 2+(-1)\cdot 1+2(-1)
+            &amp;
+            1\cdot 1+(-1)\cdot 0+2\cdot 4
+            \\
+            0\cdot 2+3\cdot 1+1(-1)
+            &amp;
+            0\cdot 1+3\cdot 0+1\cdot 4
+        \end{pmatrix}
+        \\[0.4cm]
+        &amp;=
+        \begin{pmatrix}
+            -1 &amp; 9\\
+            2 &amp; 4
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        AB=
+        \begin{pmatrix}
+            -1 &amp; 9\\
+            2 &amp; 4
+    \end{pmatrix}}.\]</p></div></details></li><li>Verifique se \(BA\) está definido. Em caso afirmativo, determine sua ordem e calcule o produto.<details class="s"><summary>Resolução</summary><div><p>Para calcular \(BA\), observamos que \(B\) possui ordem \(3\times 2\) e \(A\) possui ordem \(2\times 3\):</p>
+<p>\[(3\times \boxed{2})(\boxed{2}\times 3)=3\times 3.\]</p>
+<p>Logo, o produto \(BA\) está definido e possui ordem \(3\times 3\).</p>
+<p>Calculando:</p>
+<p>\[\begin{aligned}
+        BA
+        &amp;=
+        \begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 0\\
+            -1 &amp; 4
+        \end{pmatrix}
+        \begin{pmatrix}
+            1 &amp; -1 &amp; 2\\
+            0 &amp; 3 &amp; 1
+        \end{pmatrix}
+        \\[0.4cm]
+        &amp;=
+        \begin{pmatrix}
+            2\cdot 1+1\cdot 0
+            &amp;
+            2(-1)+1\cdot 3
+            &amp;
+            2\cdot 2+1\cdot 1
+            \\
+            1\cdot 1+0\cdot 0
+            &amp;
+            1(-1)+0\cdot 3
+            &amp;
+            1\cdot 2+0\cdot 1
+            \\
+            (-1)\cdot 1+4\cdot 0
+            &amp;
+            (-1)(-1)+4\cdot 3
+            &amp;
+            (-1)\cdot 2+4\cdot 1
+        \end{pmatrix}
+        \\[0.4cm]
+        &amp;=
+        \begin{pmatrix}
+            2 &amp; 1 &amp; 5\\
+            1 &amp; -1 &amp; 2\\
+            -1 &amp; 13 &amp; 2
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        BA=
+        \begin{pmatrix}
+            2 &amp; 1 &amp; 5\\
+            1 &amp; -1 &amp; 2\\
+            -1 &amp; 13 &amp; 2
+    \end{pmatrix}}.\]</p></div></details></li><li>Compare \(AB\) e \(BA\). Esses resultados permitem afirmar que a multiplicação de matrizes é comutativa?<details class="s"><summary>Resolução</summary><div><p>Os produtos possuem ordens diferentes:</p>
+<p>\[AB\in\mathbb{R}^{2\times 2}
+    \qquad\text{e}\qquad
+    BA\in\mathbb{R}^{3\times 3}.\]</p>
+<p>Portanto, eles não podem ser iguais:</p>
+<p>\[AB\neq BA.\]</p>
+<p>Esse exemplo mostra que a multiplicação de matrizes não é, em geral, comutativa. A troca da ordem dos fatores pode alterar tanto os elementos quanto a própria ordem da matriz resultante.</p></div></details></li><li><p>Considere as matrizes</p>
+<p>\[X=
+        \begin{pmatrix}
+            0 &amp; 1 &amp; 0 &amp; 0\\
+            0 &amp; 0 &amp; 0 &amp; 1\\
+            1 &amp; 0 &amp; 0 &amp; 0
+        \end{pmatrix}
+        \qquad\text{e}\qquad
+        E=
+        \begin{pmatrix}
+            0{,}2 &amp; 0{,}5\\
+            -0{,}1 &amp; 0{,}7\\
+            0{,}4 &amp; -0{,}3\\
+            0{,}8 &amp; 0{,}1
+        \end{pmatrix}.\]</p>
+<p>Calcule \(XE\) e explique por que as linhas aparecem nessa ordem.</p><details class="s"><summary>Resolução</summary><div><p>Temos</p>
+<p>\[X=
+    \begin{pmatrix}
+        0 &amp; 1 &amp; 0 &amp; 0\\
+        0 &amp; 0 &amp; 0 &amp; 1\\
+        1 &amp; 0 &amp; 0 &amp; 0
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    E=
+    \begin{pmatrix}
+        0{,}2 &amp; 0{,}5\\
+        -0{,}1 &amp; 0{,}7\\
+        0{,}4 &amp; -0{,}3\\
+        0{,}8 &amp; 0{,}1
+    \end{pmatrix}.\]</p>
+<p>Como \(X\) possui ordem \(3\times 4\) e \(E\) possui ordem \(4\times 2\), o produto \(XE\) está definido e possui ordem \(3\times 2\).</p>
+<p>Calculando:</p>
+<p>\[\begin{aligned}
+        XE
+        &amp;=
+        \begin{pmatrix}
+            0 &amp; 1 &amp; 0 &amp; 0\\
+            0 &amp; 0 &amp; 0 &amp; 1\\
+            1 &amp; 0 &amp; 0 &amp; 0
+        \end{pmatrix}
+        \begin{pmatrix}
+            0{,}2 &amp; 0{,}5\\
+            -0{,}1 &amp; 0{,}7\\
+            0{,}4 &amp; -0{,}3\\
+            0{,}8 &amp; 0{,}1
+        \end{pmatrix}
+        \\[0.4cm]
+        &amp;=
+        \begin{pmatrix}
+            -0{,}1 &amp; 0{,}7\\
+            0{,}8 &amp; 0{,}1\\
+            0{,}2 &amp; 0{,}5
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        XE=
+        \begin{pmatrix}
+            -0{,}1 &amp; 0{,}7\\
+            0{,}8 &amp; 0{,}1\\
+            0{,}2 &amp; 0{,}5
+    \end{pmatrix}}.\]</p>
+<p>A primeira linha de \(X\) possui o valor \(1\) na segunda posição e, por isso, seleciona a segunda linha de \(E\). A segunda linha de \(X\) seleciona a quarta linha de \(E\), enquanto a terceira linha seleciona a primeira.</p>
+<p>Assim, as linhas de \(E\) aparecem na ordem \(2\), \(4\) e \(1\).</p></div></details></li><li>Se \(X\) possui ordem \(8\times 12\) e \(E\) possui ordem \(12\times d\), determine a ordem de \(XE\) e interprete o significado de suas linhas.<details class="s"><summary>Resolução</summary><div><p>Se \(X\) possui ordem \(8\times 12\) e \(E\) possui ordem \(12\times d\), então</p>
+<p>\[(8\times \boxed{12})(\boxed{12}\times d)=8\times d.\]</p>
+<p>Logo,</p>
+<p>\[\boxed{XE\in\mathbb{R}^{8\times d}}.\]</p>
+<p>A matriz resultante possui oito linhas, uma para cada <em>token</em> da pergunta. Cada linha contém o vetor de <em>embedding</em>, com \(d\) componentes, associado ao <em>token</em> correspondente.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 6 — Transpondo matrizes <span class="tag o">Caderno · Operações com matrizes</span> <span class="tag">Aplicação em IA</span></h4><p>Considere</p>
+<p>\[A=
+    \begin{pmatrix}
+        2 &amp; -1 &amp; 3\\
+        0 &amp; 4 &amp; 5
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    B=
+    \begin{pmatrix}
+        1 &amp; 2 &amp; 0\\
+        2 &amp; -1 &amp; 4\\
+        0 &amp; 4 &amp; 3
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>A linha \(i\) de \(A\) vira a coluna \(i\) de \(A^T\). Uma matriz é simétrica quando \(B^T=B\).</div></details><ol class="it"><li>Determine \(A^{T}\) e indique sua ordem.<details class="s"><summary>Resolução</summary><div><p>Para determinar \(A^{T}\), transformamos as linhas de \(A\) em colunas:</p>
+<p>\[\boxed{
+        A^{T}=
+        \begin{pmatrix}
+            2 &amp; 0\\
+            -1 &amp; 4\\
+            3 &amp; 5
+    \end{pmatrix}}.\]</p>
+<p>Como \(A\) possui ordem \(2\times 3\), sua transposta possui ordem \(3\times 2\).</p></div></details></li><li>Calcule \((A^{T})^{T}\) e compare o resultado com \(A\).<details class="s"><summary>Resolução</summary><div><p>Transpondo novamente \(A^{T}\), obtemos</p>
+<p>\[(A^{T})^{T}
+    =
+    \begin{pmatrix}
+        2 &amp; -1 &amp; 3\\
+        0 &amp; 4 &amp; 5
+    \end{pmatrix}
+    =A.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{(A^{T})^{T}=A}.\]</p>
+<p>Esse resultado confirma que transpor uma matriz duas vezes recupera a matriz original.</p></div></details></li><li>Determine \(B^{T}\). A matriz \(B\) é simétrica? Justifique.<details class="s"><summary>Resolução</summary><div><p>Transpondo \(B\), temos</p>
+<p>\[B^{T}
+    =
+    \begin{pmatrix}
+        1 &amp; 2 &amp; 0\\
+        2 &amp; -1 &amp; 4\\
+        0 &amp; 4 &amp; 3
+    \end{pmatrix}.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{B^{T}=B}.\]</p>
+<p>A matriz \(B\) é simétrica, pois é quadrada e os elementos localizados em posições opostas em relação à diagonal principal são iguais.</p></div></details></li><li>É possível calcular \(A+A^{T}\)? Justifique por meio das ordens.<details class="s"><summary>Resolução</summary><div><p>Não é possível calcular \(A+A^{T}\), pois</p>
+<p>\[A\in\mathbb{R}^{2\times 3}
+    \qquad\text{e}\qquad
+    A^{T}\in\mathbb{R}^{3\times 2}.\]</p>
+<p>Para somar duas matrizes, elas precisam possuir a mesma ordem. Embora \(A\) e \(A^{T}\) possuam a mesma quantidade de elementos, esses elementos estão distribuídos em quantidades diferentes de linhas e colunas.</p></div></details></li><li>Se \(E\) possui ordem \(12\times d\), determine a ordem de \(E^{T}\).<details class="s"><summary>Resolução</summary><div><p>Se</p>
+<p>\[E\in\mathbb{R}^{12\times d},\]</p>
+<p>então sua transposta possui \(d\) linhas e \(12\) colunas:</p>
+<p>\[\boxed{E^{T}\in\mathbb{R}^{d\times 12}}.\]</p></div></details></li><li>Determine as ordens dos produtos \(EE^{T}\) e \(E^{T}E\).<details class="s"><summary>Resolução</summary><div><p>Para o produto \(EE^{T}\), temos</p>
+<p>\[\underbrace{E}_{12\times d}
+    \underbrace{E^{T}}_{d\times 12}
+    =
+    \underbrace{EE^{T}}_{12\times 12}.\]</p>
+<p>Logo,</p>
+<p>\[\boxed{EE^{T}\in\mathbb{R}^{12\times 12}}.\]</p>
+<p>Para o produto \(E^{T}E\), temos</p>
+<p>\[\underbrace{E^{T}}_{d\times 12}
+    \underbrace{E}_{12\times d}
+    =
+    \underbrace{E^{T}E}_{d\times d}.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{E^{T}E\in\mathbb{R}^{d\times d}}.\]</p>
+<p>Os dois produtos estão definidos, mas possuem, em geral, ordens diferentes.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 7 — Analisando propriedades <span class="tag o">Caderno · Propriedades das operações</span></h4><p>Considere</p>
+<p>\[A=
+    \begin{pmatrix}
+        1 &amp; 1\\
+        0 &amp; 1
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    B=
+    \begin{pmatrix}
+        1 &amp; 0\\
+        1 &amp; 1
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Para mostrar que uma afirmação geral é falsa, basta um contraexemplo. Lembre que a transposta do produto inverte a ordem dos fatores.</div></details><ol class="it"><li>Calcule \(AB\) e \(BA\).<details class="s"><summary>Resolução</summary><div><p>Calculando \(AB\), obtemos</p>
+<p>\[\begin{aligned}
+        AB
+        &amp;=
+        \begin{pmatrix}
+            1 &amp; 1\\
+            0 &amp; 1
+        \end{pmatrix}
+        \begin{pmatrix}
+            1 &amp; 0\\
+            1 &amp; 1
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            1\cdot 1+1\cdot 1 &amp; 1\cdot 0+1\cdot 1\\
+            0\cdot 1+1\cdot 1 &amp; 0\cdot 0+1\cdot 1
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 1
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Calculando \(BA\), temos</p>
+<p>\[\begin{aligned}
+        BA
+        &amp;=
+        \begin{pmatrix}
+            1 &amp; 0\\
+            1 &amp; 1
+        \end{pmatrix}
+        \begin{pmatrix}
+            1 &amp; 1\\
+            0 &amp; 1
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            1\cdot 1+0\cdot 0 &amp; 1\cdot 1+0\cdot 1\\
+            1\cdot 1+1\cdot 0 &amp; 1\cdot 1+1\cdot 1
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            1 &amp; 1\\
+            1 &amp; 2
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        AB=
+        \begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 1
+        \end{pmatrix}
+        \qquad\text{e}\qquad
+        BA=
+        \begin{pmatrix}
+            1 &amp; 1\\
+            1 &amp; 2
+    \end{pmatrix}}.\]</p></div></details></li><li>Os resultados confirmam ou contradizem a igualdade \(AB=BA\)?<details class="s"><summary>Resolução</summary><div><p>Os resultados contradizem a igualdade \(AB=BA\), pois</p>
+<p>\[\begin{pmatrix}
+        2 &amp; 1\\
+        1 &amp; 1
+    \end{pmatrix}
+    \neq
+    \begin{pmatrix}
+        1 &amp; 1\\
+        1 &amp; 2
+    \end{pmatrix}.\]</p>
+<p>Logo,</p>
+<p>\[\boxed{AB\neq BA}.\]</p>
+<p>Esse exemplo confirma que a multiplicação de matrizes não é, em geral, comutativa.</p></div></details></li><li>Calcule \((AB)^{T}\) e \(B^{T}A^{T}\). Compare os resultados.<details class="s"><summary>Resolução</summary><div><p>Como</p>
+<p>\[AB=
+    \begin{pmatrix}
+        2 &amp; 1\\
+        1 &amp; 1
+    \end{pmatrix},\]</p>
+<p>temos</p>
+<p>\[(AB)^{T}
+    =
+    \begin{pmatrix}
+        2 &amp; 1\\
+        1 &amp; 1
+    \end{pmatrix}.\]</p>
+<p>Por outro lado,</p>
+<p>\[B^{T}
+    =
+    \begin{pmatrix}
+        1 &amp; 1\\
+        0 &amp; 1
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    A^{T}
+    =
+    \begin{pmatrix}
+        1 &amp; 0\\
+        1 &amp; 1
+    \end{pmatrix}.\]</p>
+<p>Assim,</p>
+<p>\[\begin{aligned}
+        B^{T}A^{T}
+        &amp;=
+        \begin{pmatrix}
+            1 &amp; 1\\
+            0 &amp; 1
+        \end{pmatrix}
+        \begin{pmatrix}
+            1 &amp; 0\\
+            1 &amp; 1
+        \end{pmatrix}
+        \\[0.3cm]
+        &amp;=
+        \begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 1
+        \end{pmatrix}.
+    \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+        (AB)^{T}
+        =
+        B^{T}A^{T}
+        =
+        \begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 1
+    \end{pmatrix}}.\]</p>
+<p>O cálculo confirma que, ao transpor um produto, devemos transpor os fatores e inverter sua ordem.</p></div></details></li><li><p>Simplifique a expressão</p>
+<p>\[AI_2+O_{2\times 2}.\]</p><details class="s"><summary>Resolução</summary><div><p>A matriz identidade é o elemento neutro da multiplicação, portanto,</p>
+<p>\[AI_2=A.\]</p>
+<p>A matriz nula é o elemento neutro da adição, logo,</p>
+<p>\[AI_2+O_{2\times 2}
+    =
+    A+O_{2\times 2}
+    =
+    A.\]</p>
+<p>Assim,</p>
+<p>\[\boxed{
+        AI_2+O_{2\times 2}
+        =
+        \begin{pmatrix}
+            1 &amp; 1\\
+            0 &amp; 1
+    \end{pmatrix}}.\]</p></div></details></li><li><p>Classifique cada afirmação como verdadeira ou falsa e justifique:</p>
+<ol>
+<li><p>se duas matrizes possuem a mesma quantidade de elementos, elas podem ser somadas;</p></li>
+<li><p>se \(AB\) está definido, então \(BA\) também está definido;</p></li>
+<li><p>uma matriz e sua transposta possuem a mesma quantidade de elementos;</p></li>
+<li><p>para quaisquer matrizes compatíveis, \((AB)^{T}=A^{T}B^{T}\);</p></li>
+<li><p>se \(A\) é simétrica, então \(A^{T}=A\).</p></li>
+</ol><details class="s"><summary>Resolução</summary><div><ol>
+<li><p><strong>Falsa.</strong></p>
+<p>Para que duas matrizes possam ser somadas, elas precisam possuir a mesma ordem, e não apenas a mesma quantidade de elementos.</p>
+<p>Por exemplo, uma matriz de ordem \(2\times 3\) e uma matriz de ordem \(3\times 2\) possuem seis elementos cada, mas não podem ser somadas.</p></li>
+<li><p><strong>Falsa.</strong></p>
+<p>O fato de \(AB\) estar definido não garante que \(BA\) também esteja definido.</p>
+<p>Por exemplo, se \(A\) possui ordem \(2\times 3\) e \(B\) possui ordem \(3\times 4\), então</p>
+<p>\[(2\times 3)(3\times 4)\]</p>
+<p>está definido. Entretanto,</p>
+<p>\[(3\times 4)(2\times 3)\]</p>
+<p>não está definido, pois \(4\neq 2\).</p></li>
+<li><p><strong>Verdadeira.</strong></p>
+<p>Se \(A\) possui ordem \(m\times n\), então ela possui \(mn\) elementos. Sua transposta possui ordem \(n\times m\) e, portanto, também possui</p>
+<p>\[nm=mn\]</p>
+<p>elementos. A transposição altera as posições dos elementos, mas não modifica sua quantidade.</p></li>
+<li><p><strong>Falsa.</strong></p>
+<p>A propriedade correta é</p>
+<p>\[(AB)^{T}=B^{T}A^{T}.\]</p>
+<p>A ordem dos fatores deve ser invertida.</p>
+<p>Para as matrizes desta atividade,</p>
+<p>\[(AB)^{T}
+        =
+        \begin{pmatrix}
+            2 &amp; 1\\
+            1 &amp; 1
+        \end{pmatrix},\]</p>
+<p>enquanto</p>
+<p>\[A^{T}B^{T}
+        =
+        \begin{pmatrix}
+            1 &amp; 1\\
+            1 &amp; 2
+        \end{pmatrix}.\]</p>
+<p>Portanto,</p>
+<p>\[(AB)^{T}\neq A^{T}B^{T}.\]</p></li>
+<li><p><strong>Verdadeira.</strong></p>
+<p>Por definição, uma matriz quadrada \(A\) é simétrica quando</p>
+<p>\[A^{T}=A.\]</p>
+<p>Logo, se \(A\) é simétrica, sua transposta é igual à própria matriz.</p></li>
+</ol></div></details></li></ol></article>
+</div>
+<div class="set"><h3>Exercícios numéricos <small>Caderno Digital</small></h3>
+<article class="qt"><h4>Questão 8 — Leitura, representação e igualdade de matrizes <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere a matriz</p>
+<p>\[A=
+    \begin{pmatrix}
+        2 &amp; -1 &amp;  0 &amp;  4 &amp;  3\\
+        5 &amp;  2 &amp; -3 &amp;  1 &amp;  0\\
+        -2 &amp;  6 &amp;  1 &amp; -1 &amp;  5
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>\(a_{ij}\) é o elemento da linha \(i\) e da coluna \(j\). Para construir \(B\), calcule \(2i-j\) para cada posição.</div></details><ol class="it"><li>Indique a ordem e a quantidade total de elementos de \(A\).<details class="s"><summary>Resolução</summary><div><p>A matriz \(A\) possui três linhas e cinco colunas. Portanto,</p>
+<p>\[\boxed{A\in\mathbb{R}^{3\times 5}}.\]</p>
+<p>A quantidade total de elementos é</p>
+<p>\[3\cdot 5=15.\]</p></div></details></li><li>Escreva a segunda linha e a quarta coluna de \(A\).<details class="s"><summary>Resolução</summary><div><p>A segunda linha é</p>
+<p>\[\boxed{
+            \begin{pmatrix}
+                5 &amp; 2 &amp; -3 &amp; 1 &amp; 0
+        \end{pmatrix}}.\]</p>
+<p>A quarta coluna é</p>
+<p>\[\boxed{
+            \begin{pmatrix}
+                4\\
+                1\\
+                -1
+        \end{pmatrix}}.\]</p></div></details></li><li>Determine os elementos \(a_{14}\), \(a_{23}\), \(a_{31}\) e \(a_{35}\).<details class="s"><summary>Resolução</summary><div><p>Pela leitura direta da matriz,</p>
+<p>\[\boxed{
+            a_{14}=4,\qquad
+            a_{23}=-3,\qquad
+            a_{31}=-2,\qquad
+            a_{35}=5}.\]</p></div></details></li><li><p>Construa a matriz \(B=(b_{ij})_{4\times 5}\) definida por</p>
+<p>\[b_{ij}=2i-j.\]</p><details class="s"><summary>Resolução</summary><div><p>Como \(b_{ij}=2i-j\), calculamos cada elemento substituindo os valores de \(i\) e \(j\). Assim,</p>
+<p>\[\boxed{
+            B=
+            \begin{pmatrix}
+                1 &amp; 0 &amp; -1 &amp; -2 &amp; -3\\
+                3 &amp; 2 &amp;  1 &amp;  0 &amp; -1\\
+                5 &amp; 4 &amp;  3 &amp;  2 &amp;  1\\
+                7 &amp; 6 &amp;  5 &amp;  4 &amp;  3
+        \end{pmatrix}}.\]</p></div></details></li><li><p>Considere</p>
+<p>\[C=
+        \begin{pmatrix}
+            2 &amp; x &amp; 0 &amp; 4 &amp; 3\\
+            5 &amp; 2 &amp; y &amp; 1 &amp; 0\\
+            -2 &amp; 6 &amp; 1 &amp; z &amp; 5
+        \end{pmatrix}.\]</p>
+<p>Determine \(x\), \(y\) e \(z\) para que \(C=A\).</p><details class="s"><summary>Resolução</summary><div><p>Para que \(C=A\), os elementos correspondentes devem ser iguais. Logo,</p>
+<p>\[x=-1,\qquad y=-3,\qquad z=-1.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{x=-1,\quad y=-3,\quad z=-1}.\]</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 9 — Adição e multiplicação por escalar <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere as matrizes</p>
+<p>\[A=
+    \begin{pmatrix}
+        1 &amp;  0 &amp; -2 &amp; 3\\
+        4 &amp; -1 &amp;  2 &amp; 0\\
+        -3 &amp;  5 &amp;  1 &amp; 2
+    \end{pmatrix},
+    \qquad
+    B=
+    \begin{pmatrix}
+        2 &amp; -1 &amp;  1 &amp;  0\\
+        0 &amp;  3 &amp; -2 &amp;  4\\
+        1 &amp;  2 &amp;  0 &amp; -1
+    \end{pmatrix}\]</p>
+<p>e</p>
+<p>\[C=
+    \begin{pmatrix}
+        4 &amp;  2 &amp; 0 &amp; -2\\
+        -2 &amp;  4 &amp; 6 &amp;  0\\
+        0 &amp; -4 &amp; 2 &amp;  8
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Em \(D=2A-B+\frac12 C\), um elemento \(d_{ij}\) depende apenas de \(a_{ij}\), \(b_{ij}\) e \(c_{ij}\).</div></details><ol class="it"><li>Calcule \(A+B\) e \(A-B\).<details class="s"><summary>Resolução</summary><div><p>Somando e subtraindo os elementos correspondentes, obtemos</p>
+<p>\[\boxed{
+            A+B=
+            \begin{pmatrix}
+                3 &amp; -1 &amp; -1 &amp; 3\\
+                4 &amp;  2 &amp;  0 &amp; 4\\
+                -2 &amp;  7 &amp;  1 &amp; 1
+        \end{pmatrix}}\]</p>
+<p>e</p>
+<p>\[\boxed{
+            A-B=
+            \begin{pmatrix}
+                -1 &amp; 1 &amp; -3 &amp;  3\\
+                4 &amp; -4 &amp; 4 &amp; -4\\
+                -4 &amp; 3 &amp;  1 &amp;  3
+        \end{pmatrix}}.\]</p></div></details></li><li><p>Determine</p>
+<p>\[D=2A-B+\frac{1}{2}C.\]</p><details class="s"><summary>Resolução</summary><div><p>Inicialmente,</p>
+<p>\[2A=
+        \begin{pmatrix}
+            2 &amp;  0 &amp; -4 &amp; 6\\
+            8 &amp; -2 &amp;  4 &amp; 0\\
+            -6 &amp; 10 &amp;  2 &amp; 4
+        \end{pmatrix}\]</p>
+<p>e</p>
+<p>\[\frac{1}{2}C=
+        \begin{pmatrix}
+            2 &amp;  1 &amp; 0 &amp; -1\\
+            -1 &amp;  2 &amp; 3 &amp;  0\\
+            0 &amp; -2 &amp; 1 &amp;  4
+        \end{pmatrix}.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+            D=2A-B+\frac{1}{2}C
+            =
+            \begin{pmatrix}
+                2 &amp; 2 &amp; -5 &amp;  5\\
+                7 &amp; -3 &amp; 9 &amp; -4\\
+                -7 &amp; 6 &amp;  3 &amp;  9
+        \end{pmatrix}}.\]</p></div></details></li><li>Determine os elementos \(d_{14}\), \(d_{22}\) e \(d_{34}\) sem reescrever toda a matriz \(D\).<details class="s"><summary>Resolução</summary><div><p>Sem reescrever toda a matriz, podemos calcular:</p>
+<p>\[d_{14}
+        =
+        2a_{14}-b_{14}+\frac{1}{2}c_{14}
+        =
+        2\cdot 3-0+\frac{1}{2}(-2)
+        =5,\]</p>
+<p>\[d_{22}
+        =
+        2a_{22}-b_{22}+\frac{1}{2}c_{22}
+        =
+        2(-1)-3+\frac{1}{2}(4)
+        =-3,\]</p>
+<p>e</p>
+<p>\[d_{34}
+        =
+        2a_{34}-b_{34}+\frac{1}{2}c_{34}
+        =
+        2\cdot 2-(-1)+\frac{1}{2}(8)
+        =9.\]</p>
+<p>Assim,</p>
+<p>\[\boxed{d_{14}=5,\qquad d_{22}=-3,\qquad d_{34}=9}.\]</p></div></details></li><li>Calcule separadamente \(2(A+B)\) e \(2A+2B\). Compare os resultados e identifique a propriedade verificada.<details class="s"><summary>Resolução</summary><div><p>Temos</p>
+<p>\[2(A+B)
+        =
+        \begin{pmatrix}
+            6 &amp; -2 &amp; -2 &amp; 6\\
+            8 &amp;  4 &amp;  0 &amp; 8\\
+            -4 &amp; 14 &amp;  2 &amp; 2
+        \end{pmatrix}.\]</p>
+<p>Calculando separadamente \(2A+2B\), obtemos a mesma matriz. Portanto,</p>
+<p>\[\boxed{2(A+B)=2A+2B}.\]</p>
+<p>O resultado verifica a propriedade distributiva da multiplicação por escalar em relação à adição de matrizes.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 10 — Produtos de matrizes não quadradas <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<p>\[A=
+    \begin{pmatrix}
+        1 &amp;  2 &amp;  0 &amp; -1\\
+        3 &amp; -1 &amp;  2 &amp;  1\\
+        0 &amp;  4 &amp; -2 &amp;  2
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    B=
+    \begin{pmatrix}
+        2 &amp;  1 &amp;  0\\
+        -1 &amp;  3 &amp;  2\\
+        0 &amp; -2 &amp;  1\\
+        1 &amp;  0 &amp; -1
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Para um único elemento \((BA)_{ij}\), basta a linha \(i\) de \(B\) e a coluna \(j\) de \(A\).</div></details><ol class="it"><li>Verifique se o produto \(AB\) está definido e determine sua ordem.<details class="s"><summary>Resolução</summary><div><p>Como</p>
+<p>\[A\in\mathbb{R}^{3\times 4}
+        \qquad\text{e}\qquad
+        B\in\mathbb{R}^{4\times 3},\]</p>
+<p>temos</p>
+<p>\[(3\times\boxed{4})(\boxed{4}\times 3)=3\times 3.\]</p>
+<p>Portanto, \(AB\) está definido e possui ordem \(3\times 3\).</p></div></details></li><li>Calcule a matriz \(AB\).<details class="s"><summary>Resolução</summary><div><p>Calculando os produtos entre as linhas de \(A\) e as colunas de \(B\),</p>
+<p>\[\boxed{
+            AB=
+            \begin{pmatrix}
+                -1 &amp;  7 &amp;  5\\
+                8 &amp; -4 &amp; -1\\
+                -2 &amp; 16 &amp;  4
+        \end{pmatrix}}.\]</p></div></details></li><li>Verifique se o produto \(BA\) está definido e determine sua ordem.<details class="s"><summary>Resolução</summary><div><p>Para o produto na ordem contrária,</p>
+<p>\[(4\times\boxed{3})(\boxed{3}\times 4)=4\times 4.\]</p>
+<p>Logo, \(BA\) também está definido e possui ordem \(4\times 4\).</p></div></details></li><li><p>Sem calcular toda a matriz \(BA\), determine os elementos</p>
+<p>\[(BA)_{11},\qquad (BA)_{24}
+        \qquad\text{e}\qquad
+        (BA)_{43}.\]</p><details class="s"><summary>Resolução</summary><div><p>Calculando apenas os elementos solicitados:</p>
+<p>\[(BA)_{11}
+        =
+        \begin{pmatrix}
+            2 &amp; 1 &amp; 0
+        \end{pmatrix}
+        \begin{pmatrix}
+            1\\
+            3\\
+            0
+        \end{pmatrix}
+        =2\cdot 1+1\cdot 3+0\cdot 0
+        =5,\]</p>
+<p>\[(BA)_{24}
+        =
+        \begin{pmatrix}
+            -1 &amp; 3 &amp; 2
+        \end{pmatrix}
+        \begin{pmatrix}
+            -1\\
+            1\\
+            2
+        \end{pmatrix}
+        =1+3+4
+        =8,\]</p>
+<p>e</p>
+<p>\[(BA)_{43}
+        =
+        \begin{pmatrix}
+            1 &amp; 0 &amp; -1
+        \end{pmatrix}
+        \begin{pmatrix}
+            0\\
+            2\\
+            -2
+        \end{pmatrix}
+        =0+0+2
+        =2.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+            (BA)_{11}=5,\qquad
+            (BA)_{24}=8,\qquad
+            (BA)_{43}=2}.\]</p></div></details></li><li><p>Simplifique, sem realizar cálculos entrada a entrada,</p>
+<p>\[I_3A,\qquad AI_4
+        \qquad\text{e}\qquad
+        A+O_{3\times 4}.\]</p><details class="s"><summary>Resolução</summary><div><p>Usando as propriedades da matriz identidade e da matriz nula,</p>
+<p>\[\boxed{I_3A=A},
+        \qquad
+        \boxed{AI_4=A}
+        \qquad\text{e}\qquad
+        \boxed{A+O_{3\times 4}=A}.\]</p></div></details></li><li>Explique por que \(AB\) e \(BA\) não podem ser iguais neste caso.<details class="s"><summary>Resolução</summary><div><p>Embora os dois produtos estejam definidos, suas ordens são diferentes:</p>
+<p>\[AB\in\mathbb{R}^{3\times 3}
+        \qquad\text{e}\qquad
+        BA\in\mathbb{R}^{4\times 4}.\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{AB\neq BA}.\]</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 11 — Associatividade e custo dos cálculos <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<p>\[A=
+    \begin{pmatrix}
+        1 &amp;  0 &amp;  2 &amp; -1\\
+        0 &amp;  1 &amp; -1 &amp;  2\\
+        2 &amp; -1 &amp;  0 &amp;  1
+    \end{pmatrix},
+    \qquad
+    B=
+    \begin{pmatrix}
+        1 &amp; 0\\
+        0 &amp; 1\\
+        1 &amp; 1\\
+        -1 &amp; 2
+    \end{pmatrix}\]</p>
+<p>e</p>
+<p>\[C=
+    \begin{pmatrix}
+        1 &amp;  2 &amp; 0\\
+        0 &amp; -1 &amp; 1
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Um produto \((m\times n)(n\times p)\) custa \(mnp\) multiplicações. Some os custos dos dois produtos em cada agrupamento.</div></details><ol class="it"><li>Determine as ordens de \(AB\), \(BC\), \((AB)C\) e \(A(BC)\).<details class="s"><summary>Resolução</summary><div><p>As ordens são</p>
+<p>\[AB:(3\times 4)(4\times 2)=3\times 2,\]</p>
+<p>\[BC:(4\times 2)(2\times 3)=4\times 3,\]</p>
+<p>\[(AB)C:(3\times 2)(2\times 3)=3\times 3,\]</p>
+<p>e</p>
+<p>\[A(BC):(3\times 4)(4\times 3)=3\times 3.\]</p></div></details></li><li>Calcule \((AB)C\).<details class="s"><summary>Resolução</summary><div><p>Primeiro,</p>
+<p>\[AB=
+        \begin{pmatrix}
+            4 &amp; 0\\
+            -3 &amp; 4\\
+            1 &amp; 1
+        \end{pmatrix}.\]</p>
+<p>Logo,</p>
+<p>\[\boxed{
+            (AB)C=
+            \begin{pmatrix}
+                4 &amp;   8 &amp; 0\\
+                -3 &amp; -10 &amp; 4\\
+                1 &amp;   1 &amp; 1
+        \end{pmatrix}}.\]</p></div></details></li><li>Calcule \(A(BC)\).<details class="s"><summary>Resolução</summary><div><p>Calculando primeiro \(BC\),</p>
+<p>\[BC=
+        \begin{pmatrix}
+            1 &amp;  2 &amp; 0\\
+            0 &amp; -1 &amp; 1\\
+            1 &amp;  1 &amp; 1\\
+            -1 &amp; -4 &amp; 2
+        \end{pmatrix}.\]</p>
+<p>Então,</p>
+<p>\[\boxed{
+            A(BC)=
+            \begin{pmatrix}
+                4 &amp;   8 &amp; 0\\
+                -3 &amp; -10 &amp; 4\\
+                1 &amp;   1 &amp; 1
+        \end{pmatrix}}.\]</p></div></details></li><li><p>Compare os resultados e verifique numericamente a associatividade:</p>
+<p>\[(AB)C=A(BC).\]</p><details class="s"><summary>Resolução</summary><div><p>Os resultados são iguais:</p>
+<p>\[\boxed{
+            (AB)C=A(BC)=
+            \begin{pmatrix}
+                4 &amp;   8 &amp; 0\\
+                -3 &amp; -10 &amp; 4\\
+                1 &amp;   1 &amp; 1
+        \end{pmatrix}}.\]</p>
+<p>Isso verifica numericamente a associatividade da multiplicação matricial.</p></div></details></li><li><p>Para calcular o produto de uma matriz \(m\times n\) por uma matriz \(n\times p\), são necessárias \(mnp\) multiplicações de números reais. Determine quantas multiplicações são realizadas em cada uma das estratégias:</p>
+<p>\[(AB)C
+        \qquad\text{e}\qquad
+        A(BC).\]</p>
+<p>Qual agrupamento é mais econômico neste exemplo?</p><details class="s"><summary>Resolução</summary><div><p>Para calcular \((AB)C\), são necessárias</p>
+<p>\[3\cdot 4\cdot 2=24\]</p>
+<p>multiplicações para determinar \(AB\) e</p>
+<p>\[3\cdot 2\cdot 3=18\]</p>
+<p>multiplicações para determinar \((AB)C\). Portanto,</p>
+<p>\[24+18=42.\]</p>
+<p>Para calcular \(A(BC)\), são necessárias</p>
+<p>\[4\cdot 2\cdot 3=24\]</p>
+<p>multiplicações para determinar \(BC\) e</p>
+<p>\[3\cdot 4\cdot 3=36\]</p>
+<p>multiplicações para determinar \(A(BC)\). Portanto,</p>
+<p>\[24+36=60.\]</p>
+<p>Assim,</p>
+<p>\[\boxed{
+            (AB)C:\ 42\text{ multiplicações}
+            \qquad\text{e}\qquad
+            A(BC):\ 60\text{ multiplicações}}.\]</p>
+<p>O agrupamento \((AB)C\) é mais econômico, embora ambos produzam o mesmo resultado.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 12 — Transposição e matrizes simétricas <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<p>\[H=
+    \begin{pmatrix}
+        1 &amp;  0 &amp;  1\\
+        0 &amp;  1 &amp; -1\\
+        1 &amp;  1 &amp;  0\\
+        2 &amp; -1 &amp;  1
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>\(HH^T\) e \(H^TH\) têm ordens diferentes. Use \((XY)^T=Y^TX^T\) para justificar a simetria.</div></details><ol class="it"><li>Determine \(H^{T}\) e indique sua ordem.<details class="s"><summary>Resolução</summary><div><p>Transformando as linhas de \(H\) em colunas,</p>
+<p>\[\boxed{
+            H^{T}=
+            \begin{pmatrix}
+                1 &amp;  0 &amp; 1 &amp;  2\\
+                0 &amp;  1 &amp; 1 &amp; -1\\
+                1 &amp; -1 &amp; 0 &amp;  1
+        \end{pmatrix}}.\]</p>
+<p>Como \(H\) possui ordem \(4\times 3\), sua transposta possui ordem \(3\times 4\).</p></div></details></li><li>Determine, antes de calcular, as ordens de \(HH^{T}\) e \(H^{T}H\).<details class="s"><summary>Resolução</summary><div><p>Temos</p>
+<p>\[HH^{T}:(4\times 3)(3\times 4)=4\times 4\]</p>
+<p>e</p>
+<p>\[H^{T}H:(3\times 4)(4\times 3)=3\times 3.\]</p></div></details></li><li>Calcule \(HH^{T}\).<details class="s"><summary>Resolução</summary><div><p>O primeiro produto é</p>
+<p>\[\boxed{
+            HH^{T}=
+            \begin{pmatrix}
+                2 &amp; -1 &amp; 1 &amp;  3\\
+                -1 &amp;  2 &amp; 1 &amp; -2\\
+                1 &amp;  1 &amp; 2 &amp;  1\\
+                3 &amp; -2 &amp; 1 &amp;  6
+        \end{pmatrix}}.\]</p></div></details></li><li>Calcule \(H^{T}H\).<details class="s"><summary>Resolução</summary><div><p>O segundo produto é</p>
+<p>\[\boxed{
+            H^{T}H=
+            \begin{pmatrix}
+                6 &amp; -1 &amp;  3\\
+                -1 &amp;  3 &amp; -2\\
+                3 &amp; -2 &amp;  3
+        \end{pmatrix}}.\]</p></div></details></li><li>Verifique numericamente que as duas matrizes obtidas são simétricas.<details class="s"><summary>Resolução</summary><div><p>Nas duas matrizes, os elementos situados em posições opostas em relação à diagonal principal são iguais. Portanto,</p>
+<p>\[\boxed{(HH^{T})^{T}=HH^{T}}\]</p>
+<p>e</p>
+<p>\[\boxed{(H^{T}H)^{T}=H^{T}H}.\]</p>
+<p>Logo, ambas são simétricas.</p></div></details></li><li><p>Use as propriedades da transposição para justificar, sem repetir os cálculos, que</p>
+<p>\[(HH^{T})^{T}=HH^{T}
+        \qquad\text{e}\qquad
+        (H^{T}H)^{T}=H^{T}H.\]</p><details class="s"><summary>Resolução</summary><div><p>Usando a propriedade da transposta do produto,</p>
+<p>\[(HH^{T})^{T}
+        =
+        (H^{T})^{T}H^{T}
+        =
+        HH^{T}.\]</p>
+<p>Do mesmo modo,</p>
+<p>\[(H^{T}H)^{T}
+        =
+        H^{T}(H^{T})^{T}
+        =
+        H^{T}H.\]</p>
+<p>Assim, a simetria pode ser demonstrada sem repetir os cálculos matriciais.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 13 — Selecionando <em>embeddings</em> com uma matriz <em>one-hot</em> <span class="tag o">Caderno · Exercícios numéricos</span> <span class="tag">Aplicação em IA</span></h4><p>Considere o vocabulário ordenado</p>
+<p>\[\mathcal{V}
+    =
+    \bigl(
+    \text{matrizes},
+    \text{em},
+    \text{IA},
+    \text{como},
+    \text{são},
+    \text{usadas},
+    \text{?},
+    \text{artificial}
+    \bigr).\]</p>
+<p>A sequência</p>
+<p>\[\text{``Matrizes em IA: como matrizes são usadas?&#39;&#39;}\]</p>
+<p>é representada, após a simplificação da pontuação, pelos índices</p>
+<p>\[s=(1,2,3,4,1,5,6,7).\]</p>
+<p>A matriz <em>one-hot</em> \(X=(x_{ij})_{8\times 8}\) é definida por</p>
+<p>\[x_{ij}
+    =
+    \begin{cases}
+        1, &amp; \text{se } j=s_i,\\
+        0, &amp; \text{se } j\neq s_i.
+    \end{cases}\]</p>
+<p>Considere também a matriz de <em>embeddings</em></p>
+<p>\[E=
+    \begin{pmatrix}
+        1 &amp;  0 &amp;  2\\
+        0 &amp;  1 &amp;  1\\
+        2 &amp; -1 &amp;  0\\
+        1 &amp;  1 &amp;  0\\
+        0 &amp;  2 &amp; -1\\
+        -1 &amp;  1 &amp;  2\\
+        1 &amp;  0 &amp; -1\\
+        2 &amp;  2 &amp;  1
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>A linha \(i\) de \(H=XE\) é a linha \(s_i\) de \(E\).</div></details><ol class="it"><li>Escreva explicitamente a matriz \(X\).<details class="s"><summary>Resolução</summary><div><p>A sequência de índices é</p>
+<p>\[s=(1,2,3,4,1,5,6,7).\]</p>
+<p>Logo,</p>
+<p>\[\boxed{
+            X=
+            \begin{pmatrix}
+                1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\
+                0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\
+                0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0\\
+                0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0\\
+                1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\
+                0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0\\
+                0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0\\
+                0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0
+        \end{pmatrix}}.\]</p></div></details></li><li>Verifique se o produto \(XE\) está definido e determine sua ordem.<details class="s"><summary>Resolução</summary><div><p>Como</p>
+<p>\[X\in\mathbb{R}^{8\times 8}
+        \qquad\text{e}\qquad
+        E\in\mathbb{R}^{8\times 3},\]</p>
+<p>o produto está definido:</p>
+<p>\[(8\times\boxed{8})(\boxed{8}\times 3)=8\times 3.\]</p></div></details></li><li><p>Calcule</p>
+<p>\[H=XE.\]</p><details class="s"><summary>Resolução</summary><div><p>Cada linha de \(X\) seleciona uma linha de \(E\). Assim,</p>
+<p>\[\boxed{
+            H=XE=
+            \begin{pmatrix}
+                1 &amp;  0 &amp;  2\\
+                0 &amp;  1 &amp;  1\\
+                2 &amp; -1 &amp;  0\\
+                1 &amp;  1 &amp;  0\\
+                1 &amp;  0 &amp;  2\\
+                0 &amp;  2 &amp; -1\\
+                -1 &amp;  1 &amp;  2\\
+                1 &amp;  0 &amp; -1
+        \end{pmatrix}}.\]</p></div></details></li><li>Quais linhas de \(H\) são iguais? Explique essa repetição com base na sequência de <em>tokens</em>.<details class="s"><summary>Resolução</summary><div><p>A primeira e a quinta linhas de \(H\) são iguais:</p>
+<p>\[h_{1\cdot}=h_{5\cdot}
+        =
+        \begin{pmatrix}
+            1&amp;0&amp;2
+        \end{pmatrix}.\]</p>
+<p>Isso ocorre porque o primeiro e o quinto elementos da sequência são iguais a \(1\). As duas posições correspondem ao <em>token</em> “matrizes”.</p></div></details></li><li>Qual linha de \(E\) não foi selecionada por nenhuma linha de \(X\)? Qual <em>token</em> essa linha representa?<details class="s"><summary>Resolução</summary><div>A oitava linha de \(E\) não foi selecionada, pois o índice \(8\) não aparece na sequência \(s\). Essa linha representa o <em>token</em> “artificial”.</div></details></li><li>Explique por que o produto \(XE\) pode ser interpretado como uma seleção e reorganização das linhas de \(E\).<details class="s"><summary>Resolução</summary><div><p>Cada linha de \(X\) possui exatamente um elemento igual a \(1\). Ao ser multiplicada por \(E\), essa linha conserva somente a linha de \(E\) indicada pela posição do valor \(1\).</p>
+<p>Portanto, \(XE\) seleciona e reorganiza as linhas de \(E\) de acordo com a sequência de <em>tokens</em>.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 14 — Informação posicional e transformação das representações <span class="tag o">Caderno · Exercícios numéricos</span> <span class="tag">Aplicação em IA</span></h4><p>Considere a matriz \(H\) obtida no exercício anterior e a matriz de informações posicionais</p>
+<p>\[P=
+    \begin{pmatrix}
+        0 &amp; 0 &amp; 0\\
+        1 &amp; 0 &amp; 0\\
+        0 &amp; 1 &amp; 0\\
+        0 &amp; 0 &amp; 1\\
+        1 &amp; 1 &amp; 0\\
+        1 &amp; 0 &amp; 1\\
+        0 &amp; 1 &amp; 1\\
+        1 &amp; 1 &amp; 1
+    \end{pmatrix}.\]</p>
+<p>Uma transformação posterior é representada por</p>
+<p>\[W=
+    \begin{pmatrix}
+        1 &amp;  0 &amp; 1 &amp; -1\\
+        0 &amp;  1 &amp; 1 &amp;  1\\
+        1 &amp; -1 &amp; 0 &amp;  0
+    \end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>A soma exige mesma ordem; o produto exige que o número de colunas de \(Z\) seja igual ao número de linhas de \(W\).</div></details><ol class="it"><li>Verifique se a soma \(H+P\) está definida.<details class="s"><summary>Resolução</summary><div>As matrizes \(H\) e \(P\) possuem ordem \(8\times 3\). Logo, a soma \(H+P\) está definida.</div></details></li><li><p>Calcule</p>
+<p>\[Z=H+P.\]</p><details class="s"><summary>Resolução</summary><div><p>Somando os elementos correspondentes,</p>
+<p>\[\boxed{
+            Z=H+P=
+            \begin{pmatrix}
+                1 &amp; 0 &amp; 2\\
+                1 &amp; 1 &amp; 1\\
+                2 &amp; 0 &amp; 0\\
+                1 &amp; 1 &amp; 1\\
+                2 &amp; 1 &amp; 2\\
+                1 &amp; 2 &amp; 0\\
+                -1 &amp; 2 &amp; 3\\
+                2 &amp; 1 &amp; 0
+        \end{pmatrix}}.\]</p></div></details></li><li>Determine a ordem de \(Y=ZW\) antes de realizar o produto.<details class="s"><summary>Resolução</summary><div><p>Como</p>
+<p>\[Z\in\mathbb{R}^{8\times 3}
+        \qquad\text{e}\qquad
+        W\in\mathbb{R}^{3\times 4},\]</p>
+<p>temos</p>
+<p>\[(8\times\boxed{3})(\boxed{3}\times 4)=8\times 4.\]</p>
+<p>Portanto,</p>
+<p>\[Y\in\mathbb{R}^{8\times 4}.\]</p></div></details></li><li><p>Calcule a matriz</p>
+<p>\[Y=ZW.\]</p><details class="s"><summary>Resolução</summary><div><p>Efetuando o produto,</p>
+<p>\[\boxed{
+            Y=ZW=
+            \begin{pmatrix}
+                3 &amp; -2 &amp; 1 &amp; -1\\
+                2 &amp;  0 &amp; 2 &amp;  0\\
+                2 &amp;  0 &amp; 2 &amp; -2\\
+                2 &amp;  0 &amp; 2 &amp;  0\\
+                4 &amp; -1 &amp; 3 &amp; -1\\
+                1 &amp;  2 &amp; 3 &amp;  1\\
+                2 &amp; -1 &amp; 1 &amp;  3\\
+                2 &amp;  1 &amp; 3 &amp; -1
+        \end{pmatrix}}.\]</p></div></details></li><li>Quantas linhas e quantas componentes possui a representação de cada <em>token</em> antes e depois da multiplicação por \(W\)?<details class="s"><summary>Resolução</summary><div><p>Antes da multiplicação, existem oito linhas, uma para cada <em>token</em>, e cada representação possui três componentes.</p>
+<p>Depois da multiplicação, continuam existindo oito linhas, mas cada representação passa a possuir quatro componentes:</p>
+<p>\[\boxed{8\times 3\longrightarrow 8\times 4}.\]</p>
+<p>A multiplicação por \(W\) altera a dimensão da representação, mas não a quantidade de <em>tokens</em>.</p></div></details></li><li>É possível calcular \(H+W\)? Justifique por meio das ordens.<details class="s"><summary>Resolução</summary><div><p>Não é possível calcular \(H+W\), pois</p>
+<p>\[H\in\mathbb{R}^{8\times 3}
+        \qquad\text{e}\qquad
+        W\in\mathbb{R}^{3\times 4}.\]</p>
+<p>Como as matrizes não possuem a mesma ordem, a soma não está definida.</p></div></details></li></ol></article>
+<article class="qt"><h4>Questão 15 — Atualização de uma matriz de parâmetros <span class="tag o">Caderno · Exercícios numéricos</span> <span class="tag">Aplicação em IA</span></h4><p>Durante uma etapa simplificada de treinamento, uma matriz de parâmetros é atualizada por</p>
+<p>\[W_{\mathrm{nova}}=W-\eta G,\]</p>
+<p>em que \(\eta\) é a taxa de aprendizagem. Considere</p>
+<p>\[W=
+    \begin{pmatrix}
+        0{,}2 &amp; -0{,}1 &amp;  0{,}4 &amp;  0{,}0 &amp;  0{,}3\\
+        0{,}5 &amp;  0{,}2 &amp; -0{,}2 &amp;  0{,}1 &amp; -0{,}4\\
+        -0{,}3 &amp;  0{,}6 &amp;  0{,}1 &amp; -0{,}5 &amp;  0{,}2\\
+        0{,}0 &amp; -0{,}2 &amp;  0{,}3 &amp;  0{,}4 &amp;  0{,}1
+    \end{pmatrix},\]</p>
+<p>\[G=
+    \begin{pmatrix}
+        1 &amp; -2 &amp;  0 &amp;  3 &amp; -1\\
+        -1 &amp;  1 &amp;  2 &amp;  0 &amp;  4\\
+        2 &amp;  0 &amp; -1 &amp; -2 &amp;  1\\
+        3 &amp;  1 &amp;  0 &amp; -1 &amp; -2
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    \eta=0{,}05.\]</p><details class="d"><summary>Dica</summary><div>Cada correção é \(\eta\,g_{ij}\). Os elementos com \(g_{ij}=0\) não mudam.</div></details><ol class="it"><li>Calcule a matriz de correção \(\eta G\).<details class="s"><summary>Resolução</summary><div><p>Multiplicando cada elemento de \(G\) por \(\eta=0{,}05\),</p>
+<p>\[\boxed{
+            \eta G=
+            \begin{pmatrix}
+                0{,}05 &amp; -0{,}10 &amp;  0     &amp;  0{,}15 &amp; -0{,}05\\
+                -0{,}05 &amp;  0{,}05 &amp;  0{,}10 &amp; 0       &amp;  0{,}20\\
+                0{,}10 &amp;  0       &amp; -0{,}05 &amp; -0{,}10 &amp; 0{,}05\\
+                0{,}15 &amp;  0{,}05 &amp;  0       &amp; -0{,}05 &amp; -0{,}10
+        \end{pmatrix}}.\]</p></div></details></li><li>Determine \(W_{\mathrm{nova}}\).<details class="s"><summary>Resolução</summary><div><p>Subtraindo a matriz de correção,</p>
+<p>\[\boxed{
+            W_{\mathrm{nova}}=
+            \begin{pmatrix}
+                0{,}15 &amp;  0       &amp;  0{,}40 &amp; -0{,}15 &amp;  0{,}35\\
+                0{,}55 &amp;  0{,}15 &amp; -0{,}30 &amp;  0{,}10 &amp; -0{,}60\\
+                -0{,}40 &amp;  0{,}60 &amp;  0{,}15 &amp; -0{,}40 &amp;  0{,}15\\
+                -0{,}15 &amp; -0{,}25 &amp;  0{,}30 &amp;  0{,}45 &amp;  0{,}20
+        \end{pmatrix}}.\]</p></div></details></li><li>Quais elementos de \(W\) permaneceram inalterados? Explique a relação desses elementos com a matriz \(G\).<details class="s"><summary>Resolução</summary><div><p>Os elementos que permaneceram inalterados são</p>
+<p>\[\boxed{w_{13},\qquad w_{24},\qquad w_{32},\qquad w_{43}}.\]</p>
+<p>Isso ocorre porque</p>
+<p>\[g_{13}=g_{24}=g_{32}=g_{43}=0.\]</p>
+<p>Quando o elemento correspondente de \(G\) é zero, a correção \(\eta g_{ij}\) também é zero.</p></div></details></li><li>Em qual posição ocorreu a alteração de maior valor absoluto?<details class="s"><summary>Resolução</summary><div><p>O maior valor absoluto em \(G\) é</p>
+<p>\[|g_{25}|=4.\]</p>
+<p>Logo, a maior alteração ocorreu na posição \((2,5)\):</p>
+<p>\[|\eta g_{25}|=0{,}05\cdot 4=0{,}20.\]</p>
+<p>Nessa posição, o parâmetro passou de \(-0{,}4\) para \(-0{,}6\).</p></div></details></li><li>Se a taxa de aprendizagem fosse reduzida para \(0{,}025\), como seriam afetadas as alterações realizadas nos parâmetros? Responda sem recalcular toda a matriz.<details class="s"><summary>Resolução</summary><div><p>A nova taxa seria</p>
+<p>\[0{,}025=\frac{0{,}05}{2}.\]</p>
+<p>Portanto, todas as alterações seriam reduzidas à metade. Os elementos correspondentes às entradas nulas de \(G\) continuariam inalterados.</p></div></details></li></ol></article>
+</div>
+<div class="set"><h3>Atividade computacional <small>Python e NumPy no Colab</small></h3>
+<article class="qt"><h4>Questão 16 — Operações matriciais em um <i>notebook</i> <span class="tag o">Atividade computacional 01</span> <span class="tag n">Notebook</span></h4><p>Considere as matrizes</p>
+<p>\[A=(a_{ij})_{12\times 8},
+\qquad
+a_{ij}=\bigl((i+2j)\bmod 5\bigr)-2,\]</p>
+<p>e</p>
+<p>\[B=(b_{jk})_{8\times 6},
+\qquad
+b_{jk}=\bigl((3j+k)\bmod 7\bigr)-3,\]</p>
+<p>em que \(r\bmod q\) representa o resto da divisão de \(r\) por \(q\), pertencente ao conjunto \(\{0,1,\ldots,q-1\}\). Nas fórmulas acima, os índices matemáticos começam em \(1\).</p>
+<p>Desenvolva as etapas seguintes utilizando Python e a biblioteca NumPy.</p><p>Use o <a href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC01_Matrizes_Aluno.ipynb" target="_blank" rel="noopener"><i>notebook</i> da atividade no Colab</a> e salve uma cópia antes de editar.</p><details class="d"><summary>Dica</summary><div>Os índices matemáticos começam em 1; os do NumPy, em 0. O elemento \(c_{45}\) é <code>C[3, 4]</code>.</div></details><ol class="it"><li>Construa as matrizes \(A\) e \(B\), apresente-as no <em>notebook</em> e verifique se suas ordens são as esperadas.<details class="s"><summary>Resolução</summary><div><p>Como os índices matemáticos começam em \(1\), os intervalos utilizados no código também devem começar em \(1\):</p>
+<pre><code>        import numpy as np
+        
+        A = np.array([
+        [((i + 2*j) 
+        for i in range(1, 13)
+        ])
+        
+        B = np.array([
+        [((3*j + k) 
+        for j in range(1, 9)
+        ])
+        
+        print(A)
+        print(B)
+        print(A.shape)
+        print(B.shape)</code></pre>
+<p>As matrizes obtidas são</p>
+<p>\[A=
+    \begin{pmatrix}
+        1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
+        2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1\\
+        -2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2\\
+        -1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2\\
+        0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1\\
+        1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
+        2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1\\
+        -2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2\\
+        -1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2\\
+        0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1\\
+        1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1&amp;-2&amp; 0\\
+        2&amp;-1&amp; 1&amp;-2&amp; 0&amp; 2&amp;-1&amp; 1
+    \end{pmatrix}\]</p>
+<p>e</p>
+<p>\[B=
+    \begin{pmatrix}
+        1&amp; 2&amp; 3&amp;-3&amp;-2&amp;-1\\
+        -3&amp;-2&amp;-1&amp; 0&amp; 1&amp; 2\\
+        0&amp; 1&amp; 2&amp; 3&amp;-3&amp;-2\\
+        3&amp;-3&amp;-2&amp;-1&amp; 0&amp; 1\\
+        -1&amp; 0&amp; 1&amp; 2&amp; 3&amp;-3\\
+        2&amp; 3&amp;-3&amp;-2&amp;-1&amp; 0\\
+        -2&amp;-1&amp; 0&amp; 1&amp; 2&amp; 3\\
+        1&amp; 2&amp; 3&amp;-3&amp;-2&amp;-1
+    \end{pmatrix}.\]</p>
+<p>O comando para verificar as ordens retorna</p>
+<pre><code>        (12, 8)
+        (8, 6)</code></pre></div></details></li><li><p>Determine, <strong>antes de executar o código</strong>, se o produto</p>
+<p>\[C=AB\]</p>
+<p>está definido e qual deve ser sua ordem. Registre a justificativa.</p><details class="s"><summary>Resolução</summary><div><p>Como</p>
+<p>\[A\in\mathbb{R}^{12\times 8}
+    \qquad\text{e}\qquad
+    B\in\mathbb{R}^{8\times 6},\]</p>
+<p>temos</p>
+<p>\[(12\times\boxed{8})(\boxed{8}\times 6)=12\times 6.\]</p>
+<p>Logo,</p>
+<p>\[\boxed{C=AB\in\mathbb{R}^{12\times 6}}.\]</p></div></details></li><li>Calcule \(C\) utilizando o operador matricial apropriado e apresente a matriz obtida.<details class="s"><summary>Resolução</summary><div><p>O produto pode ser calculado por</p>
+<pre><code>        C = A @ B
+        print(C)</code></pre>
+<p>O resultado é</p>
+<p>\[\boxed{
+        C=
+        \begin{pmatrix}
+            20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
+            6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12\\
+            -8&amp; -1&amp; 13&amp; 13&amp; -1&amp; -8\\
+            -12&amp;-14&amp; -9&amp; 10&amp; 22&amp;  6\\
+            -6&amp;-12&amp;-11&amp; -3&amp;  5&amp; 20\\
+            20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
+            6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12\\
+            -8&amp; -1&amp; 13&amp; 13&amp; -1&amp; -8\\
+            -12&amp;-14&amp; -9&amp; 10&amp; 22&amp;  6\\
+            -6&amp;-12&amp;-11&amp; -3&amp;  5&amp; 20\\
+            20&amp;  5&amp; -3&amp;-11&amp;-12&amp; -6\\
+            6&amp; 22&amp; 10&amp; -9&amp;-14&amp;-12
+    \end{pmatrix}}.\]</p></div></details></li><li><p>Registre separadamente os valores de</p>
+<p>\[c_{11},\qquad c_{45}
+    \qquad\text{e}\qquad c_{12,6}.\]</p>
+<p>Tenha atenção à diferença entre os índices matemáticos e os índices do NumPy.</p><details class="s"><summary>Resolução</summary><div><p>Como os índices do NumPy começam em zero, usamos</p>
+<pre><code>        print(C[0, 0])
+        print(C[3, 4])
+        print(C[11, 5])</code></pre>
+<p>e obtemos</p>
+<p>\[\boxed{c_{11}=20,\qquad c_{45}=22,\qquad c_{12,6}=-12}.\]</p></div></details></li><li>Confirme manualmente o valor de \(c_{11}\), apresentando o produto entre a primeira linha de \(A\) e a primeira coluna de \(B\).<details class="s"><summary>Resolução</summary><div><p>A primeira linha de \(A\) é</p>
+<p>\[\begin{pmatrix}
+        1&amp;-2&amp;0&amp;2&amp;-1&amp;1&amp;-2&amp;0
+    \end{pmatrix},\]</p>
+<p>e a primeira coluna de \(B\) é</p>
+<p>\[\begin{pmatrix}
+        1\\-3\\0\\3\\-1\\2\\-2\\1
+    \end{pmatrix}.\]</p>
+<p>Portanto,</p>
+<p>\[\begin{aligned}
+        c_{11}
+        &amp;=
+        1\cdot 1
+        +(-2)(-3)
+        +0\cdot 0
+        +2\cdot 3
+        +(-1)(-1)
+        +1\cdot 2
+        +(-2)(-2)
+        +0\cdot 1
+        \\
+        &amp;=1+6+0+6+1+2+4+0
+        \\
+        &amp;=20.
+    \end{aligned}\]</p></div></details></li><li><p>Verifique computacionalmente a propriedade</p>
+<p>\[(AB)^{T}=B^{T}A^{T}.\]</p>
+<p>Informe qual comando foi utilizado para testar a igualdade e explique por que ele é adequado neste caso.</p><details class="s"><summary>Resolução</summary><div><p>A propriedade pode ser testada por</p>
+<pre><code>        teste_transposta = np.array_equal(C.T, B.T @ A.T)
+        print(teste_transposta)</code></pre>
+<p>A saída é</p>
+<pre><code>        True</code></pre>
+<p>Logo,</p>
+<p>\[\boxed{(AB)^{T}=B^{T}A^{T}}.\]</p>
+<p>Como as matrizes possuem somente números inteiros, a comparação exata com <code>np.array_equal</code> é adequada. Para matrizes com números de ponto flutuante, seria preferível utilizar <code>np.allclose</code>.</p></div></details></li><li><p>Calcule</p>
+<p>\[D=A^{T}A\]</p>
+<p>e verifique computacionalmente se \(D\) é simétrica. Em seguida, justifique matematicamente por que esse resultado era esperado.</p><details class="s"><summary>Resolução</summary><div><p>O cálculo</p>
+<pre><code>        D = A.T @ A
+        print(D)</code></pre>
+<p>produz</p>
+<p>\[D=
+    \begin{pmatrix}
+        25&amp;-14&amp;  2&amp; -2&amp;-11&amp; 25&amp;-14&amp;  2\\
+        -14&amp; 25&amp;-11&amp; -2&amp;  2&amp;-14&amp; 25&amp;-11\\
+        2&amp;-11&amp; 21&amp;-12&amp;  0&amp;  2&amp;-11&amp; 21\\
+        -2&amp; -2&amp;-12&amp; 28&amp;-12&amp; -2&amp; -2&amp;-12\\
+        -11&amp;  2&amp;  0&amp;-12&amp; 21&amp;-11&amp;  2&amp;  0\\
+        25&amp;-14&amp;  2&amp; -2&amp;-11&amp; 25&amp;-14&amp;  2\\
+        -14&amp; 25&amp;-11&amp; -2&amp;  2&amp;-14&amp; 25&amp;-11\\
+        2&amp;-11&amp; 21&amp;-12&amp;  0&amp;  2&amp;-11&amp; 21
+    \end{pmatrix}.\]</p>
+<p>A simetria pode ser verificada por</p>
+<pre><code>        teste_simetria = np.array_equal(D, D.T)
+        print(teste_simetria)</code></pre>
+<p>A saída é</p>
+<pre><code>        True</code></pre>
+<p>Portanto,</p>
+<p>\[\boxed{D^{T}=D}.\]</p>
+<p>Esse resultado também decorre da propriedade</p>
+<p>\[(A^{T}A)^{T}
+    =
+    A^{T}(A^{T})^{T}
+    =
+    A^{T}A.\]</p></div></details></li><li><p>Compare, separadamente, os comandos</p>
+<div class="center">
+<p><code>A * B</code> <code>A @ B</code>.</p>
+</div>
+<p>Explique a operação que cada um tenta realizar e interprete a mensagem obtida no primeiro caso. A mensagem de erro deve ser capturada no <em>notebook</em>, para que a execução das células seguintes não seja interrompida.</p><details class="s"><summary>Resolução</summary><div><p>O operador</p>
+<pre><code>        A * B</code></pre>
+<p>não representa a multiplicação matricial. Ele tenta multiplicar os elementos correspondentes das duas matrizes.</p>
+<p>Neste caso, \(A\) possui formato \((12,8)\) e \(B\) possui formato \((8,6)\). Como esses formatos não são compatíveis para a multiplicação elemento a elemento, o NumPy produz uma mensagem de erro de <em>broadcasting</em>.</p>
+<p>Já o operador</p>
+<pre><code>        A @ B</code></pre>
+<p>representa o produto matricial. Ele verifica se a quantidade de colunas de \(A\) é igual à quantidade de linhas de \(B\) e produz corretamente uma matriz de ordem \(12\times 6\).</p></div></details></li><li>Em um parágrafo curto, explique por que o uso do <em>notebook</em> se torna útil quando as matrizes assumem ordens maiores que aquelas utilizadas nos cálculos manuais. Sua resposta deve mencionar também o que ainda precisa ser compreendido ou verificado pelo usuário.<details class="s"><summary>Resolução</summary><div>Quando as matrizes assumem ordens maiores, os cálculos manuais tornam-se demorados e sujeitos a erros. O <em>notebook</em> permite construir as matrizes, executar os produtos e verificar propriedades de maneira rápida e reprodutível. Entretanto, o uso do código não elimina a necessidade de compreender as ordens das matrizes e o significado das operações: essas verificações devem ser realizadas antes da execução computacional.</div></details></li><li><b>Síntese individual.</b> Sem consultar a saída do programa, responda: se \(A\) fosse substituída por uma matriz de ordem \(20\times 8\), mantendo-se \(B\), quais itens da atividade teriam seus resultados alterados? Justifique sem refazer os cálculos.<details class="d"><summary>Dica</summary><div>Pense em quais resultados dependem do número de linhas de \(A\).</div></details></li></ol></article>
+</div>
+<p class="note">O exercício 9 do Caderno está em <a href="#ia">Análise de respostas de IA</a>.</p>
+</div></section>
+<section class="blk" id="ia"><div class="wrap">
+<h2>Análise de respostas de IA</h2>
+<p class="lead">Identifique o que está correto e o que precisa ser corrigido. Registre cálculos e justificativas e, ao final, reescreva a resposta de modo matematicamente consistente. Não é preciso usar uma ferramenta de IA.</p>
+<article class="qt"><h4>Análise 1 — Analisando criticamente uma resposta produzida por IA <span class="tag o">Caderno · Exercício 9 · AD02</span></h4><p>Considere</p>
+<p>\[A=
+    \begin{pmatrix}
+        1 &amp;  0 &amp; 2 &amp; -1\\
+        2 &amp;  1 &amp; 0 &amp;  3\\
+        0 &amp; -2 &amp; 1 &amp;  1
+    \end{pmatrix}
+    \qquad\text{e}\qquad
+    B=
+    \begin{pmatrix}
+        1 &amp;  2\\
+        0 &amp; -1\\
+        2 &amp;  1\\
+        -1 &amp;  0
+    \end{pmatrix}.\]</p>
+<p>Ao receber a solicitação de calcular \(AB\), um sistema de IA apresentou a seguinte resposta:</p>
+<blockquote>
+<p>Como \(A\) possui ordem \(3\times 4\) e \(B\) possui ordem \(4\times 2\), o produto \(AB\) possui ordem \(3\times 2\) e é dado por</p>
+<p>\[AB=
+        \begin{pmatrix}
+            6 &amp; 4\\
+            -1 &amp; 3\\
+            3 &amp; 3
+        \end{pmatrix}.\]</p>
+<p>O produto \(BA\) também está definido, pois a multiplicação de matrizes pode ser realizada nas duas ordens. Além disso,</p>
+<p>\[(AB)^{T}=A^{T}B^{T}.\]</p>
+</blockquote><details class="d"><summary>Dica</summary><div>Separe o que é ordem, o que é conta e o que é propriedade. Recalcule o produto elemento a elemento antes de aceitar qualquer valor.</div></details><ol class="it"><li>A ordem atribuída ao produto \(AB\) está correta? Justifique.<details class="s"><summary>Resolução</summary><div><p>A ordem está correta. Como</p>
+<p>\[A\in\mathbb{R}^{3\times 4}
+        \qquad\text{e}\qquad
+        B\in\mathbb{R}^{4\times 2},\]</p>
+<p>temos</p>
+<p>\[(3\times\boxed{4})(\boxed{4}\times 2)=3\times 2.\]</p></div></details></li><li>Recalcule \(AB\) e identifique o erro numérico da resposta.<details class="s"><summary>Resolução</summary><div><p>Recalculando o produto,</p>
+<p>\[\begin{aligned}
+            AB
+            &amp;=
+            \begin{pmatrix}
+                1 &amp; 0 &amp; 2 &amp; -1\\
+                2 &amp; 1 &amp; 0 &amp;  3\\
+                0 &amp; -2 &amp; 1 &amp; 1
+            \end{pmatrix}
+            \begin{pmatrix}
+                1 &amp;  2\\
+                0 &amp; -1\\
+                2 &amp;  1\\
+                -1 &amp;  0
+            \end{pmatrix}
+            \\[0.3cm]
+            &amp;=
+            \begin{pmatrix}
+                6 &amp; 4\\
+                -1 &amp; 3\\
+                1 &amp; 3
+            \end{pmatrix}.
+        \end{aligned}\]</p>
+<p>Portanto,</p>
+<p>\[\boxed{
+            AB=
+            \begin{pmatrix}
+                6 &amp; 4\\
+                -1 &amp; 3\\
+                1 &amp; 3
+        \end{pmatrix}}.\]</p>
+<p>O erro está no elemento da terceira linha e da primeira coluna. O valor correto é</p>
+<p>\[(AB)_{31}
+        =
+        0\cdot 1+(-2)\cdot 0+1\cdot 2+1(-1)
+        =1,\]</p>
+<p>e não \(3\).</p></div></details></li><li>Verifique se o produto \(BA\) está definido.<details class="s"><summary>Resolução</summary><div><p>Para calcular \(BA\), teríamos</p>
+<p>\[(4\times\boxed{2})(\boxed{3}\times 4).\]</p>
+<p>Como \(2\neq 3\), o produto \(BA\) não está definido.</p></div></details></li><li>A igualdade apresentada para a transposta do produto está correta? Escreva a propriedade adequada.<details class="s"><summary>Resolução</summary><div><p>A igualdade apresentada está incorreta. A propriedade correta é</p>
+<p>\[\boxed{(AB)^{T}=B^{T}A^{T}}.\]</p>
+<p>Ao transpor um produto, devemos inverter a ordem dos fatores.</p></div></details></li><li>Calcule \((AB)^{T}\) e \(B^{T}A^{T}\) e compare os resultados.<details class="s"><summary>Resolução</summary><div><p>Temos</p>
+<p>\[\boxed{
+            (AB)^{T}
+            =
+            \begin{pmatrix}
+                6 &amp; -1 &amp; 1\\
+                4 &amp;  3 &amp; 3
+        \end{pmatrix}}.\]</p>
+<p>Por outro lado,</p>
+<p>\[B^{T}A^{T}
+        =
+        \begin{pmatrix}
+            1 &amp; 0 &amp; 2 &amp; -1\\
+            2 &amp; -1 &amp; 1 &amp; 0
+        \end{pmatrix}
+        \begin{pmatrix}
+            1 &amp; 2 &amp;  0\\
+            0 &amp; 1 &amp; -2\\
+            2 &amp; 0 &amp;  1\\
+            -1 &amp; 3 &amp; 1
+        \end{pmatrix},\]</p>
+<p>de modo que</p>
+<p>\[\boxed{
+            B^{T}A^{T}
+            =
+            \begin{pmatrix}
+                6 &amp; -1 &amp; 1\\
+                4 &amp;  3 &amp; 3
+        \end{pmatrix}}.\]</p>
+<p>Logo,</p>
+<p>\[\boxed{(AB)^{T}=B^{T}A^{T}}.\]</p></div></details></li><li>Classifique os problemas encontrados na resposta como erros de cálculo, de compatibilidade entre ordens ou de aplicação de propriedades.<details class="s"><summary>Resolução</summary><div><p>Os problemas encontrados são:</p>
+<ul>
+<li><p><strong>erro de cálculo</strong>: o elemento \((AB)_{31}\) foi calculado incorretamente;</p></li>
+<li><p><strong>erro de compatibilidade entre ordens</strong>: afirmou-se que \(BA\) estava definido sem verificar as dimensões internas;</p></li>
+<li><p><strong>erro de aplicação de propriedade</strong>: escreveu-se \((AB)^{T}=A^{T}B^{T}\) sem inverter a ordem dos fatores.</p></li>
+</ul>
+<p>A ordem atribuída a \(AB\) foi a única parte correta da resposta analisada.</p></div></details></li></ol></article>
+</div></section>
+</main>
+<style>
+footer{background:var(--navy);color:#cfdbe6;font-size:15px}
+footer .wrap{padding-top:28px;padding-bottom:30px;display:grid;gap:10px}
+footer a{color:#7fd3de}
+footer b{color:#fff}
+</style>
+<footer>
+<div class="wrap">
+<div><b>Geometria Vetorial da IA</b> · UNIFEI — Campus Pouso Alegre · Projeto de Ensino, Edital nº 176/2026/UNIFEI/PRG</div>
+<div><b>Como citar:</b> PEREIRA, Ana Paula de Paiva. <i>Geometria Analítica e Álgebra Linear: a geometria vetorial da inteligência artificial</i>. 1. ed. Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25092556">DOI 10.5281/zenodo.25092556</a>.</div>
+<div>Conteúdo didático sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Exercícios da 1ª edição do Caderno Digital e das avaliações de 2026.2.</div>
+</div>
+</footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+</body>
+</html>
