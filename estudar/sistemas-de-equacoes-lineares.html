@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas de Equações Lineares</title>
+<meta name="claude:search" content="Página de estudo do capítulo Sistemas de Equações Lineares, de Geometria Analítica e Álgebra Linear: escrita matricial, matriz aumentada, Gauss e Gauss–Jordan, classificação, variáveis livres e sistemas homogêneos, com aplicações a data centers e pipelines de IA. O estudante resolve as questões do Caderno, da pré-avaliação e da Avaliação Teórica 1 e analisa respostas de IA, abrindo dicas e resoluções sob demanda. Visual azul-marinho e verde-azulado com fórmulas renderizadas, como uma lista de exercícios interativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#263238,#e4ecf2);--soft:light-dark(#5b6b7e,#a9b8c6);--navy:#123B5D;--teal:light-dark(#187A8A,#4fb7c6);--gold:#E3A72F;--card:light-dark(#ffffff,#132433);--line:light-dark(#d9e3ea,#24394b);--clara:light-dark(#EEF4F7,#16293a);--verde:light-dark(#EAF5F2,#13302f);--amarela:light-dark(#FFF7E2,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.it>li>p:first-child{display:inline}.qt table{border-collapse:collapse;margin:12px 0;font-size:.94em}.qt th,.qt td{border:1px solid light-dark(#d5dde6,#34414f);padding:6px 10px;text-align:center}.qt th{background:light-dark(#eef3f7,#1c2733)}.qt pre{overflow-x:auto;background:light-dark(#f4f6f8,#161d25);padding:10px;border-radius:6px;font-size:.88em}.qt blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--ouro,#E3A72F);background:light-dark(#fff8e8,#2a2414);border-radius:6px}</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;border-left:14px solid #187A8A;box-shadow:inset 6px 0 0 var(--gold)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:40px;padding-bottom:44px}
+.crumb{font-size:14px;color:#b9cde0;margin-bottom:14px}
+.crumb a{color:#b9cde0}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:900;margin-bottom:16px}
+.hero h1 span{color:#7fd3de}
+.q{font-size:18px;color:#dbe7f2;max-width:56ch;margin:0 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.p{background:var(--gold);color:#1d1a10}
+.btn.s{background:transparent;color:#fff;border:1.5px solid #7fd3de}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:420px}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="crumb"><a href="https://sites.google.com/unifei.edu.br/geometria-vetorial">Geometria Vetorial da IA</a> › <a href="https://sites.google.com/unifei.edu.br/geometria-vetorial/estudar">Estudar</a> › Sistemas de Equações Lineares</div>
+<h1>Sistemas de <span>Equações Lineares</span></h1>
+<p class="q">Como determinar valores desconhecidos quando diferentes medições impõem restrições que precisam ser satisfeitas simultaneamente?</p>
+<div class="links"><a class="btn p" href="#questoes">Começar pelas questões</a><a class="btn s" href="https://anapereira-bot.github.io/geometria-vetorial-ia/caderno/02-sistemas-lineares.pdf" target="_blank" rel="noopener">Ler este capítulo</a><a class="btn s" href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC02_Sistemas_Aluno.ipynb" target="_blank" rel="noopener">Abrir o notebook</a></div>
+</div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Vetor v, vetor u e a projeção de v sobre u, com uma nuvem de pontos projetados sobre uma reta">
+<g stroke="#5f7f9c" stroke-dasharray="4 4" stroke-width="1.2">
+<line x1="60" y1="196" x2="68" y2="230"/><line x1="96" y1="170" x2="108" y2="219"/><line x1="140" y1="236" x2="132" y2="212"/><line x1="236" y1="150" x2="250" y2="187"/><line x1="292" y1="214" x2="285" y2="176"/><line x1="330" y1="130" x2="342" y2="164"/><line x1="214" y1="92" x2="240" y2="190"/>
+</g>
+<line x1="20" y1="242" x2="410" y2="134" stroke="#7d9bb5" stroke-width="1.5"/>
+<g fill="#cfe0ee"><circle cx="60" cy="196" r="4"/><circle cx="96" cy="170" r="4"/><circle cx="140" cy="236" r="4"/><circle cx="236" cy="150" r="4"/><circle cx="292" cy="214" r="4"/><circle cx="330" cy="130" r="4"/></g>
+<g fill="#E3A72F"><circle cx="68" cy="230" r="3"/><circle cx="108" cy="219" r="3"/><circle cx="132" cy="212" r="3"/><circle cx="250" cy="187" r="3"/><circle cx="285" cy="176" r="3"/><circle cx="342" cy="164" r="3"/></g>
+<line x1="110" y1="218" x2="333" y2="156" stroke="#4fb7c6" stroke-width="4"/>
+<polygon points="350,151 328,149 335,164" fill="#4fb7c6"/>
+<line x1="110" y1="218" x2="230" y2="186" stroke="#E3A72F" stroke-width="5"/>
+<polygon points="246,182 226,178 230,193" fill="#E3A72F"/>
+<line x1="110" y1="218" x2="204" y2="102" stroke="#fff" stroke-width="4"/>
+<polygon points="214,90 196,98 209,108" fill="#fff"/>
+<circle cx="110" cy="218" r="5" fill="#fff"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="22"><text x="220" y="88" fill="#fff">v</text><text x="352" y="176" fill="#7fd3de">u</text><text x="160" y="250" fill="#E3A72F" font-size="18">proj<tspan font-size="12" dy="5">u</tspan><tspan dy="-5"> v</tspan></text></g>
+</svg>
+</div>
+</header>
+<style>
+.how{background:var(--clara);border-bottom:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:24px;padding-bottom:24px}
+.how b{display:block;color:var(--teal);font-size:18px}
+.how p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.how .wrap{grid-template-columns:1fr;gap:12px}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{flex:none;padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--clara)}
+</style>
+<section class="how" aria-label="Como estudar nesta página">
+<div class="wrap">
+<div><b>1. Tente primeiro</b><p>Resolva no papel, registrando cálculos e justificativas. Errar a previsão também ensina.</p></div>
+<div><b>2. Peça uma dica</b><p>Se travar, abra a dica do item. Ela indica o caminho sem entregar a resposta.</p></div>
+<div><b>3. Confira a resolução</b><p>Compare o raciocínio, não só o resultado final. Outras resoluções corretas também valem.</p></div>
+</div>
+</section>
+<nav class="nav" aria-label="Seções"><div class="wrap"><a href="#questoes">Questões</a><a href="#ia">Análise de respostas de IA</a></div></nav>
+
+<style>
+main section.blk{padding:44px 0 8px}
+.blk>.wrap>h2{font-size:clamp(28px,4vw,38px);color:light-dark(var(--navy),#fff)}
+.lead{color:var(--soft);max-width:66ch;margin:10px 0 26px}
+.set{margin:0 0 34px}
+.set>h3{font-size:22px;padding:10px 0;border-bottom:3px solid var(--teal);margin-bottom:18px}
+.set>h3 small{font-weight:400;color:var(--soft);font-size:15px;margin-left:6px}
+.qt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:0 0 20px}
+.qt h4{margin:0 0 10px;font-size:17px;color:var(--teal);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--verde);color:var(--teal)}
+.tag.o{background:var(--clara);color:var(--soft);font-weight:400}
+.tag.n{background:light-dark(#e8eefb,#1d2a45);color:light-dark(#2d4a8a,#a9c1f0)}
+.tag.r{background:var(--amarela);color:light-dark(#7a5300,#f0cf7c)}
+ol.it{list-style:none;padding:0;margin:12px 0 0;counter-reset:it}
+ol.it>li{counter-increment:it;padding:12px 0 4px;border-top:1px dashed var(--line)}
+ol.it>li::before{content:counter(it,lower-alpha) ") ";font-weight:900;color:var(--teal)}
+details{margin:8px 0 0;border-radius:6px}
+summary{cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;font-weight:700;font-size:15px;list-style:none;margin-right:6px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details.d>summary{background:var(--amarela);color:light-dark(#6b4a00,#f0cf7c)}
+details.s>summary{background:var(--clara);color:light-dark(var(--navy),#cfe3f2)}
+details.c>summary{background:transparent;color:var(--soft);border:1px solid var(--line)}
+details>div{padding:12px 16px;margin-top:6px;border-left:4px solid var(--line);background:var(--clara);border-radius:0 6px 6px 0;overflow-x:auto}
+details.d>div{border-color:var(--gold);background:var(--amarela)}
+details.s>div{border-color:var(--teal)}
+details.c>div{font-size:15px}
+details[open]>summary{margin-bottom:0}
+.ai{border:1.5px solid light-dark(var(--navy),#5f87ab);border-radius:8px;margin:12px 0;overflow:hidden}
+.ai b{display:block;background:light-dark(var(--navy),#1d3a55);color:#fff;font-size:14px;padding:6px 12px}
+.ai p{margin:0;padding:10px 14px;font-style:italic}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+<main>
+<section class="blk" id="questoes"><div class="wrap">
+<h2>Questões</h2>
+<p class="lead">Na ordem do Caderno: primeiro as atividades e os exercícios do capítulo, depois as pré-avaliações e as avaliações aplicadas em 2026.2. Cada questão indica de onde veio.</p>
+<div class="set"><h3>Atividades do Caderno <small>na ordem das seções do capítulo</small></h3>
+<article class="qt"><h4>Questão 1 — GPU-hora, energia e água <span class="tag o">Caderno · Problema gerador</span> <span class="tag">Aplicação em IA</span></h4><p>Uma empresa distribui uma carga computacional entre três instalações, A, B e C, cada uma com uma tecnologia de resfriamento diferente. O trabalho é medido em GPU-hora (GPU-h). Os coeficientes, didáticos, são:</p>
+<table class="tb"><thead><tr><th>Instalação</th><th>Resfriamento</th><th>Energia por GPU-h</th><th>Água por GPU-h</th></tr></thead><tbody>
+<tr><td>A</td><td>Evaporativo</td><td>0,70 kWh</td><td>0,80 L</td></tr>
+<tr><td>B</td><td>A ar</td><td>0,95 kWh</td><td>0,05 L</td></tr>
+<tr><td>C</td><td>Híbrido</td><td>0,82 kWh</td><td>0,20 L</td></tr></tbody></table>
+<p>No período analisado, foram registrados 1.000 GPU-h de trabalho, 820 kWh de energia e 350 L de água. Sendo \(x\), \(y\) e \(z\) as GPU-h processadas em A, B e C, os registros conduzem ao sistema
+\[\begin{cases}x+y+z=1000,\\ 0{,}70x+0{,}95y+0{,}82z=820,\\ 0{,}80x+0{,}05y+0{,}20z=350.\end{cases}\]
+Determine quantas GPU-h foram processadas em cada instalação.</p><details class="d"><summary>Dica</summary><div>Use a primeira equação para eliminar \(x\) das outras duas. Multiplicar as equações por 100 evita os decimais.</div></details><details class="s"><summary>Resolução</summary><div><p>O problema conduz ao sistema</p>
+<p>\[\begin{cases}
+x+y+z=1000,\\
+0{,}70x+0{,}95y+0{,}82z=820,\\
+0{,}80x+0{,}05y+0{,}20z=350.
+\end{cases}\]</p>
+<p>As incógnitas \(x\), \(y\) e \(z\) representam, respectivamente, as quantidades de GPU-h processadas nas instalações A, B e C.</p>
+<p>Subtraindo da segunda equação \(0{,}70\) vezes a primeira, obtemos</p>
+<p>\[0{,}25y+0{,}12z=120.\]</p>
+<p>Subtraindo da terceira equação \(0{,}80\) vezes a primeira, obtemos</p>
+<p>\[-0{,}75y-0{,}60z=-450.\]</p>
+<p>Somando à última equação três vezes a equação \(0{,}25y+0{,}12z=120\), resulta</p>
+<p>\[-0{,}24z=-90.\]</p>
+<p>Portanto,</p>
+<p>\[z=375.\]</p>
+<p>Substituindo esse valor em \(0{,}25y+0{,}12z=120\), temos</p>
+<p>\[0{,}25y+0{,}12\cdot375=120,\]</p>
+<p>isto é,</p>
+<p>\[0{,}25y+45=120,\]</p>
+<p>de onde segue que \(y=300\). Substituindo \(y=300\) e \(z=375\) na primeira equação,</p>
+<p>\[x+300+375=1000,\]</p>
+<p>e, portanto, \(x=325\). Logo, a solução é</p>
+<p>\[(x,y,z)=(325,300,375).\]</p>
+<p>A verificação nos três registros é</p>
+<p>\[\begin{aligned}
+325+300+375&amp;=1000,\\
+0{,}70\cdot325+0{,}95\cdot300+0{,}82\cdot375&amp;=820,\\
+0{,}80\cdot325+0{,}05\cdot300+0{,}20\cdot375&amp;=350.
+\end{aligned}\]</p>
+<p>Segundo o modelo adotado, as instalações A, B e C processaram, respectivamente,</p>
+<p>\[325\,\mathrm{GPU\text{-}h},
+\qquad
+300\,\mathrm{GPU\text{-}h},
+\qquad
+375\,\mathrm{GPU\text{-}h}.\]</p>
+<p>As três quantidades são não negativas e, portanto, são admissíveis no contexto do problema. Essa interpretação, entretanto, depende das hipóteses do modelo: os coeficientes de energia e água por GPU-h foram considerados constantes e aditivos no período. Além disso, os coeficientes são fictícios e não devem ser apresentados como medições reais de data centers específicos.</p></div></details></article>
+<article class="qt"><h4>Questão 2 — Lendo grandezas e unidades <span class="tag o">Caderno · Problema gerador</span></h4><p>Antes de resolver o sistema, responda:</p><details class="d"><summary>Dica</summary><div>Trate as unidades como frações: GPU-h no denominador cancela com GPU-h no numerador.</div></details><ol class="it"><li>O que significa afirmar que a instalação B consome \(0{,}95\,\mathrm{kWh/GPU\text{-}h}\)?<details class="s"><summary>Resolução</summary><div>A afirmação de que a instalação B consome \(0{,}95\,\mathrm{kWh/GPU\text{-}h}\) significa que, segundo o modelo, cada GPU-h processada nessa instalação está associada ao consumo de \(0{,}95\,\mathrm{kWh}\) de energia elétrica. Assim, \(y\) GPU-h processadas em B consomem \(0{,}95y\,\mathrm{kWh}\).</div></details></li><li>Mostre, por meio das unidades, por que \(0{,}95\,\mathrm{kWh/GPU\text{-}h}\cdot y\,\mathrm{GPU\text{-}h}\) resulta em uma quantidade medida em kWh.<details class="s"><summary>Resolução</summary><div>A análise das unidades fornece \[0{,}95\,
+  \frac{\mathrm{kWh}}{\mathrm{GPU\text{-}h}}
+  \cdot
+  y\,\mathrm{GPU\text{-}h}
+  =
+  0{,}95y\,\mathrm{kWh}.\] A unidade GPU-h aparece no numerador e no denominador e, por isso, é cancelada. O resultado fica expresso em kWh, como deve ocorrer na equação da energia.</div></details></li><li>Explique por que os valores \(820\,\mathrm{kWh}\) e \(350\,\mathrm{L}\) aparecem em equações diferentes e não podem ser somados diretamente.<details class="s"><summary>Resolução</summary><div>Os valores \(820\,\mathrm{kWh}\) e \(350\,\mathrm{L}\) medem grandezas físicas diferentes: energia e volume de água. Por isso, aparecem em equações distintas e não podem ser somados diretamente. Na equação da energia, todos os termos estão em kWh; na equação da água, todos estão em litros.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 3 — Reconhecendo equações lineares <span class="tag o">Caderno · Equações lineares</span></h4><p>Classifique cada equação como linear ou não linear nas incógnitas indicadas. Justifique sua resposta identificando a característica decisiva.</p><details class="d"><summary>Dica</summary><div>Uma equação é linear quando cada incógnita aparece com expoente 1, sem produtos entre incógnitas nem funções delas.</div></details><ol class="it"><li>\(4x_1-x_2+7x_3=0\);<details class="s"><summary>Resolução</summary><div>A equação \[4x_1-x_2+7x_3=0\] é <strong>linear</strong>. As incógnitas aparecem apenas com expoente \(1\), não são multiplicadas entre si e possuem coeficientes reais constantes.</div></details></li><li>\(3u+\sqrt{2}\,v=5\);<details class="s"><summary>Resolução</summary><div>A equação \[3u+\sqrt{2}\,v=5\] é <strong>linear</strong>. O número \(\sqrt{2}\) é um coeficiente real constante; ser irracional não impede a linearidade da equação.</div></details></li><li>\(p+\dfrac{1}{q}=2\);<details class="s"><summary>Resolução</summary><div>A equação \[p+\dfrac{1}{q}=2\] é <strong>não linear</strong> nas incógnitas \(p\) e \(q\), pois \(q\) aparece no denominador, isto é, com expoente \(-1\).</div></details></li><li>\(r(s+1)=4\);<details class="s"><summary>Resolução</summary><div>A equação \[r(s+1)=4\] é <strong>não linear</strong> nas incógnitas \(r\) e \(s\). Desenvolvendo o lado esquerdo, obtemos \[rs+r=4,\] que contém o produto \(rs\) entre duas incógnitas.</div></details></li><li>\(2\alpha-5\beta+\gamma=\pi\).<details class="s"><summary>Resolução</summary><div>A equação \[2\alpha-5\beta+\gamma=\pi\] é <strong>linear</strong>. As incógnitas aparecem apenas com expoente \(1\) e \(\pi\) é um termo independente real constante.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 4 — Da forma matricial ao sistema <span class="tag o">Caderno · Escrita matricial AX = B</span></h4><p>Considere</p>
+<p>\[A=
+\begin{pmatrix}
+2&amp;-1&amp;0\\
+0&amp;1&amp;4\\
+3&amp;0&amp;-2
+\end{pmatrix},
+\qquad
+X=
+\begin{pmatrix}
+u\\v\\w
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+5\\7\\1
+\end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>Cada linha de \(A\) multiplicada por \(X\) gera o lado esquerdo de uma equação.</div></details><ol class="it"><li>Escreva por extenso as três equações representadas por \(AX=B\).<details class="s"><summary>Resolução</summary><div><p>Temos</p>
+<p>\[A=
+\begin{pmatrix}
+2&amp;-1&amp;0\\
+0&amp;1&amp;4\\
+3&amp;0&amp;-2
+\end{pmatrix},
+\qquad
+X=
+\begin{pmatrix}
+u\\v\\w
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+5\\7\\1
+\end{pmatrix}.\]</p>A igualdade \(AX=B\) representa o sistema \[\begin{cases}
+  2u-v=5,\\
+  v+4w=7,\\
+  3u-2w=1.
+  \end{cases}\]</div></details></li><li>Explique o significado da segunda linha de \(A\).<details class="s"><summary>Resolução</summary><div>A segunda linha de \(A\) é \((0,1,4)\). Ela informa que, na segunda equação, o coeficiente de \(u\) é \(0\), o coeficiente de \(v\) é \(1\) e o coeficiente de \(w\) é \(4\). Considerando a segunda entrada de \(B\), essa linha representa a equação \[v+4w=7.\]</div></details></li><li>Verifique se \((u,v,w)=(3,1,1)\) é solução do sistema.<details class="s"><summary>Resolução</summary><div>Para \((u,v,w)=(3,1,1)\), os lados esquerdos das equações são \[\begin{aligned}
+  2\cdot 3-1&amp;=5,\\
+  1+4\cdot 1&amp;=5,\\
+  3\cdot 3-2\cdot 1&amp;=7.
+  \end{aligned}\] Portanto, \[AX=
+  \begin{pmatrix}
+  5\\5\\7
+  \end{pmatrix}
+  \neq
+  \begin{pmatrix}
+  5\\7\\1
+  \end{pmatrix}
+  =B.\] O conjunto proposto satisfaz apenas a primeira equação e, por isso, não é solução do sistema.</div></details></li><li>Indique as ordens de \(A\), \(X\) e \(B\).<details class="s"><summary>Resolução</summary><div>As ordens são \[A_{3\times 3},
+  \qquad
+  X_{3\times 1},
+  \qquad
+  B_{3\times 1}.\]</div></details></li></ol></article>
+<article class="qt"><h4>Questão 5 — Reconstruindo o sistema <span class="tag o">Caderno · Matriz aumentada</span></h4><p>Considere a matriz aumentada</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;-2&amp;0&amp;3\\
+0&amp;1&amp;4&amp;7\\
+2&amp;0&amp;-1&amp;5
+\end{array}
+\right),\]</p>
+<p>cujas colunas correspondem, nessa ordem, às incógnitas \(x\), \(y\) e \(z\).</p><details class="d"><summary>Dica</summary><div>A barra vertical separa os coeficientes dos termos independentes.</div></details><ol class="it"><li>Escreva o sistema linear associado.<details class="s"><summary>Resolução</summary><div><p>Considere a matriz aumentada</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;-2&amp;0&amp;3\\
+0&amp;1&amp;4&amp;7\\
+2&amp;0&amp;-1&amp;5
+\end{array}
+\right).\]</p>O sistema associado é \[\begin{cases}
+  x-2y=3,\\
+  y+4z=7,\\
+  2x-z=5.
+  \end{cases}\]</div></details></li><li>Identifique a matriz \(A\) e a matriz \(B\).<details class="s"><summary>Resolução</summary><div>A matriz dos coeficientes e a matriz dos termos independentes são \[A=
+  \begin{pmatrix}
+  1&amp;-2&amp;0\\
+  0&amp;1&amp;4\\
+  2&amp;0&amp;-1
+  \end{pmatrix},
+  \qquad
+  B=
+  \begin{pmatrix}
+  3\\7\\5
+  \end{pmatrix}.\]</div></details></li><li>Explique o significado dos zeros nas posições \((1,3)\), \((2,1)\) e \((3,2)\) da matriz dos coeficientes.<details class="s"><summary>Resolução</summary><div>O zero na posição \((1,3)\) indica que \(z\) não aparece na primeira equação; o zero na posição \((2,1)\) indica que \(x\) não aparece na segunda; e o zero na posição \((3,2)\) indica que \(y\) não aparece na terceira. Esses zeros preservam a correspondência entre as colunas da matriz e as incógnitas \(x\), \(y\) e \(z\).</div></details></li></ol></article>
+<article class="qt"><h4>Questão 6 — Questões de consolidação I <span class="tag o">Caderno · Síntese da primeira etapa</span></h4><ol class="it"><li>Um sistema possui \(5\) equações e \(3\) incógnitas. Quais são as ordens de \(A\), \(X\), \(B\) e \([A\mid B]\)?<details class="s"><summary>Resolução</summary><div>Como o sistema possui \(5\) equações e \(3\) incógnitas, as ordens são \[A_{5\times 3},
+  \qquad
+  X_{3\times 1},
+  \qquad
+  B_{5\times 1},
+  \qquad
+  [A\mid B]_{5\times 4}.\]</div></details></li><li>Escreva na forma \(AX=B\) e na forma de matriz aumentada o sistema \[\begin{cases}
+  2x-y+3z=7,\\
+  x+4y=5,\\
+  -x+2z=1.
+  \end{cases}\]<details class="s"><summary>Resolução</summary><div><p>Para o sistema \[\begin{cases}
+  2x-y+3z=7,\\
+  x+4y=5,\\
+  -x+2z=1,
+  \end{cases}\] temos \[A=
+  \begin{pmatrix}
+  2&amp;-1&amp;3\\
+  1&amp;4&amp;0\\
+  -1&amp;0&amp;2
+  \end{pmatrix},
+  \qquad
+  X=
+  \begin{pmatrix}
+  x\\y\\z
+  \end{pmatrix},
+  \qquad
+  B=
+  \begin{pmatrix}
+  7\\5\\1
+  \end{pmatrix}.\]</p>
+<p>Portanto, a forma matricial é \[\begin{pmatrix}
+  2&amp;-1&amp;3\\
+  1&amp;4&amp;0\\
+  -1&amp;0&amp;2
+  \end{pmatrix}
+  \begin{pmatrix}
+  x\\y\\z
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+  7\\5\\1
+  \end{pmatrix},\] e a matriz aumentada é \[\left(
+  \begin{array}{ccc|c}
+  2&amp;-1&amp;3&amp;7\\
+  1&amp;4&amp;0&amp;5\\
+  -1&amp;0&amp;2&amp;1
+  \end{array}
+  \right).\]</p></div></details></li><li>Verifique, por substituição e por produto matricial, se \((x,y,z)=(1,1,2)\) é solução do sistema do item anterior.<details class="s"><summary>Resolução</summary><div>Substituindo \((x,y,z)=(1,1,2)\), obtemos \[\begin{aligned}
+  2\cdot 1-1+3\cdot 2&amp;=7,\\
+  1+4\cdot 1&amp;=5,\\
+  -1+2\cdot 2&amp;=3.
+  \end{aligned}\] A terceira igualdade deveria resultar em \(1\), mas resulta em \(3\). Matricialmente, \[\begin{pmatrix}
+  2&amp;-1&amp;3\\
+  1&amp;4&amp;0\\
+  -1&amp;0&amp;2
+  \end{pmatrix}
+  \begin{pmatrix}
+  1\\1\\2
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+  7\\5\\3
+  \end{pmatrix}
+  \neq
+  \begin{pmatrix}
+  7\\5\\1
+  \end{pmatrix}.\] Logo, \((1,1,2)\) não é solução do sistema.</div></details></li><li>Aplique a operação \(L_2\leftarrow L_2-\dfrac{1}{2}L_1\) à matriz \[\left(
+  \begin{array}{cc|c}
+  2&amp;4&amp;6\\
+  1&amp;3&amp;5
+  \end{array}
+  \right)\] e escreva o sistema associado à matriz resultante.<details class="s"><summary>Resolução</summary><div>Aplicando \[L_2\leftarrow L_2-\dfrac{1}{2}L_1,\] temos \[\begin{aligned}
+  L_2
+  &amp;=(1,3\mid 5)-\dfrac{1}{2}(2,4\mid 6)\\
+  &amp;=(1,3\mid 5)-(1,2\mid 3)\\
+  &amp;=(0,1\mid 2).
+  \end{aligned}\] Assim, a matriz resultante é \[\left(
+  \begin{array}{cc|c}
+  2&amp;4&amp;6\\
+  0&amp;1&amp;2
+  \end{array}
+  \right),\] e o sistema associado é \[\begin{cases}
+  2x+4y=6,\\
+  y=2.
+  \end{cases}\]</div></details></li><li>Explique por que trocar duas equações de posição não altera o conjunto de soluções de um sistema.<details class="s"><summary>Resolução</summary><div>Trocar duas equações apenas modifica a ordem em que as restrições são apresentadas. Como uma solução precisa satisfazer todas as equações simultaneamente, o conjunto de valores que satisfaz o sistema permanece o mesmo. A operação também é reversível: uma nova troca recupera a ordem original.</div></details></li><li>No problema gerador, o que mudaria no sistema se o consumo total de água fosse registrado como \(360\,\mathrm{L}\) em vez de \(350\,\mathrm{L}\)? A matriz \(A\) mudaria? E a matriz \(B\)? Justifique.<details class="s"><summary>Resolução</summary><div>No problema gerador, o valor \(350\,\mathrm{L}\) é a terceira entrada de \(B\). Se o consumo total de água for registrado como \(360\,\mathrm{L}\), os coeficientes de consumo por GPU-h permanecem iguais e, portanto, a matriz \(A\) não muda. Apenas a terceira entrada de \(B\) é alterada: \[A=
+  \begin{pmatrix}
+  1&amp;1&amp;1\\
+  0{,}70&amp;0{,}95&amp;0{,}82\\
+  0{,}80&amp;0{,}05&amp;0{,}20
+  \end{pmatrix},
+  \qquad
+  B=
+  \begin{pmatrix}
+  1000\\820\\360
+  \end{pmatrix}.\] O novo sistema é \[\begin{cases}
+  x+y+z=1000,\\
+  0{,}70x+0{,}95y+0{,}82z=820,\\
+  0{,}80x+0{,}05y+0{,}20z=360.
+  \end{cases}\] Eliminando \(x\) nas duas últimas equações, obtemos \[\begin{cases}
+  0{,}25y+0{,}12z=120,\\
+  -0{,}75y-0{,}60z=-440.
+  \end{cases}\] Somando à segunda equação três vezes a primeira, resulta \[-0{,}24z=-80,\] de onde \[z=\dfrac{1000}{3}.\] Substituindo esse valor nas equações anteriores, encontramos \[y=320
+  \qquad\text{e}\qquad
+  x=\dfrac{1040}{3}.\] Portanto, a nova solução é \[(x,y,z)=
+  \left(\dfrac{1040}{3},320,\dfrac{1000}{3}\right)
+  \approx(346{,}67,320,333{,}33).\] As quantidades podem ser fracionárias porque GPU-h mede tempo acumulado de processamento. O resultado mostra que alterar um total medido modifica \(B\) e pode modificar a solução, mesmo quando os coeficientes de \(A\) permanecem iguais.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 7 — Identificando pivôs <span class="tag o">Caderno · Escalonamento e método de Gauss</span></h4><p>Para cada matriz, decida se ela está na forma escalonada. Quando estiver, identifique as posições de pivô e as colunas sem pivô. Quando não estiver, indique qual condição foi violada.</p>
+<p>\[A_1=
+\begin{pmatrix}
+1&amp;2&amp;0\\
+0&amp;-3&amp;4\\
+0&amp;0&amp;0
+\end{pmatrix},
+\qquad
+A_2=
+\begin{pmatrix}
+1&amp;0&amp;2\\
+0&amp;0&amp;5\\
+0&amp;4&amp;0
+\end{pmatrix},
+\qquad
+A_3=
+\begin{pmatrix}
+0&amp;2&amp;1\\
+0&amp;0&amp;3\\
+0&amp;0&amp;0
+\end{pmatrix}.\]</p><details class="d"><summary>Dica</summary><div>O pivô é a primeira entrada não nula de cada linha não nula. Pivô nulo não é pivô.</div></details><details class="s"><summary>Resolução</summary><div><ol>
+<li><p>A matriz \[A_1=
+  \begin{pmatrix}
+  1&amp;2&amp;0\\
+  0&amp;-3&amp;4\\
+  0&amp;0&amp;0
+  \end{pmatrix}\] está na forma escalonada. A linha nula aparece abaixo das linhas não nulas, a entrada líder da segunda linha está à direita da entrada líder da primeira, e as entradas abaixo dos pivôs são nulas. As posições de pivô são \((1,1)\) e \((2,2)\); os pivôs são \(1\) e \(-3\). A terceira coluna não é coluna de pivô.</p></li>
+<li><p>A matriz \[A_2=
+  \begin{pmatrix}
+  1&amp;0&amp;2\\
+  0&amp;0&amp;5\\
+  0&amp;4&amp;0
+  \end{pmatrix}\] não está na forma escalonada. A entrada líder da segunda linha ocupa a terceira coluna, enquanto a entrada líder da terceira linha ocupa a segunda coluna. Portanto, ao descer uma linha, a entrada líder se desloca para a esquerda, violando a segunda condição da forma escalonada. Uma troca entre \(L_2\) e \(L_3\) corrige essa ordem.</p></li>
+<li><p>A matriz \[A_3=
+  \begin{pmatrix}
+  0&amp;2&amp;1\\
+  0&amp;0&amp;3\\
+  0&amp;0&amp;0
+  \end{pmatrix}\] está na forma escalonada. As posições de pivô são \((1,2)\) e \((2,3)\), com pivôs \(2\) e \(3\). A primeira coluna não contém pivô. O zero no canto superior esquerdo não impede o escalonamento: a primeira entrada líder pode estar em uma coluna posterior.</p></li>
+</ol></div></details></article>
+<article class="qt"><h4>Questão 8 — Do escalonamento à redução <span class="tag o">Caderno · Gauss–Jordan</span></h4><p>Considere a matriz escalonada</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;2&amp;-1&amp;4\\
+0&amp;2&amp;4&amp;6\\
+0&amp;0&amp;-3&amp;-6
+\end{array}
+\right).\]</p><details class="d"><summary>Dica</summary><div>Na forma reduzida, cada pivô vale 1 e é a única entrada não nula de sua coluna.</div></details><ol class="it"><li>Identifique os pivôs.<details class="s"><summary>Resolução</summary><div><p>Considere</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;2&amp;-1&amp;4\\
+0&amp;2&amp;4&amp;6\\
+0&amp;0&amp;-3&amp;-6
+\end{array}
+\right).\]</p>As entradas líderes são \(1\), \(2\) e \(-3\), nas posições \((1,1)\), \((2,2)\) e \((3,3)\). Assim, todas as colunas de incógnitas são colunas de pivô.</div></details></li><li>Resolva o sistema por substituição regressiva.<details class="s"><summary>Resolução</summary><div>O sistema escalonado é \[\begin{cases}
+  x+2y-z=4,\\
+  2y+4z=6,\\
+  -3z=-6.
+  \end{cases}\] Da terceira equação, \(z=2\). Substituindo na segunda, \[2y+8=6,\] de onde \(y=-1\). Na primeira, \[x+2(-1)-2=4,\] e, portanto, \(x=8\). Logo, \[(x,y,z)=(8,-1,2).\]</div></details></li><li>Continue as operações até obter a forma escalonada reduzida.<details class="s"><summary>Resolução</summary><div>Uma continuação possível pelo método de Gauss–Jordan é \[\begin{aligned}
+  L_3&amp;\leftarrow-\frac13L_3,\\
+  L_2&amp;\leftarrow L_2-4L_3,\\
+  L_2&amp;\leftarrow\frac12L_2,\\
+  L_1&amp;\leftarrow L_1+L_3,\\
+  L_1&amp;\leftarrow L_1-2L_2.
+  \end{aligned}\] Essas operações produzem \[\left(
+  \begin{array}{ccc|c}
+  1&amp;0&amp;0&amp;8\\
+  0&amp;1&amp;0&amp;-1\\
+  0&amp;0&amp;1&amp;2
+  \end{array}
+  \right).\]</div></details></li><li>Compare a solução lida na matriz reduzida com a solução do item b.<details class="s"><summary>Resolução</summary><div>A forma reduzida fornece diretamente \(x=8\), \(y=-1\) e \(z=2\), a mesma solução obtida por substituição regressiva. A diferença está no ponto em que a leitura é feita, não no conjunto solução: as matrizes são equivalentes por linhas.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 9 — Classificar antes de resolver <span class="tag o">Caderno · Classificação dos sistemas</span></h4><p>Classifique os sistemas representados pelas matrizes abaixo. Justifique sua decisão usando pivôs, colunas de incógnitas e possíveis linhas contraditórias. Não é necessário retornar ao sistema de equações.</p>
+<p>\[M_1=
+\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;0&amp;2\\
+0&amp;1&amp;0&amp;-1\\
+0&amp;0&amp;1&amp;4
+\end{array}
+\right),
+\quad
+M_2=
+\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;2&amp;3\\
+0&amp;1&amp;-1&amp;5\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right),\]</p>
+<p>\[M_3=
+\left(
+\begin{array}{ccc|c}
+1&amp;2&amp;0&amp;4\\
+0&amp;0&amp;1&amp;3\\
+0&amp;0&amp;0&amp;-2
+\end{array}
+\right).\]</p><details class="d"><summary>Dica</summary><div>Procure uma linha do tipo \((0\ \cdots\ 0\mid c)\) com \(c\neq0\). Se não houver, conte os pivôs nas colunas das incógnitas.</div></details><details class="s"><summary>Resolução</summary><div><ol>
+<li><p>Em \(M_1\), cada uma das três colunas de incógnitas contém um pivô e não existe linha contraditória. O sistema é compatível e possui <strong>solução única</strong>, lida diretamente como \[(x,y,z)=(2,-1,4).\]</p></li>
+<li><p>Em \(M_2\), as colunas de \(x\) e \(y\) contêm pivôs, mas a coluna de \(z\) não. A linha nula não é contraditória. Logo, \(z\) é livre e o sistema é compatível com <strong>infinitas soluções</strong>. Se \(z=t\), então \[x=3-2t,
+  \qquad
+  y=5+t,
+  \qquad
+  t\in\mathbb{R}.\]</p></li>
+<li><p>Em \(M_3\), a última linha é \[\left(0\;0\;0\mid-2\right),\] que representa a igualdade impossível \(0=-2\). Portanto, o sistema é <strong>inconsistente</strong> e seu conjunto solução é vazio. A existência de pivôs nas colunas de \(x\) e \(z\) não elimina essa contradição.</p></li>
+</ol></div></details></article>
+<article class="qt"><h4>Questão 10 — Classificando sistemas homogêneos <span class="tag o">Caderno · Sistemas homogêneos</span></h4><p>As matrizes abaixo estão na forma escalonada reduzida e representam sistemas homogêneos. Para cada uma delas:</p>
+<ol>
+<li><p>identifique as variáveis básicas e as variáveis livres;</p></li>
+<li><p>decida se a solução trivial é única ou se existem soluções não triviais;</p></li>
+<li><p>parametrize o conjunto solução;</p></li>
+<li><p>indique quantos parâmetros independentes aparecem e interprete esse número como quantidade de direções geradoras.</p></li>
+</ol>
+<p>\[H_1=
+\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0
+\end{array}
+\right),
+\qquad
+H_2=
+\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;3&amp;0\\
+0&amp;1&amp;-2&amp;0\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right),\]</p>
+<p>\[H_3=
+\left(
+\begin{array}{cccc|c}
+1&amp;2&amp;0&amp;-1&amp;0\\
+0&amp;0&amp;1&amp;3&amp;0
+\end{array}
+\right).\]</p><details class="d"><summary>Dica</summary><div>Um sistema homogêneo sempre tem a solução trivial. A pergunta é se ela é a única.</div></details><details class="s"><summary>Resolução</summary><div><h4 id="matriz-h_1.">Matriz \(H_1\).</h4>
+<p>As três colunas de incógnitas são colunas de pivô. Portanto, \(x_1\), \(x_2\) e \(x_3\) são variáveis básicas e não existe variável livre. As equações são</p>
+<p>\[x_1=0,
+\qquad
+x_2=0,
+\qquad
+x_3=0.\]</p>
+<p>Logo, a solução trivial é única:</p>
+<p>\[S_{H_1}=\left\{
+\begin{pmatrix}0\\0\\0\end{pmatrix}
+\right\}.\]</p>
+<p>Não há parâmetro nem direção geradora não nula.</p>
+<h4 id="matriz-h_2.">Matriz \(H_2\).</h4>
+<p>As variáveis \(x_1\) e \(x_2\) são básicas, enquanto \(x_3\) é livre. Tomando \(x_3=t\), temos</p>
+<p>\[x_1+3x_3=0
+\quad\Longrightarrow\quad
+x_1=-3t,\]</p>
+<p>e</p>
+<p>\[x_2-2x_3=0
+\quad\Longrightarrow\quad
+x_2=2t.\]</p>
+<p>Assim,</p>
+<p>\[S_{H_2}
+=
+\left\{
+t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.\]</p>
+<p>Para \(t=0\), obtemos a solução trivial; para qualquer \(t\neq0\), obtemos uma solução não trivial. Há um parâmetro independente e uma direção geradora.</p>
+<h4 id="matriz-h_3.">Matriz \(H_3\).</h4>
+<p>As colunas \(1\) e \(3\) contêm pivôs. Logo, \(x_1\) e \(x_3\) são variáveis básicas, enquanto \(x_2\) e \(x_4\) são livres. Tomamos</p>
+<p>\[x_2=s,
+\qquad
+x_4=t,
+\qquad
+s,t\in\mathbb{R}.\]</p>
+<p>Da primeira linha,</p>
+<p>\[x_1+2x_2-x_4=0
+\quad\Longrightarrow\quad
+x_1=-2s+t.\]</p>
+<p>Da segunda,</p>
+<p>\[x_3+3x_4=0
+\quad\Longrightarrow\quad
+x_3=-3t.\]</p>
+<p>Portanto,</p>
+<p>\[\begin{pmatrix}
+x_1\\x_2\\x_3\\x_4
+\end{pmatrix}
+=
+s\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}
++t\begin{pmatrix}1\\0\\-3\\1\end{pmatrix},
+\qquad s,t\in\mathbb{R}.\]</p>
+<p>Existem dois parâmetros independentes e duas direções geradoras. A solução trivial corresponde a \(s=t=0\); qualquer outra escolha produz uma solução não trivial.</p></div></details></article>
+<article class="qt"><h4>Questão 11 — Solução particular mais núcleo <span class="tag o">Caderno · Sistemas homogêneos</span></h4><p>Retome o sistema</p>
+<p>\[\begin{cases}
+x+2y-z=3,\\
+2x+4y-2z=6,\\
+x+y+z=1.
+\end{cases}\]</p><details class="d"><summary>Dica</summary><div>Toda solução de \(AX=B\) é uma solução particular somada a uma solução de \(AX=0\).</div></details><ol class="it"><li>Escreva o sistema homogêneo associado.<details class="s"><summary>Resolução</summary><div>O sistema homogêneo associado preserva a matriz dos coeficientes e substitui o segundo membro pela coluna nula: \[\begin{cases}
+  x+2y-z=0,\\
+  2x+4y-2z=0,\\
+  x+y+z=0.
+  \end{cases}\]</div></details></li><li>Determine \(\mathcal{N}(A)\) por Gauss–Jordan.<details class="s"><summary>Resolução</summary><div>Aplicando Gauss–Jordan à matriz aumentada homogênea, \[\left(
+  \begin{array}{ccc|c}
+  1&amp;2&amp;-1&amp;0\\
+  2&amp;4&amp;-2&amp;0\\
+  1&amp;1&amp;1&amp;0
+  \end{array}
+  \right)
+  \sim
+  \left(
+  \begin{array}{ccc|c}
+  1&amp;0&amp;3&amp;0\\
+  0&amp;1&amp;-2&amp;0\\
+  0&amp;0&amp;0&amp;0
+  \end{array}
+  \right).\] A variável \(z\) é livre. Com \(z=t\), obtemos \[\mathcal{N}(A)
+  =
+  \left\{
+  t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+  \right\}.\]</div></details></li><li>Verifique que \(X_p=(-1,2,0)\) é uma solução particular.<details class="s"><summary>Resolução</summary><div>Para \(X_p=(-1,2,0)\), \[\begin{aligned}
+  -1+2\cdot2-0&amp;=3,\\
+  2(-1)+4\cdot2-2\cdot0&amp;=6,\\
+  -1+2+0&amp;=1.
+  \end{aligned}\] Portanto, \(AX_p=B\) e \(X_p\) é uma solução particular.</div></details></li><li>Use \(X=X_p+X_h\) para descrever todas as soluções do sistema original.<details class="s"><summary>Resolução</summary><div>Somando a \(X_p\) uma solução arbitrária do homogêneo associado, encontramos \[\begin{pmatrix}x\\y\\z\end{pmatrix}
+  =
+  \begin{pmatrix}-1\\2\\0\end{pmatrix}
+  +t\begin{pmatrix}-3\\2\\1\end{pmatrix},
+  \qquad t\in\mathbb{R}.\] Equivalentemente, \[(x,y,z)=(-1-3t,\,2+2t,\,t).\]</div></details></li><li>Explique geometricamente por que o conjunto solução do sistema original não passa pela origem, embora o conjunto solução do homogêneo associado passe.<details class="s"><summary>Resolução</summary><div>O conjunto \(\mathcal{N}(A)\) é uma reta que passa pela origem, pois \(X=0\) sempre resolve \(AX=0\). O conjunto solução de \(AX=B\) é uma reta paralela, obtida pela translação de \(\mathcal{N}(A)\) pelo vetor \(X_p\). Ela não passa pela origem, pois \(A0=0\neq B\). Se passasse pela origem, o sistema original teria de ser homogêneo.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 12 — Prever, calcular, verificar e interpretar <span class="tag o">Caderno · Verificação computacional</span> <span class="tag n">Notebook</span></h4><p>Para cada matriz aumentada abaixo:</p>
+<ol>
+<li><p>preveja a classificação sem usar o computador;</p></li>
+<li><p>realize operações elementares e registre os pivôs;</p></li>
+<li><p>adapte o código para verificar a forma reduzida;</p></li>
+<li><p>explique, em uma frase, o significado da classificação obtida.</p></li>
+</ol>
+<p>\[P_1=
+\left(
+\begin{array}{cc|c}
+1&amp;2&amp;5\\
+3&amp;-1&amp;4
+\end{array}
+\right),
+\quad
+P_2=
+\left(
+\begin{array}{ccc|c}
+1&amp;1&amp;0&amp;2\\
+0&amp;1&amp;1&amp;3\\
+2&amp;3&amp;1&amp;7
+\end{array}
+\right),
+\quad
+P_3=
+\left(
+\begin{array}{cc|c}
+1&amp;-1&amp;2\\
+2&amp;-2&amp;5
+\end{array}
+\right),
+\quad
+P_4=
+\left(
+\begin{array}{ccc|c}
+1&amp;2&amp;-1&amp;0\\
+2&amp;4&amp;-2&amp;0\\
+1&amp;1&amp;1&amp;0
+\end{array}
+\right).\]</p><details class="d"><summary>Dica</summary><div>Classifique primeiro à mão; só depois use o código para conferir.</div></details><details class="s"><summary>Resolução</summary><div><h4 id="matriz-p_1.">Matriz \(P_1\).</h4>
+<p>As duas colunas de incógnitas fornecem pivôs. Uma redução possível é</p>
+<p>\[\begin{aligned}
+\left(
+\begin{array}{cc|c}
+1&amp;2&amp;5\\
+3&amp;-1&amp;4
+\end{array}
+\right)
+&amp;\xrightarrow{L_2\leftarrow L_2-3L_1}
+\left(
+\begin{array}{cc|c}
+1&amp;2&amp;5\\
+0&amp;-7&amp;-11
+\end{array}
+\right)\\[0.4em]
+&amp;\sim
+\left(
+\begin{array}{cc|c}
+1&amp;0&amp;13/7\\
+0&amp;1&amp;11/7
+\end{array}
+\right).
+\end{aligned}\]</p>
+<p>Logo, o sistema possui solução única:</p>
+<p>\[(x,y)=\left(\frac{13}{7},\frac{11}{7}\right).\]</p>
+<p>No código, as colunas de pivô das variáveis aparecem como <code>(0, 1)</code>. A interpretação é que as duas restrições independentes determinam completamente as duas incógnitas.</p>
+<h4 id="matriz-p_2.">Matriz \(P_2\).</h4>
+<p>Aplicando</p>
+<p>\[L_3\leftarrow L_3-2L_1
+\qquad\text{e}qquad
+L_3\leftarrow L_3-L_2,\]</p>
+<p>obtemos uma linha nula. Eliminando a entrada acima do pivô da segunda coluna, chegamos a</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;-1&amp;-1\\
+0&amp;1&amp;1&amp;3\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<p>As colunas de \(x\) e \(y\) possuem pivôs; \(z\) é livre. Tomando \(z=t\),</p>
+<p>\[x=t-1,
+\qquad
+y=3-t,
+\qquad
+z=t.\]</p>
+<p>Portanto,</p>
+<p>\[S=
+\left\{
+\begin{pmatrix}-1\\3\\0\end{pmatrix}
++t\begin{pmatrix}1\\-1\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.\]</p>
+<p>O código retorna os pivôs das variáveis nas colunas de índices <code>0</code> e <code>1</code> e classifica o sistema como tendo infinitas soluções. Isso significa que uma das três restrições é redundante e uma incógnita pode ser escolhida livremente.</p>
+<h4 id="matriz-p_3.">Matriz \(P_3\).</h4>
+<p>Temos</p>
+<p>\[L_2\leftarrow L_2-2L_1,\]</p>
+<p>o que produz</p>
+<p>\[\left(
+\begin{array}{cc|c}
+1&amp;-1&amp;2\\
+0&amp;0&amp;1
+\end{array}
+\right).\]</p>
+<p>A segunda linha representa \(0=1\). Assim, o sistema é inconsistente. Ao reduzir a matriz aumentada completa, o programa pode ainda usar o \(1\) da coluna aumentada como pivô e devolver</p>
+<p>\[\left(
+\begin{array}{cc|c}
+1&amp;-1&amp;0\\
+0&amp;0&amp;1
+\end{array}
+\right).\]</p>
+<p>Esse pivô na coluna aumentada não corresponde a uma variável; ele registra a contradição. Não existe par \((x,y)\) que satisfaça simultaneamente as duas equações.</p>
+<h4 id="matriz-p_4.">Matriz \(P_4\).</h4>
+<p>O sistema é homogêneo e, portanto, já sabemos que é compatível. Uma sequência possível é</p>
+<p>\[\begin{aligned}
+L_2&amp;\leftarrow L_2-2L_1,\\
+L_3&amp;\leftarrow L_3-L_1,\\
+L_2&amp;\leftrightarrow L_3,\\
+L_2&amp;\leftarrow-L_2,\\
+L_1&amp;\leftarrow L_1-2L_2.
+\end{aligned}\]</p>
+<p>Obtemos</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;3&amp;0\\
+0&amp;1&amp;-2&amp;0\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<p>As colunas de \(x\) e \(y\) contêm pivôs, e \(z\) é livre. Com \(z=t\),</p>
+<p>\[S=
+\left\{
+t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.\]</p>
+<p>Além da solução trivial, existem infinitas soluções não triviais. No código, os pivôs das variáveis aparecem nos índices <code>0</code> e <code>1</code>; como há três incógnitas, a classificação é <code>"infinitas solucoes"</code>.</p></div></details></article>
+<article class="qt"><h4>Questão 13 — Questões de consolidação II <span class="tag o">Caderno · Síntese do capítulo</span></h4><ol class="it"><li>Defina o pivô de uma linha não nula e explique como a posição dos pivôs permite reconhecer uma matriz na forma escalonada.<details class="s"><summary>Resolução</summary><div>A <strong>entrada líder</strong> de uma linha não nula é sua primeira entrada diferente de zero, lida da esquerda para a direita. A <strong>posição de pivô</strong> é a posição ocupada por essa entrada quando a matriz está escalonada. O <strong>pivô</strong> é o valor não nulo que ocupa a posição de pivô e é usado nas eliminações. Assim, posição e valor não são a mesma coisa.</div></details></li><li>Dê um exemplo de matriz que esteja na forma escalonada, mas não na forma escalonada reduzida. Indique quais condições faltam.<details class="s"><summary>Resolução</summary><div>Um exemplo é \[\begin{pmatrix}
+  2&amp;1&amp;0\\
+  0&amp;3&amp;4\\
+  0&amp;0&amp;0
+  \end{pmatrix}.\] Ela está escalonada: as entradas abaixo dos pivôs são nulas, as entradas líderes avançam para a direita e a linha nula está no final. Entretanto, não está na forma escalonada reduzida porque os pivôs são \(2\) e \(3\), e não \(1\); além disso, existe uma entrada não nula acima do pivô da segunda coluna.</div></details></li><li>Use Gauss–Jordan para resolver \[\begin{cases}
+  x+y-z=2,\\
+  2x-y+z=1,\\
+  3x+2y+z=7.
+  \end{cases}\]<details class="s"><summary>Resolução</summary><div>A matriz aumentada é \[\left(
+  \begin{array}{ccc|c}
+  1&amp;1&amp;-1&amp;2\\
+  2&amp;-1&amp;1&amp;1\\
+  3&amp;2&amp;1&amp;7
+  \end{array}
+  \right).\] Aplicando \[L_2\leftarrow L_2-2L_1,
+  \qquad
+  L_3\leftarrow L_3-3L_1,\] obtemos \[\left(
+  \begin{array}{ccc|c}
+  1&amp;1&amp;-1&amp;2\\
+  0&amp;-3&amp;3&amp;-3\\
+  0&amp;-1&amp;4&amp;1
+  \end{array}
+  \right).\] Uma continuação conveniente é \[L_2\leftrightarrow L_3,
+  \quad
+  L_2\leftarrow-L_2,
+  \quad
+  L_3\leftarrow L_3+3L_2,
+  \quad
+  L_3\leftarrow-\frac19L_3.\] Em seguida, anulamos as entradas acima dos pivôs e chegamos a \[\left(
+  \begin{array}{ccc|c}
+  1&amp;0&amp;0&amp;1\\
+  0&amp;1&amp;0&amp;5/3\\
+  0&amp;0&amp;1&amp;2/3
+  \end{array}
+  \right).\] Portanto, \[(x,y,z)=\left(1,\frac53,\frac23\right).\] A substituição no sistema original confirma as três equações.</div></details></li><li>Classifique e, quando houver infinitas soluções, parametrize: \[\begin{cases}
+  x+2y+z=4,\\
+  2x+4y+2z=8.
+  \end{cases}\]<details class="s"><summary>Resolução</summary><div>A segunda equação é o dobro da primeira. Logo, resta uma única restrição independente: \[x+2y+z=4.\] As variáveis \(y\) e \(z\) são livres. Tomando \(y=s\) e \(z=t\), \[x=4-2s-t.\] Assim, o sistema possui infinitas soluções: \[S=
+  \left\{
+  \begin{pmatrix}4\\0\\0\end{pmatrix}
+  +s\begin{pmatrix}-2\\1\\0\end{pmatrix}
+  +t\begin{pmatrix}-1\\0\\1\end{pmatrix}:
+  s,t\in\mathbb{R}
+  \right\}.\]</div></details></li><li>Determine, em função de \(k\in\mathbb{R}\), a classificação do sistema \[\begin{cases}
+  x+y+z=2,\\
+  2x+2y+2z=4,\\
+  x+y+z=k.
+  \end{cases}\]<details class="s"><summary>Resolução</summary><div><p>As duas primeiras equações são equivalentes. Subtraindo a primeira da terceira, obtemos \[0=k-2.\] Portanto:</p>
+<ul>
+<li><p>se \(k=2\), as três equações representam a mesma restrição e o sistema possui infinitas soluções, com duas variáveis livres;</p></li>
+<li><p>se \(k\neq2\), aparece uma contradição e o sistema é inconsistente.</p></li>
+</ul>
+<p>O sistema nunca possui solução única.</p></div></details></li><li>Uma matriz aumentada de um sistema com quatro incógnitas possui três pivôs, todos em colunas de incógnitas, e nenhuma linha contraditória. Quantas variáveis livres existem? O que se pode afirmar sobre o número de soluções?<details class="s"><summary>Resolução</summary><div>Há quatro colunas de incógnitas e três delas contêm pivôs. Logo, existe \[4-3=1\] variável livre. Como não há linha contraditória, o sistema é compatível e possui infinitas soluções parametrizadas por um parâmetro.</div></details></li><li>Explique por que encontrar uma única solução particular não basta para classificar um sistema como tendo solução única.<details class="s"><summary>Resolução</summary><div>Encontrar uma solução particular prova apenas que o sistema é compatível. Para provar unicidade, ainda é necessário mostrar que todas as colunas de incógnitas contêm pivôs, ou, de modo equivalente, que o sistema homogêneo associado possui apenas a solução trivial. Se \(\mathcal{N}(A)\) contiver um vetor não nulo \(X_h\), então \(X_p+tX_h\) fornecerá infinitas soluções.</div></details></li><li>Resolva e descreva a estrutura do conjunto solução do sistema homogêneo \[\begin{cases}
+  x+2y-z+w=0,\\
+  2x+4y-2z+2w=0,\\
+  y+z=0.
+  \end{cases}\] Identifique as variáveis livres e escreva a resposta como combinação linear de vetores geradores.<details class="s"><summary>Resolução</summary><div>A segunda equação é o dobro da primeira. Usando a terceira equação, temos \[y+z=0
+  \quad\Longrightarrow\quad
+  y=-z.\] Tomando as variáveis livres \(z=t\) e \(w=s\), a primeira equação fornece \[x+2(-t)-t+s=0
+  \quad\Longrightarrow\quad
+  x=3t-s.\] Portanto, \[\begin{pmatrix}x\\y\\z\\w\end{pmatrix}
+  =
+  t\begin{pmatrix}3\\-1\\1\\0\end{pmatrix}
+  +s\begin{pmatrix}-1\\0\\0\\1\end{pmatrix},
+  \qquad s,t\in\mathbb{R}.\] O conjunto solução é gerado por dois vetores linearmente independentes; ele possui duas direções livres e contém a origem.</div></details></li><li>Um sistema homogêneo possui \(7\) incógnitas e \(4\) colunas de pivô. Quantas variáveis livres existem? A solução trivial é única? Justifique sem efetuar novos cálculos.<details class="s"><summary>Resolução</summary><div>Com \(7\) incógnitas e \(4\) colunas de pivô, existem \[7-4=3\] variáveis livres. Portanto, a solução trivial não é única. O sistema homogêneo possui infinitas soluções não triviais, descritas por três parâmetros independentes.</div></details></li><li>Seja \(X_p\) uma solução particular de \(AX=B\). Demonstre que duas afirmações são equivalentes: \(X\) resolve \(AX=B\) e \(X-X_p\) resolve \(AX=0\). Explique o que essa equivalência revela sobre a estrutura do conjunto solução.<details class="s"><summary>Resolução</summary><div>Suponha primeiro que \(X\) resolva \(AX=B\). Como \(X_p\) também resolve o sistema, \[A(X-X_p)=AX-AX_p=B-B=0.\] Logo, \(X-X_p\) resolve o sistema homogêneo associado. Reciprocamente, se \(A(X-X_p)=0\), então \[AX-AX_p=0.\] Como \(AX_p=B\), segue que \(AX=B\). Portanto, \[AX=B
+  \quad\Longleftrightarrow\quad
+  X-X_p\in\mathcal{N}(A).\] Isso mostra que o conjunto solução de um sistema compatível é \[X_p+\mathcal{N}(A)
+  =\{X_p+X_h:X_h\in\mathcal{N}(A)\}.\] Geometricamente, trata-se de uma translação do núcleo de \(A\) pela solução particular \(X_p\).</div></details></li></ol></article>
+</div>
+<div class="set"><h3>Exercícios numéricos <small>Caderno Digital</small></h3>
+<article class="qt"><h4>Questão 14 — Operações elementares e equivalência por linhas <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere a matriz aumentada</p>
+<p>\[M=
+\left(
+\begin{array}{ccc|c}
+2&amp;-1&amp;3&amp;7\\
+4&amp;1&amp;-1&amp;5\\
+-2&amp;3&amp;2&amp;4
+\end{array}
+\right).\]</p>
+<p>Execute, na ordem indicada, as operações</p>
+<p>\[L_2\leftarrow L_2-2L_1,
+\qquad
+L_3\leftarrow L_3+L_1,
+\qquad
+L_2\leftrightarrow L_3,
+\qquad
+L_1\leftarrow\frac12L_1.\]</p>
+<ol>
+<li><p>Escreva a matriz obtida depois de cada operação.</p></li>
+<li><p>Identifique os pivôs da matriz final.</p></li>
+<li><p>Explique por que a matriz final e \(M\) representam sistemas com o mesmo conjunto solução, embora suas entradas sejam diferentes.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Aplique uma operação de cada vez e reescreva a matriz inteira a cada passo.</div></details><details class="s"><summary>Resolução</summary><div><p>Partindo de \(M\), as quatro etapas produzem</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+2&amp;-1&amp;3&amp;7\\
+4&amp;1&amp;-1&amp;5\\
+-2&amp;3&amp;2&amp;4
+\end{array}
+\right)
+\xrightarrow{L_2\leftarrow L_2-2L_1}
+\left(
+\begin{array}{ccc|c}
+2&amp;-1&amp;3&amp;7\\
+0&amp;3&amp;-7&amp;-9\\
+-2&amp;3&amp;2&amp;4
+\end{array}
+\right),\]</p>
+<p>\[\xrightarrow{L_3\leftarrow L_3+L_1}
+\left(
+\begin{array}{ccc|c}
+2&amp;-1&amp;3&amp;7\\
+0&amp;3&amp;-7&amp;-9\\
+0&amp;2&amp;5&amp;11
+\end{array}
+\right)
+\xrightarrow{L_2\leftrightarrow L_3}
+\left(
+\begin{array}{ccc|c}
+2&amp;-1&amp;3&amp;7\\
+0&amp;2&amp;5&amp;11\\
+0&amp;3&amp;-7&amp;-9
+\end{array}
+\right),\]</p>
+<p>e, por fim,</p>
+<p>\[\xrightarrow{L_1\leftarrow\frac12L_1}
+\left(
+\begin{array}{ccc|c}
+1&amp;-1/2&amp;3/2&amp;7/2\\
+0&amp;2&amp;5&amp;11\\
+0&amp;3&amp;-7&amp;-9
+\end{array}
+\right).\]</p>
+<p>As entradas líderes das três linhas são, respectivamente, \(1\), \(2\) e \(3\). As duas últimas ocupam a mesma coluna; portanto, a matriz final ainda não está escalonada. Isso não é um erro: o exercício solicitou apenas a execução da sequência dada. Cada operação é reversível, logo todas as matrizes obtidas são equivalentes por linhas e preservam o conjunto solução.</p></div></details></article>
+<article class="qt"><h4>Questão 15 — Solução única pelo método de Gauss <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Resolva por eliminação de Gauss e substituição regressiva:</p>
+<p>\[\begin{cases}
+x+2y-z=3,\\
+2x-y+z=4,\\
+3x+y+2z=9.
+\end{cases}\]</p>
+<ol>
+<li><p>Obtenha uma forma escalonada da matriz aumentada.</p></li>
+<li><p>Identifique os pivôs e classifique o sistema.</p></li>
+<li><p>Determine \((x,y,z)\) e verifique a resposta nas três equações.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Zere a primeira coluna abaixo do primeiro pivô, depois a segunda, e resolva de baixo para cima.</div></details><details class="s"><summary>Resolução</summary><div><p>A matriz aumentada é</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;2&amp;-1&amp;3\\
+2&amp;-1&amp;1&amp;4\\
+3&amp;1&amp;2&amp;9
+\end{array}
+\right).\]</p>
+<p>Aplicando</p>
+<p>\[L_2\leftarrow L_2-2L_1,
+\qquad
+L_3\leftarrow L_3-3L_1,
+\qquad
+L_3\leftarrow L_3-L_2,\]</p>
+<p>obtemos</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;2&amp;-1&amp;3\\
+0&amp;-5&amp;3&amp;-2\\
+0&amp;0&amp;2&amp;2
+\end{array}
+\right).\]</p>
+<p>Os pivôs aparecem nas três colunas de incógnitas, logo o sistema possui solução única. Por substituição regressiva,</p>
+<p>\[z=1,
+\qquad
+-5y+3=-2\Longrightarrow y=1,
+\qquad
+x+2-1=3\Longrightarrow x=2.\]</p>
+<p>Portanto,</p>
+<p>\[(x,y,z)=(2,1,1).\]</p>
+<p>A verificação é</p>
+<p>\[2+2-1=3,
+\qquad
+4-1+1=4,
+\qquad
+6+1+2=9.\]</p></div></details></article>
+<article class="qt"><h4>Questão 16 — Gauss–Jordan em um sistema com equação redundante <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<p>\[\begin{cases}
+x-y+z=2,\\
+2x+y-z=1,\\
+x+2y+z=8,\\
+3x=3.
+\end{cases}\]</p>
+<ol>
+<li><p>Leve a matriz aumentada à forma escalonada reduzida.</p></li>
+<li><p>Classifique o sistema e determine sua solução.</p></li>
+<li><p>Identifique a equação redundante e escreva-a como combinação de outras equações do sistema.</p></li>
+<li><p>Explique como a redundância aparece na matriz reduzida.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Se uma linha zerar por completo, a equação correspondente era combinação das outras.</div></details><details class="s"><summary>Resolução</summary><div><p>A forma escalonada reduzida é</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;0&amp;1\\
+0&amp;1&amp;0&amp;2\\
+0&amp;0&amp;1&amp;3\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<p>Assim, há um pivô em cada coluna de incógnita e nenhuma contradição. O sistema possui solução única:</p>
+<p>\[(x,y,z)=(1,2,3).\]</p>
+<p>A quarta equação é a soma das duas primeiras:</p>
+<p>\[(x-y+z)+(2x+y-z)=3x=2+1=3.\]</p>
+<p>Logo, ela não acrescenta uma restrição independente. Sua redundância aparece como uma linha nula na matriz reduzida, e não como uma linha contraditória.</p></div></details></article>
+<article class="qt"><h4>Questão 17 — Classificação pela matriz reduzida <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Classifique os sistemas representados pelas matrizes aumentadas abaixo. Quando houver infinitas soluções, parametrize-as.</p>
+<p>\[N_1=
+\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;2&amp;4\\
+0&amp;1&amp;-3&amp;-1
+\end{array}
+\right),
+\qquad
+N_2=
+\left(
+\begin{array}{cc|c}
+1&amp;0&amp;2\\
+0&amp;1&amp;-1\\
+0&amp;0&amp;5
+\end{array}
+\right),\]</p>
+<p>\[N_3=
+\left(
+\begin{array}{cccc|c}
+1&amp;0&amp;0&amp;0&amp;1\\
+0&amp;1&amp;0&amp;0&amp;2\\
+0&amp;0&amp;1&amp;0&amp;-1\\
+0&amp;0&amp;0&amp;1&amp;3
+\end{array}
+\right).\]</p>
+<p>Em cada caso, indique as colunas de pivô, as variáveis livres e a presença ou ausência de linha contraditória.</p><details class="d"><summary>Dica</summary><div>Leia a classificação diretamente da matriz: linha contraditória, variáveis livres ou pivô em todas as colunas.</div></details><details class="s"><summary>Resolução</summary><div><h4 id="matriz-n_1.">Matriz \(N_1\).</h4>
+<p>As colunas de \(x\) e \(y\) contêm pivôs; \(z\) é livre. Não há contradição. Tomando \(z=t\),</p>
+<p>\[x=4-2t,
+\qquad
+y=-1+3t.\]</p>
+<p>Portanto, o sistema possui infinitas soluções:</p>
+<p>\[S=\left\{
+\begin{pmatrix}4\\-1\\0\end{pmatrix}
++t\begin{pmatrix}-2\\3\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.\]</p>
+<h4 id="matriz-n_2.">Matriz \(N_2\).</h4>
+<p>A linha \((0\;0\mid5)\) representa \(0=5\). O sistema é inconsistente e não possui solução.</p>
+<h4 id="matriz-n_3.">Matriz \(N_3\).</h4>
+<p>As quatro colunas de incógnitas contêm pivôs e não há contradição. Logo, o sistema possui solução única:</p>
+<p>\[(x_1,x_2,x_3,x_4)=(1,2,-1,3).\]</p></div></details></article>
+<article class="qt"><h4>Questão 18 — Duas variáveis livres <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>A matriz reduzida de um sistema com quatro incógnitas é</p>
+<p>\[\left(
+\begin{array}{cccc|c}
+1&amp;2&amp;0&amp;-1&amp;3\\
+0&amp;0&amp;1&amp;4&amp;-2
+\end{array}
+\right).\]</p>
+<ol>
+<li><p>Identifique as variáveis básicas e livres.</p></li>
+<li><p>Parametrize todas as soluções usando dois parâmetros independentes.</p></li>
+<li><p>Escreva o conjunto solução na forma \(X=X_p+sV_1+tV_2\).</p></li>
+<li><p>Verifique diretamente na matriz reduzida que \(X_p\), \(X_p+V_1\) e \(X_p+V_2\) são soluções.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Cada coluna sem pivô gera um parâmetro. Escreva as variáveis pivô em função dos parâmetros.</div></details><details class="s"><summary>Resolução</summary><div><p>As variáveis \(x_1\) e \(x_3\) são básicas; \(x_2\) e \(x_4\) são livres. Tomando</p>
+<p>\[x_2=s,
+\qquad
+x_4=t,\]</p>
+<p>obtemos</p>
+<p>\[x_1=3-2s+t,
+\qquad
+x_3=-2-4t.\]</p>
+<p>Assim,</p>
+<p>\[X=
+\underbrace{\begin{pmatrix}3\\0\\-2\\0\end{pmatrix}}_{X_p}
++s\underbrace{\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}}_{V_1}
++t\underbrace{\begin{pmatrix}1\\0\\-4\\1\end{pmatrix}}_{V_2}.\]</p>
+<p>Para \(X_p\), as duas linhas fornecem \(3=3\) e \(-2=-2\). Para \(X_p+V_1=(1,1,-2,0)^T\), fornecem \(1+2=3\) e \(-2=-2\). Para \(X_p+V_2=(4,0,-6,1)^T\), fornecem \(4-1=3\) e \(-6+4=-2\). Portanto, os três vetores testados são soluções.</p></div></details></article>
+<article class="qt"><h4>Questão 19 — Classificação em função de um parâmetro <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Determine, em função de \(k\in\mathbb{R}\), a classificação do sistema</p>
+<p>\[\begin{cases}
+x-2y+z=4,\\
+2x-4y+2z=8,\\
+3x-6y+3z=k.
+\end{cases}\]</p>
+<p>Quando o sistema for compatível, parametrize seu conjunto solução. Justifique por que nenhum valor de \(k\) produz solução única.</p><details class="d"><summary>Dica</summary><div>Escalone mantendo \(k\) como número. Analise separadamente os valores de \(k\) que anulam um pivô.</div></details><details class="s"><summary>Resolução</summary><div><p>A segunda equação é o dobro da primeira. A terceira possui o lado esquerdo igual ao triplo da primeira; para ser compatível, seu lado direito precisa ser</p>
+<p>\[k=3\cdot4=12.\]</p>
+<p>Logo:</p>
+<ul>
+<li><p>se \(k=12\), o sistema é compatível com infinitas soluções;</p></li>
+<li><p>se \(k\neq12\), a redução produz \(0=k-12\) e o sistema é inconsistente.</p></li>
+</ul>
+<p>Para \(k=12\), tomando \(y=s\) e \(z=t\),</p>
+<p>\[x=4+2s-t,\]</p>
+<p>e</p>
+<p>\[S=\left\{
+\begin{pmatrix}4\\0\\0\end{pmatrix}
++s\begin{pmatrix}2\\1\\0\end{pmatrix}
++t\begin{pmatrix}-1\\0\\1\end{pmatrix}:s,t\in\mathbb{R}
+\right\}.\]</p>
+<p>Nenhum valor de \(k\) produz solução única, pois, no caso compatível, existe apenas uma restrição independente para três incógnitas.</p></div></details></article>
+<article class="qt"><h4>Questão 20 — Sistema homogêneo e direções geradoras <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Resolva o sistema homogêneo</p>
+<p>\[\begin{cases}
+x+2y-z+w=0,\\
+2x+4y-2z+2w=0,\\
+y+z-w=0.
+\end{cases}\]</p>
+<ol>
+<li><p>Leve a matriz dos coeficientes à forma escalonada reduzida.</p></li>
+<li><p>Identifique as variáveis livres e escreva todas as soluções como combinação linear de vetores geradores.</p></li>
+<li><p>Apresente duas soluções não triviais distintas.</p></li>
+<li><p>Verifique numericamente que a soma dessas duas soluções e o dobro de uma delas continuam sendo soluções.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>As soluções do homogêneo se escrevem como combinação de vetores, um para cada variável livre.</div></details><details class="s"><summary>Resolução</summary><div><p>A forma reduzida da matriz dos coeficientes é</p>
+<p>\[\begin{pmatrix}
+1&amp;0&amp;-3&amp;3\\
+0&amp;1&amp;1&amp;-1\\
+0&amp;0&amp;0&amp;0
+\end{pmatrix}.\]</p>
+<p>As variáveis \(x\) e \(y\) são básicas; \(z\) e \(w\) são livres. Tomando \(z=s\) e \(w=t\),</p>
+<p>\[x=3s-3t,
+\qquad
+y=-s+t.\]</p>
+<p>Portanto,</p>
+<p>\[X=
+s\underbrace{\begin{pmatrix}3\\-1\\1\\0\end{pmatrix}}_{V_1}
++t\underbrace{\begin{pmatrix}-3\\1\\0\\1\end{pmatrix}}_{V_2}.\]</p>
+<p>Os vetores \(V_1\) e \(V_2\) são duas soluções não triviais. Sua soma e o dobro do primeiro são</p>
+<p>\[V_1+V_2=
+\begin{pmatrix}0\\0\\1\\1\end{pmatrix},
+\qquad
+2V_1=
+\begin{pmatrix}6\\-2\\2\\0\end{pmatrix}.\]</p>
+<p>Substituindo no sistema, encontramos zero em todas as equações. Por exemplo, para \(V_1+V_2\), a primeira equação fornece \(-1+1=0\) e a terceira fornece \(1-1=0\); para \(2V_1\), a primeira fornece \(6-4-2=0\) e a terceira, \(-2+2=0\).</p></div></details></article>
+<article class="qt"><h4>Questão 21 — Sistema homogêneo com seis incógnitas <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere a matriz aumentada reduzida</p>
+<p>\[H=
+\left(
+\begin{array}{cccccc|c}
+1&amp;0&amp;2&amp;0&amp;-1&amp;3&amp;0\\
+0&amp;1&amp;-1&amp;0&amp;2&amp;-2&amp;0\\
+0&amp;0&amp;0&amp;1&amp;1&amp;4&amp;0\\
+0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<ol>
+<li><p>Identifique as variáveis básicas e livres.</p></li>
+<li><p>Quantos parâmetros independentes são necessários?</p></li>
+<li><p>Parametrize o conjunto solução e determine vetores \(V_1,V_2,V_3\) tais que \[\mathcal{N}(A)=
+  \{sV_1+tV_2+uV_3:s,t,u\in\mathbb{R}\}.\]</p></li>
+<li><p>Explique por que o conjunto solução não pode ser uma reta.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Conte as incógnitas e os pivôs: o número de variáveis livres é a diferença.</div></details><details class="s"><summary>Resolução</summary><div><p>As variáveis básicas são \(x_1\), \(x_2\) e \(x_4\). As variáveis livres são \(x_3\), \(x_5\) e \(x_6\); portanto, são necessários três parâmetros. Tomando</p>
+<p>\[x_3=s,
+\qquad
+x_5=t,
+\qquad
+x_6=u,\]</p>
+<p>obtemos</p>
+<p>\[x_1=-2s+t-3u,
+\qquad
+x_2=s-2t+2u,
+\qquad
+x_4=-t-4u.\]</p>
+<p>Logo,</p>
+<p>\[X=
+s\underbrace{\begin{pmatrix}-2\\1\\1\\0\\0\\0\end{pmatrix}}_{V_1}
++t\underbrace{\begin{pmatrix}1\\-2\\0\\-1\\1\\0\end{pmatrix}}_{V_2}
++u\underbrace{\begin{pmatrix}-3\\2\\0\\-4\\0\\1\end{pmatrix}}_{V_3}.\]</p>
+<p>O conjunto solução não é uma reta porque exige três parâmetros independentes e possui três direções geradoras linearmente independentes.</p></div></details></article>
+<article class="qt"><h4>Questão 22 — Solução particular e sistema homogêneo associado <span class="tag o">Caderno · Exercícios numéricos</span></h4><p>Considere</p>
+<p>\[\begin{cases}
+x+y+2z=5,\\
+2x+2y+4z=10,\\
+x-y=1.
+\end{cases}\]</p>
+<ol>
+<li><p>Resolva o sistema e escreva sua solução geral em forma vetorial.</p></li>
+<li><p>Resolva o sistema homogêneo associado e determine \(\mathcal{N}(A)\).</p></li>
+<li><p>Identifique uma solução particular \(X_p\) e verifique a igualdade \[S=X_p+\mathcal{N}(A).\]</p></li>
+<li><p>O conjunto solução do sistema original passa pela origem? Justifique algebricamente e interprete geometricamente.</p></li>
+</ol><details class="d"><summary>Dica</summary><div>Encontre uma solução particular e, separadamente, resolva o homogêneo associado.</div></details><details class="s"><summary>Resolução</summary><div><p>A forma reduzida do sistema é</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;1&amp;3\\
+0&amp;1&amp;1&amp;2\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<p>Tomando \(z=t\),</p>
+<p>\[x=3-t,
+\qquad
+y=2-t.\]</p>
+<p>Portanto,</p>
+<p>\[S=\left\{
+\underbrace{\begin{pmatrix}3\\2\\0\end{pmatrix}}_{X_p}
++t\begin{pmatrix}-1\\-1\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.\]</p>
+<p>Para o sistema homogêneo associado, a mesma redução fornece</p>
+<p>\[\mathcal{N}(A)=\left\{
+t\begin{pmatrix}-1\\-1\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.\]</p>
+<p>Assim, \(S=X_p+\mathcal{N}(A)\). A origem não pertence a \(S\), pois substituí-la na primeira equação produziria \(0=5\). Geometricamente, \(S\) é uma reta paralela ao núcleo de \(A\), transladada pelo vetor \(X_p\).</p></div></details></article>
+</div>
+<div class="set"><h3>Atividade computacional <small>Python e NumPy no Colab</small></h3>
+<article class="qt"><h4>Questão 23 — Calibração de uma <i>pipeline</i> de inferência <span class="tag o">Atividade computacional 02</span> <span class="tag">Aplicação em IA</span> <span class="tag n">Notebook</span></h4><p>Os dados das três campanhas de medição são carregados no <a href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC02_Sistemas_Aluno.ipynb" target="_blank" rel="noopener"><i>notebook</i> da atividade</a>. Salve uma cópia antes de editar.</p><p>Uma equipe deseja estimar o tempo médio consumido por cinco etapas de uma <em>pipeline</em> de inferência:</p>
+<ol>
+<li><p>preparação dos dados;</p></li>
+<li><p>geração do <em>embedding</em>;</p></li>
+<li><p>busca vetorial;</p></li>
+<li><p>execução do modelo;</p></li>
+<li><p>pós-processamento da resposta.</p></li>
+</ol>
+<p>O vetor de parâmetros desconhecidos é</p>
+<p>\[X=
+\begin{bmatrix}
+    t_{\mathrm{prep}}\\
+    t_{\mathrm{emb}}\\
+    t_{\mathrm{busca}}\\
+    t_{\mathrm{modelo}}\\
+    t_{\mathrm{pos}}
+\end{bmatrix},\]</p>
+<p>em que cada entrada representa uma contribuição média de tempo, em milissegundos. Em cada teste, uma ou mais etapas podem ser repetidas. Se a linha \(i\) de \(A\) registra o número de execuções de cada etapa no teste \(i\) e a entrada \(i\) de \(B\) registra a latência total observada, o modelo linear é</p>
+<p>\[AX=B.\]</p>
+<p>O modelo supõe que as contribuições são constantes e aditivas. Essa hipótese é uma simplificação: em sistemas reais, cache, paralelismo, aquecimento, comunicação e disputa por recursos podem alterar os tempos observados.</p>
+<p><b>Etapa 1 – Implementação do procedimento de análise</b></p>
+<p>Complete a função <code>gauss_jordan</code> fornecida no <em>notebook</em> e desenvolva a função</p>
+<div class="center">
+<p><code>analisar_sistema(A, B, tol)</code>.</p>
+</div>
+<p>Para cada sistema, a função deverá retornar:</p>
+<ul>
+<li><p>a forma escalonada reduzida de \([A\mid B]\);</p></li>
+<li><p>\(\operatorname{posto}(A)\) e \(\operatorname{posto}([A\mid B])\);</p></li>
+<li><p>os índices das colunas de pivô associados às variáveis;</p></li>
+<li><p>os índices das variáveis livres;</p></li>
+<li><p>a quantidade de variáveis livres;</p></li>
+<li><p>a classificação: <code>solução única</code>, <code>infinitas soluções</code> ou <code>sistema inconsistente</code>.</p></li>
+</ul>
+<p>Use <code>tol = 1e-10</code> em todas as decisões numéricas. Os postos poderão ser confirmados com <code>np.linalg.matrix_rank</code>, mas a identificação das colunas de pivô e a leitura do conjunto solução deverão ser feitas a partir da forma escalonada reduzida.</p>
+<div class="atencao">
+<p>Não use <code>np.linalg.lstsq</code> como substituto da classificação. O método dos mínimos quadrados pode devolver uma aproximação mesmo quando \(AX=B\) é inconsistente. Também não basta selecionar cinco equações e resolver apenas o sistema quadrado resultante: todas as medições devem ser consideradas.</p>
+</div>
+<p><b>Etapa 2 – Campanha de calibração</b></p>
+<p>Execute as tarefas seguintes para <code>A_cal</code> e <code>B_cal</code>:</p>
+<ol>
+<li><p>determine as ordens de \(A\), \(B\) e \([A\mid B]\);</p></li>
+<li><p>calcule os dois postos, as colunas de pivô, as variáveis livres e a classificação do sistema;</p></li>
+<li><p>obtenha o vetor \(X\) a partir da forma escalonada reduzida;</p></li>
+<li><p>calcule \[R=AX-B;\]</p></li>
+<li><p>registre \(\max_i |r_i|\) e verifique <code>np.allclose(A @ X, B)</code> com <code>atol=1e-10</code> e <code>rtol=0</code>.</p></li>
+</ol>
+<p>Apresente as cinco contribuições de tempo com três casas decimais e suas respectivas unidades.</p>
+<p><b>Etapa 3 – Auditoria de uma campanha inconsistente</b></p>
+<p>Analise inicialmente o sistema formado por <code>A_aud</code> e <code>B_aud</code>. Em seguida, teste sistematicamente cada medição:</p>
+<ol>
+<li><p>para cada índice <code>i</code>, remova a linha <code>i</code> de \(A\) e a entrada correspondente de \(B\) usando <code>np.delete</code>;</p></li>
+<li><p>classifique o sistema restante;</p></li>
+<li><p>armazene o número de cada teste cuja retirada torna o sistema consistente;</p></li>
+<li><p>resolva o sistema sem a medição suspeita;</p></li>
+<li><p>utilize a solução para calcular a latência que o modelo prevê para a linha retirada;</p></li>
+<li><p>compare o valor previsto com o valor registrado e determine a correção necessária.</p></li>
+</ol>
+<p>No relatório da resposta, numere os testes a partir de \(1\). Lembre-se de que os índices do <code>NumPy</code> começam em \(0\).</p>
+<p><b>Etapa 4 – Campanha com telemetria limitada</b></p>
+<p>Analise <code>A_lim</code> e <code>B_lim</code>:</p>
+<ol>
+<li><p>determine os postos, a classificação, as colunas de pivô e as variáveis livres;</p></li>
+<li><p>escreva todas as soluções na forma \[X=X_p+sV_1+tV_2,\] em que \(X_p\) é uma solução particular e \(V_1,V_2\in\mathcal{N}(A)\);</p></li>
+<li><p>confirme computacionalmente que \[AV_1=0
+    \qquad\text{e}\qquad
+    AV_2=0;\]</p></li>
+<li><p>escolha dois pares distintos de parâmetros \((s,t)\), construa duas soluções diferentes e verifique que ambas reproduzem \(B\);</p></li>
+<li><p>identifique quais contribuições de tempo não podem ser separadas com essa campanha e relacione a ambiguidade às variáveis livres.</p></li>
+</ol>
+<p><b>Etapa 5 – Quadro comparativo</b></p>
+<p>Gere no <em>notebook</em> uma tabela com uma linha para cada campanha e as colunas:</p>
+<div class="center">
+<p><code>campanha</code>, <code>numero_equacoes</code>, <code>numero_incognitas</code>, <code>posto_A</code>, <code>posto_AB</code>, <code>numero_livres</code> e <code>classificacao</code>.</p>
+</div>
+<p>Use essa tabela para conferir a coerência das respostas antes do envio.</p>
+<p><b>O que entregar</b></p>
+<p><strong>Entregue somente as respostas R1–R13.</strong> Não envie o <em>notebook</em>, o código completo nem capturas de tela. Mantenha sua cópia do <em>notebook</em> salva, com todas as células executadas e as saídas preservadas, até a divulgação da nota, pois ela poderá ser solicitada para conferência.</p>
+<p>Nas respostas numéricas, use três casas decimais para tempos e notação científica com três algarismos significativos para resíduos. Matrizes e vetores devem ser escritos com colchetes. Use a numeração dos testes iniciada em \(1\).</p>
+<ol>
+<li style="list-style:none;margin-left:-1.4em"><b>R1.</b> <p>Informe as ordens de \(A\), \(B\) e \([A\mid B]\) nas três campanhas.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R2.</b> <p>Para a campanha de calibração, informe \(\operatorname{posto}(A)\), \(\operatorname{posto}([A\mid B])\), o número de variáveis livres e a classificação.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R3.</b> <p>Informe as colunas de pivô da campanha de calibração. Use a numeração das colunas iniciada em \(1\) e associe cada coluna à etapa correspondente da pipeline.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R4.</b> <p>Escreva o vetor solução \(X\) da campanha de calibração, com as cinco contribuições em milissegundos e na ordem definida no enunciado.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R5.</b> <p>Informe o valor de \(\max_i|r_i|\) para a campanha de calibração e o resultado lógico de <code>np.allclose</code>. O que esses dois resultados permitem concluir sobre \(AX=B\)?</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R6.</b> <p>Para a campanha de auditoria, informe \(\operatorname{posto}(A)\), \(\operatorname{posto}([A\mid B])\) e a classificação antes da retirada de qualquer medição.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R7.</b> <p>Informe o número da medição cuja retirada restaura a consistência do sistema. Declare também quantas candidatas foram encontradas pelo laço.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R8.</b> <p>Para a medição identificada em R7, informe: latência registrada, latência prevista pelo modelo, diferença \((\text{registrada}-\text{prevista})\) e valor corrigido. Use milissegundos.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R9.</b> <p>Para a campanha com telemetria limitada, informe \(\operatorname{posto}(A)\), \(\operatorname{posto}([A\mid B])\), o número de variáveis livres e a classificação.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R10.</b> <p>Informe as variáveis básicas e as variáveis livres da campanha com telemetria limitada.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R11.</b> <p>Escreva o conjunto solução da campanha com telemetria limitada na forma \[X=X_p+sV_1+tV_2,\] identificando explicitamente \(X_p\), \(V_1\) e \(V_2\).</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R12.</b> <p>Apresente dois vetores solução distintos obtidos com pares \((s,t)\) diferentes. Para cada vetor, informe \(\max_i|r_i|\). Explique em uma frase por que soluções diferentes podem produzir as mesmas latências observadas.</p></li>
+<li style="list-style:none;margin-left:-1.4em"><b>R13.</b> <p>Em um parágrafo de cinco a oito linhas, compare as três campanhas e responda: o que produz a solução única, o que torna a campanha de auditoria inconsistente e que limitação experimental gera as infinitas soluções? A conclusão deve mencionar explicitamente a relação entre os postos e o número de incógnitas em cada caso.</p></li>
+</ol>
+<div class="frasechave">
+<p>O <em>notebook</em> executa as operações em escala; a conclusão ainda depende da leitura dos postos, dos pivôs, das variáveis livres e do significado dos dados.</p>
+</div><details class="d"><summary>Dica</summary><div>Em cada campanha, compare \(\operatorname{posto}(A)\), \(\operatorname{posto}([A\mid B])\) e o número de incógnitas antes de interpretar qualquer valor numérico.</div></details></article>
+</div>
+<div class="set"><h3>Pré-avaliação <small>preparação para a Avaliação Teórica 1</small></h3>
+<article class="qt"><h4>Questão 24 — Escalonamento, pivôs e classificação <span class="tag o">Pré-avaliação 1 · Q1</span></h4><details class="d"><summary>Dica</summary><div>Depois de escalonar, conte os pivôs nas colunas de \(x\), \(y\) e \(z\). No item (e), compare a nova terceira linha com a combinação das duas primeiras.</div></details><details class="s"><summary>Resolução</summary><div><p>\[[A|B]=
+\begin{pmatrix}
+1&amp;1&amp;-1&amp;|&amp;1\\
+2&amp;3&amp;1&amp;|&amp;5\\
+3&amp;4&amp;0&amp;|&amp;6
+\end{pmatrix}.\]</p>
+<p>Uma sequência possível: \[L_2\leftarrow L_2-2L_1,\qquad
+L_3\leftarrow L_3-3L_1,\] obtendo \[\begin{pmatrix}
+1&amp;1&amp;-1&amp;|&amp;1\\
+0&amp;1&amp;3&amp;|&amp;3\\
+0&amp;1&amp;3&amp;|&amp;3
+\end{pmatrix}.\] Depois, \[L_3\leftarrow L_3-L_2,\qquad
+L_1\leftarrow L_1-L_2,\] e \[\begin{pmatrix}
+1&amp;0&amp;-4&amp;|&amp;-2\\
+0&amp;1&amp;3&amp;|&amp;3\\
+0&amp;0&amp;0&amp;|&amp;0
+\end{pmatrix}.\]</p>
+<p>Pivôs nas colunas 1 e 2; \(z\) é livre. Tomando \(z=t\), \[x=-2+4t,\qquad y=3-3t,\] logo \[(x,y,z)=(-2,3,0)+t(4,-3,1).\]</p>
+<p>Com \(3x+4y=7\), surge uma linha equivalente a \[(0\;0\;0\mid1),\] portanto o sistema torna-se inconsistente.</p></div></details></article>
+<article class="qt"><h4>Questão 25 — Leitura de uma forma escalonada reduzida <span class="tag o">Pré-avaliação 1 · Q2</span></h4><details class="d"><summary>Dica</summary><div>As colunas sem pivô correspondem às variáveis livres; cada uma gera um vetor \(V\).</div></details><details class="s"><summary>Resolução</summary><div><p>Variáveis pivô: \(x_1,x_2\). Variáveis livres: \(x_3,x_4\).</p>
+<p>Tomando \(x_3=s\) e \(x_4=t\): \[x_1=4+s-2t,\qquad
+x_2=1-2s+t.\]</p>
+<p>Assim, \[X=
+\begin{pmatrix}4\\1\\0\\0\end{pmatrix}
++s\begin{pmatrix}1\\-2\\1\\0\end{pmatrix}
++t\begin{pmatrix}-2\\1\\0\\1\end{pmatrix}.\]</p>
+<p>O sistema possui infinitas soluções e dois parâmetros porque há duas variáveis livres.</p>
+<p>No sistema homogêneo associado, existem soluções não triviais. Por exemplo, \[\begin{pmatrix}1\\-2\\1\\0\end{pmatrix}\] é uma delas.</p></div></details></article>
+<article class="qt"><h4>Questão 26 — Análise crítica <span class="tag o">Pré-avaliação 1 · Q5</span></h4><details class="d"><summary>Dica</summary><div>Resolva as duas primeiras equações e teste a solução na terceira.</div></details><details class="s"><summary>Resolução</summary><div><p>Das duas primeiras equações: \[x+y=3,\qquad x-y=1.\] Somando: \[2x=4\Rightarrow x=2,\] e então \(y=1\).</p>
+<p>A terceira equação é satisfeita automaticamente: \[2x=4.\]</p>
+<p>Logo há uma única solução: \[(x,y)=(2,1).\]</p>
+<p>A afirmação é falsa: o número de equações, isoladamente, não determina o número de soluções. A terceira equação é redundante; ela não acrescenta uma nova restrição independente.</p>
+<p>Na matriz aumentada escalonada:</p>
+<ul>
+<li><p>solução única: pivô em todas as colunas das incógnitas e nenhuma linha contraditória;</p></li>
+<li><p>infinitas soluções: pelo menos uma variável livre e nenhuma linha contraditória;</p></li>
+<li><p>nenhuma solução: aparece uma linha do tipo \((0\;\cdots\;0\mid c)\), com \(c\neq0\).</p></li>
+</ul></div></details></article>
+</div>
+<div class="set"><h3>Avaliação de 2026.2 <small>Avaliação Teórica 1, sem consulta</small></h3>
+<article class="qt"><h4>Questão 27 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão A · Q1</span> <span class="tag r">Resolução em revisão</span></h4><details class="d"><summary>Dica</summary><div>Três equações e quatro incógnitas: pelo menos uma variável será livre, se o sistema for consistente.</div></details><ol class="it"><li>Escreva a matriz aumentada do sistema e utilize Gauss–Jordan até obter uma forma escalonada reduzida adequada à análise do sistema.<details class="s"><summary>Resolução</summary><div>\[[A\mid B]=\left(\begin{array}{cccc|c}1&1&1&1&2\\2&3&1&2&5\\1&2&2&3&3\end{array}\right).\]
+ Com \(L_2\leftarrow L_2-2L_1\) e \(L_3\leftarrow L_3-L_1\):
+ \[\left(\begin{array}{cccc|c}1&1&1&1&2\\0&1&-1&0&1\\0&1&1&2&1\end{array}\right).\]
+ Com \(L_3\leftarrow L_3-L_2\) e \(L_3\leftarrow \tfrac12L_3\):
+ \[\left(\begin{array}{cccc|c}1&1&1&1&2\\0&1&-1&0&1\\0&0&1&1&0\end{array}\right).\]
+ Com \(L_2\leftarrow L_2+L_3\), \(L_1\leftarrow L_1-L_3\) e \(L_1\leftarrow L_1-L_2\):
+ \[\left(\begin{array}{cccc|c}1&0&0&-1&1\\0&1&0&1&1\\0&0&1&1&0\end{array}\right).\]</div></details></li><li>A partir da matriz obtida, identifique as variáveis pivô e a(s) variável(is) livre(s), caso existam, e classifique o sistema quanto ao número de soluções.<details class="s"><summary>Resolução</summary><div>Variáveis pivô: \(x\), \(y\), \(z\). Variável livre: \(w\). Não há linha do tipo \((0\ 0\ 0\ 0\mid c)\) com \(c\neq0\), e há uma variável livre: o sistema é possível e indeterminado (infinitas soluções).</div></details></li><li>Escreva o conjunto solução na forma vetorial, utilizando parâmetro(s) real(is), caso existam.<details class="s"><summary>Resolução</summary><div>Tomando \(w=t\): \(x=1+t\), \(y=1-t\), \(z=-t\). \[S=\left\{\begin{pmatrix}1\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}1\\-1\\-1\\1\end{pmatrix}:t\in\mathbb R\right\}.\]</div></details></li><li>Considere o sistema homogêneo associado \(AX=0\). Sem realizar um novo escalonamento, determine se ele possui solução não trivial. Justifique e apresente uma, caso exista.<details class="s"><summary>Resolução</summary><div>Sim. O homogêneo tem a mesma matriz dos coeficientes, logo a mesma variável livre \(w\). Suas soluções são \(t(1,-1,-1,1)\); para \(t=1\), \((x,y,z,w)=(1,-1,-1,1)\) é uma solução não trivial.</div></details></li></ol></article>
+<article class="qt"><h4>Questão 28 — Sistema linear: estrutura, solução e sistema homogêneo <span class="tag o">AT1 · versão B · Q1</span> <span class="tag r">Resolução em revisão</span></h4><details class="d"><summary>Dica</summary><div>Três equações e quatro incógnitas: pelo menos uma variável será livre, se o sistema for consistente.</div></details><ol class="it"><li>Escreva a matriz aumentada do sistema e utilize Gauss–Jordan até obter uma forma escalonada reduzida adequada à análise do sistema.<details class="s"><summary>Resolução</summary><div>\[[A\mid B]=\left(\begin{array}{cccc|c}1&1&0&1&3\\2&-1&1&8&2\\1&2&-1&-3&5\end{array}\right).\]
+ Com \(L_2\leftarrow L_2-2L_1\), \(L_3\leftarrow L_3-L_1\) e \(L_2\leftrightarrow L_3\):
+ \[\left(\begin{array}{cccc|c}1&1&0&1&3\\0&1&-1&-4&2\\0&-3&1&6&-4\end{array}\right).\]
+ Com \(L_3\leftarrow L_3+3L_2\) e \(L_3\leftarrow -\tfrac12L_3\):
+ \[\left(\begin{array}{cccc|c}1&1&0&1&3\\0&1&-1&-4&2\\0&0&1&3&-1\end{array}\right).\]
+ Com \(L_2\leftarrow L_2+L_3\) e \(L_1\leftarrow L_1-L_2\):
+ \[\left(\begin{array}{cccc|c}1&0&0&2&2\\0&1&0&-1&1\\0&0&1&3&-1\end{array}\right).\]</div></details></li><li>A partir da matriz obtida, identifique as variáveis pivô e a(s) variável(is) livre(s), caso existam, e classifique o sistema quanto ao número de soluções.<details class="s"><summary>Resolução</summary><div>Variáveis pivô: \(x\), \(y\), \(z\). Variável livre: \(w\). Não há linha contraditória e há uma variável livre: o sistema é possível e indeterminado (infinitas soluções).</div></details></li><li>Escreva o conjunto solução na forma vetorial, utilizando parâmetro(s) real(is).<details class="s"><summary>Resolução</summary><div>Tomando \(w=t\): \(x=2-2t\), \(y=1+t\), \(z=-1-3t\). \[S=\left\{\begin{pmatrix}2\\1\\-1\\0\end{pmatrix}+t\begin{pmatrix}-2\\1\\-3\\1\end{pmatrix}:t\in\mathbb R\right\}.\]</div></details></li><li>Considere o sistema homogêneo associado \(AX=0\). Sem realizar um novo escalonamento, determine se ele possui solução não trivial. Justifique e apresente uma, caso exista.<details class="s"><summary>Resolução</summary><div>Sim. O homogêneo tem a mesma matriz dos coeficientes e, portanto, a variável livre \(w\). Suas soluções são \(t(-2,1,-3,1)\); para \(t=1\), \((-2,1,-3,1)\) é uma solução não trivial.</div></details></li></ol></article>
+</div>
+<p class="note">A questão 4 da AT1 e as atividades de auditoria do Caderno estão em <a href="#ia">Análise de respostas de IA</a>. As questões de matriz inversa e determinantes da pré-avaliação e da AT1 estão na página <i>Matriz Inversa e Determinantes</i>.</p>
+</div></section>
+<section class="blk" id="ia"><div class="wrap">
+<h2>Análise de respostas de IA</h2>
+<p class="lead">Identifique o que está correto e o que precisa ser corrigido. Registre cálculos e justificativas e, ao final, reescreva a resposta de modo matematicamente consistente. Não é preciso usar uma ferramenta de IA.</p>
+<article class="qt"><h4>Análise 1 — Multiplicar uma linha por zero? <span class="tag o">Caderno · Operações elementares</span></h4><p>Uma ferramenta de IA apresentou a seguinte afirmação:</p>
+<blockquote>
+<p>“Para simplificar um sistema, podemos multiplicar qualquer linha por qualquer número, inclusive zero, pois o objetivo é apenas produzir mais zeros na matriz.”</p>
+</blockquote>
+<p>Explique por que a afirmação está errada. Em sua resposta:</p><details class="d"><summary>Dica</summary><div>Uma operação elementar precisa poder ser desfeita.</div></details><ol class="it"><li>identifique qual condição de uma operação elementar foi violada;<details class="s"><summary>Resolução</summary><div>Foi violada a condição da segunda operação elementar: uma linha pode ser multiplicada por um escalar \(\lambda\) somente quando \[\lambda\neq 0.\]</div></details></li><li>mostre, com uma equação simples, que multiplicar por zero pode alterar o conjunto de soluções;<details class="s"><summary>Resolução</summary><div>Considere a equação \[x=1.\] Seu conjunto de soluções contém apenas \(x=1\). Multiplicando os dois membros por zero, obtemos \[0=0,\] que é satisfeita por qualquer número real. A restrição original foi perdida: o conjunto de soluções deixou de ser \(\{1\}\) e passou a ser \(\mathbb{R}\). Além disso, a operação não pode ser desfeita, pois não existe divisão por zero.</div></details></li><li>reescreva a afirmação de forma matematicamente correta.<details class="s"><summary>Resolução</summary><div><p>Uma formulação correta é:</p>
+<blockquote>
+<p>Para simplificar um sistema sem alterar seu conjunto de soluções, é permitido multiplicar uma linha por um número <strong>não nulo</strong>. Produzir zeros na matriz é útil apenas quando utilizamos operações elementares reversíveis.</p>
+</blockquote></div></details></li></ol></article>
+<article class="qt"><h4>Análise 2 — Um pivô por linha garante solução única? <span class="tag o">Caderno · Análise crítica · AD03</span></h4><p>Considere a matriz aumentada reduzida</p>
+<p>\[\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;2&amp;4\\
+0&amp;1&amp;-3&amp;1\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<p>Uma ferramenta de IA apresentou a seguinte conclusão:</p>
+<blockquote>
+<p>“Como há um pivô em cada linha não nula, o sistema possui solução única. A linha nula permite escolher \(z=0\), logo \((x,y,z)=(4,1,0)\).”</p>
+</blockquote>Analise a conclusão apresentada.<details class="d"><summary>Dica</summary><div>Conte os pivôs nas colunas das incógnitas, não nas linhas.</div></details><ol class="it"><li>Identifique a premissa correta e o erro lógico da resposta.<details class="s"><summary>Resolução</summary><div>A premissa correta é que cada linha não nula possui uma entrada líder. O erro lógico é concluir, a partir disso, que toda coluna de incógnita possui pivô. A matriz tem duas linhas não nulas, mas três colunas de incógnitas.</div></details></li><li>Explique por que a contagem deve ser feita nas colunas de incógnitas, e não apenas nas linhas não nulas.<details class="s"><summary>Resolução</summary><div>Os pivôs estão nas colunas de \(x\) e \(y\). A coluna de \(z\) não possui pivô e, portanto, \(z\) é uma variável livre. Para decidir se a solução é única, é necessário verificar todas as colunas de incógnitas, e não apenas contar linhas não nulas.</div></details></li><li>Classifique corretamente o sistema.<details class="s"><summary>Resolução</summary><div>Não há linha contraditória e existe uma variável livre. Logo, o sistema é compatível com infinitas soluções.</div></details></li><li>Parametrize todas as soluções.<details class="s"><summary>Resolução</summary><div>As equações são \[x+2z=4,
+  \qquad
+  y-3z=1.\] Tomando \(z=t\), obtemos \[x=4-2t,
+  \qquad
+  y=1+3t,
+  \qquad
+  z=t.\] Portanto, \[S=
+  \left\{
+  \begin{pmatrix}4\\1\\0\end{pmatrix}
+  +t\begin{pmatrix}-2\\3\\1\end{pmatrix}:t\in\mathbb{R}
+  \right\}.\]</div></details></li><li>Verifique se \((4,1,0)\) é uma solução e explique por que isso não prova que ela seja única.<details class="s"><summary>Resolução</summary><div>Para \(t=0\), obtemos \((4,1,0)\). De fato, \[4+2\cdot0=4,
+  \qquad
+  1-3\cdot0=1.\] Portanto, o ponto proposto é uma solução particular. Isso prova apenas que o sistema é compatível; não exclui as soluções obtidas com \(t\neq0\).</div></details></li><li>Reescreva a resposta da ferramenta em, no máximo, cinco linhas, corrigindo a argumentação.<details class="s"><summary>Resolução</summary><div><p>Uma reescrita correta, em até cinco linhas, é:</p>
+<blockquote>
+<p>Há pivôs nas colunas de \(x\) e \(y\), mas não na coluna de \(z\); logo, \(z\) é livre. Não existe linha contraditória, portanto o sistema possui infinitas soluções. Com \(z=t\), obtemos \((x,y,z)=(4-2t,1+3t,t)\). O ponto \((4,1,0)\) corresponde apenas a \(t=0\).</p>
+</blockquote></div></details></li></ol></article>
+<article class="qt"><h4>Análise 3 — Homogêneo só tem a solução trivial? <span class="tag o">Caderno · Análise crítica</span></h4><p>\[\left(
+\begin{array}{ccc|c}
+1&amp;0&amp;3&amp;0\\
+0&amp;1&amp;-2&amp;0\\
+0&amp;0&amp;0&amp;0
+\end{array}
+\right).\]</p>
+<p>Uma ferramenta de IA afirmou:</p>
+<blockquote>
+<p>“Como todos os termos independentes são zero, todas as incógnitas também devem ser zero. Logo, o sistema homogêneo possui somente a solução trivial.”</p>
+</blockquote>Localize o erro da afirmação, identifique a variável livre, apresente uma solução não trivial que funcione como contraexemplo e escreva o conjunto solução completo em forma vetorial.<details class="d"><summary>Dica</summary><div>Procure uma coluna sem pivô.</div></details><details class="s"><summary>Resolução</summary><div><p>O erro consiste em confundir a existência da solução trivial com sua unicidade. A coluna de \(z\) não possui pivô; portanto, \(z\) é livre. Tomando \(z=t\), as equações fornecem</p>
+<p>\[x=-3t,
+\qquad
+y=2t,
+\qquad
+z=t.\]</p>
+<p>Por exemplo, para \(t=1\) obtemos a solução não trivial</p>
+<p>\[(x,y,z)=(-3,2,1),\]</p>
+<p>que satisfaz \(x+3z=0\) e \(y-2z=0\). O conjunto solução completo é</p>
+<p>\[S=
+\left\{
+t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.\]</p></div></details></article>
+<article class="qt"><h4>Análise 4 — Análise crítica de respostas geradas por IA <span class="tag o">AT1 · Q4 · versões A e B</span> <span class="tag r">Resolução em revisão</span></h4><p>Analise criticamente cada resposta gerada pela IA. <i>Na versão A da prova, as mesmas afirmações foram atribuídas a estudantes.</i></p><details class="d"><summary>Dica</summary><div>O determinante decide se há solução única. Para separar “nenhuma” de “infinitas”, é preciso escalonar.</div></details><ol class="it"><li>No caso I, diga se a conclusão apresentada pela IA é válida e justifique a partir das informações fornecidas.<details class="s"><summary>Resolução</summary><div>Válida. Como \(\det(A)=5\neq0\), \(A\) é invertível. Multiplicando \(AX=B\) à esquerda por \(A^{-1}\), obtemos \(X=A^{-1}B\), e essa é a única solução, qualquer que seja \(B\).</div></details></li><li>No caso II, explique o erro na conclusão apresentada pela IA. Indique um método que permita classificar o sistema e diga quais resultados ainda são possíveis.<details class="s"><summary>Resolução</summary><div>O erro é concluir inconsistência a partir de \(\det(C)=0\). O determinante nulo diz apenas que \(C\) não é invertível, ou seja, que o sistema não tem solução única. Escalonando \([C\mid D]\): se aparecer uma linha \((0\ 0\ 0\mid c)\) com \(c\neq0\), o sistema é inconsistente; se não aparecer, há variável livre e o sistema tem infinitas soluções. Os dois resultados continuam possíveis.</div></details></li><li>No caso III, explique por que a conclusão da IA é prematura. Indique o que deve ser observado após o escalonamento para decidir entre os resultados possíveis.<details class="s"><summary>Resolução</summary><div>Com 3 equações e 4 incógnitas há no máximo 3 pivôs, então, <i>se o sistema for consistente</i>, sobra ao menos uma variável livre e há infinitas soluções. Mas o sistema pode ser inconsistente. É preciso escalonar \([E\mid F]\) e verificar se surge uma linha \((0\ 0\ 0\ 0\mid c)\) com \(c\neq0\): se surgir, não há solução; se não, há infinitas soluções.</div></details></li></ol></article>
+</div></section>
+</main>
+<style>
+footer{background:var(--navy);color:#cfdbe6;font-size:15px}
+footer .wrap{padding-top:28px;padding-bottom:30px;display:grid;gap:10px}
+footer a{color:#7fd3de}
+footer b{color:#fff}
+</style>
+<footer>
+<div class="wrap">
+<div><b>Geometria Vetorial da IA</b> · UNIFEI — Campus Pouso Alegre · Projeto de Ensino, Edital nº 176/2026/UNIFEI/PRG</div>
+<div><b>Como citar:</b> PEREIRA, Ana Paula de Paiva. <i>Geometria Analítica e Álgebra Linear: a geometria vetorial da inteligência artificial</i>. 1. ed. Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25092556">DOI 10.5281/zenodo.25092556</a>.</div>
+<div>Conteúdo didático sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Exercícios da 1ª edição do Caderno Digital e das avaliações de 2026.2.</div>
+</div>
+</footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+</body>
+</html>
