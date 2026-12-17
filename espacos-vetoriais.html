@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaços vetoriais e embeddings</title>
+<meta name="claude:search" content="Página de estudo de Geometria Analítica e Álgebra Linear sobre espaços vetoriais, bases, ortogonalidade e embeddings. O estudante resolve questões de pré-avaliações, avaliações e análise crítica de respostas de IA, abrindo dicas e resoluções comentadas sob demanda. Visual azul-marinho e verde-azulado, com fórmulas matemáticas renderizadas, como uma lista de exercícios interativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#263238,#e4ecf2);--soft:light-dark(#5b6b7e,#a9b8c6);--navy:#123B5D;--teal:light-dark(#187A8A,#4fb7c6);--gold:#E3A72F;--card:light-dark(#ffffff,#132433);--line:light-dark(#d9e3ea,#24394b);--clara:light-dark(#EEF4F7,#16293a);--verde:light-dark(#EAF5F2,#13302f);--amarela:light-dark(#FFF7E2,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;border-left:14px solid #187A8A;box-shadow:inset 6px 0 0 var(--gold)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:40px;padding-bottom:44px}
+.crumb{font-size:14px;color:#b9cde0;margin-bottom:14px}
+.crumb a{color:#b9cde0}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:900;margin-bottom:16px}
+.hero h1 span{color:#7fd3de}
+.q{font-size:18px;color:#dbe7f2;max-width:56ch;margin:0 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.p{background:var(--gold);color:#1d1a10}
+.btn.s{background:transparent;color:#fff;border:1.5px solid #7fd3de}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:420px}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="crumb"><a href="https://sites.google.com/unifei.edu.br/geometria-vetorial">Geometria Vetorial da IA</a> › <a href="https://sites.google.com/unifei.edu.br/geometria-vetorial/estudar">Estudar</a> › Capítulo 6</div>
+<h1>Espaços vetoriais <span>e embeddings</span></h1>
+<p class="q">Quantas direções são realmente necessárias para representar um conjunto de vetores? E o que se perde quando um modelo de IA mostra textos em um mapa de duas dimensões?</p>
+<div class="links">
+<a class="btn p" href="#treinar">Começar pelo treino</a>
+<a class="btn s" href="https://doi.org/10.5281/zenodo.25092556">Capítulo 6 no Caderno Digital</a>
+</div>
+</div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Vetor v, vetor u e a projeção de v sobre u, com uma nuvem de pontos projetados sobre uma reta">
+<g stroke="#5f7f9c" stroke-dasharray="4 4" stroke-width="1.2">
+<line x1="60" y1="196" x2="68" y2="230"/><line x1="96" y1="170" x2="108" y2="219"/><line x1="140" y1="236" x2="132" y2="212"/><line x1="236" y1="150" x2="250" y2="187"/><line x1="292" y1="214" x2="285" y2="176"/><line x1="330" y1="130" x2="342" y2="164"/><line x1="214" y1="92" x2="240" y2="190"/>
+</g>
+<line x1="20" y1="242" x2="410" y2="134" stroke="#7d9bb5" stroke-width="1.5"/>
+<g fill="#cfe0ee"><circle cx="60" cy="196" r="4"/><circle cx="96" cy="170" r="4"/><circle cx="140" cy="236" r="4"/><circle cx="236" cy="150" r="4"/><circle cx="292" cy="214" r="4"/><circle cx="330" cy="130" r="4"/></g>
+<g fill="#E3A72F"><circle cx="68" cy="230" r="3"/><circle cx="108" cy="219" r="3"/><circle cx="132" cy="212" r="3"/><circle cx="250" cy="187" r="3"/><circle cx="285" cy="176" r="3"/><circle cx="342" cy="164" r="3"/></g>
+<line x1="110" y1="218" x2="333" y2="156" stroke="#4fb7c6" stroke-width="4"/>
+<polygon points="350,151 328,149 335,164" fill="#4fb7c6"/>
+<line x1="110" y1="218" x2="230" y2="186" stroke="#E3A72F" stroke-width="5"/>
+<polygon points="246,182 226,178 230,193" fill="#E3A72F"/>
+<line x1="110" y1="218" x2="204" y2="102" stroke="#fff" stroke-width="4"/>
+<polygon points="214,90 196,98 209,108" fill="#fff"/>
+<circle cx="110" cy="218" r="5" fill="#fff"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="22"><text x="220" y="88" fill="#fff">v</text><text x="352" y="176" fill="#7fd3de">u</text><text x="160" y="250" fill="#E3A72F" font-size="18">proj<tspan font-size="12" dy="5">u</tspan><tspan dy="-5"> v</tspan></text></g>
+</svg>
+</div>
+</header>
+
+<style>
+.how{background:var(--clara);border-bottom:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:24px;padding-bottom:24px}
+.how b{display:block;color:var(--teal);font-size:18px}
+.how p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.how .wrap{grid-template-columns:1fr;gap:12px}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{flex:none;padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--clara)}
+</style>
+<section class="how" aria-label="Como estudar nesta página">
+<div class="wrap">
+<div><b>1. Tente primeiro</b><p>Resolva no papel, registrando cálculos e justificativas. Errar a previsão também ensina.</p></div>
+<div><b>2. Peça uma dica</b><p>Se travar, abra a dica do item. Ela indica o caminho sem entregar a resposta.</p></div>
+<div><b>3. Confira a resolução</b><p>Compare o raciocínio, não só o resultado final. Outras resoluções corretas também valem.</p></div>
+</div>
+</section>
+<nav class="nav" aria-label="Seções">
+<div class="wrap">
+<a href="#treinar">Treinar</a><a href="#avaliacoes">Avaliações</a><a href="#ia">Analisar respostas de IA</a><a href="#notebook">Explorar no notebook</a>
+</div>
+</nav>
+
+<style>
+main section.blk{padding:44px 0 8px}
+.blk>.wrap>h2{font-size:clamp(28px,4vw,38px);color:light-dark(var(--navy),#fff)}
+.lead{color:var(--soft);max-width:66ch;margin:10px 0 26px}
+.set{margin:0 0 34px}
+.set>h3{font-size:22px;padding:10px 0;border-bottom:3px solid var(--teal);margin-bottom:18px}
+.set>h3 small{font-weight:400;color:var(--soft);font-size:15px;margin-left:6px}
+.qt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:0 0 20px}
+.qt h4{margin:0 0 10px;font-size:17px;color:var(--teal);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--verde);color:var(--teal)}
+.tag.r{background:var(--amarela);color:light-dark(#7a5300,#f0cf7c)}
+ol.it{list-style:none;padding:0;margin:12px 0 0;counter-reset:it}
+ol.it>li{counter-increment:it;padding:12px 0 4px;border-top:1px dashed var(--line)}
+ol.it>li::before{content:counter(it,lower-alpha) ") ";font-weight:900;color:var(--teal)}
+details{margin:8px 0 0;border-radius:6px}
+summary{cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:6px;font-weight:700;font-size:15px;list-style:none;margin-right:6px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details.d>summary{background:var(--amarela);color:light-dark(#6b4a00,#f0cf7c)}
+details.s>summary{background:var(--clara);color:light-dark(var(--navy),#cfe3f2)}
+details.c>summary{background:transparent;color:var(--soft);border:1px solid var(--line)}
+details>div{padding:12px 16px;margin-top:6px;border-left:4px solid var(--line);background:var(--clara);border-radius:0 6px 6px 0;overflow-x:auto}
+details.d>div{border-color:var(--gold);background:var(--amarela)}
+details.s>div{border-color:var(--teal)}
+details.c>div{font-size:15px}
+details[open]>summary{margin-bottom:0}
+.ai{border:1.5px solid light-dark(var(--navy),#5f87ab);border-radius:8px;margin:12px 0;overflow:hidden}
+.ai b{display:block;background:light-dark(var(--navy),#1d3a55);color:#fff;font-size:14px;padding:6px 12px}
+.ai p{margin:0;padding:10px 14px;font-style:italic}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+<main>
+<section class="blk" id="treinar">
+<div class="wrap">
+<h2>Treinar</h2>
+<p class="lead">As duas pré-avaliações têm a mesma estrutura da Avaliação Teórica 3. Use-as para descobrir o que precisa ser retomado antes da prova. Tente resolver sem consulta.</p>
+
+<div class="set">
+<h3>Pré-avaliação A <small>Espaços vetoriais em ℝⁿ</small></h3>
+
+<article class="qt">
+<h4>Questão 1</h4>
+<p>Considere os vetores de \(\mathbb R^3\): \(\vec u=(1,0,1)\), \(\vec v=(0,1,1)\) e \(\vec w=(2,1,3)\). Seja \(W=\operatorname{span}\{\vec u,\vec v,\vec w\}\).</p>
+<ol class="it">
+<li>Verifique se o conjunto \(\{\vec u,\vec v,\vec w\}\) é linearmente dependente ou independente. Justifique.
+<details class="d"><summary>Dica</summary><div>Olhe as duas primeiras coordenadas de \(\vec w\): que combinação de \(\vec u\) e \(\vec v\) as produz? Confira se a terceira coordenada também bate.</div></details>
+<details class="s"><summary>Resolução</summary><div>\[2\vec u+\vec v=(2,0,2)+(0,1,1)=(2,1,3)=\vec w.\]Logo \(-2\vec u-\vec v+\vec w=\vec 0\) é uma combinação linear nula com coeficientes não todos nulos. O conjunto é <b>LD</b>.</div></details></li>
+<li>Determine uma base para \(W\) e sua dimensão.
+<details class="d"><summary>Dica</summary><div>Descarte o vetor redundante. Os que sobram são LI?</div></details>
+<details class="s"><summary>Resolução</summary><div>Como \(\vec w=2\vec u+\vec v\), temos \(W=\operatorname{span}\{\vec u,\vec v\}\). Além disso, \(\alpha\vec u+\beta\vec v=(\alpha,\beta,\alpha+\beta)=\vec 0\) implica \(\alpha=\beta=0\). \[\mathcal B_W=\{(1,0,1),(0,1,1)\},\qquad \dim W=2.\]</div></details></li>
+<li>Verifique se o vetor \(\vec p=(1,2,4)\) pertence a \(W\). Justifique.
+<details class="d"><summary>Dica</summary><div>Todo vetor de \(W\) tem a forma \((\alpha,\beta,\alpha+\beta)\). As duas primeiras coordenadas de \(\vec p\) fixam \(\alpha\) e \(\beta\).</div></details>
+<details class="s"><summary>Resolução</summary><div>Precisaríamos de \((\alpha,\beta,\alpha+\beta)=(1,2,4)\). As duas primeiras coordenadas dão \(\alpha=1\), \(\beta=2\), mas \(\alpha+\beta=3\neq4\). Portanto \(\vec p\notin W\).</div></details></li>
+<li>Descreva geometricamente o subespaço \(W\).
+<details class="d"><summary>Dica</summary><div>Que equação todos os vetores \((\alpha,\beta,\alpha+\beta)\) satisfazem?</div></details>
+<details class="s"><summary>Resolução</summary><div>\[W=\{(x,y,z)\in\mathbb R^3: z=x+y\},\]um plano que passa pela origem.</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 2</h4>
+<p>Considere \(V=\{(x,y,z)\in\mathbb R^3: x+y=0\}\) e os vetores \(\vec a=(1,-1,0)\) e \(\vec b=(0,0,2)\).</p>
+<ol class="it">
+<li>Mostre que \(V\) é um subespaço vetorial de \(\mathbb R^3\).
+<details class="d"><summary>Dica</summary><div>São três verificações: vetor nulo, fechamento para a soma e fechamento para a multiplicação por escalar.</div></details>
+<details class="s"><summary>Resolução</summary><div>O vetor nulo pertence a \(V\), pois \(0+0=0\). Se \(x_1+y_1=0\) e \(x_2+y_2=0\), então \((x_1+x_2)+(y_1+y_2)=0\), e a soma está em \(V\). Para \(\lambda\in\mathbb R\), \(\lambda x_1+\lambda y_1=\lambda(x_1+y_1)=0\). Logo \(V\) é subespaço.</div></details></li>
+<li>Mostre que \(\{\vec a,\vec b\}\) é uma base ortogonal de \(V\).
+<details class="d"><summary>Dica</summary><div>Três coisas: os vetores pertencem a \(V\)? São ortogonais? Geram \(V\)? Escreva um vetor genérico de \(V\) como \((x,-x,z)\).</div></details>
+<details class="s"><summary>Resolução</summary><div>Todo vetor de \(V\) é da forma \((x,-x,z)=x\,\vec a+\tfrac z2\,\vec b\), então \(V=\operatorname{span}\{\vec a,\vec b\}\). Como \(\vec a\cdot\vec b=0\) e ambos são não nulos, são LI. Portanto \(\{\vec a,\vec b\}\) é uma base ortogonal de \(V\).</div></details></li>
+<li>A partir dos vetores dados, determine uma base ortonormal de \(V\).
+<details class="d"><summary>Dica</summary><div>Divida cada vetor pela sua norma.</div></details>
+<details class="s"><summary>Resolução</summary><div>\(\|\vec a\|=\sqrt2\) e \(\|\vec b\|=2\). \[\mathcal B=\left\{\left(\tfrac1{\sqrt2},-\tfrac1{\sqrt2},0\right),\,(0,0,1)\right\}.\]</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 3 <span class="tag">Aplicação em IA</span></h4>
+<p>Em um sistema de IA, três objetos são representados pelos vetores de características \(\vec v_1=(1,1,0,0)\), \(\vec v_2=(0,0,1,1)\) e \(\vec v_3=(2,2,3,3)\). Seja \(W=\operatorname{span}\{\vec v_1,\vec v_2,\vec v_3\}\).</p>
+<ol class="it">
+<li>Verifique se \(\vec v_3\) pode ser obtido por uma combinação linear de \(\vec v_1\) e \(\vec v_2\).
+<details class="d"><summary>Dica</summary><div>\(\vec v_1\) só "acende" as duas primeiras coordenadas; \(\vec v_2\), as duas últimas.</div></details>
+<details class="s"><summary>Resolução</summary><div>\(2\vec v_1+3\vec v_2=(2,2,3,3)=\vec v_3\). Sim: o conjunto dos três vetores é LD.</div></details></li>
+<li>Determine uma base ortonormal para \(W\).
+<details class="d"><summary>Dica</summary><div>Depois de descartar \(\vec v_3\), calcule \(\vec v_1\cdot\vec v_2\).</div></details>
+<details class="s"><summary>Resolução</summary><div>\(W=\operatorname{span}\{\vec v_1,\vec v_2\}\), com \(\vec v_1\cdot\vec v_2=0\) e \(\|\vec v_1\|=\|\vec v_2\|=\sqrt2\). \[\mathcal B=\left\{\tfrac1{\sqrt2}(1,1,0,0),\ \tfrac1{\sqrt2}(0,0,1,1)\right\}.\]</div></details></li>
+<li>Embora os objetos sejam representados em \(\mathbb R^4\), qual é a dimensão do subespaço gerado? Interprete em termos de redundância linear dos dados.
+<details class="s"><summary>Resolução</summary><div>\(\dim W=2\). Todo vetor de \(W\) é da forma \((s,s,t,t)\): bastam duas coordenadas independentes para representá-los exatamente. Essa redundância é <b>linear</b>, não necessariamente semântica: dependência linear entre representações não significa que os objetos tenham o mesmo significado.</div></details></li>
+</ol>
+</article>
+</div>
+
+<div class="set">
+<h3>Pré-avaliação B <small>Espaços vetoriais em ℝⁿ</small></h3>
+
+<article class="qt">
+<h4>Questão 1</h4>
+<p>Considere \(\vec u=(1,2,1)\), \(\vec v=(2,1,3)\), \(\vec w=(4,5,5)\) e \(W=\operatorname{span}\{\vec u,\vec v,\vec w\}\).</p>
+<ol class="it">
+<li>Verifique se \(\{\vec u,\vec v,\vec w\}\) é LD ou LI. Justifique.
+<details class="d"><summary>Dica</summary><div>Monte o sistema \(\alpha\vec u+\beta\vec v+\gamma\vec w=\vec 0\) e escalone a matriz dos coeficientes. Sobrou variável livre?</div></details>
+<details class="s"><summary>Resolução</summary><div>\[\begin{pmatrix}1&2&4\\2&1&5\\1&3&5\end{pmatrix}\sim\begin{pmatrix}1&2&4\\0&-3&-3\\0&1&1\end{pmatrix}\sim\begin{pmatrix}1&0&2\\0&1&1\\0&0&0\end{pmatrix}.\]Então \(\alpha=-2\gamma\), \(\beta=-\gamma\); com \(\gamma=1\), obtemos a solução não trivial \((-2,-1,1)\). O conjunto é <b>LD</b>, e \(\vec w=2\vec u+\vec v\).</div></details></li>
+<li>Determine uma base para \(W\) e sua dimensão.
+<details class="s"><summary>Resolução</summary><div>\(W=\operatorname{span}\{\vec u,\vec v\}\). De \(\alpha\vec u+\beta\vec v=\vec 0\), as duas primeiras equações \(\alpha+2\beta=0\) e \(2\alpha+\beta=0\) dão \(\alpha=\beta=0\). \[\mathcal B_W=\{(1,2,1),(2,1,3)\},\qquad \dim W=2.\]</div></details></li>
+<li>Verifique se \(\vec p=(3,3,5)\) pertence a \(W\).
+<details class="d"><summary>Dica</summary><div>Resolva o sistema \(\alpha\vec u+\beta\vec v=\vec p\) com as duas primeiras equações e teste a terceira.</div></details>
+<details class="s"><summary>Resolução</summary><div>\(\alpha+2\beta=3\) e \(2\alpha+\beta=3\) dão \(\alpha=\beta=1\). Na terceira equação, \(\alpha+3\beta=4\neq5\). O sistema é incompatível: \(\vec p\notin W\).</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 2</h4>
+<p>Considere \(V=\{(x,y,z)\in\mathbb R^3:x+y+z=0\}\) e \(U=\{(x,y,z)\in\mathbb R^3:x+y+z=1\}\).</p>
+<ol class="it">
+<li>Qual dos conjuntos é um subespaço vetorial de \(\mathbb R^3\)? Justifique.
+<details class="d"><summary>Dica</summary><div>Comece pelo teste mais rápido: o vetor nulo pertence a cada conjunto?</div></details>
+<details class="s"><summary>Resolução</summary><div>\(V\) contém o vetor nulo e é fechado para soma e multiplicação por escalar (as somas das coordenadas continuam iguais a \(0\)). Logo é subespaço. \(U\) não contém o vetor nulo, pois \(0+0+0\neq1\): não é subespaço.</div></details></li>
+<li>Mostre que \(\vec a=(1,-1,0)\) e \(\vec b=(1,1,-2)\) constituem uma base ortogonal de \(V\).
+<details class="s"><summary>Resolução</summary><div>Ambos pertencem a \(V\) (somas das coordenadas iguais a zero) e \(\vec a\cdot\vec b=1-1+0=0\). Sendo não nulos e ortogonais, são LI. Para \((x,y,z)\in V\), com \(z=-x-y\), \[(x,y,z)=\tfrac{x-y}{2}(1,-1,0)+\tfrac{x+y}{2}(1,1,-2).\]Portanto geram \(V\) e formam uma base ortogonal.</div></details></li>
+<li>Determine uma base ortonormal de \(V\).
+<details class="s"><summary>Resolução</summary><div>\(\|\vec a\|=\sqrt2\), \(\|\vec b\|=\sqrt6\). \[\mathcal B=\left\{\tfrac{1}{\sqrt2}(1,-1,0),\ \tfrac{1}{\sqrt6}(1,1,-2)\right\}.\]</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 3 <span class="tag">Aplicação em IA</span></h4>
+<p>Quatro objetos são representados por \(\vec v_1=(1,1,0,0)\), \(\vec v_2=(0,0,1,1)\), \(\vec v_3=(2,2,1,1)\) e \(\vec v_4=(1,0,1,0)\).</p>
+<ol class="it">
+<li>Determine a dimensão do subespaço gerado pelas três primeiras representações.
+<details class="s"><summary>Resolução</summary><div>\(\vec v_3=2\vec v_1+\vec v_2\), então \(W_3=\operatorname{span}\{\vec v_1,\vec v_2\}\). Como \(\alpha\vec v_1+\beta\vec v_2=(\alpha,\alpha,\beta,\beta)=\vec 0\) só para \(\alpha=\beta=0\), \(\dim W_3=2\).</div></details></li>
+<li>A inclusão da quarta representação altera a dimensão desse subespaço? Justifique.
+<details class="d"><summary>Dica</summary><div>Os vetores de \(W_3\) têm a forma \((s,s,t,t)\). \(\vec v_4\) tem essa forma?</div></details>
+<details class="s"><summary>Resolução</summary><div>\(\vec v_4=(1,0,1,0)\) não tem a forma \((s,s,t,t)\), logo \(\vec v_4\notin W_3\). Acrescentar a um conjunto LI um vetor fora do espaço gerado preserva a independência: \(\{\vec v_1,\vec v_2,\vec v_4\}\) é base de \(W_4\), e \(\dim W_4=3\). A quarta representação traz uma direção nova.</div></details></li>
+<li>Um estudante afirma que, por terem quatro componentes, as representações precisam de um espaço de dimensão quatro. Analise.
+<details class="s"><summary>Resolução</summary><div>A afirmação é falsa. Os vetores estão em \(\mathbb R^4\), mas o subespaço que geram tem dimensão 3: bastam três coordenadas relativas a uma base de \(W_4\) para representá-los exatamente (e duas para os três primeiros). Mais uma vez, a redundância é linear, não necessariamente semântica.</div></details></li>
+</ol>
+</article>
+</div>
+</div>
+</section>
+
+<section class="blk" id="avaliacoes">
+<div class="wrap">
+<h2>Avaliações</h2>
+<p class="lead">Questões aplicadas em 2026.2. As turmas ESO e BIA fizeram versões com a mesma estrutura e números diferentes. Sem calculadora, sem consulta, com justificativa em todos os itens.</p>
+
+<div class="set">
+<h3>Avaliação Teórica 3 <small>Versão ESO</small></h3>
+
+<article class="qt">
+<h4>Questão 1 <span class="tag r">Resolução em revisão</span></h4>
+<p>Considere os subconjuntos de \(\mathbb R^3\): \[W=\left\{(x,y,z):\begin{cases}x+y-z=0\\2x-y=0\end{cases}\right\},\qquad U=\left\{(x,y,z):\begin{cases}x+y-z=0\\2x-y=1\end{cases}\right\}.\]</p>
+<ol class="it">
+<li>Verifique quais dos conjuntos são subespaços vetoriais de \(\mathbb R^3\).
+<details class="d"><summary>Dica</summary><div>Um deles é o conjunto solução de um sistema homogêneo. O que isso garante? Para o outro, teste o vetor nulo.</div></details>
+<details class="s"><summary>Resolução</summary><div>\(W\) é o conjunto solução de um sistema homogêneo, portanto contém o vetor nulo e é fechado para combinações lineares: é subespaço. \(U\) não contém o vetor nulo, pois \(2\cdot0-0=0\neq1\): não é subespaço.</div></details></li>
+<li>Descreva geometricamente \(W\) e \(U\). Para cada subespaço, determine uma base e sua dimensão.
+<details class="d"><summary>Dica</summary><div>Isole \(y\) na segunda equação e substitua na primeira para obter \(z\) em função de \(x\).</div></details>
+<details class="s"><summary>Resolução</summary><div>Em \(W\): \(y=2x\) e \(z=x+y=3x\), logo \(W=\{(x,2x,3x)\}=\operatorname{span}\{(1,2,3)\}\): uma reta pela origem, com base \(\{(1,2,3)\}\) e \(\dim W=1\).<br>Em \(U\): \(y=2x-1\) e \(z=3x-1\), logo \(U=\{(0,-1,-1)+t(1,2,3):t\in\mathbb R\}\): uma reta paralela a \(W\) que não passa pela origem.</div></details></li>
+<li>Determine \(t\) para que \(\vec p=(2,4,t)\) pertença a \(W\). Escreva \(\vec p\) em relação à base encontrada.
+<details class="s"><summary>Resolução</summary><div>Com \(x=2\): \(y=4\) confere e \(z=6\). Logo \(t=6\) e \(\vec p=(2,4,6)=2\,(1,2,3)\): a coordenada de \(\vec p\) na base é \(2\).</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 2 <span class="tag r">Resolução em revisão</span></h4>
+<p>Considere \(V=\{(x,y,z)\in\mathbb R^3:x+2y-z=0\}\) e \(S=\{\vec u,\vec v,\vec w\}\), com \(\vec u=(1,0,1)\), \(\vec v=(0,1,2)\), \(\vec w=(1,1,3)\).</p>
+<ol class="it">
+<li>Determine, a partir dos vetores de \(S\), uma base \(\mathcal B\) para \(V\).
+<details class="d"><summary>Dica</summary><div>Confira primeiro se os três vetores estão em \(V\). Depois procure uma relação simples entre eles. Qual é a dimensão de um plano?</div></details>
+<details class="s"><summary>Resolução</summary><div>Os três vetores satisfazem \(x+2y-z=0\). Como \(\vec w=\vec u+\vec v\), \(S\) é LD. \(\vec u\) e \(\vec v\) não são múltiplos um do outro, logo são LI. Como \(V\) é um plano (\(\dim V=2\)), \(\mathcal B=\{(1,0,1),(0,1,2)\}\).</div></details></li>
+<li>A partir de \(\mathcal B\), construa uma base ortonormal de \(V\).
+<details class="d"><summary>Dica</summary><div>Mantenha \(\vec u\) e retire de \(\vec v\) sua projeção sobre \(\vec u\) (Gram–Schmidt). Depois normalize.</div></details>
+<details class="s"><summary>Resolução</summary><div>\(\vec q_1=\tfrac1{\sqrt2}(1,0,1)\). Com \(\langle\vec v,\vec u\rangle=2\) e \(\langle\vec u,\vec u\rangle=2\): \[\vec s=\vec v-\tfrac{2}{2}\vec u=(-1,1,1),\]que está em \(V\) e é ortogonal a \(\vec u\). Como \(\|\vec s\|=\sqrt3\), \[\mathcal B'=\left\{\tfrac1{\sqrt2}(1,0,1),\ \tfrac1{\sqrt3}(-1,1,1)\right\}.\]</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 3 <span class="tag">Aplicação em IA</span> <span class="tag r">Resolução em revisão</span></h4>
+<p>Um sistema de recuperação de informações representa quatro documentos por <i>embeddings</i> em \(\mathbb R^4\): \[\vec v_1=(1,0,1,2),\quad \vec v_2=(0,1,1,1),\quad \vec v_3=(1,1,3,3),\quad \vec v_4=(4,1,7,9).\]Inicialmente, o sistema contém apenas os três primeiros documentos. Depois, \(D_4\) é incorporado.</p>
+<ol class="it">
+<li>Determine a dimensão do subespaço gerado por \(\vec v_1,\vec v_2,\vec v_3\). A inclusão de \(D_4\) altera essa dimensão?
+<details class="d"><summary>Dica</summary><div>Para \(\vec v_4\), procure \(a,b,c\) com \(a\vec v_1+b\vec v_2+c\vec v_3=\vec v_4\), usando as três primeiras coordenadas. Teste a quarta.</div></details>
+<details class="s"><summary>Resolução</summary><div>De \(a\vec v_1+b\vec v_2+c\vec v_3=\vec 0\): \(a+c=0\), \(b+c=0\) e \(a+b+3c=0\) dão \(c=0\) e, então, \(a=b=0\). Os três vetores são LI: a dimensão é \(3\).<br>Para \(\vec v_4\): \(a+c=4\), \(b+c=1\), \(a+b+3c=7\) dão \(c=2\), \(a=2\), \(b=-1\). Na quarta coordenada, \(2a+b+3c=4-1+6=9\) confere. Logo \(\vec v_4=2\vec v_1-\vec v_2+2\vec v_3\) e a dimensão <b>não muda</b>: continua \(3\).</div></details></li>
+<li>Seria possível representar exatamente os quatro vetores com menos coordenadas, em relação a uma base adequada? Qual é o número mínimo?
+<details class="s"><summary>Resolução</summary><div>Sim. Os quatro vetores estão em um subespaço de dimensão 3, com base \(\{\vec v_1,\vec v_2,\vec v_3\}\). Nessa base, as coordenadas são \((1,0,0)\), \((0,1,0)\), \((0,0,1)\) e \((2,-1,2)\). O mínimo é <b>3</b>: com menos coordenadas não seria possível representar três vetores LI.</div></details></li>
+</ol>
+</article>
+</div>
+
+<div class="set">
+<h3>Avaliação Teórica 3 <small>Versão BIA</small></h3>
+
+<article class="qt">
+<h4>Questão 1 <span class="tag r">Resolução em revisão</span></h4>
+<p>\[W=\left\{(x,y,z):\begin{cases}x-y+z=0\\2x-z=0\end{cases}\right\},\qquad U=\left\{(x,y,z):\begin{cases}x-y+z=0\\2x-z=1\end{cases}\right\}.\]</p>
+<ol class="it">
+<li>Verifique quais dos conjuntos são subespaços vetoriais de \(\mathbb R^3\).
+<details class="s"><summary>Resolução</summary><div>\(W\) é solução de um sistema homogêneo: é subespaço. \(U\) não contém o vetor nulo (\(2\cdot0-0\neq1\)): não é subespaço.</div></details></li>
+<li>Descreva geometricamente \(W\) e \(U\). Para cada subespaço, determine uma base e sua dimensão.
+<details class="s"><summary>Resolução</summary><div>Em \(W\): \(z=2x\) e \(y=x+z=3x\), logo \(W=\operatorname{span}\{(1,3,2)\}\): reta pela origem, base \(\{(1,3,2)\}\), \(\dim W=1\).<br>Em \(U\): \(z=2x-1\) e \(y=3x-1\), logo \(U=\{(0,-1,-1)+t(1,3,2)\}\): reta paralela a \(W\), fora da origem.</div></details></li>
+<li>Determine \(s,t\in\mathbb R\) para que \(\vec p=(2,s,t)\) pertença a \(W\).
+<details class="s"><summary>Resolução</summary><div>Com \(x=2\): \(s=3\cdot2=6\) e \(t=2\cdot2=4\).</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 2 <span class="tag r">Resolução em revisão</span></h4>
+<p>\(V=\{(x,y,z):x+y+2z=0\}\) e \(S=\{\vec u,\vec v,\vec w\}\), com \(\vec u=(1,-1,0)\), \(\vec v=(0,-2,1)\), \(\vec w=(1,-3,1)\).</p>
+<ol class="it">
+<li>Determine, a partir dos vetores de \(S\), uma base \(\mathcal B\) para \(V\).
+<details class="s"><summary>Resolução</summary><div>Os três vetores satisfazem \(x+y+2z=0\) e \(\vec w=\vec u+\vec v\). Como \(\vec u\) e \(\vec v\) são LI e \(\dim V=2\), \(\mathcal B=\{(1,-1,0),(0,-2,1)\}\).</div></details></li>
+<li>A partir de \(\mathcal B\), construa uma base ortonormal de \(V\).
+<details class="s"><summary>Resolução</summary><div>\(\vec q_1=\tfrac1{\sqrt2}(1,-1,0)\). Com \(\langle\vec v,\vec u\rangle=2\): \(\vec s=\vec v-\vec u=(-1,-1,1)\), que está em \(V\) e é ortogonal a \(\vec u\). \[\mathcal B'=\left\{\tfrac1{\sqrt2}(1,-1,0),\ \tfrac1{\sqrt3}(-1,-1,1)\right\}.\]</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 3 <span class="tag">Aplicação em IA</span> <span class="tag r">Resolução em revisão</span></h4>
+<p>\[\vec v_1=(1,1,0,2),\quad \vec v_2=(0,1,1,1),\quad \vec v_3=(1,0,1,1),\quad \vec v_4=(2,3,3,6).\]</p>
+<ol class="it">
+<li>Determine a dimensão do subespaço gerado pelas representações de \(D_1\), \(D_2\) e \(D_3\).
+<details class="s"><summary>Resolução</summary><div>De \(a\vec v_1+b\vec v_2+c\vec v_3=\vec 0\): \(a+c=0\), \(a+b=0\), \(b+c=0\). Então \(b=c=-a\) e \(-2a=0\), logo \(a=b=c=0\). Os três vetores são LI: dimensão \(3\).</div></details></li>
+<li>O documento \(D_4\) é incorporado. A inclusão altera a dimensão do espaço gerado?
+<details class="d"><summary>Dica</summary><div>Some as três primeiras equações de \(a\vec v_1+b\vec v_2+c\vec v_3=\vec v_4\) para achar \(a+b+c\) rapidamente.</div></details>
+<details class="s"><summary>Resolução</summary><div>As três primeiras coordenadas exigem \(a+c=2\), \(a+b=3\), \(b+c=3\), de onde \(a=1\), \(b=2\), \(c=1\). Na quarta, \(2a+b+c=5\neq6\). Logo \(\vec v_4\) não pertence ao espaço gerado pelos três primeiros, e a dimensão <b>passa a 4</b>: os quatro vetores geram \(\mathbb R^4\).</div></details></li>
+</ol>
+<p class="note">Compare com a versão ESO: lá \(D_4\) era redundante; aqui ele acrescenta uma direção nova.</p>
+</article>
+</div>
+
+<div class="set">
+<h3>Avaliação Substitutiva <small>ESO e BIA</small></h3>
+
+<article class="qt">
+<h4>Questão 1</h4>
+<p>Considere \(\vec u=(1,1,2)\), \(\vec v=(1,0,1)\), \(\vec w=(0,1,k)\), com \(k\in\mathbb R\), e \(W=\operatorname{span}\{\vec u,\vec v,\vec w\}\).</p>
+<ol class="it">
+<li>Construa a matriz \(A\) cujas colunas são \(\vec u,\vec v,\vec w\). Usando \(\det(A)\), determine para quais \(k\) ela é invertível e relacione com a independência linear.
+<details class="s"><summary>Resolução</summary><div>\[A=\begin{pmatrix}1&1&0\\1&0&1\\2&1&k\end{pmatrix},\qquad \det(A)=1-k.\]\(A\) é invertível se, e somente se, \(k\neq1\). Nesse caso, \(A\vec x=\vec 0\) só tem a solução trivial e as colunas são LI. Para \(k=1\), são LD.</div></details>
+<details class="c"><summary>Critérios de correção</summary><div>Matriz correta (0,25); determinante (0,25); condição de invertibilidade (0,25); relação com LI/LD (0,25).</div></details></li>
+<li>Para \(k=1\), resolva por escalonamento \(\alpha\vec u+\beta\vec v+\gamma\vec w=\vec 0\) e expresse um vetor como combinação dos demais.
+<details class="s"><summary>Resolução</summary><div>\[\left(\begin{array}{ccc|c}1&1&0&0\\1&0&1&0\\2&1&1&0\end{array}\right)\sim\left(\begin{array}{ccc|c}1&1&0&0\\0&-1&1&0\\0&0&0&0\end{array}\right).\]Então \(\beta=-\alpha\) e \(\gamma=-\alpha\): \(S=\{(t,-t,-t)\}\). Com \(t=1\), \(\vec u-\vec v-\vec w=\vec 0\), isto é, \(\vec u=\vec v+\vec w\).</div></details>
+<details class="c"><summary>Critérios de correção</summary><div>Montagem do sistema (0,25); escalonamento (0,25); solução geral (0,25); combinação linear válida (0,25).</div></details></li>
+<li>Determine uma base e a dimensão de \(W\) para \(k=1\) e para \(k\neq1\).
+<details class="s"><summary>Resolução</summary><div>Para \(k=1\): \(W=\operatorname{span}\{\vec v,\vec w\}\), com \(\{(1,0,1),(0,1,1)\}\) LI, e \(\dim W=2\). Para \(k\neq1\): os três vetores são LI, formam base e \(W=\mathbb R^3\), com \(\dim W=3\).</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 2</h4>
+<p>Considere \(\vec u=(1,-1,0)\), \(\vec v=(1,0,-1)\) e \(U=\operatorname{span}\{\vec u,\vec v\}\).</p>
+<ol class="it">
+<li>Usando o produto vetorial, determine um vetor normal ao plano \(U\) e sua equação cartesiana.
+<details class="s"><summary>Resolução</summary><div>\(\vec n=\vec u\times\vec v=(1,1,1)\). Como \(U\) passa pela origem: \(U: x+y+z=0\).</div></details></li>
+<li>Determine as equações paramétricas da reta \(r\) por \(P=(1,0,0)\), perpendicular a \(U\), e o ponto de interseção de \(r\) com \(U\).
+<details class="s"><summary>Resolução</summary><div>\(r: x=1+t,\ y=t,\ z=t\). Substituindo em \(U\): \(1+3t=0\), \(t=-\tfrac13\). \[H=\left(\tfrac23,-\tfrac13,-\tfrac13\right).\]</div></details></li>
+<li>Determine uma base ortonormal de \(U\).
+<details class="s"><summary>Resolução</summary><div>\(\vec q_1=\tfrac1{\sqrt2}(1,-1,0)\). Retirando de \(\vec v\) sua projeção sobre \(\vec u\): \(\vec s=(1,0,-1)-\tfrac12(1,-1,0)=\tfrac12(1,1,-2)\). \[\mathcal B=\left\{\tfrac1{\sqrt2}(1,-1,0),\ \tfrac1{\sqrt6}(1,1,-2)\right\}.\]</div></details>
+<details class="c"><summary>Critérios de correção</summary><div>Dois vetores não nulos de \(U\), ortogonais (0,50); normalização (0,25); justificativa de base (0,25). Não exigir Gram–Schmidt: qualquer construção válida é aceita.</div></details></li>
+</ol>
+</article>
+
+<article class="qt">
+<h4>Questão 3 <span class="tag">Aplicação em IA</span></h4>
+<p>Textos podem ser representados por <i>embeddings</i>, e técnicas de projeção reduzem a dimensão para desenhar mapas 2D. Considere \(\vec a=(1,0,2,0)\), \(\vec b=(0,1,0,2)\) e \(W=\operatorname{span}\{\vec q_1,\vec q_2\}\), com \[\vec q_1=\tfrac{1}{\sqrt2}(1,1,0,0),\qquad \vec q_2=\tfrac{1}{\sqrt2}(0,0,1,1),\qquad \Phi(\vec v)=\big(\langle\vec v,\vec q_1\rangle,\ \langle\vec v,\vec q_2\rangle\big).\]</p>
+<ol class="it">
+<li>Calcule a similaridade do cosseno entre \(\vec a\) e \(\vec b\) em \(\mathbb R^4\) e interprete.
+<details class="s"><summary>Resolução</summary><div>\(\langle\vec a,\vec b\rangle=0\), logo \(\operatorname{sim}_{\cos}(\vec a,\vec b)=0\): os vetores são ortogonais.</div></details></li>
+<li>Determine \(\Phi(\vec a)\), \(\Phi(\vec b)\) e a similaridade entre essas representações.
+<details class="s"><summary>Resolução</summary><div>\(\Phi(\vec a)=\Phi(\vec b)=\left(\tfrac1{\sqrt2},\tfrac2{\sqrt2}\right)\). Representações iguais e não nulas: similaridade \(1\).</div></details></li>
+<li>Que fração de \(\|\vec a\|^2\) foi preservada? Calcule \(\|\Phi(\vec a)\|^2/\|\vec a\|^2\).
+<details class="s"><summary>Resolução</summary><div>\(\|\Phi(\vec a)\|^2=\tfrac12+2=\tfrac52\) e \(\|\vec a\|^2=5\): fração \(\tfrac12\), ou 50% da norma <b>ao quadrado</b>.</div></details></li>
+<li>Uma ferramenta de IA concluiu, ao ver o mapa:
+<div class="ai"><b>Resposta de IA — exemplo didático simulado</b><p>"Os textos A e B aparecem no mesmo ponto do mapa. Portanto, suas representações vetoriais originais são idênticas e os textos possuem o mesmo significado para o modelo."</p></div>
+Avalie criticamente essa conclusão.
+<details class="s"><summary>Resolução</summary><div>A conclusão é incorreta. Os vetores originais são distintos e ortogonais (similaridade 0), mas suas projeções coincidem (similaridade 1). A redução de dimensão descartou metade da norma ao quadrado e alterou as relações geométricas. A coincidência no mapa 2D não implica igualdade dos <i>embeddings</i> nem equivalência de significado.</div></details>
+<details class="c"><summary>Critérios de correção</summary><div>Identifica a conclusão como incorreta (0,25); compara de forma fundamentada os espaços original e reduzido (0,50); explica a perda de informação (0,25).</div></details></li>
+</ol>
+</article>
+</div>
+</div>
+</section>
+
+<section class="blk" id="ia">
+<div class="wrap">
+<h2>Analisar respostas de IA</h2>
+<p class="lead">Identifique o que está correto e o que precisa ser corrigido. Registre cálculos e justificativas e, ao final, reescreva a resposta de modo matematicamente consistente. Não é preciso usar uma ferramenta de IA.</p>
+<article class="qt">
+<h4>AD07 — Similaridade, independência linear e projeção <span class="tag">Aplicação em IA</span></h4>
+<p>Considere \(\vec u=(10,1,0)\), \(\vec v=(10,0,1)\), \(W=\operatorname{span}\{\vec u,\vec v\}\) e \(L=\operatorname{span}\{(1,0,0)\}\).</p>
+<div class="ai"><b>Resposta de IA — exemplo didático simulado</b><p>"Os vetores têm similaridade do cosseno muito próxima de 1. Assim, são linearmente dependentes e geram um subespaço de dimensão 1. Além disso, suas projeções ortogonais sobre L são iguais, o que confirma que os vetores originais representam o mesmo texto."</p></div>
+<ol class="it">
+<li>Calcule a similaridade do cosseno entre \(\vec u\) e \(\vec v\).
+<details class="s"><summary>Resolução</summary><div>\(\vec u\cdot\vec v=100\) e \(\|\vec u\|=\|\vec v\|=\sqrt{101}\): \(\operatorname{sim}_{\cos}=\tfrac{100}{101}\approx0{,}9901\).</div></details></li>
+<li>Investigue a independência linear resolvendo \(\alpha\vec u+\beta\vec v=\vec 0\).
+<details class="d"><summary>Dica</summary><div>Olhe a segunda e a terceira coordenadas separadamente.</div></details>
+<details class="s"><summary>Resolução</summary><div>\((10\alpha+10\beta,\alpha,\beta)=\vec 0\) obriga \(\alpha=\beta=0\). Os vetores são <b>LI</b>.</div></details></li>
+<li>Determine uma base e a dimensão de \(W\).
+<details class="s"><summary>Resolução</summary><div>\(\{\vec u,\vec v\}\) é base de \(W\), e \(\dim W=2\).</div></details></li>
+<li>Calcule as projeções de \(\vec u\) e \(\vec v\) sobre \(L\) e identifique as componentes descartadas.
+<details class="s"><summary>Resolução</summary><div>\(\operatorname{proj}_L\vec u=\operatorname{proj}_L\vec v=(10,0,0)\). Foram descartadas \((0,1,0)\) e \((0,0,1)\).</div></details></li>
+<li>Por que a coincidência das projeções não garante igualdade dos vetores originais? Reescreva a resposta.
+<details class="s"><summary>Resolução</summary><div>A diferença \(\vec u-\vec v=(0,1,-1)\) é não nula e está toda na parte descartada pela projeção. <br><b>Resposta reescrita:</b> os vetores têm similaridade alta, mas são LI e geram um subespaço de dimensão 2. Suas projeções coincidem porque as diferenças estão nas direções descartadas. Isso não comprova igualdade dos vetores nem equivalência dos textos.</div></details>
+<details class="c"><summary>O que observar na correção</summary><div>Distinguir similaridade alta de dependência linear exata e reconhecer a perda de informação pela projeção.</div></details></li>
+</ol>
+</article>
+</div>
+</section>
+
+<style>
+.nb{background:var(--verde);border-top:1px solid var(--line);margin-top:30px}
+.nb .wrap{padding-top:40px;padding-bottom:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:start}
+.nb ol{margin:12px 0 0;padding-left:22px}
+.nb li{margin:4px 0}
+.nb .btn.p{margin-top:18px}
+@media(max-width:760px){.nb .wrap{grid-template-columns:1fr}}
+</style>
+<section class="blk nb" id="notebook">
+<div class="wrap">
+<div>
+<h2>Explorar no notebook</h2>
+<p class="lead" style="margin-bottom:0">O notebook do capítulo 6 usa <i>embeddings</i> reais de 384 componentes, gerados por um modelo público, para responder à pergunta do capítulo 1: como comparar a pergunta "Como as matrizes são usadas em inteligência artificial?" com textos candidatos?</p>
+<a class="btn p" href="https://colab.research.google.com/drive/1KBpmc3oX7IeAILt-9Cx8rVo4r_DEOyV8">Abrir no Google Colab</a>
+<p class="note">Salve uma cópia no seu Drive antes de editar. Registre sua previsão da ordem dos textos antes de executar.</p>
+</div>
+<div>
+<b>O que você vai investigar</b>
+<ol>
+<li>Similaridade do cosseno como pontuação de busca</li>
+<li>Mudança para uma base ortonormal: as pontuações não mudam</li>
+<li>Projeção em um plano: as pontuações podem mudar</li>
+<li>Mínimos quadrados: quando \(AX=B\) não tem solução</li>
+<li>Dependência linear na codificação <i>one-hot</i></li>
+</ol>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy);color:#cfdbe6;font-size:15px}
+footer .wrap{padding-top:28px;padding-bottom:30px;display:grid;gap:10px}
+footer a{color:#7fd3de}
+footer b{color:#fff}
+</style>
+<footer>
+<div class="wrap">
+<div><b>Geometria Vetorial da IA</b> · UNIFEI — Campus Pouso Alegre · Projeto de Ensino, Edital nº 176/2026/UNIFEI/PRG</div>
+<div><b>Como citar:</b> PEREIRA, Ana Paula de Paiva. <i>Geometria Analítica e Álgebra Linear: a geometria vetorial da inteligência artificial</i>. 1. ed. Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25092556">DOI 10.5281/zenodo.25092556</a>.</div>
+<div>Conteúdo didático sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Exercícios da 1ª edição do Caderno Digital e das avaliações de 2026.2.</div>
+</div>
+</footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+</body>
+</html>
