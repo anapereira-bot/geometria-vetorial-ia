@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do sensor ao vetor · Projeto Integrador 2</title>
+<meta name="claude:search" content="Página do Projeto Integrador 2 de Geometria Analítica e Álgebra Linear: do acelerômetro da micro:bit V2 a vetores em R³ e à classificação por k-NN. Vídeo motivacional, fotos e trechos de vídeo da coleta, um controle para girar a placa e ver a leitura em mg, a similaridade do cosseno e a distância às classes, a animação do projeto e os materiais. Visual azul-marinho, verde-azulado e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#263238,#e4ecf2);--soft:light-dark(#5b6b7e,#a9b8c6);--navy:#123B5D;--teal:light-dark(#187A8A,#4fb7c6);--gold:#E3A72F;--card:light-dark(#ffffff,#132433);--line:light-dark(#d9e3ea,#24394b);--clara:light-dark(#EEF4F7,#16293a);--amarela:light-dark(#FFF7E2,#33290f);
+--nd:light-dark(#187A8A,#4fb7c6);--pr:light-dark(#B7791F,#E3A72F);--dy:light-dark(#5B4BA6,#a598e6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* topo */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(79,183,198,.22),transparent 70%),radial-gradient(40% 60% at 10% 110%,rgba(227,167,47,.18),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:44px;padding-bottom:56px}
+.crumb{font-size:14px;color:#b9cadb;margin-bottom:22px}.crumb a{color:#d7e6f2;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.tag-pi{display:inline-block;background:rgba(79,183,198,.18);color:#9fe3ec;border:1px solid rgba(79,183,198,.45);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:900;margin:14px 0 6px}
+.hero h1 span{color:#7fd3de}
+.hero .sub{color:#c6d6e4;font-size:19px;margin:0 0 18px}
+.hero .q{font-size:20px;line-height:1.45;margin:0 0 26px;max-width:34em}
+.hero .q b{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--gold);color:#1b2530}.btn.s{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.t{background:var(--teal);color:#fff}
+.mat{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.hero svg{width:100%;height:auto}
+@keyframes col{0%,22%{opacity:1}30%,100%{opacity:0}}
+.hl{opacity:0;animation:col 9s infinite}
+.hl.b{animation-delay:3s}.hl.c{animation-delay:6s}
+@keyframes lab{0%,22%{opacity:1}30%,100%{opacity:.35}}
+.lb{opacity:.35;animation:lab 9s infinite}.lb.b{animation-delay:3s}.lb.c{animation-delay:6s}
+
+/* seções */
+section{padding:64px 0}
+section.alt{background:var(--clara)}
+.kick{color:var(--teal);font-weight:900;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;color:light-dark(var(--navy),#fff);margin-bottom:14px}
+.lead{font-size:19px;color:var(--soft);max-width:46em;margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:19px;margin-bottom:8px}
+.el{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sym{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;flex:none;position:relative}
+.sym small{position:absolute;top:4px;left:6px;font-size:10px;font-weight:700;opacity:.85}
+.nd{background:var(--nd)}.pr{background:var(--pr)}.dy{background:var(--dy)}
+.aviso{margin-top:22px;background:var(--amarela);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px}
+
+/* tabela de lotes */
+table.lotes{border-collapse:separate;border-spacing:0;width:100%;max-width:560px;font-size:17px;margin:6px 0 0}
+.lotes th,.lotes td{padding:9px 10px;white-space:nowrap;text-align:center;border-bottom:1px solid var(--line)}
+.lotes thead th{font-size:14px;color:var(--soft);font-weight:700}
+.lotes tbody th{text-align:left}
+.lotes td.nd-t{color:var(--nd);font-weight:700}.lotes td.pr-t{color:var(--pr);font-weight:700}.lotes td.dy-t{color:var(--dy);font-weight:700}
+
+/* desafio */
+.lab{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:start}
+.ctrl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sl{margin-bottom:18px}
+.sl label{display:flex;justify-content:space-between;font-weight:700}
+.sl output{font-variant-numeric:tabular-nums;color:var(--teal);font-size:20px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.bar{margin-bottom:16px}
+.bar .top{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar .top b{font-variant-numeric:tabular-nums}
+.track{position:relative;height:22px;background:var(--clara);border-radius:6px;overflow:visible}
+.fill{height:100%;border-radius:6px;width:0;transition:width .25s}
+.alvo{position:absolute;top:-5px;bottom:-5px;width:3px;background:light-dark(#1b2530,#fff);border-radius:2px}
+.alvo::after{content:"meta";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--soft)}
+.status{margin-top:8px;padding:14px 16px;border-radius:10px;background:var(--clara);font-size:16px;min-height:3.2em}
+.status.ok{background:light-dark(#E6F5EE,#123326);border:1px solid light-dark(#7cc4a1,#2f7a57)}
+.eq{margin-top:18px;font-size:16px;overflow-x:auto}
+.mini{font-size:14px;color:var(--soft)}
+button.lnk{background:none;border:0;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+details.gauss{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+details.gauss summary{cursor:pointer;font-weight:900;padding:14px 0;color:light-dark(var(--navy),#fff)}
+.passo{border-left:3px solid var(--teal);padding:2px 0 2px 16px;margin:14px 0}
+.passo b{color:var(--teal)}
+
+/* etapas */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b2530;font-weight:900;display:grid;place-items:center}
+.step h3{font-size:18px;margin:8px 0 6px}
+.step p{margin:0;font-size:16px;color:var(--soft)}
+.curso{border-top:5px solid var(--teal)}.curso.eso{border-top-color:var(--gold)}
+.curso .sig{font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--teal)}.curso.eso .sig{color:var(--pr)}
+
+/* materiais */
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mat-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .15s,transform .15s}
+.mat-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.mat-card .ic{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.mat-card h3{font-size:18px;margin:6px 0 4px;color:light-dark(var(--navy),#fff)}
+.mat-card p{margin:0;font-size:15px;color:var(--soft)}
+ul.extra{margin:0;padding-left:1.2em}ul.extra li{margin:6px 0}
+
+footer{background:var(--navy);color:#cfdbe6;font-size:15px}
+footer .wrap{padding-top:28px;padding-bottom:30px;display:grid;gap:10px}
+footer a{color:#7fd3de}footer b{color:#fff}
+
+@media (max-width:860px){
+ .hero .wrap,.lab,.grid2{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr;row-gap:26px}
+ .hero svg{max-width:420px;margin:0 auto;display:block}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}section{padding:48px 0}}
+
+.hero .wrap{grid-template-columns:1fr 1fr}
+.vid{width:100%;border-radius:14px;display:block;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.galeria{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.galeria figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#000}
+.galeria figure.big{grid-row:span 2}
+.galeria img,.galeria video{width:100%;height:100%;object-fit:cover;display:block}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:14px;font-weight:700}
+.sens{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.plano{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.plano svg{width:100%;height:auto;display:block}
+.leit{font-variant-numeric:tabular-nums;font-size:18px;margin:6px 0 14px}
+.leit b{white-space:nowrap}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.cmp th,.cmp td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp tr.win td{font-weight:900;color:var(--teal)}
+.reps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 6px;max-width:520px}
+.reps div{border-radius:8px;padding:10px 4px;text-align:center;font-weight:900;font-size:14px;color:#1b2530}
+.r-t{background:#5cc28a}.r-v{background:var(--gold)}.r-x{background:light-dark(#c3d0db,#46596b);color:light-dark(#1b2530,#fff)!important}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--soft)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.sens{grid-template-columns:1fr}.galeria{grid-template-columns:1fr 1fr}.galeria figure.big{grid-column:span 2;grid-row:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="crumb"><a href="https://sites.google.com/unifei.edu.br/geometria-vetorial">Geometria Vetorial da IA</a> › <a href="https://sites.google.com/unifei.edu.br/geometria-vetorial/projetos">Projetos</a> › Do sensor ao vetor</div>
+<span class="tag-pi">Projeto Integrador · Parte 2</span>
+<h1>Do sensor <span>ao vetor</span></h1>
+<p class="sub">Vetores, geometria e um primeiro modelo de IA</p>
+<p class="q">Como o celular sabe que você o virou? Uma placa do tamanho de um cartão mede a gravidade em três eixos. <b>Três números, um vetor</b>, e a geometria decide em que posição a placa está.</p>
+<div class="links">
+<a class="btn p" href="#girar">Girar a placa</a>
+<a class="btn s" href="#materiais">Materiais do projeto</a>
+</div>
+</div>
+<video class="vid" controls preload="metadata" playsinline poster="video-motivacional.jpg" aria-label="Vídeo de apresentação do projeto: movimento, o acelerômetro da micro:bit, um vetor em R³ e a classificação por vizinhos mais próximos">
+<source src="video-motivacional.mp4" type="video/mp4">
+</video>
+</div>
+</header>
+
+<main>
+<section>
+<div class="wrap">
+<p class="kick">Na prática</p>
+<h2>Cada grupo, uma placa, 840 leituras</h2>
+<p class="lead">Cada grupo recebeu um kit micro:bit V2. Um programa guiado indica, pela matriz de LEDs, em que posição colocar a placa e grava as leituras do acelerômetro em miligravidades (mg). Os dados são do grupo, coletados na sala.</p>
+<div class="galeria">
+<figure class="big"><img src="kits.jpg" alt="Kits micro:bit V2 embalados e numerados sobre uma mesa, prontos para a distribuição aos grupos" loading="lazy"><figcaption>Os kits numerados, um por grupo</figcaption></figure>
+<figure><video autoplay muted loop playsinline preload="none" poster="placa-letras.jpg" aria-label="A placa micro:bit mostrando letras na matriz de LEDs"><source src="placa-letras.mp4" type="video/mp4"></video><figcaption>A placa indica a próxima posição</figcaption></figure>
+<figure><video autoplay muted loop playsinline preload="none" poster="girar-placa.jpg" aria-label="Mãos girando a placa micro:bit"><source src="girar-placa.mp4" type="video/mp4"></video><figcaption>Girar a placa muda o vetor</figcaption></figure>
+<figure><video autoplay muted loop playsinline preload="none" poster="sinal-led.jpg" aria-label="A placa acende um sinal na matriz de LEDs"><source src="sinal-led.mp4" type="video/mp4"></video><figcaption>Bloco gravado: a placa confirma</figcaption></figure>
+<figure><video autoplay muted loop playsinline preload="none" poster="coleta-mesa.jpg" aria-label="A placa ligada sobre a mesa durante a coleta, com o suporte de pilhas"><source src="coleta-mesa.mp4" type="video/mp4"></video><figcaption>Em repouso, 20 leituras por bloco</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="alt" id="girar">
+<div class="wrap">
+<p class="kick">Experimente</p>
+<h2>Gire a placa entre +X e +Y</h2>
+<p class="lead">Em repouso, o acelerômetro mede a gravidade: um vetor de cerca de 1000 mg. Girando a placa, esse vetor se divide de outro jeito entre os eixos, mas o tamanho continua o mesmo. Os pontos são leituras da base sintética do kit.</p>
+<div class="sens">
+<div class="plano">
+<svg id="pl" viewBox="-1300 -1300 2600 2600" role="img" aria-label="Plano ax por ay com as nuvens de leituras das classes +X, -X, +Y e -Y e o vetor da leitura atual"></svg>
+</div>
+<div class="ctrl">
+<div class="sl"><label for="ang">Ângulo a partir de +X <output id="oang">0°</output></label><input id="ang" type="range" min="0" max="90" step="1" value="20"></div>
+<p class="leit">\(\mathbf a=(\)<b id="ax"></b>, <b id="ay"></b>, <b>0 mg</b>\()\)<br>\(\|\mathbf a\|\approx\) <b id="na"></b></p>
+<table class="cmp"><thead><tr><th>Classe</th><th>cosseno</th><th>distância ao vetor médio</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="status" id="st" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="kick">Da geometria à IA</p>
+<h2>Vetor médio ou vizinhos mais próximos?</h2>
+<p class="lead">O grupo compara duas regras. A <b>regra geométrica</b> classifica cada leitura pela classe de vetor médio mais próximo. O <b><i>k</i>-NN</b> olha para as <i>k</i> leituras de treino mais próximas e decide por votação. A animação mostra o caminho completo.</p>
+<video class="vid" controls preload="none" playsinline poster="animacao-knn.jpg" aria-label="Animação do projeto: o sensor mede um vetor, a norma, os vetores na esfera, treino, validação e teste, e os desafios a 45 graus"><source src="animacao-knn.mp4" type="video/mp4"></video>
+<h3 style="margin-top:30px;font-size:21px">Por que separar treino, validação e teste?</h3>
+<p>Leituras do mesmo bloco são quase iguais. Se o modelo treinar com umas e for testado com as vizinhas, a acurácia fica artificialmente alta. Por isso, a separação respeita as cinco repetições de cada classe:</p>
+<div class="reps"><div class="r-t">Rep 1</div><div class="r-t">Rep 2</div><div class="r-t">Rep 3</div><div class="r-v">Rep 4</div><div class="r-x">Rep 5</div></div>
+<div class="leg"><span><i class="r-t"></i>ajuste (360 leituras)</span><span><i class="r-v"></i>validação: escolher <i>k</i> (120)</span><span><i class="r-x"></i>teste, usado uma única vez (120)</span></div>
+<p class="mini" style="margin-top:10px">Depois de escolher <i>k</i>, o modelo final é ajustado com as repetições 1 a 4 e avaliado na 5. As 12 posições intermediárias (desafios) ficam fora do treino, e para elas não se calcula acurácia.</p>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<p class="kick">O que o grupo faz</p>
+<h2>Quatro etapas</h2>
+<div class="steps" style="margin-top:24px">
+<div class="step"><h3>Coletar</h3><p>42 blocos de 20 leituras: seis classes em cinco repetições e 12 desafios. Conferir que nada falta, sem alterar a base bruta.</p></div>
+<div class="step"><h3>Representar</h3><p>Cada leitura é um vetor de \(\mathbb R^3\). Normas, vetores médios, normalização, produto escalar, ângulos e distâncias.</p></div>
+<div class="step"><h3>Classificar</h3><p>Regra geométrica e <i>k</i>-NN nas seis classes, testando pelo menos três valores de <i>k</i>.</p></div>
+<div class="step"><h3>Interpretar</h3><p>Acurácia e matriz de confusão do teste, um erro ou ambiguidade explicado pela geometria e a leitura dos desafios.</p></div>
+</div>
+</div>
+</section>
+
+<section id="materiais">
+<div class="wrap">
+<p class="kick">Materiais</p>
+<h2>Para fazer o projeto</h2>
+<p class="lead">Prazos, valores e a rubrica do semestre estão nas orientações vigentes. Sem a placa, dá para percorrer o projeto inteiro com a base sintética do kit.</p>
+<div class="mats">
+<a class="mat-card" href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/sensor-ao-vetor/PI2_Orientacoes_atividades_entregas_e_rubricas.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><h3>Orientações e rubricas</h3><p>Etapas, entregas, apresentação oral e critérios de avaliação.</p></a>
+<a class="mat-card" href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/sensor-ao-vetor/Notebook_Aluno_PI2_Sensor_IA_Microbit.ipynb" target="_blank" rel="noopener"><span class="ic">Colab</span><h3><i>Notebook</i> do estudante</h3><p>Importa o CSV de 840 leituras e guia a análise. Salve uma cópia antes de editar.</p></a>
+<a class="mat-card" href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/kit-microbit/PI2_Ficha_de_coleta_microbit_V2.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><h3>Ficha de coleta</h3><p>O passo a passo com a placa, bloco por bloco.</p></a>
+<a class="mat-card" href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/kit-microbit/microbit_PI_GAAL_IA_FIRMWARE_GUIADO_COMPLETO.hex" download><span class="ic">.hex</span><h3>Firmware guiado</h3><p>Copie para a unidade MICROBIT e siga a ficha.</p></a>
+<a class="mat-card" href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/kit-microbit/PI2_840_leituras_SINTETICAS.csv" download><span class="ic">CSV</span><h3>Base sintética</h3><p>840 leituras geradas em Python, no mesmo formato. Para demonstração: não substituem a coleta.</p></a>
+<a class="mat-card" href="https://github.com/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/kit-microbit/LEIA_ME.txt" target="_blank" rel="noopener"><span class="ic">TXT</span><h3>Leia-me do kit</h3><p>Como reproduzir o experimento com e sem a placa.</p></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><b>Geometria Vetorial da IA</b> · UNIFEI — Campus Pouso Alegre · Projeto de Ensino, Edital nº 176/2026/UNIFEI/PRG</div>
+<div><b>Como citar o Caderno:</b> PEREIRA, Ana P. P. <i>Caderno Digital de Geometria Analítica e Álgebra Linear</i>: a geometria vetorial da inteligência artificial. 1. ed. Pouso Alegre: UNIFEI, 2026. <a href="https://doi.org/10.5281/zenodo.25092556">DOI 10.5281/zenodo.25092556</a>.</div>
+<div>Conteúdo didático sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. micro:bit é marca da Micro:bit Educational Foundation.</div>
+</div>
+</footer>
+
+<script>
+(function(){
+  const PTS={"1":[[1018,20],[997,40],[1027,17],[954,13],[985,-39],[982,22],[975,10],[954,-22],[979,38],[1025,-6],[1006,-15],[967,-38],[1005,4],[992,47],[1022,-4],[964,-6],[973,-24],[1027,22],[1019,30],[1000,20],[974,-17],[978,-10],[966,24],[1003,9],[995,-58],[997,-32],[999,16],[1004,23],[989,39],[1003,6]],"2":[[-951,-31],[-932,-7],[-973,44],[-983,-14],[-926,23],[-972,-19],[-989,32],[-963,44],[-974,-11],[-997,24],[-1009,30],[-1021,21],[-957,-2],[-919,29],[-911,-12],[-961,-37],[-990,21],[-976,-25],[-981,-39],[-980,9],[-975,12],[-1014,63],[-929,-12],[-988,-21],[-980,-42],[-1007,-4],[-919,12],[-1016,6],[-956,49],[-991,9]],"3":[[-6,978],[23,951],[8,986],[22,952],[7,1042],[23,1048],[-23,999],[39,961],[-42,956],[23,1016],[13,1013],[30,1000],[12,991],[-10,981],[32,993],[13,1015],[-17,1021],[12,1032],[51,978],[-6,964],[-47,970],[-2,1009],[53,1032],[60,1039],[61,1009],[-26,1027],[27,1003],[-65,996],[-21,929],[22,966]],"4":[[0,-917],[-46,-1015],[46,-981],[-4,-992],[-33,-977],[1,-1017],[-61,-971],[-40,-993],[-39,-1007],[-6,-1001],[28,-980],[-15,-978],[18,-1037],[-49,-1001],[28,-1039],[31,-1007],[-46,-984],[9,-984],[-15,-992],[-18,-980],[14,-1044],[6,-983],[-3,-995],[-23,-939],[-29,-1000],[-27,-1016],[47,-992],[-6,-978],[-39,-960],[16,-1029]]};
+  const MED={'+X':[997,-1,0],'−X':[-977,1,18],'+Y':[4,997,7],'−Y':[-9,-990,-3],'+Z':[-1,2,1003],'−Z':[-6,14,-1003]};
+  const COR={'1':'#e4646b','2':'#c9a0a3','3':'#5cc28a','4':'#9fcbb2'};
+  const NOME={'1':'+X','2':'−X','3':'+Y','4':'−Y'};
+  const svg=document.getElementById('pl'), NS='http://www.w3.org/2000/svg';
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;};
+  mk('circle',{cx:0,cy:0,r:1000,fill:'none',stroke:'currentColor','stroke-opacity':.25,'stroke-dasharray':'20 20','stroke-width':6});
+  mk('line',{x1:-1250,y1:0,x2:1250,y2:0,stroke:'currentColor','stroke-opacity':.4,'stroke-width':6});
+  mk('line',{x1:0,y1:-1250,x2:0,y2:1250,stroke:'currentColor','stroke-opacity':.4,'stroke-width':6});
+  const tx=(x,y,s,c)=>{const e=mk('text',{x:x,y:y,'font-size':80,'font-weight':700,fill:c||'currentColor','text-anchor':'middle','font-family':'Lato,sans-serif'});e.textContent=s;};
+  tx(1080,-60,'ax (mg)');tx(150,-1180,'ay (mg)');
+  for(const c in PTS){PTS[c].forEach(p=>mk('circle',{cx:p[0],cy:-p[1],r:22,fill:COR[c],'fill-opacity':.85}));}
+  tx(1000,170,'+X',COR['1']);tx(-1000,170,'−X',COR['2']);tx(190,-1020,'+Y',COR['3']);tx(190,1080,'−Y',COR['4']);
+  const bis=mk('line',{x1:0,y1:0,x2:900,y2:-900,stroke:'#E3A72F','stroke-dasharray':'30 24','stroke-width':6,'stroke-opacity':.7});
+  const vec=mk('line',{x1:0,y1:0,x2:1000,y2:0,stroke:'#4fb7c6','stroke-width':22,'stroke-linecap':'round'});
+  const tip=mk('circle',{cx:1000,cy:0,r:42,fill:'#4fb7c6',stroke:'#fff','stroke-width':10});
+  svg.style.color=getComputedStyle(document.body).color;
+  const el=id=>document.getElementById(id), fmt=v=>Math.round(v).toLocaleString('pt-BR');
+  function up(){
+    const t=+el('ang').value, r=t*Math.PI/180, a=[1000*Math.cos(r),1000*Math.sin(r),0];
+    el('oang').textContent=t+'°';el('ax').textContent=fmt(a[0])+' mg';el('ay').textContent=fmt(a[1])+' mg';el('na').textContent=fmt(Math.hypot(...a))+' mg';
+    vec.setAttribute('x2',a[0]);vec.setAttribute('y2',-a[1]);tip.setAttribute('cx',a[0]);tip.setAttribute('cy',-a[1]);
+    const res=Object.entries(MED).map(([k,m])=>{const nm=Math.hypot(...m);const cos=(a[0]*m[0]+a[1]*m[1]+a[2]*m[2])/(1000*nm);const d=Math.hypot(a[0]-m[0],a[1]-m[1],a[2]-m[2]);return [k,cos,d];});
+    const best=Math.min(...res.map(r=>r[2]));
+    el('tb').innerHTML=res.map(([k,c,d])=>`<tr class="${d-best<1e-6?'win':''}"><td>${k}</td><td>${c.toFixed(3).replace('.',',')}</td><td>${fmt(d)} mg</td></tr>`).join('');
+    const dx=res[0][2], dy=res[2][2], st=el('st');
+    if(Math.abs(dx-dy)<15){st.className='status ok';st.innerHTML='<b>Empate geométrico.</b> A 45°, a leitura está praticamente à mesma distância de +X e de +Y, e o cosseno com as duas vale cerca de 0,707. Nenhuma regra tem uma resposta certa aqui: é exatamente o que os desafios do projeto investigam.';}
+    else{st.className='status';st.innerHTML='A regra do vetor médio escolhe <b>'+(dx<dy?'+X':'+Y')+'</b>: é a classe de menor distância e, ao mesmo tempo, a de maior cosseno. Aproxime de 45° para ver o que acontece.';}
+  }
+  el('ang').addEventListener('input',up);up();
+})();
+</script>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+</body>
+</html>
