@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terras raras no Sul de Minas · Projeto Integrador 1</title>
+<meta name="claude:search" content="Página do Projeto Integrador 1 de Geometria Analítica e Álgebra Linear: terras raras no Sul de Minas. O estudante ajusta as toneladas de três lotes num desafio interativo, vê o sistema AX=B se formar, acompanha a eliminação de Gauss e acessa a situação-problema, a rubrica e os notebooks. Visual azul-marinho, verde-azulado e dourado, com fórmulas renderizadas e controles deslizantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#263238,#e4ecf2);--soft:light-dark(#5b6b7e,#a9b8c6);--navy:#123B5D;--teal:light-dark(#187A8A,#4fb7c6);--gold:#E3A72F;--card:light-dark(#ffffff,#132433);--line:light-dark(#d9e3ea,#24394b);--clara:light-dark(#EEF4F7,#16293a);--amarela:light-dark(#FFF7E2,#33290f);
+--nd:light-dark(#187A8A,#4fb7c6);--pr:light-dark(#B7791F,#E3A72F);--dy:light-dark(#5B4BA6,#a598e6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* topo */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(79,183,198,.22),transparent 70%),radial-gradient(40% 60% at 10% 110%,rgba(227,167,47,.18),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:44px;padding-bottom:56px}
+.crumb{font-size:14px;color:#b9cadb;margin-bottom:22px}.crumb a{color:#d7e6f2;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.tag-pi{display:inline-block;background:rgba(79,183,198,.18);color:#9fe3ec;border:1px solid rgba(79,183,198,.45);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:900;margin:14px 0 6px}
+.hero h1 span{color:#7fd3de}
+.hero .sub{color:#c6d6e4;font-size:19px;margin:0 0 18px}
+.hero .q{font-size:20px;line-height:1.45;margin:0 0 26px;max-width:34em}
+.hero .q b{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--gold);color:#1b2530}.btn.s{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.t{background:var(--teal);color:#fff}
+.mat{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.hero svg{width:100%;height:auto}
+@keyframes col{0%,22%{opacity:1}30%,100%{opacity:0}}
+.hl{opacity:0;animation:col 9s infinite}
+.hl.b{animation-delay:3s}.hl.c{animation-delay:6s}
+@keyframes lab{0%,22%{opacity:1}30%,100%{opacity:.35}}
+.lb{opacity:.35;animation:lab 9s infinite}.lb.b{animation-delay:3s}.lb.c{animation-delay:6s}
+
+/* seções */
+section{padding:64px 0}
+section.alt{background:var(--clara)}
+.kick{color:var(--teal);font-weight:900;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;color:light-dark(var(--navy),#fff);margin-bottom:14px}
+.lead{font-size:19px;color:var(--soft);max-width:46em;margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:19px;margin-bottom:8px}
+.el{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sym{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;flex:none;position:relative}
+.sym small{position:absolute;top:4px;left:6px;font-size:10px;font-weight:700;opacity:.85}
+.nd{background:var(--nd)}.pr{background:var(--pr)}.dy{background:var(--dy)}
+.aviso{margin-top:22px;background:var(--amarela);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px}
+
+/* tabela de lotes */
+table.lotes{border-collapse:separate;border-spacing:0;width:100%;max-width:560px;font-size:17px;margin:6px 0 0}
+.lotes th,.lotes td{padding:9px 10px;white-space:nowrap;text-align:center;border-bottom:1px solid var(--line)}
+.lotes thead th{font-size:14px;color:var(--soft);font-weight:700}
+.lotes tbody th{text-align:left}
+.lotes td.nd-t{color:var(--nd);font-weight:700}.lotes td.pr-t{color:var(--pr);font-weight:700}.lotes td.dy-t{color:var(--dy);font-weight:700}
+
+/* desafio */
+.lab{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:start}
+.ctrl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sl{margin-bottom:18px}
+.sl label{display:flex;justify-content:space-between;font-weight:700}
+.sl output{font-variant-numeric:tabular-nums;color:var(--teal);font-size:20px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.bar{margin-bottom:16px}
+.bar .top{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar .top b{font-variant-numeric:tabular-nums}
+.track{position:relative;height:22px;background:var(--clara);border-radius:6px;overflow:visible}
+.fill{height:100%;border-radius:6px;width:0;transition:width .25s}
+.alvo{position:absolute;top:-5px;bottom:-5px;width:3px;background:light-dark(#1b2530,#fff);border-radius:2px}
+.alvo::after{content:"meta";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--soft)}
+.status{margin-top:8px;padding:14px 16px;border-radius:10px;background:var(--clara);font-size:16px;min-height:3.2em}
+.status.ok{background:light-dark(#E6F5EE,#123326);border:1px solid light-dark(#7cc4a1,#2f7a57)}
+.eq{margin-top:18px;font-size:16px;overflow-x:auto}
+.mini{font-size:14px;color:var(--soft)}
+button.lnk{background:none;border:0;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+details.gauss{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+details.gauss summary{cursor:pointer;font-weight:900;padding:14px 0;color:light-dark(var(--navy),#fff)}
+.passo{border-left:3px solid var(--teal);padding:2px 0 2px 16px;margin:14px 0}
+.passo b{color:var(--teal)}
+
+/* etapas */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b2530;font-weight:900;display:grid;place-items:center}
+.step h3{font-size:18px;margin:8px 0 6px}
+.step p{margin:0;font-size:16px;color:var(--soft)}
+.curso{border-top:5px solid var(--teal)}.curso.eso{border-top-color:var(--gold)}
+.curso .sig{font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--teal)}.curso.eso .sig{color:var(--pr)}
+
+/* materiais */
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mat-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .15s,transform .15s}
+.mat-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.mat-card .ic{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.mat-card h3{font-size:18px;margin:6px 0 4px;color:light-dark(var(--navy),#fff)}
+.mat-card p{margin:0;font-size:15px;color:var(--soft)}
+ul.extra{margin:0;padding-left:1.2em}ul.extra li{margin:6px 0}
+
+footer{background:var(--navy);color:#cfdbe6;font-size:15px}
+footer .wrap{padding-top:28px;padding-bottom:30px;display:grid;gap:10px}
+footer a{color:#7fd3de}footer b{color:#fff}
+
+@media (max-width:860px){
+ .hero .wrap,.lab,.grid2{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr;row-gap:26px}
+ .hero svg{max-width:420px;margin:0 auto;display:block}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}section{padding:48px 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="crumb"><a href="https://sites.google.com/unifei.edu.br/geometria-vetorial">Geometria Vetorial da IA</a> › <a href="https://sites.google.com/unifei.edu.br/geometria-vetorial/projetos">Projetos</a> › Terras raras</div>
+<span class="tag-pi">Projeto Integrador · Parte 1</span>
+<h1>Terras raras <span>no Sul de Minas</span></h1>
+<p class="sub">Matrizes e sistemas lineares</p>
+<p class="q">Três lotes de minério, três elementos químicos, três metas. <b>Quantas toneladas de cada lote</b> é preciso processar para atingir as três metas ao mesmo tempo?</p>
+<div class="links">
+<a class="btn p" href="#desafio">Tentar o desafio</a>
+<a class="btn s" href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/terras-raras/PI_Parte1_Situacao_Problema_Terras_Raras.pdf" target="_blank" rel="noopener">Ler a situação-problema</a>
+</div>
+</div>
+<svg viewBox="0 0 420 300" role="img" aria-label="A matriz A do problema, com as colunas dos lotes A, B e C destacadas uma de cada vez, multiplicada pelo vetor de incógnitas e igual ao vetor de metas">
+<g font-family="Lato, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+<text class="lb" x="104" y="40" fill="#7fd3de">lote A</text><text class="lb b" x="158" y="40" fill="#7fd3de">lote B</text><text class="lb c" x="212" y="40" fill="#7fd3de">lote C</text>
+</g>
+<rect class="hl" x="80" y="52" width="48" height="186" rx="10" fill="rgba(79,183,198,.28)"/>
+<rect class="hl b" x="134" y="52" width="48" height="186" rx="10" fill="rgba(79,183,198,.28)"/>
+<rect class="hl c" x="188" y="52" width="48" height="186" rx="10" fill="rgba(79,183,198,.28)"/>
+<g fill="none" stroke="#c9d8e6" stroke-width="2.5" stroke-linecap="round">
+<path d="M80 56 q-12 0 -12 12 v154 q0 12 12 12"/><path d="M236 56 q12 0 12 12 v154 q0 12 -12 12"/>
+<path d="M276 56 q-10 0 -10 12 v154 q0 12 10 12"/><path d="M300 56 q10 0 10 12 v154 q0 12 -10 12"/>
+<path d="M352 56 q-10 0 -10 12 v154 q0 12 10 12"/><path d="M398 56 q10 0 10 12 v154 q0 12 -10 12"/>
+</g>
+<g font-family="Cambria Math, Georgia, serif" font-size="26" text-anchor="middle" fill="#fff">
+<text x="104" y="95">6</text><text x="158" y="95">3</text><text x="212" y="95">2</text>
+<text x="104" y="155">2</text><text x="158" y="155">5</text><text x="212" y="155">1</text>
+<text x="104" y="215">1</text><text x="158" y="215">2</text><text x="212" y="215">4</text>
+<g font-style="italic"><text x="288" y="95">x</text><text x="288" y="155">y</text><text x="288" y="215">z</text></g>
+<text x="327" y="157" font-size="28">=</text>
+<g fill="#E3A72F" font-style="italic"><text x="375" y="95">b₁</text><text x="375" y="155">b₂</text><text x="375" y="215">b₃</text></g>
+</g>
+<g font-family="Lato, sans-serif" font-size="12" fill="#b9cadb" text-anchor="end">
+<text x="58" y="91">Nd</text><text x="58" y="151">Pr</text><text x="58" y="211">Dy</text>
+</g>
+<text x="210" y="276" font-family="Lato, sans-serif" font-size="13" fill="#b9cadb" text-anchor="middle">cada coluna é um lote; cada linha, um elemento</text>
+</svg>
+</div>
+</header>
+
+<main>
+<section>
+<div class="wrap">
+<p class="kick">O contexto</p>
+<h2>Por que terras raras no Sul de Minas?</h2>
+<p class="lead">As terras raras são um grupo de 17 elementos químicos usados em eletrônicos, ímãs de alto desempenho e no setor de energia. O Planalto de Poços de Caldas, que inclui Poços de Caldas, Caldas e Andradas, tem ocorrências desses elementos e é objeto de pesquisa e de debate público sobre desenvolvimento regional e impactos socioambientais.</p>
+<div class="grid3">
+<div class="card"><div class="el"><div class="sym nd"><small>60</small>Nd</div><h3>Neodímio</h3></div><p>A base dos ímãs permanentes mais fortes que existem, presentes em motores elétricos, geradores eólicos e alto-falantes.</p></div>
+<div class="card"><div class="el"><div class="sym pr"><small>59</small>Pr</div><h3>Praseodímio</h3></div><p>Costuma aparecer junto com o neodímio e entra nas mesmas ligas magnéticas.</p></div>
+<div class="card"><div class="el"><div class="sym dy"><small>66</small>Dy</div><h3>Disprósio</h3></div><p>Em pequenas quantidades, ajuda esses ímãs a manter o desempenho em temperaturas altas.</p></div>
+</div>
+<div class="aviso"><b>Sobre os números.</b> Todos os valores desta página e do projeto são <b>fictícios e exclusivamente didáticos</b>. Eles não representam teores minerais, prospecção, eficiência de extração nem nenhum empreendimento real. O modelo é deliberadamente simples: o objetivo é estudar como um sistema linear organiza quantidades conhecidas e desconhecidas.</div>
+</div>
+</section>
+
+<section class="alt" id="situacao">
+<div class="wrap">
+<p class="kick">A situação</p>
+<h2>Um laboratório, três lotes, três metas</h2>
+<p class="lead">Um laboratório hipotético analisa três lotes de material mineral, A, B e C. No modelo didático, cada tonelada processada de cada lote fornece as massas da tabela.</p>
+<table class="lotes">
+<thead><tr><th style="text-align:left">por tonelada</th><th>Neodímio</th><th>Praseodímio</th><th>Disprósio</th></tr></thead>
+<tbody>
+<tr><th>Lote A</th><td class="nd-t">6 kg</td><td class="pr-t">2 kg</td><td class="dy-t">1 kg</td></tr>
+<tr><th>Lote B</th><td class="nd-t">3 kg</td><td class="pr-t">5 kg</td><td class="dy-t">2 kg</td></tr>
+<tr><th>Lote C</th><td class="nd-t">2 kg</td><td class="pr-t">1 kg</td><td class="dy-t">4 kg</td></tr>
+</tbody>
+</table>
+<p class="mini" style="margin-top:14px">No projeto, cada grupo recebe metas diferentes; elas estão na situação-problema do semestre. Abaixo, uma meta de demonstração que não é de nenhum grupo.</p>
+</div>
+</section>
+
+<section id="desafio">
+<div class="wrap">
+<p class="kick">Experimente</p>
+<h2>Acerte as três metas ao mesmo tempo</h2>
+<p class="lead">Meta de demonstração: <b style="color:var(--nd)">112 kg de neodímio</b>, <b style="color:var(--pr)">88 kg de praseodímio</b> e <b style="color:var(--dy)">66 kg de disprósio</b>. Mova os controles. Repare que mexer em um lote muda os três elementos de uma vez.</p>
+<div class="lab">
+<div class="ctrl">
+<div class="sl"><label for="x">Lote A <output id="ox">0 t</output></label><input id="x" type="range" min="0" max="20" step="0.5" value="0"></div>
+<div class="sl"><label for="y">Lote B <output id="oy">0 t</output></label><input id="y" type="range" min="0" max="20" step="0.5" value="0"></div>
+<div class="sl"><label for="z">Lote C <output id="oz">0 t</output></label><input id="z" type="range" min="0" max="20" step="0.5" value="0"></div>
+<p class="mini" style="margin:4px 0 0">Para ajustes finos, clique no controle e use as setas do teclado. <button class="lnk" id="zerar" type="button">Zerar</button></p>
+<div class="eq" id="eq"></div>
+</div>
+<div class="meta">
+<div class="bar"><div class="top"><span>Neodímio</span><b id="vnd">0 / 112 kg</b></div><div class="track"><div class="fill nd" id="fnd"></div><div class="alvo" id="and"></div></div></div>
+<div class="bar"><div class="top"><span>Praseodímio</span><b id="vpr">0 / 88 kg</b></div><div class="track"><div class="fill pr" id="fpr"></div><div class="alvo" id="apr"></div></div></div>
+<div class="bar"><div class="top"><span>Disprósio</span><b id="vdy">0 / 66 kg</b></div><div class="track"><div class="fill dy" id="fdy"></div><div class="alvo" id="ady"></div></div></div>
+<div class="status" id="status" aria-live="polite">Comece pelo lote A e veja o que acontece com os três elementos.</div>
+</div>
+</div>
+
+<details class="gauss">
+<summary>Agora sem tentativa e erro: a eliminação de Gauss</summary>
+<p>Com as incógnitas \(x\), \(y\) e \(z\) (toneladas dos lotes A, B e C), cada meta vira uma equação:</p>
+\[\begin{cases}6x+3y+2z=112\\2x+5y+z=88\\x+2y+4z=66\end{cases}\qquad\Longleftrightarrow\qquad \left(\begin{array}{ccc|c}6&3&2&112\\2&5&1&88\\1&2&4&66\end{array}\right)\]
+<div class="passo"><b>Passo 1.</b> Zerar a primeira coluna abaixo do pivô 6: \(L_2\leftarrow L_2-\tfrac13L_1\) e \(L_3\leftarrow L_3-\tfrac16L_1\).
+\[\left(\begin{array}{ccc|c}6&3&2&112\\0&4&\tfrac13&\tfrac{152}{3}\\0&\tfrac32&\tfrac{11}{3}&\tfrac{142}{3}\end{array}\right)\]</div>
+<div class="passo"><b>Passo 2.</b> Zerar abaixo do segundo pivô: \(L_3\leftarrow L_3-\tfrac38L_2\).
+\[\left(\begin{array}{ccc|c}6&3&2&112\\0&4&\tfrac13&\tfrac{152}{3}\\0&0&\tfrac{85}{24}&\tfrac{85}{3}\end{array}\right)\]
+Três pivôs: o sistema tem <b>solução única</b>.</div>
+<div class="passo"><b>Passo 3.</b> Substituição retroativa: \(\tfrac{85}{24}z=\tfrac{85}{3}\Rightarrow z=8\); \(4y+\tfrac83=\tfrac{152}{3}\Rightarrow y=12\); \(6x+36+16=112\Rightarrow x=10\).</div>
+<p><b>Resposta:</b> 10 t do lote A, 12 t do lote B e 8 t do lote C. Confira no desafio acima.</p>
+<p class="mini">No projeto, o grupo faz isso com as suas próprias metas, calcula também \(A^{-1}\) por Gauss–Jordan e confere tudo no <i>notebook</i>.</p>
+</details>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<p class="kick">O que o grupo faz</p>
+<h2>Do problema ao sistema, em quatro etapas</h2>
+<p class="lead">O <i>notebook</i> é o produto final. O código organiza e confere; quem resolve é o grupo.</p>
+<div class="steps">
+<div class="step"><h3>Formular</h3><p>Definir \(x\), \(y\) e \(z\) com unidades, escrever as três equações e o modelo \(A\mathbf X=\mathbf B\).</p></div>
+<div class="step"><h3>Escalonar</h3><p>Resolver por eliminação de Gauss, registrando cada operação de linha e classificando o sistema pelos pivôs.</p></div>
+<div class="step"><h3>Inverter</h3><p>Calcular \(A^{-1}\) por Gauss–Jordan, de \([A\mid I]\) até \([I\mid A^{-1}]\), e obter \(\mathbf X=A^{-1}\mathbf B\).</p></div>
+<div class="step"><h3>Verificar</h3><p>Substituir, conferir \(AA^{-1}=I\), calcular o resíduo e comparar com o NumPy, com tolerância numérica.</p></div>
+</div>
+<div class="grid2" style="margin-top:30px">
+<div class="card curso"><p class="sig">Turma BIA</p><h3>Inferência por modelo linear</h3><p>A matriz descreve as características dos lotes, as metas são medições conhecidas e a solução são os parâmetros a inferir. A pergunta final: por que uma solução matemática não garante que o modelo represente um processo real?</p></div>
+<div class="card curso eso"><p class="sig">Turma ESO</p><h3>Módulo de cálculo e validação</h3><p>O <i>notebook</i> é o protótipo de um módulo que recebe dados, calcula as quantidades e verifica a resposta. A pergunta final: que validações um <i>software</i> real faria antes de mostrar a solução ao usuário?</p></div>
+</div>
+</div>
+</section>
+
+<section id="materiais">
+<div class="wrap">
+<p class="kick">Materiais</p>
+<h2>Para fazer o projeto</h2>
+<p class="lead">Prazos, valor, metas de cada grupo e forma de entrega mudam a cada semestre e estão sempre na situação-problema vigente.</p>
+<div class="mats">
+<a class="mat-card" href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/terras-raras/PI_Parte1_Situacao_Problema_Terras_Raras.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><h3>Situação-problema</h3><p>Enunciado completo, metas por grupo e estrutura mínima do <i>notebook</i>.</p></a>
+<a class="mat-card" href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/terras-raras/PI1_Terras_Raras_Aluno.ipynb" target="_blank" rel="noopener"><span class="ic">Colab</span><h3><i>Notebook</i> do estudante</h3><p>O ponto de partida. Salve uma cópia antes de editar.</p></a>
+<a class="mat-card" href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/terras-raras/PI1_Rubrica_de_avaliacao.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><h3>Rubrica de avaliação</h3><p>Os critérios com que o <i>notebook</i> será corrigido.</p></a>
+<a class="mat-card" href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/terras-raras/PI_Parte1_Exemplo_Preenchido_GAAL.ipynb" target="_blank" rel="noopener"><span class="ic">Colab</span><h3>Exemplo preenchido</h3><p>Como uma entrega bem organizada fica, com outros dados.</p></a>
+</div>
+<div class="card" style="margin-top:22px">
+<h3>Quer ir além? Desafios opcionais</h3>
+<ul class="extra">
+<li><b>Programar a eliminação de Gauss:</b> uma função que recebe \([A\mid B]\) e devolve a forma escalonada.</li>
+<li><b>Ver a geometria:</b> os três planos do sistema se cruzando no ponto-solução, com <code>matplotlib</code>.</li>
+<li><b>Ir para 10 lotes e 7 elementos:</b> o que muda na formulação, e por que a conta à mão deixa de ser viável.</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><b>Geometria Vetorial da IA</b> · UNIFEI — Campus Pouso Alegre · Projeto de Ensino, Edital nº 176/2026/UNIFEI/PRG</div>
+<div><b>Como citar o Caderno:</b> PEREIRA, Ana P. P. <i>Caderno Digital de Geometria Analítica e Álgebra Linear</i>: a geometria vetorial da inteligência artificial. 1. ed. Pouso Alegre: UNIFEI, 2026. <a href="https://doi.org/10.5281/zenodo.25092556">DOI 10.5281/zenodo.25092556</a>.</div>
+<div>Conteúdo didático sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Dados fictícios e exclusivamente didáticos.</div>
+</div>
+</footer>
+
+<script>
+(function(){
+  const A=[[6,3,2],[2,5,1],[1,2,4]], META=[112,88,66], MAX=[160,130,110];
+  const ids=['nd','pr','dy'], el=id=>document.getElementById(id);
+  const sx=el('x'),sy=el('y'),sz=el('z');
+  const fmt=v=>(Math.round(v*10)/10).toLocaleString('pt-BR');
+  ids.forEach((k,i)=>{el('a'+k).style.left=(META[i]/MAX[i]*100)+'%';});
+  let resolvido=false;
+  function atualiza(){
+    const v=[+sx.value,+sy.value,+sz.value];
+    el('ox').textContent=fmt(v[0])+' t';el('oy').textContent=fmt(v[1])+' t';el('oz').textContent=fmt(v[2])+' t';
+    const p=A.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+    let acertos=0, msgs=[];
+    ids.forEach((k,i)=>{
+      el('f'+k).style.width=Math.min(100,p[i]/MAX[i]*100)+'%';
+      el('v'+k).textContent=fmt(p[i])+' / '+META[i]+' kg';
+      const d=p[i]-META[i];
+      if(Math.abs(d)<0.01)acertos++;
+      else msgs.push(['neodímio','praseodímio','disprósio'][i]+(d>0?' passou '+fmt(d):' faltam '+fmt(-d))+' kg');
+    });
+    const st=el('status');
+    if(acertos===3){st.className='status ok';st.innerHTML='<b>Três metas atingidas!</b> Você resolveu \\(A\\mathbf X=\\mathbf B\\) por tentativa. Agora imagine 10 lotes e 7 elementos: é para isso que serve a eliminação de Gauss, logo abaixo.';resolvido=true;}
+    else{st.className='status';st.innerHTML=(acertos?'<b>'+acertos+' de 3 metas.</b> ':'')+msgs.join('; ')+'.';}
+    el('eq').innerHTML='\\['+fmt(v[0]).replace(',','{,}')+'\\begin{pmatrix}6\\\\2\\\\1\\end{pmatrix}+'+fmt(v[1]).replace(',','{,}')+'\\begin{pmatrix}3\\\\5\\\\2\\end{pmatrix}+'+fmt(v[2]).replace(',','{,}')+'\\begin{pmatrix}2\\\\1\\\\4\\end{pmatrix}=\\begin{pmatrix}'+p.map(q=>fmt(q).replace(',','{,}')).join('\\\\')+'\\end{pmatrix}\\]';
+    if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([el('eq'),st]);MathJax.typesetPromise([el('eq'),st]).catch(()=>{});}
+  }
+  [sx,sy,sz].forEach(s=>s.addEventListener('input',atualiza));
+  el('zerar').addEventListener('click',()=>{sx.value=sy.value=sz.value=0;atualiza();});
+  window.addEventListener('load',atualiza);
+  atualiza();
+})();
+</script>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+</body>
+</html>
