@@ -1,0 +1,1771 @@
+% ============================================================
+\section{Gabarito}
+% ============================================================
+
+\subsubsection{Respostas — Atividade para pensar e discutir do Problema Gerador}
+
+O problema conduz ao sistema
+
+$$
+\begin{cases}
+	x+y+z=1000,\\
+	0{,}70x+0{,}95y+0{,}82z=820,\\
+	0{,}80x+0{,}05y+0{,}20z=350.
+\end{cases}
+$$
+
+As incógnitas $x$, $y$ e $z$ representam, respectivamente, as quantidades de
+GPU-h processadas nas instalações A, B e C.
+
+Subtraindo da segunda equação $0{,}70$ vezes a primeira, obtemos
+
+$$
+0{,}25y+0{,}12z=120.
+$$
+
+Subtraindo da terceira equação $0{,}80$ vezes a primeira, obtemos
+
+$$
+-0{,}75y-0{,}60z=-450.
+$$
+
+Somando à última equação três vezes a equação
+$0{,}25y+0{,}12z=120$, resulta
+
+$$
+-0{,}24z=-90.
+$$
+
+Portanto,
+
+$$
+z=375.
+$$
+
+Substituindo esse valor em $0{,}25y+0{,}12z=120$, temos
+
+$$
+0{,}25y+0{,}12\cdot375=120,
+$$
+
+isto é,
+
+$$
+0{,}25y+45=120,
+$$
+
+de onde segue que $y=300$. Substituindo $y=300$ e $z=375$ na primeira
+equação,
+
+$$
+x+300+375=1000,
+$$
+
+e, portanto, $x=325$. Logo, a solução é
+
+$$
+(x,y,z)=(325,300,375).
+$$
+
+A verificação nos três registros é
+
+$$
+\begin{aligned}
+	325+300+375&=1000,\\
+	0{,}70\cdot325+0{,}95\cdot300+0{,}82\cdot375&=820,\\
+	0{,}80\cdot325+0{,}05\cdot300+0{,}20\cdot375&=350.
+\end{aligned}
+$$
+
+Segundo o modelo adotado, as instalações A, B e C processaram,
+respectivamente,
+
+$$
+325\,\mathrm{GPU\text{-}h},
+\qquad
+300\,\mathrm{GPU\text{-}h},
+\qquad
+375\,\mathrm{GPU\text{-}h}.
+$$
+
+As três quantidades são não negativas e, portanto, são admissíveis no contexto
+do problema. Essa interpretação, entretanto, depende das hipóteses do modelo:
+os coeficientes de energia e água por GPU-h foram considerados constantes e
+aditivos no período. Além disso, os coeficientes são fictícios e não devem ser
+apresentados como medições reais de data centers específicos.
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Lendo grandezas e unidades}
+
+\begin{enumerate}[label=\alph*)]
+	\item A afirmação de que a instalação B consome
+	$0{,}95\,\mathrm{kWh/GPU\text{-}h}$ significa que, segundo o modelo, cada
+	GPU-h processada nessa instalação está associada ao consumo de
+	$0{,}95\,\mathrm{kWh}$ de energia elétrica. Assim, $y$ GPU-h processadas em B
+	consomem $0{,}95y\,\mathrm{kWh}$.
+	
+	\item A análise das unidades fornece
+	$$
+	0{,}95\,
+	\frac{\mathrm{kWh}}{\mathrm{GPU\text{-}h}}
+	\cdot
+	y\,\mathrm{GPU\text{-}h}
+	=
+	0{,}95y\,\mathrm{kWh}.
+	$$
+	A unidade GPU-h aparece no numerador e no denominador e, por isso, é
+	cancelada. O resultado fica expresso em kWh, como deve ocorrer na equação da
+	energia.
+	
+	\item Os valores $820\,\mathrm{kWh}$ e $350\,\mathrm{L}$ medem grandezas
+	físicas diferentes: energia e volume de água. Por isso, aparecem em equações
+	distintas e não podem ser somados diretamente. Na equação da energia, todos
+	os termos estão em kWh; na equação da água, todos estão em litros.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Reconhecendo equações lineares}
+
+\begin{enumerate}[label=\alph*)]
+	\item A equação
+	$$
+	4x_1-x_2+7x_3=0
+	$$
+	é \textbf{linear}. As incógnitas aparecem apenas com expoente $1$, não são
+	multiplicadas entre si e possuem coeficientes reais constantes.
+	
+	\item A equação
+	$$
+	3u+\sqrt{2}\,v=5
+	$$
+	é \textbf{linear}. O número $\sqrt{2}$ é um coeficiente real constante; ser
+	irracional não impede a linearidade da equação.
+	
+	\item A equação
+	$$
+	p+\dfrac{1}{q}=2
+	$$
+	é \textbf{não linear} nas incógnitas $p$ e $q$, pois $q$ aparece no
+	denominador, isto é, com expoente $-1$.
+	
+	\item A equação
+	$$
+	r(s+1)=4
+	$$
+	é \textbf{não linear} nas incógnitas $r$ e $s$. Desenvolvendo o lado
+	esquerdo, obtemos
+	$$
+	rs+r=4,
+	$$
+	que contém o produto $rs$ entre duas incógnitas.
+	
+	\item A equação
+	$$
+	2\alpha-5\beta+\gamma=\pi
+	$$
+	é \textbf{linear}. As incógnitas aparecem apenas com expoente $1$ e $\pi$
+	é um termo independente real constante.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Leitura por colunas}
+
+\begin{enumerate}[label=\alph*)]
+	\item A segunda coluna, $(1;\ 0{,}95;\ 0{,}05)^T$, é o perfil de consumo da
+	instalação B: cada GPU-h processada em B acrescenta $1\,\mathrm{GPU\text{-}h}$
+	ao trabalho total, $0{,}95\,\mathrm{kWh}$ à energia e $0{,}05\,\mathrm{L}$ à
+	água.
+	\item
+	$$
+	100A_1+100A_2+100A_3
+	=100\begin{pmatrix}1+1+1\\0{,}70+0{,}95+0{,}82\\0{,}80+0{,}05+0{,}20\end{pmatrix}
+	=\boxed{\begin{pmatrix}300\\247\\105\end{pmatrix}}.
+	$$
+	Esses seriam os registros se cada instalação processasse
+	$100\,\mathrm{GPU\text{-}h}$: $300\,\mathrm{GPU\text{-}h}$ de trabalho,
+	$247\,\mathrm{kWh}$ de energia e $105\,\mathrm{L}$ de água.
+	\item Em $XE$, os pesos (linhas de $X$) e os vetores combinados (linhas de
+	$E$) são conhecidos, e o resultado é calculado. Em $AX=B$, conhecemos os
+	vetores combinados (colunas de $A$) e o resultado $B$; os pesos $X$ são as
+	incógnitas.
+	\item Se $B$ não é combinação das colunas de $A$, nenhum vetor $X$ satisfaz
+	$AX=B$: o sistema é \textbf{inconsistente}.
+\end{enumerate}
+
+\subsubsection{Respostas — Atividade: Da forma matricial ao sistema}
+
+Temos
+
+$$
+A=
+\begin{pmatrix}
+	2&-1&0\\
+	0&1&4\\
+	3&0&-2
+\end{pmatrix},
+\qquad
+X=
+\begin{pmatrix}
+	u\\v\\w
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+	5\\7\\1
+\end{pmatrix}.
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item A igualdade $AX=B$ representa o sistema
+	$$
+	\begin{cases}
+		2u-v=5,\\
+		v+4w=7,\\
+		3u-2w=1.
+	\end{cases}
+	$$
+	
+	\item A segunda linha de $A$ é $(0,1,4)$. Ela informa que, na segunda
+	equação, o coeficiente de $u$ é $0$, o coeficiente de $v$ é $1$ e o
+	coeficiente de $w$ é $4$. Considerando a segunda entrada de $B$, essa linha
+	representa a equação
+	$$
+	v+4w=7.
+	$$
+	
+	\item Para $(u,v,w)=(3,1,1)$, os lados esquerdos das equações são
+	$$
+	\begin{aligned}
+		2\cdot 3-1&=5,\\
+		1+4\cdot 1&=5,\\
+		3\cdot 3-2\cdot 1&=7.
+	\end{aligned}
+	$$
+	Portanto,
+	$$
+	AX=
+	\begin{pmatrix}
+		5\\5\\7
+	\end{pmatrix}
+	\neq
+	\begin{pmatrix}
+		5\\7\\1
+	\end{pmatrix}
+	=B.
+	$$
+	O conjunto proposto satisfaz apenas a primeira equação e, por isso, não é
+	solução do sistema.
+	
+	\item As ordens são
+	$$
+	A_{3\times 3},
+	\qquad
+	X_{3\times 1},
+	\qquad
+	B_{3\times 1}.
+	$$
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Reconstruindo o sistema}
+
+Considere a matriz aumentada
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&-2&0&3\\
+	0&1&4&7\\
+	2&0&-1&5
+\end{array}
+\right).
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item O sistema associado é
+	$$
+	\begin{cases}
+		x-2y=3,\\
+		y+4z=7,\\
+		2x-z=5.
+	\end{cases}
+	$$
+	
+	\item A matriz dos coeficientes e a matriz dos termos independentes são
+	$$
+	A=
+	\begin{pmatrix}
+		1&-2&0\\
+		0&1&4\\
+		2&0&-1
+	\end{pmatrix},
+	\qquad
+	B=
+	\begin{pmatrix}
+		3\\7\\5
+	\end{pmatrix}.
+	$$
+	
+	\item O zero na posição $(1,3)$ indica que $z$ não aparece na primeira
+	equação; o zero na posição $(2,1)$ indica que $x$ não aparece na segunda;
+	e o zero na posição $(3,2)$ indica que $y$ não aparece na terceira. Esses
+	zeros preservam a correspondência entre as colunas da matriz e as incógnitas
+	$x$, $y$ e $z$.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Análise crítica de uma resposta de IA}
+
+\begin{enumerate}[label=\alph*)]
+	\item Foi violada a condição da segunda operação elementar: uma linha pode
+	ser multiplicada por um escalar $\lambda$ somente quando
+	$$
+	\lambda\neq 0.
+	$$
+	
+	\item Considere a equação
+	$$
+	x=1.
+	$$
+	Seu conjunto de soluções contém apenas $x=1$. Multiplicando os dois membros
+	por zero, obtemos
+	$$
+	0=0,
+	$$
+	que é satisfeita por qualquer número real. A restrição original foi perdida:
+	o conjunto de soluções deixou de ser $\{1\}$ e passou a ser $\mathbb{R}$.
+	Além disso, a operação não pode ser desfeita, pois não existe divisão por
+	zero.
+	
+	\item Uma formulação correta é:
+	
+	\begin{quote}
+		Para simplificar um sistema sem alterar seu conjunto de soluções, é permitido
+		multiplicar uma linha por um número \textbf{não nulo}. Produzir zeros
+		na matriz é útil apenas quando utilizamos operações elementares reversíveis.
+	\end{quote}
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Questões de verificação}
+
+\begin{enumerate}
+	\item Como o sistema possui $5$ equações e $3$ incógnitas, as ordens são
+	$$
+	A_{5\times 3},
+	\qquad
+	X_{3\times 1},
+	\qquad
+	B_{5\times 1},
+	\qquad
+	[A\mid B]_{5\times 4}.
+	$$
+	
+	\item Para o sistema
+	$$
+	\begin{cases}
+		2x-y+3z=7,\\
+		x+4y=5,\\
+		-x+2z=1,
+	\end{cases}
+	$$
+	temos
+	$$
+	A=
+	\begin{pmatrix}
+		2&-1&3\\
+		1&4&0\\
+		-1&0&2
+	\end{pmatrix},
+	\qquad
+	X=
+	\begin{pmatrix}
+		x\\y\\z
+	\end{pmatrix},
+	\qquad
+	B=
+	\begin{pmatrix}
+		7\\5\\1
+	\end{pmatrix}.
+	$$
+	
+	Portanto, a forma matricial é
+	$$
+	\begin{pmatrix}
+		2&-1&3\\
+		1&4&0\\
+		-1&0&2
+	\end{pmatrix}
+	\begin{pmatrix}
+		x\\y\\z
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		7\\5\\1
+	\end{pmatrix},
+	$$
+	e a matriz aumentada é
+	$$
+	\left(
+	\begin{array}{ccc|c}
+		2&-1&3&7\\
+		1&4&0&5\\
+		-1&0&2&1
+	\end{array}
+	\right).
+	$$
+	
+	\item Substituindo $(x,y,z)=(1,1,2)$, obtemos
+	$$
+	\begin{aligned}
+		2\cdot 1-1+3\cdot 2&=7,\\
+		1+4\cdot 1&=5,\\
+		-1+2\cdot 2&=3.
+	\end{aligned}
+	$$
+	A terceira igualdade deveria resultar em $1$, mas resulta em $3$.
+	Matricialmente,
+	$$
+	\begin{pmatrix}
+		2&-1&3\\
+		1&4&0\\
+		-1&0&2
+	\end{pmatrix}
+	\begin{pmatrix}
+		1\\1\\2
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		7\\5\\3
+	\end{pmatrix}
+	\neq
+	\begin{pmatrix}
+		7\\5\\1
+	\end{pmatrix}.
+	$$
+	Logo, $(1,1,2)$ não é solução do sistema.
+	
+	\item Aplicando
+	$$
+	L_2\leftarrow L_2-\dfrac{1}{2}L_1,
+	$$
+	temos
+	$$
+	\begin{aligned}
+		L_2
+		&=(1,3\mid 5)-\dfrac{1}{2}(2,4\mid 6)\\
+		&=(1,3\mid 5)-(1,2\mid 3)\\
+		&=(0,1\mid 2).
+	\end{aligned}
+	$$
+	Assim, a matriz resultante é
+	$$
+	\left(
+	\begin{array}{cc|c}
+		2&4&6\\
+		0&1&2
+	\end{array}
+	\right),
+	$$
+	e o sistema associado é
+	$$
+	\begin{cases}
+		2x+4y=6,\\
+		y=2.
+	\end{cases}
+	$$
+	
+	\item Trocar duas equações apenas modifica a ordem em que as restrições são
+	apresentadas. Como uma solução precisa satisfazer todas as equações
+	simultaneamente, o conjunto de valores que satisfaz o sistema permanece o
+	mesmo. A operação também é reversível: uma nova troca recupera a ordem
+	original.
+	
+	\item No problema gerador, o valor $350\,\mathrm{L}$ é a terceira entrada de
+	$B$. Se o consumo total de água for registrado como $360\,\mathrm{L}$, os
+	coeficientes de consumo por GPU-h permanecem iguais e, portanto, a matriz
+	$A$ não muda. Apenas a terceira entrada de $B$ é alterada:
+	$$
+	A=
+	\begin{pmatrix}
+		1&1&1\\
+		0{,}70&0{,}95&0{,}82\\
+		0{,}80&0{,}05&0{,}20
+	\end{pmatrix},
+	\qquad
+	B=
+	\begin{pmatrix}
+		1000\\820\\360
+	\end{pmatrix}.
+	$$
+	O novo sistema é
+	$$
+	\begin{cases}
+		x+y+z=1000,\\
+		0{,}70x+0{,}95y+0{,}82z=820,\\
+		0{,}80x+0{,}05y+0{,}20z=360.
+	\end{cases}
+	$$
+	Eliminando $x$ nas duas últimas equações, obtemos
+	$$
+	\begin{cases}
+		0{,}25y+0{,}12z=120,\\
+		-0{,}75y-0{,}60z=-440.
+	\end{cases}
+	$$
+	Somando à segunda equação três vezes a primeira, resulta
+	$$
+	-0{,}24z=-80,
+	$$
+	de onde
+	$$
+	z=\dfrac{1000}{3}.
+	$$
+	Substituindo esse valor nas equações anteriores, encontramos
+	$$
+	y=320
+	\qquad\text{e}\qquad
+	x=\dfrac{1040}{3}.
+	$$
+	Portanto, a nova solução é
+	$$
+	(x,y,z)=
+	\left(\dfrac{1040}{3},320,\dfrac{1000}{3}\right)
+	\approx(346{,}67,320,333{,}33).
+	$$
+	As quantidades podem ser fracionárias porque GPU-h mede tempo acumulado de
+	processamento. O resultado mostra que alterar um total medido modifica $B$ e
+	pode modificar a solução, mesmo quando os coeficientes de $A$ permanecem
+	iguais.
+\end{enumerate}
+
+% ============================================================
+\subsection*{Respostas da segunda etapa: escalonamento e classificação}
+% ============================================================
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Identificando pivôs}
+
+\begin{enumerate}[label=\alph*)]
+	\item A matriz
+	$$
+	A_1=
+	\begin{pmatrix}
+		1&2&0\\
+		0&-3&4\\
+		0&0&0
+	\end{pmatrix}
+	$$
+	está na forma escalonada. A linha nula aparece abaixo das linhas não
+	nulas, a entrada líder da segunda linha está à direita da entrada líder da
+	primeira, e as entradas abaixo dos pivôs são nulas. As posições de pivô são
+	$(1,1)$ e $(2,2)$; os pivôs são $1$ e $-3$. A terceira coluna não é coluna
+	de pivô.
+	
+	\item A matriz
+	$$
+	A_2=
+	\begin{pmatrix}
+		1&0&2\\
+		0&0&5\\
+		0&4&0
+	\end{pmatrix}
+	$$
+	não está na forma escalonada. A entrada líder da segunda linha ocupa a
+	terceira coluna, enquanto a entrada líder da terceira linha ocupa a segunda
+	coluna. Portanto, ao descer uma linha, a entrada líder se desloca para a
+	esquerda, violando a segunda condição da forma escalonada. Uma troca entre
+	$L_2$ e $L_3$ corrige essa ordem.
+	
+	\item A matriz
+	$$
+	A_3=
+	\begin{pmatrix}
+		0&2&1\\
+		0&0&3\\
+		0&0&0
+	\end{pmatrix}
+	$$
+	está na forma escalonada. As posições de pivô são $(1,2)$ e $(2,3)$,
+	com pivôs $2$ e $3$. A primeira coluna não contém pivô. O zero no canto
+	superior esquerdo não impede o escalonamento: a primeira entrada líder pode
+	estar em uma coluna posterior.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Do escalonamento à redução}
+
+Considere
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&2&-1&4\\
+	0&2&4&6\\
+	0&0&-3&-6
+\end{array}
+\right).
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item As entradas líderes são $1$, $2$ e $-3$, nas posições $(1,1)$,
+	$(2,2)$ e $(3,3)$. Assim, todas as colunas de incógnitas são colunas de
+	pivô.
+	
+	\item O sistema escalonado é
+	$$
+	\begin{cases}
+		x+2y-z=4,\\
+		2y+4z=6,\\
+		-3z=-6.
+	\end{cases}
+	$$
+	Da terceira equação, $z=2$. Substituindo na segunda,
+	$$
+	2y+8=6,
+	$$
+	de onde $y=-1$. Na primeira,
+	$$
+	x+2(-1)-2=4,
+	$$
+	e, portanto, $x=8$. Logo,
+	$$
+	(x,y,z)=(8,-1,2).
+	$$
+	
+	\item Uma continuação possível pelo método de Gauss--Jordan é
+	$$
+	\begin{aligned}
+		L_3&\leftarrow-\frac13L_3,\\
+		L_2&\leftarrow L_2-4L_3,\\
+		L_2&\leftarrow\frac12L_2,\\
+		L_1&\leftarrow L_1+L_3,\\
+		L_1&\leftarrow L_1-2L_2.
+	\end{aligned}
+	$$
+	Essas operações produzem
+	$$
+	\left(
+	\begin{array}{ccc|c}
+		1&0&0&8\\
+		0&1&0&-1\\
+		0&0&1&2
+	\end{array}
+	\right).
+	$$
+	
+	\item A forma reduzida fornece diretamente $x=8$, $y=-1$ e $z=2$, a mesma
+	solução obtida por substituição regressiva. A diferença está no ponto em
+	que a leitura é feita, não no conjunto solução: as matrizes são
+	equivalentes por linhas.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Classificar antes de resolver}
+
+\begin{enumerate}[label=\alph*)]
+	\item Em $M_1$, cada uma das três colunas de incógnitas contém um pivô e
+	não existe linha contraditória. O sistema é compatível e possui
+	\textbf{solução única}, lida diretamente como
+	$$
+	(x,y,z)=(2,-1,4).
+	$$
+	
+	\item Em $M_2$, as colunas de $x$ e $y$ contêm pivôs, mas a coluna de $z$
+	não. A linha nula não é contraditória. Logo, $z$ é livre e o sistema é
+	compatível com \textbf{infinitas soluções}. Se $z=t$, então
+	$$
+	x=3-2t,
+	\qquad
+	y=5+t,
+	\qquad
+	t\in\mathbb{R}.
+	$$
+	
+	\item Em $M_3$, a última linha é
+	$$
+	\left(0\;0\;0\mid-2\right),
+	$$
+	que representa a igualdade impossível $0=-2$. Portanto, o sistema é
+	\textbf{inconsistente} e seu conjunto solução é vazio. A existência de
+	pivôs nas colunas de $x$ e $z$ não elimina essa contradição.
+\end{enumerate}
+
+% ============================================================
+\subsection*{Respostas: sistemas homogêneos}
+% ============================================================
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Classificando sistemas homogêneos}
+
+\paragraph{Matriz $H_1$.}
+As três colunas de incógnitas são colunas de pivô. Portanto, $x_1$, $x_2$ e
+$x_3$ são variáveis básicas e não existe variável livre. As equações são
+
+$$
+x_1=0,
+\qquad
+x_2=0,
+\qquad
+x_3=0.
+$$
+
+Logo, a solução trivial é única:
+
+$$
+S_{H_1}=\left\{
+\begin{pmatrix}0\\0\\0\end{pmatrix}
+\right\}.
+$$
+
+Não há parâmetro nem direção geradora não nula.
+
+\paragraph{Matriz $H_2$.}
+As variáveis $x_1$ e $x_2$ são básicas, enquanto $x_3$ é livre. Tomando
+$x_3=t$, temos
+
+$$
+x_1+3x_3=0
+\quad\Longrightarrow\quad
+x_1=-3t,
+$$
+
+e
+
+$$
+x_2-2x_3=0
+\quad\Longrightarrow\quad
+x_2=2t.
+$$
+
+Assim,
+
+$$
+S_{H_2}
+=
+\left\{
+t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.
+$$
+
+Para $t=0$, obtemos a solução trivial; para qualquer $t\neq0$, obtemos uma
+solução não trivial. Há um parâmetro independente e uma direção geradora.
+
+\paragraph{Matriz $H_3$.}
+As colunas $1$ e $3$ contêm pivôs. Logo, $x_1$ e $x_3$ são variáveis
+básicas, enquanto $x_2$ e $x_4$ são livres. Tomamos
+
+$$
+x_2=s,
+\qquad
+x_4=t,
+\qquad
+s,t\in\mathbb{R}.
+$$
+
+Da primeira linha,
+
+$$
+x_1+2x_2-x_4=0
+\quad\Longrightarrow\quad
+x_1=-2s+t.
+$$
+
+Da segunda,
+
+$$
+x_3+3x_4=0
+\quad\Longrightarrow\quad
+x_3=-3t.
+$$
+
+Portanto,
+
+$$
+\begin{pmatrix}
+	x_1\\x_2\\x_3\\x_4
+\end{pmatrix}
+=
+s\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}
++t\begin{pmatrix}1\\0\\-3\\1\end{pmatrix},
+\qquad s,t\in\mathbb{R}.
+$$
+
+Existem dois parâmetros independentes e duas direções geradoras. A solução
+trivial corresponde a $s=t=0$; qualquer outra escolha produz uma solução não
+trivial.
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Solução particular mais núcleo}
+
+\begin{enumerate}[label=\alph*)]
+	\item O sistema homogêneo associado preserva a matriz dos coeficientes e
+	substitui o segundo membro pela coluna nula:
+	$$
+	\begin{cases}
+		x+2y-z=0,\\
+		2x+4y-2z=0,\\
+		x+y+z=0.
+	\end{cases}
+	$$
+	
+	\item Aplicando Gauss--Jordan à matriz aumentada homogênea,
+	$$
+	\left(
+	\begin{array}{ccc|c}
+		1&2&-1&0\\
+		2&4&-2&0\\
+		1&1&1&0
+	\end{array}
+	\right)
+	\sim
+	\left(
+	\begin{array}{ccc|c}
+		1&0&3&0\\
+		0&1&-2&0\\
+		0&0&0&0
+	\end{array}
+	\right).
+	$$
+	A variável $z$ é livre. Com $z=t$, obtemos
+	$$
+	\mathcal{N}(A)
+	=
+	\left\{
+	t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+	\right\}.
+	$$
+	
+	\item Para $X_p=(-1,2,0)$,
+	$$
+	\begin{aligned}
+		-1+2\cdot2-0&=3,\\
+		2(-1)+4\cdot2-2\cdot0&=6,\\
+		-1+2+0&=1.
+	\end{aligned}
+	$$
+	Portanto, $AX_p=B$ e $X_p$ é uma solução particular.
+	
+	\item Somando a $X_p$ uma solução arbitrária do homogêneo associado,
+	encontramos
+	$$
+	\begin{pmatrix}x\\y\\z\end{pmatrix}
+	=
+	\begin{pmatrix}-1\\2\\0\end{pmatrix}
+	+t\begin{pmatrix}-3\\2\\1\end{pmatrix},
+	\qquad t\in\mathbb{R}.
+	$$
+	Equivalentemente,
+	$$
+	(x,y,z)=(-1-3t,\,2+2t,\,t).
+	$$
+	
+	\item O conjunto $\mathcal{N}(A)$ é uma reta que passa pela origem, pois
+	$X=0$ sempre resolve $AX=0$. O conjunto solução de $AX=B$ é uma reta
+	paralela, obtida pela translação de $\mathcal{N}(A)$ pelo vetor $X_p$. Ela
+	não passa pela origem, pois $A0=0\neq B$. Se passasse pela origem, o sistema
+	original teria de ser homogêneo.
+\end{enumerate}
+
+% ============================================================
+\subsection*{Respostas: verificação computacional e auditoria de IA}
+% ============================================================
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Prever, calcular, verificar e interpretar}
+
+\paragraph{Matriz $P_1$.}
+As duas colunas de incógnitas fornecem pivôs. Uma redução possível é
+
+$$
+\begin{aligned}
+	\left(
+	\begin{array}{cc|c}
+		1&2&5\\
+		3&-1&4
+	\end{array}
+	\right)
+	&\xrightarrow{L_2\leftarrow L_2-3L_1}
+	\left(
+	\begin{array}{cc|c}
+		1&2&5\\
+		0&-7&-11
+	\end{array}
+	\right)\\[0.4em]
+	&\sim
+	\left(
+	\begin{array}{cc|c}
+		1&0&13/7\\
+		0&1&11/7
+	\end{array}
+	\right).
+\end{aligned}
+$$
+
+Logo, o sistema possui solução única:
+
+$$
+(x,y)=\left(\frac{13}{7},\frac{11}{7}\right).
+$$
+
+No código, as colunas de pivô das variáveis aparecem como
+\texttt{(0, 1)}. A interpretação é que as duas restrições independentes
+determinam completamente as duas incógnitas.
+
+\paragraph{Matriz $P_2$.}
+Aplicando
+
+$$
+L_3\leftarrow L_3-2L_1
+\qquad\text{e}qquad
+L_3\leftarrow L_3-L_2,
+$$
+
+obtemos uma linha nula. Eliminando a entrada acima do pivô da segunda coluna,
+chegamos a
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&0&-1&-1\\
+	0&1&1&3\\
+	0&0&0&0
+\end{array}
+\right).
+$$
+
+As colunas de $x$ e $y$ possuem pivôs; $z$ é livre. Tomando $z=t$,
+
+$$
+x=t-1,
+\qquad
+y=3-t,
+\qquad
+z=t.
+$$
+
+Portanto,
+
+$$
+S=
+\left\{
+\begin{pmatrix}-1\\3\\0\end{pmatrix}
++t\begin{pmatrix}1\\-1\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.
+$$
+
+O código retorna os pivôs das variáveis nas colunas de índices
+\texttt{0} e \texttt{1} e classifica o sistema como tendo infinitas soluções.
+Isso significa que uma das três restrições é redundante e uma incógnita pode
+ser escolhida livremente.
+
+\paragraph{Matriz $P_3$.}
+Temos
+
+$$
+L_2\leftarrow L_2-2L_1,
+$$
+
+o que produz
+
+$$
+\left(
+\begin{array}{cc|c}
+	1&-1&2\\
+	0&0&1
+\end{array}
+\right).
+$$
+
+A segunda linha representa $0=1$. Assim, o sistema é inconsistente. Ao reduzir
+a matriz aumentada completa, o programa pode ainda usar o $1$ da coluna
+aumentada como pivô e devolver
+
+$$
+\left(
+\begin{array}{cc|c}
+	1&-1&0\\
+	0&0&1
+\end{array}
+\right).
+$$
+
+Esse pivô na coluna aumentada não corresponde a uma variável; ele registra a
+contradição. Não existe par $(x,y)$ que satisfaça simultaneamente as duas
+equações.
+
+\paragraph{Matriz $P_4$.}
+O sistema é homogêneo e, portanto, já sabemos que é compatível. Uma sequência
+possível é
+
+$$
+\begin{aligned}
+	L_2&\leftarrow L_2-2L_1,\\
+	L_3&\leftarrow L_3-L_1,\\
+	L_2&\leftrightarrow L_3,\\
+	L_2&\leftarrow-L_2,\\
+	L_1&\leftarrow L_1-2L_2.
+\end{aligned}
+$$
+
+Obtemos
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&0&3&0\\
+	0&1&-2&0\\
+	0&0&0&0
+\end{array}
+\right).
+$$
+
+As colunas de $x$ e $y$ contêm pivôs, e $z$ é livre. Com $z=t$,
+
+$$
+S=
+\left\{
+t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.
+$$
+
+Além da solução trivial, existem infinitas soluções não triviais. No
+código, os pivôs das variáveis aparecem nos índices \texttt{0} e
+\texttt{1}; como há três incógnitas, a classificação é
+\texttt{"infinitas solucoes"}.
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Auditoria da explicação}
+
+\begin{enumerate}[label=\alph*)]
+	\item A premissa correta é que cada linha não nula possui uma entrada líder.
+	O erro lógico é concluir, a partir disso, que toda coluna de incógnita possui
+	pivô. A matriz tem duas linhas não nulas, mas três colunas de incógnitas.
+	
+	\item Os pivôs estão nas colunas de $x$ e $y$. A coluna de $z$ não possui
+	pivô e, portanto, $z$ é uma variável livre. Para decidir se a solução é
+	única, é necessário verificar todas as colunas de incógnitas, e não apenas
+	contar linhas não nulas.
+	
+	\item Não há linha contraditória e existe uma variável livre. Logo, o
+	sistema é compatível com infinitas soluções.
+	
+	\item As equações são
+	$$
+	x+2z=4,
+	\qquad
+	y-3z=1.
+	$$
+	Tomando $z=t$, obtemos
+	$$
+	x=4-2t,
+	\qquad
+	y=1+3t,
+	\qquad
+	z=t.
+	$$
+	Portanto,
+	$$
+	S=
+	\left\{
+	\begin{pmatrix}4\\1\\0\end{pmatrix}
+	+t\begin{pmatrix}-2\\3\\1\end{pmatrix}:t\in\mathbb{R}
+	\right\}.
+	$$
+	
+	\item Para $t=0$, obtemos $(4,1,0)$. De fato,
+	$$
+	4+2\cdot0=4,
+	\qquad
+	1-3\cdot0=1.
+	$$
+	Portanto, o ponto proposto é uma solução particular. Isso prova apenas
+	que o sistema é compatível; não exclui as soluções obtidas com $t\neq0$.
+	
+	\item Uma reescrita correta, em até cinco linhas, é:
+	\begin{quote}
+		Há pivôs nas colunas de $x$ e $y$, mas não na coluna de $z$; logo, $z$ é
+		livre. Não existe linha contraditória, portanto o sistema possui infinitas
+		soluções. Com $z=t$, obtemos
+		$(x,y,z)=(4-2t,1+3t,t)$. O ponto $(4,1,0)$ corresponde apenas a $t=0$.
+	\end{quote}
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsubsection{Respostas — Atividade: Auditando uma conclusão sobre sistemas homogêneos}
+
+O erro consiste em confundir a existência da solução trivial com sua
+unicidade. A coluna de $z$ não possui pivô; portanto, $z$ é livre. Tomando
+$z=t$, as equações fornecem
+
+$$
+x=-3t,
+\qquad
+y=2t,
+\qquad
+z=t.
+$$
+
+Por exemplo, para $t=1$ obtemos a solução não trivial
+
+$$
+(x,y,z)=(-3,2,1),
+$$
+
+que satisfaz $x+3z=0$ e $y-2z=0$. O conjunto solução completo é
+
+$$
+S=
+\left\{
+t\begin{pmatrix}-3\\2\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.
+$$
+
+% ============================================================
+\subsection*{Respostas — Questões de síntese do capítulo}
+% ============================================================
+
+\begin{enumerate}
+	\item A \textbf{entrada líder} de uma linha não nula é sua primeira entrada
+	diferente de zero, lida da esquerda para a direita. A \textbf{posição de
+		pivô} é a posição ocupada por essa entrada quando a matriz está
+	escalonada. O \textbf{pivô} é o valor não nulo que ocupa a posição de
+	pivô e é usado nas eliminações. Assim, posição e valor não são a mesma
+	coisa.
+	
+	\item Um exemplo é
+	$$
+	\begin{pmatrix}
+		2&1&0\\
+		0&3&4\\
+		0&0&0
+	\end{pmatrix}.
+	$$
+	Ela está escalonada: as entradas abaixo dos pivôs são nulas, as entradas
+	líderes avançam para a direita e a linha nula está no final. Entretanto, não
+	está na forma escalonada reduzida porque os pivôs são $2$ e $3$, e não
+	$1$; além disso, existe uma entrada não nula acima do pivô da segunda
+	coluna.
+	
+	\item A matriz aumentada é
+	$$
+	\left(
+	\begin{array}{ccc|c}
+		1&1&-1&2\\
+		2&-1&1&1\\
+		3&2&1&7
+	\end{array}
+	\right).
+	$$
+	Aplicando
+	$$
+	L_2\leftarrow L_2-2L_1,
+	\qquad
+	L_3\leftarrow L_3-3L_1,
+	$$
+	obtemos
+	$$
+	\left(
+	\begin{array}{ccc|c}
+		1&1&-1&2\\
+		0&-3&3&-3\\
+		0&-1&4&1
+	\end{array}
+	\right).
+	$$
+	Uma continuação conveniente é
+	$$
+	L_2\leftrightarrow L_3,
+	\quad
+	L_2\leftarrow-L_2,
+	\quad
+	L_3\leftarrow L_3+3L_2,
+	\quad
+	L_3\leftarrow-\frac19L_3.
+	$$
+	Em seguida, anulamos as entradas acima dos pivôs e chegamos a
+	$$
+	\left(
+	\begin{array}{ccc|c}
+		1&0&0&1\\
+		0&1&0&5/3\\
+		0&0&1&2/3
+	\end{array}
+	\right).
+	$$
+	Portanto,
+	$$
+	(x,y,z)=\left(1,\frac53,\frac23\right).
+	$$
+	A substituição no sistema original confirma as três equações.
+	
+	\item A segunda equação é o dobro da primeira. Logo, resta uma única
+	restrição independente:
+	$$
+	x+2y+z=4.
+	$$
+	As variáveis $y$ e $z$ são livres. Tomando $y=s$ e $z=t$,
+	$$
+	x=4-2s-t.
+	$$
+	Assim, o sistema possui infinitas soluções:
+	$$
+	S=
+	\left\{
+	\begin{pmatrix}4\\0\\0\end{pmatrix}
+	+s\begin{pmatrix}-2\\1\\0\end{pmatrix}
+	+t\begin{pmatrix}-1\\0\\1\end{pmatrix}:
+	s,t\in\mathbb{R}
+	\right\}.
+	$$
+	
+	\item As duas primeiras equações são equivalentes. Subtraindo a primeira
+	da terceira, obtemos
+	$$
+	0=k-2.
+	$$
+	Portanto:
+	\begin{itemize}
+		\item se $k=2$, as três equações representam a mesma restrição e o
+		sistema possui infinitas soluções, com duas variáveis livres;
+		\item se $k\neq2$, aparece uma contradição e o sistema é inconsistente.
+	\end{itemize}
+	O sistema nunca possui solução única.
+	
+	\item Há quatro colunas de incógnitas e três delas contêm pivôs. Logo,
+	existe
+	$$
+	4-3=1
+	$$
+	variável livre. Como não há linha contraditória, o sistema é compatível e
+	possui infinitas soluções parametrizadas por um parâmetro.
+	
+	\item Encontrar uma solução particular prova apenas que o sistema é
+	compatível. Para provar unicidade, ainda é necessário mostrar que todas as
+	colunas de incógnitas contêm pivôs, ou, de modo equivalente, que o sistema
+	homogêneo associado possui apenas a solução trivial. Se
+	$\mathcal{N}(A)$ contiver um vetor não nulo $X_h$, então
+	$X_p+tX_h$ fornecerá infinitas soluções.
+	
+	\item A segunda equação é o dobro da primeira. Usando a terceira equação,
+	temos
+	$$
+	y+z=0
+	\quad\Longrightarrow\quad
+	y=-z.
+	$$
+	Tomando as variáveis livres $z=t$ e $w=s$, a primeira equação fornece
+	$$
+	x+2(-t)-t+s=0
+	\quad\Longrightarrow\quad
+	x=3t-s.
+	$$
+	Portanto,
+	$$
+	\begin{pmatrix}x\\y\\z\\w\end{pmatrix}
+	=
+	t\begin{pmatrix}3\\-1\\1\\0\end{pmatrix}
+	+s\begin{pmatrix}-1\\0\\0\\1\end{pmatrix},
+	\qquad s,t\in\mathbb{R}.
+	$$
+	O conjunto solução é gerado por dois vetores linearmente independentes;
+	ele possui duas direções livres e contém a origem.
+	
+	\item Com $7$ incógnitas e $4$ colunas de pivô, existem
+	$$
+	7-4=3
+	$$
+	variáveis livres. Portanto, a solução trivial não é única. O sistema
+	homogêneo possui infinitas soluções não triviais, descritas por três
+	parâmetros independentes.
+	
+	\item Suponha primeiro que $X$ resolva $AX=B$. Como $X_p$ também resolve o
+	sistema,
+	$$
+	A(X-X_p)=AX-AX_p=B-B=0.
+	$$
+	Logo, $X-X_p$ resolve o sistema homogêneo associado. Reciprocamente, se
+	$A(X-X_p)=0$, então
+	$$
+	AX-AX_p=0.
+	$$
+	Como $AX_p=B$, segue que $AX=B$. Portanto,
+	$$
+	AX=B
+	\quad\Longleftrightarrow\quad
+	X-X_p\in\mathcal{N}(A).
+	$$
+	Isso mostra que o conjunto solução de um sistema compatível é
+	$$
+	X_p+\mathcal{N}(A)
+	=\{X_p+X_h:X_h\in\mathcal{N}(A)\}.
+	$$
+	Geometricamente, trata-se de uma translação do núcleo de $A$ pela solução
+	particular $X_p$.
+\end{enumerate}
+
+% ============================================================
+\subsection*{Respostas — Exercícios de consolidação}
+% ============================================================
+
+\subsubsection*{Exercício 1. Operações elementares e equivalência por linhas}
+
+Partindo de $M$, as quatro etapas produzem
+
+$$
+\left(
+\begin{array}{ccc|c}
+	2&-1&3&7\\
+	4&1&-1&5\\
+	-2&3&2&4
+\end{array}
+\right)
+\xrightarrow{L_2\leftarrow L_2-2L_1}
+\left(
+\begin{array}{ccc|c}
+	2&-1&3&7\\
+	0&3&-7&-9\\
+	-2&3&2&4
+\end{array}
+\right),
+$$
+
+$$
+\xrightarrow{L_3\leftarrow L_3+L_1}
+\left(
+\begin{array}{ccc|c}
+	2&-1&3&7\\
+	0&3&-7&-9\\
+	0&2&5&11
+\end{array}
+\right)
+\xrightarrow{L_2\leftrightarrow L_3}
+\left(
+\begin{array}{ccc|c}
+	2&-1&3&7\\
+	0&2&5&11\\
+	0&3&-7&-9
+\end{array}
+\right),
+$$
+
+e, por fim,
+
+$$
+\xrightarrow{L_1\leftarrow\frac12L_1}
+\left(
+\begin{array}{ccc|c}
+	1&-1/2&3/2&7/2\\
+	0&2&5&11\\
+	0&3&-7&-9
+\end{array}
+\right).
+$$
+
+As entradas líderes das três linhas são, respectivamente, $1$, $2$ e $3$.
+As duas últimas ocupam a mesma coluna; portanto, a matriz final ainda não está
+escalonada. Isso não é um erro: o exercício solicitou apenas a execução da
+sequência dada. Cada operação é reversível, logo todas as matrizes obtidas são
+equivalentes por linhas e preservam o conjunto solução.
+
+\subsubsection*{Exercício 2. Solução única pelo método de Gauss}
+
+A matriz aumentada é
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&2&-1&3\\
+	2&-1&1&4\\
+	3&1&2&9
+\end{array}
+\right).
+$$
+
+Aplicando
+
+$$
+L_2\leftarrow L_2-2L_1,
+\qquad
+L_3\leftarrow L_3-3L_1,
+\qquad
+L_3\leftarrow L_3-L_2,
+$$
+
+obtemos
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&2&-1&3\\
+	0&-5&3&-2\\
+	0&0&2&2
+\end{array}
+\right).
+$$
+
+Os pivôs aparecem nas três colunas de incógnitas, logo o sistema possui
+solução única. Por substituição regressiva,
+
+$$
+z=1,
+\qquad
+-5y+3=-2\Longrightarrow y=1,
+\qquad
+x+2-1=3\Longrightarrow x=2.
+$$
+
+Portanto,
+
+$$
+(x,y,z)=(2,1,1).
+$$
+
+A verificação é
+
+$$
+2+2-1=3,
+\qquad
+4-1+1=4,
+\qquad
+6+1+2=9.
+$$
+
+\subsubsection*{Exercício 3. Gauss--Jordan e redundância}
+
+A forma escalonada reduzida é
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&0&0&1\\
+	0&1&0&2\\
+	0&0&1&3\\
+	0&0&0&0
+\end{array}
+\right).
+$$
+
+Assim, há um pivô em cada coluna de incógnita e nenhuma contradição. O
+sistema possui solução única:
+
+$$
+(x,y,z)=(1,2,3).
+$$
+
+A quarta equação é a soma das duas primeiras:
+
+$$
+(x-y+z)+(2x+y-z)=3x=2+1=3.
+$$
+
+Logo, ela não acrescenta uma restrição independente. Sua redundância aparece
+como uma linha nula na matriz reduzida, e não como uma linha contraditória.
+
+\subsubsection*{Exercício 4. Classificação pela matriz reduzida}
+
+\paragraph{Matriz $N_1$.}
+As colunas de $x$ e $y$ contêm pivôs; $z$ é livre. Não há contradição.
+Tomando $z=t$,
+
+$$
+x=4-2t,
+\qquad
+y=-1+3t.
+$$
+
+Portanto, o sistema possui infinitas soluções:
+
+$$
+S=\left\{
+\begin{pmatrix}4\\-1\\0\end{pmatrix}
++t\begin{pmatrix}-2\\3\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.
+$$
+
+\paragraph{Matriz $N_2$.}
+A linha $(0\;0\mid5)$ representa $0=5$. O sistema é inconsistente e não
+possui solução.
+
+\paragraph{Matriz $N_3$.}
+As quatro colunas de incógnitas contêm pivôs e não há contradição. Logo, o
+sistema possui solução única:
+
+$$
+(x_1,x_2,x_3,x_4)=(1,2,-1,3).
+$$
+
+\subsubsection*{Exercício 5. Duas variáveis livres}
+
+As variáveis $x_1$ e $x_3$ são básicas; $x_2$ e $x_4$ são livres. Tomando
+
+$$
+x_2=s,
+\qquad
+x_4=t,
+$$
+
+obtemos
+
+$$
+x_1=3-2s+t,
+\qquad
+x_3=-2-4t.
+$$
+
+Assim,
+
+$$
+X=
+\underbrace{\begin{pmatrix}3\\0\\-2\\0\end{pmatrix}}_{X_p}
++s\underbrace{\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}}_{V_1}
++t\underbrace{\begin{pmatrix}1\\0\\-4\\1\end{pmatrix}}_{V_2}.
+$$
+
+Para $X_p$, as duas linhas fornecem $3=3$ e $-2=-2$. Para
+$X_p+V_1=(1,1,-2,0)^T$, fornecem $1+2=3$ e $-2=-2$. Para
+$X_p+V_2=(4,0,-6,1)^T$, fornecem $4-1=3$ e $-6+4=-2$. Portanto, os três
+vetores testados são soluções.
+
+\subsubsection*{Exercício 6. Classificação em função de $k$}
+
+A segunda equação é o dobro da primeira. A terceira possui o lado esquerdo
+igual ao triplo da primeira; para ser compatível, seu lado direito precisa ser
+
+$$
+k=3\cdot4=12.
+$$
+
+Logo:
+
+\begin{itemize}
+	\item se $k=12$, o sistema é compatível com infinitas soluções;
+	\item se $k\neq12$, a redução produz $0=k-12$ e o sistema é inconsistente.
+\end{itemize}
+
+Para $k=12$, tomando $y=s$ e $z=t$,
+
+$$
+x=4+2s-t,
+$$
+
+e
+
+$$
+S=\left\{
+\begin{pmatrix}4\\0\\0\end{pmatrix}
++s\begin{pmatrix}2\\1\\0\end{pmatrix}
++t\begin{pmatrix}-1\\0\\1\end{pmatrix}:s,t\in\mathbb{R}
+\right\}.
+$$
+
+Nenhum valor de $k$ produz solução única, pois, no caso compatível, existe
+apenas uma restrição independente para três incógnitas.
+
+\subsubsection*{Exercício 7. Sistema homogêneo e direções geradoras}
+
+A forma reduzida da matriz dos coeficientes é
+
+$$
+\begin{pmatrix}
+	1&0&-3&3\\
+	0&1&1&-1\\
+	0&0&0&0
+\end{pmatrix}.
+$$
+
+As variáveis $x$ e $y$ são básicas; $z$ e $w$ são livres. Tomando
+$z=s$ e $w=t$,
+
+$$
+x=3s-3t,
+\qquad
+y=-s+t.
+$$
+
+Portanto,
+
+$$
+X=
+s\underbrace{\begin{pmatrix}3\\-1\\1\\0\end{pmatrix}}_{V_1}
++t\underbrace{\begin{pmatrix}-3\\1\\0\\1\end{pmatrix}}_{V_2}.
+$$
+
+Os vetores $V_1$ e $V_2$ são duas soluções não triviais. Sua soma e o dobro
+do primeiro são
+
+$$
+V_1+V_2=
+\begin{pmatrix}0\\0\\1\\1\end{pmatrix},
+\qquad
+2V_1=
+\begin{pmatrix}6\\-2\\2\\0\end{pmatrix}.
+$$
+
+Substituindo no sistema, encontramos zero em todas as equações. Por exemplo,
+para $V_1+V_2$, a primeira equação fornece $-1+1=0$ e a terceira fornece
+$1-1=0$; para $2V_1$, a primeira fornece $6-4-2=0$ e a terceira,
+$-2+2=0$.
+
+\subsubsection*{Exercício 8. Sistema homogêneo com seis incógnitas}
+
+As variáveis básicas são $x_1$, $x_2$ e $x_4$. As variáveis livres são
+$x_3$, $x_5$ e $x_6$; portanto, são necessários três parâmetros. Tomando
+
+$$
+x_3=s,
+\qquad
+x_5=t,
+\qquad
+x_6=u,
+$$
+
+obtemos
+
+$$
+x_1=-2s+t-3u,
+\qquad
+x_2=s-2t+2u,
+\qquad
+x_4=-t-4u.
+$$
+
+Logo,
+
+$$
+X=
+s\underbrace{\begin{pmatrix}-2\\1\\1\\0\\0\\0\end{pmatrix}}_{V_1}
++t\underbrace{\begin{pmatrix}1\\-2\\0\\-1\\1\\0\end{pmatrix}}_{V_2}
++u\underbrace{\begin{pmatrix}-3\\2\\0\\-4\\0\\1\end{pmatrix}}_{V_3}.
+$$
+
+O conjunto solução não é uma reta porque exige três parâmetros
+independentes e possui três direções geradoras linearmente independentes.
+
+\subsubsection*{Exercício 9. Solução particular e homogêneo associado}
+
+A forma reduzida do sistema é
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&0&1&3\\
+	0&1&1&2\\
+	0&0&0&0
+\end{array}
+\right).
+$$
+
+Tomando $z=t$,
+
+$$
+x=3-t,
+\qquad
+y=2-t.
+$$
+
+Portanto,
+
+$$
+S=\left\{
+\underbrace{\begin{pmatrix}3\\2\\0\end{pmatrix}}_{X_p}
++t\begin{pmatrix}-1\\-1\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.
+$$
+
+Para o sistema homogêneo associado, a mesma redução fornece
+
+$$
+\mathcal{N}(A)=\left\{
+t\begin{pmatrix}-1\\-1\\1\end{pmatrix}:t\in\mathbb{R}
+\right\}.
+$$
+
+Assim, $S=X_p+\mathcal{N}(A)$. A origem não pertence a $S$, pois substituí-la
+na primeira equação produziria $0=5$. Geometricamente, $S$ é uma reta paralela
+ao núcleo de $A$, transladada pelo vetor $X_p$.
+
+% ============================================================
+\subsection*{Respostas — Atividade computacional: calibração de uma \textit{pipeline}}
+% ============================================================
+
+Os valores abaixo foram obtidos com os dados do \textit{notebook}, usando
+todas as medições e $\mathrm{tol}=10^{-10}$. Respostas finais devem ser
+conferidas com as saídas efetivamente geradas pelo estudante.
+
+\begin{enumerate}[label=\textbf{R\arabic*.},leftmargin=*]
+	\item Calibração: $A\in\mathbb{R}^{36\times5}$, $B\in\mathbb{R}^{36\times1}$,
+	$[A\mid B]\in\mathbb{R}^{36\times6}$. Auditoria: $40\times5$, $40\times1$ e
+	$40\times6$. Telemetria limitada: $24\times5$, $24\times1$ e $24\times6$.
+	No NumPy, \texttt{B.shape} é unidimensional, mas matematicamente $B$ é um
+	vetor coluna.
+	
+	\item $\operatorname{posto}(A)=\operatorname{posto}([A\mid B])=5$, nenhuma
+	variável livre e \textbf{solução única}.
+	
+	\item Colunas de pivô $1,2,3,4,5$: preparação, \textit{embedding}, busca
+	vetorial, execução do modelo e pós-processamento.
+	
+	\item $X=(4{,}500;\ 12{,}000;\ 7{,}500;\ 18{,}000;\ 3{,}000)^T\,\mathrm{ms}$.
+	
+	\item $\max_i|r_i|=0$ (exibido como \texttt{0.000e+00}) e
+	\texttt{np.allclose(A @ X, B, atol=1e-10, rtol=0)} retorna \texttt{True}.
+	As 36 equações são satisfeitas dentro da tolerância adotada; as equações
+	excedentes funcionam como verificações redundantes.
+	
+	\item $\operatorname{posto}(A)=5$ e $\operatorname{posto}([A\mid B])=6$: o
+	sistema completo é \textbf{inconsistente}. O pivô na coluna aumentada
+	representa uma linha $(0\;\cdots\;0\mid c)$, com $c\neq0$, e não uma sexta
+	variável.
+	
+	\item Retirar somente o \textbf{teste 31} torna o sistema consistente; o laço
+	encontra \textbf{um único candidato} entre as 40 retiradas.
+	
+	\item Teste 31: latência registrada $63{,}500\,\mathrm{ms}$; prevista
+	$70{,}500\,\mathrm{ms}$; diferença (registrada $-$ prevista)
+	$-7{,}000\,\mathrm{ms}$; valor corrigido $70{,}500\,\mathrm{ms}$. A correção
+	é uma inferência sob o modelo aditivo.
+	
+	\item $\operatorname{posto}(A)=\operatorname{posto}([A\mid B])=3<5$: duas
+	variáveis livres e \textbf{infinitas soluções}.
+	
+	\item Variáveis básicas: $t_{\mathrm{prep}}$, $t_{\mathrm{emb}}$ e
+	$t_{\mathrm{busca}}$ (colunas $1,2,3$). Variáveis livres:
+	$t_{\mathrm{modelo}}$ e $t_{\mathrm{pos}}$ (colunas $4,5$).
+	
+	\item A forma reduzida fornece $t_{\mathrm{prep}}+t_{\mathrm{pos}}=7{,}5$,
+	$t_{\mathrm{emb}}+t_{\mathrm{modelo}}=30$ e $t_{\mathrm{busca}}=7{,}5$. Com
+	$t_{\mathrm{modelo}}=s$ e $t_{\mathrm{pos}}=t$,
+	$$
+	X=
+	\underbrace{\begin{pmatrix}7{,}5\\30\\7{,}5\\0\\0\end{pmatrix}}_{X_p}
+	+s\underbrace{\begin{pmatrix}0\\-1\\0\\1\\0\end{pmatrix}}_{V_1}
+	+t\underbrace{\begin{pmatrix}-1\\0\\0\\0\\1\end{pmatrix}}_{V_2},
+	\qquad s,t\in\mathbb{R}.
+	$$
+	Verifica-se $AX_p=B$ e $AV_1=AV_2=0$.
+	
+	\item Por exemplo, $(s,t)=(0,0)$ fornece
+	$X_1=(7{,}5;\ 30;\ 7{,}5;\ 0;\ 0)^T\,\mathrm{ms}$ e $(s,t)=(1,2)$ fornece
+	$X_2=(5{,}5;\ 29;\ 7{,}5;\ 1;\ 2)^T\,\mathrm{ms}$, ambos com
+	$\max_i|r_i|=0$ na precisão apresentada. Soluções diferentes reproduzem as
+	mesmas latências porque $V_1$ e $V_2$ pertencem ao núcleo de $A$: somá-los
+	não altera $AX$. Todas as contribuições são não negativas exatamente quando
+	$$
+	0\le s\le 30
+	\qquad\text{e}\qquad
+	0\le t\le 7{,}5,
+	$$
+	pois $t_{\mathrm{emb}}=30-s$ e $t_{\mathrm{prep}}=7{,}5-t$. Mesmo restrito a
+	valores fisicamente admissíveis, o modelo continua sem identificar os tempos
+	individuais.
+	
+	\item Na calibração, as colunas permitem $\operatorname{posto}(A)=
+	\operatorname{posto}([A\mid B])=5$, igual ao número de incógnitas: solução
+	única. Na auditoria, uma medição incompatível faz
+	$\operatorname{posto}([A\mid B])=6>\operatorname{posto}(A)=5$; retirar o
+	teste 31 restaura a consistência. Na telemetria limitada, a preparação e o
+	pós-processamento, assim como o \textit{embedding} e o modelo, sempre são
+	executados juntos: as colunas correspondentes são iguais, o posto cai para
+	$3<5$ e duas combinações de tempos não podem ser separadas com esses dados.
+\end{enumerate}

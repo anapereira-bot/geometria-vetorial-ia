@@ -1,0 +1,260 @@
+% ================================================================
+% Gabarito do Capítulo 5 -- Retas e Planos
+% Chamado no main logo após \input{Capitulos/Cap05_Retas_Planos}
+% ================================================================
+
+\section{Gabarito}
+%\addcontentsline{toc}{chapter}{Respostas e resoluções --- Capítulo 5}
+%\markboth{Gabarito --- Capítulo 5}{Gabarito --- Capítulo 5}
+
+São resolvidas as \textbf{5 atividades} distribuídas ao longo do capítulo e os \textbf{12 exercícios de consolidação}, com as verificações exigidas nos enunciados. Parametrizações obtidas com outros pontos ou com vetores diretores e geradores equivalentes também são corretas.
+
+\section*{Respostas às atividades do capítulo}
+
+\noindent\textbf{Atividade 1 --- Verificar antes de concluir.}
+Considere $r:X=(2,-1,1)+t(1,2,-2)$, isto é,
+\[
+x=2+t,\qquad y=-1+2t,\qquad z=1-2t.
+\]
+Por exemplo, $t=0$ e $t=1$ fornecem os pontos distintos
+$P_0=(2,-1,1)$ e $P_1=(3,1,-1)$, ambos pertencentes a $r$.
+Para $Q=(4,3,-3)$, as três coordenadas produzem
+\[
+2+t=4\Rightarrow t=2,\qquad
+-1+2t=3\Rightarrow t=2,\qquad
+1-2t=-3\Rightarrow t=2.
+\]
+Portanto $\boxed{Q\in r}$. Para $S=(4,3,-2)$, as duas primeiras
+coordenadas exigem $t=2$, enquanto a terceira exige $t=3/2$.
+Como não existe um mesmo parâmetro, $\boxed{S\notin r}$.
+
+\noindent\textbf{Atividade 2 --- Dois modos de representar o mesmo plano.}
+Podem ser escolhidos $P=(2,0,0)$, $B=(3,-2,0)$ e $C=(2,1,1)$.
+Todos satisfazem $2x+y-z=4$. Os vetores
+\[
+\vec u=B-P=(1,-2,0),\qquad \vec v=C-P=(0,1,1)
+\]
+não são paralelos, pois não são proporcionais.
+Assim, uma parametrização é
+\[
+\boxed{X=(2,0,0)+s(1,-2,0)+t(0,1,1),\quad s,t\in\mathbb R.}
+\]
+Explicitamente, $x=2+s$, $y=-2s+t$, $z=t$; logo,
+$2x+y-z=2(2+s)+(-2s+t)-t=4$ para quaisquer $s,t$.
+
+\noindent\textbf{Atividade 3 --- Uma resposta incorreta produzida por IA.}
+Falta exigir que as retas sejam \textbf{coplanares}.
+O contraexemplo
+\[
+r:(x,y,z)=(t,0,0),\qquad s:(x,y,z)=(0,1,\lambda)
+\]
+tem vetores diretores $\vec u=(1,0,0)$ e $\vec v=(0,0,1)$, que não
+são paralelos. Entretanto, uma interseção exigiria
+$(t,0,0)=(0,1,\lambda)$ e, em particular, $0=1$.
+Portanto, são retas \textbf{reversas}. Pelo produto misto,
+$Q-P=(0,1,0)$ e
+\[
+(Q-P)\cdot(\vec u\times\vec v)
+=(0,1,0)\cdot(0,-1,0)=-1\ne0,
+\]
+confirmando que não são coplanares.
+
+\noindent\textbf{Atividade 4 --- Distâncias como projeções.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Com $P=(0,1,1)$ e $\vec v=(2,1,2)$, $\overrightarrow{PQ}=(1,1,3)$,
+$\overrightarrow{PQ}\cdot\vec v=9$ e $\|\vec v\|^2=9$. Logo
+$\operatorname{proj}_{\vec v}\overrightarrow{PQ}=(2,1,2)$,
+$F=P+(2,1,2)=\boxed{(2,2,3)}$ e
+$\overrightarrow{PQ}-\operatorname{proj}_{\vec v}\overrightarrow{PQ}=(-1,0,1)$,
+perpendicular a $\vec v$. Assim, $\boxed{d(Q,r)=\sqrt2}$.
+Conferência: $\overrightarrow{PQ}\times\vec v=(-1,4,-1)$, de norma $\sqrt{18}=3\sqrt2$, e $3\sqrt2/3=\sqrt2$.
+\item Por exemplo, $P=(2,0,1)\in\pi$, pois $4-0+1=5$. Com $\vec n=(2,-2,1)$,
+$Q-P=(4,-4,2)$, $\vec n\cdot(Q-P)=18$ e $\|\vec n\|^2=9$. Logo
+$\operatorname{proj}_{\vec n}(Q-P)=2\vec n=(4,-4,2)$ e
+$\boxed{d(Q,\pi)=\|(4,-4,2)\|=6}$. O ponto mais próximo é
+$F=Q-(4,-4,2)=\boxed{(2,0,1)}$, que pertence a $\pi$. Neste caso,
+$F$ coincide com o $P$ escolhido, porque $Q-P$ já era paralelo à normal;
+com outro $P\in\pi$, o resultado de $d$ e de $F$ é o mesmo.
+\item Na forma $4x-4y+2z=10$, o mesmo procedimento, sem dividir pela norma da
+normal, daria $|24+16+6-10|=36$, o dobro. Um mesmo plano não pode estar a
+duas distâncias diferentes de $Q$. O erro foi omitir o denominador
+$\|\vec n\|$: o número $|\vec n\cdot Q-d|$ depende da escala da equação,
+e a divisão por $\|\vec n\|$ corresponde a projetar sobre uma normal
+\emph{unitária}. Corretamente, $18/3=36/6=6$.
+\end{enumerate}
+
+\noindent\textbf{Atividade 5 --- Planos de decisão para o sensor.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\operatorname{sim}_{\cos}(\vec a,\vec e_3)=\operatorname{sim}_{\cos}(\vec a,\vec e_2)$
+equivale a $a_3/\|\vec a\|=a_2/\|\vec a\|$, isto é, $a_3=a_2$. O conjunto é o
+plano $\boxed{-a_2+a_3=0}$, com normal $\vec n=(0,-1,1)$; passa pela origem
+porque o termo independente é zero.
+\item $\vec n\cdot\vec c_1=9{,}5-2=7{,}5>0$ e $\vec n\cdot\vec c_2=7-6{,}6=0{,}4>0$:
+as duas leituras são classificadas como $+Z$. As distâncias são
+\[
+d(\vec c_1)=\frac{7{,}5}{\sqrt2}\approx5{,}30,\qquad
+d(\vec c_2)=\frac{0{,}4}{\sqrt2}\approx0{,}28.
+\]
+\item A classificação de $\vec c_2$ é frágil: sua distância à fronteira,
+cerca de $0{,}28$, é menor que a variação típica de $0{,}5$ m/s$^2$. Uma
+perturbação dessa ordem pode levar a leitura para o lado $+Y$. A leitura
+$\vec c_1$ está a mais de $5$ unidades da fronteira, e a mesma variação não
+altera sua classe.
+\item O ângulo $\varphi$ entre os planos é o ângulo entre as normais $\vec e_3$
+e $\vec c_1$:
+\[
+\cos\varphi=\frac{|\vec e_3\cdot\vec c_1|}{\|\vec e_3\|\,\|\vec c_1\|}
+=\frac{9{,}5}{\sqrt{95{,}25}}\approx0{,}973,
+\qquad \varphi\approx13{,}2^\circ.
+\]
+A conclusão vale sob a hipótese de repouso e com um sensor calibrado.
+\item O plano $a_3=a_2$ está no espaço das \emph{leituras}: seus pontos são
+vetores de aceleração possíveis, e não posições na sala. A igualdade
+$a_3=a_2$ informa apenas que a direção medida faz ângulos iguais com os eixos
+$y$ e $z$ da placa, isto é, que a leitura está exatamente na fronteira entre
+as classes $+Y$ e $+Z$. Ela não diz onde o sensor está nem sobre o que está
+apoiado.
+\end{enumerate}
+
+\clearpage
+\section*{Exercícios de consolidação}
+
+\noindent\textbf{Exercício 1 --- Reta e pertinência.}
+Com $P=(2,-1,3)$ e $\vec v=(-1,2,1)$,
+\[
+\boxed{r:X=(2,-1,3)+t(-1,2,1),\quad t\in\mathbb R,}
+\]
+com equações $x=2-t$, $y=-1+2t$, $z=3+t$.
+Para $Q=(0,3,5)$, as coordenadas dão respectivamente
+$t=2$, $t=2$ e $t=2$. Logo, $\boxed{Q\in r}$.
+
+\noindent\textbf{Exercício 2 --- Reta por dois pontos.}
+$\overrightarrow{AB}=(2,-2,4)$ e a parametrização pedida é
+\[
+\boxed{r:X=(0,2,-1)+t(2,-2,4).}
+\]
+Para $t=1/2$, obtemos
+$\boxed{X=(0,2,-1)+(1,-1,2)=(1,1,1)}$, o ponto médio do segmento $AB$.
+
+\noindent\textbf{Exercício 3 --- Plano por normal.}
+A equação procurada é
+\[
+(1,3,-2)\cdot((x,y,z)-(2,-1,0))=0
+\ \Longleftrightarrow\ \boxed{x+3y-2z=-1}.
+\]
+Para $Q=(1,0,1)$, $1+0-2=-1$. Portanto $\boxed{Q\in\pi}$.
+
+\noindent\textbf{Exercício 4 --- Plano por três pontos.}
+$\overrightarrow{AB}=(1,1,0)$,
+$\overrightarrow{AC}=(0,1,1)$ e
+\[
+\vec n=\overrightarrow{AB}\times\overrightarrow{AC}
+=(1,-1,1)\ne\vec0.
+\]
+Uma equação do plano, usando $A=(0,0,0)$, é
+$\boxed{x-y+z=0}$. A normal não nula garante que os dois vetores
+não são paralelos; logo, os três pontos não são colineares e determinam
+um único plano.
+
+\noindent\textbf{Exercício 5 --- Interseção entre reta e plano.}
+Como $\vec n\cdot\vec v=(1,1,1)\cdot(2,-1,1)=2\ne0$, a reta é \textbf{transversal}.
+Da reta, $x=1+2t$, $y=1-t$, $z=t$. Substituindo no plano,
+\[
+(1+2t)+(1-t)+t=4\ \Longleftrightarrow\ 2+2t=4
+\ \Longleftrightarrow\ t=1.
+\]
+O único ponto comum é
+$\boxed{I=(3,0,1)}$. Verificação: $3+0+1=4$.
+
+\noindent\textbf{Exercício 6 --- Retas no espaço.}
+As direções são $(1,0,0)$ e $(0,0,1)$, não paralelas.
+Uma interseção exigiria $(t,0,0)=(0,1,\lambda)$ e produziria
+$0=1$ na segunda coordenada. Portanto $\boxed{\text{retas reversas}}$.
+A não proporcionalidade dos diretores não garante coplanaridade em
+$\mathbb R^3$; o produto misto $(0,1,0)\cdot(0,-1,0)=-1\ne0$ confirma.
+
+\noindent\textbf{Exercício 7 --- Dois planos.}
+Subtraindo as equações
+$x+y+z=2$ e $x-y+z=0$, obtemos $2y=2$, isto é, $y=1$.
+Substituindo, $x+z=1$. Com $x=t$ e $z=1-t$,
+\[
+\boxed{r:(x,y,z)=(t,1,1-t),\quad t\in\mathbb R.}
+\]
+Equivalente: $X=(0,1,1)+t(1,0,-1)$, e $(1,0,-1)$ é paralelo a
+$\vec n_1\times\vec n_2=(2,0,-2)$. A substituição em ambos os
+planos fornece $2$ e $0$, respectivamente. As matrizes
+\[
+A=\begin{pmatrix}1&1&1\\1&-1&1\end{pmatrix},\qquad
+[A\,|\,B]=\left(\begin{array}{ccc|c}1&1&1&2\\1&-1&1&0\end{array}\right)
+\]
+têm posto $2$; com $3$ variáveis, resta $1$ variável livre, coerente com a
+interseção ser uma reta.
+
+\noindent\textbf{Exercício 8 --- Distância a um plano.}
+Com $\vec n=(2,-1,2)$, $\|\vec n\|=3$, e $P=(3,0,0)\in\pi$, temos
+$Q-P=(-3,0,5)$ e $\vec n\cdot(Q-P)=-6+10=4$. Logo,
+\[
+\operatorname{proj}_{\vec n}(Q-P)=\frac49(2,-1,2),\qquad
+d(Q,\pi)=\frac49\cdot3=\boxed{\frac43}.
+\]
+Pela fórmula, $|0-0+10-6|/3=4/3$. O ponto mais próximo é
+\[
+F=Q-\frac49(2,-1,2)=\boxed{\left(-\frac89,\ \frac49,\ \frac{37}{9}\right)},
+\]
+e $2\left(-\frac89\right)-\frac49+2\cdot\frac{37}9=\frac{54}9=6$ confirma $F\in\pi$.
+
+\noindent\textbf{Exercício 9 --- Validação de uma resposta de IA.}
+A verificação mínima é substituir apenas um ponto: em
+$A=(1,0,0)$, a expressão $x+y+z=0$ exigiria $1=0$, absurdo.
+Os vetores
+$\overrightarrow{AB}=(-1,1,0)$ e $\overrightarrow{AC}=(-1,0,1)$
+produzem normal $(1,1,1)$. Como o plano passa por $A$,
+\[
+\boxed{x+y+z=1}.
+\]
+A ferramenta acertou a normal, mas errou o termo independente: $x+y+z=0$ é o
+plano paralelo que passa pela origem.
+
+\noindent\textbf{Exercício 10 --- Distância a uma reta.}
+Com $P=(0,0,0)$ e $\vec v=(1,1,0)$, $\overrightarrow{PQ}=(1,3,2)$,
+$\overrightarrow{PQ}\cdot\vec v=4$ e $\|\vec v\|^2=2$. Logo
+$\operatorname{proj}_{\vec v}\overrightarrow{PQ}=2(1,1,0)=(2,2,0)$ e
+$\boxed{F=(2,2,0)}$. Então $\overrightarrow{FQ}=(-1,1,2)$, com
+$(-1,1,2)\cdot(1,1,0)=0$, e
+\[
+\boxed{d(Q,r)=\|(-1,1,2)\|=\sqrt6}.
+\]
+Conferência: $\overrightarrow{PQ}\times\vec v=(-2,2,-2)$, de norma
+$2\sqrt3$, e $2\sqrt3/\sqrt2=\sqrt6$.
+
+\noindent\textbf{Exercício 11 --- Retas reversas.}
+$\vec u\times\vec v=(1,1,0)\times(0,1,1)=(1,-1,1)\ne\vec0$, de modo que as
+retas não são paralelas. Com $Q-P=(0,0,2)-(1,0,0)=(-1,0,2)$,
+\[
+(Q-P)\cdot(\vec u\times\vec v)=-1+0+2=1\ne0,
+\]
+logo as retas não são coplanares: são \textbf{reversas}. A distância é
+\[
+d(r,s)=\frac{|1|}{\|(1,-1,1)\|}=\boxed{\frac{1}{\sqrt3}=\frac{\sqrt3}{3}}.
+\]
+
+\noindent\textbf{Exercício 12 --- Planos paralelos.}
+As normais são iguais, $(1,2,2)$, e os termos independentes são diferentes;
+como as equações não são proporcionais, os planos são \textbf{paralelos
+distintos}. Todos os pontos de $\pi_1$ estão à mesma distância de $\pi_2$,
+porque a projeção sobre a normal comum não muda quando o ponto se desloca
+dentro de $\pi_1$. Com $P=(3,0,0)\in\pi_1$,
+\[
+d(\pi_1,\pi_2)=\frac{|3+0+0-12|}{\sqrt{1+4+4}}=\frac93=\boxed{3}.
+\]
+Equivalentemente, $|d_2-d_1|/\|\vec n\|=|12-3|/3=3$.
+
+\medskip
+\noindent\textbf{Orientação para correção.}
+Nas retas, conferir o \emph{mesmo parâmetro} nas três coordenadas.
+Nos planos, conferir vetor normal não nulo e pertinência dos pontos.
+Nas classificações de posições relativas, distinguir
+\emph{paralelismo}, \emph{coplanaridade} e \emph{interseção}.
+Nas distâncias, valorizar a resolução por projeção com a identificação do
+ponto mais próximo; a aplicação direta da fórmula é aceita quando acompanhada
+de verificação.

@@ -1,0 +1,601 @@
+% ===============================================================
+% Caderno Digital de GAAL -- Capítulo 5: Retas e Planos
+% Chamado no main por \input{Capitulos/Cap05_Retas_Planos}
+% Figuras: figuras/figuras_retas_planos/01 a 08 (.pdf, produzidas em Python)
+% Depende da Seção 4.6 (\label{sec:vetores-projecao}) e da
+% Seção 4 de aplicação ao sensor (\label{sec:vetores-sensor}).
+% ===============================================================
+\chapter{Retas e Planos}
+\label{cap:retas-planos}
+
+\begin{perguntanorteadora}
+	\textit{Como descrever infinitos pontos de uma reta ou de um plano usando apenas alguns pontos e vetores? Como decidir, por meio de equações, se duas figuras se encontram no espaço? E como medir quão longe um ponto está delas?}
+\end{perguntanorteadora}
+
+No capítulo anterior, os vetores foram construídos a partir de deslocamentos e estudados por meio de suas componentes, de operações algébricas, dos produtos escalar e vetorial e da projeção ortogonal. Agora, essas ferramentas passarão a descrever \textbf{objetos geométricos inteiros}. Uma reta possui infinitos pontos, mas um ponto e uma direção bastam para determiná-la. Da mesma forma, um ponto e uma direção perpendicular determinam um plano.
+
+Os cinco primeiros exemplos resolvidos retomam os dados da \textit{Atividade Investigativa: Retas e Planos}, realizada em sala: uma reta por ponto e direção; uma reta por dois pontos; um plano por ponto e vetor normal; um plano por três pontos; e a interseção entre uma reta e um plano. O texto explicita as ideias que justificam cada procedimento, de modo que o capítulo também pode ser estudado sem a atividade. Em seguida, são examinadas as posições relativas entre retas e planos, e as \textbf{distâncias} passam a ser obtidas como \textbf{projeções ortogonais}, retomando a Seção~\ref{sec:vetores-projecao}. O capítulo termina no espaço das leituras do sensor do Projeto Integrador, onde um plano deixa de ser uma superfície física e passa a ser uma \textbf{fronteira de decisão}.
+
+\begin{atencao}[O fio condutor do capítulo]
+	\textbf{Reta:} um ponto e um vetor diretor não nulo. \quad
+	\textbf{Plano:} um ponto e um vetor normal não nulo, ou um ponto e duas direções não paralelas.\\
+	\textbf{Interseção:} a procura por pontos que satisfaçam \emph{simultaneamente} duas descrições geométricas.\\
+	\textbf{Distância:} o comprimento de uma componente obtida por projeção ortogonal.
+\end{atencao}
+
+\section{Retas: um ponto e uma direção}
+\label{sec:retas-ponto-direcao}
+
+\subsection*{Da ideia de deslocamento à equação vetorial}
+
+Considere uma partícula que parte de um ponto $P$ e se desloca para a frente ou para trás apenas segundo a direção de um vetor $\vec v\ne\vec0$. Para cada número real $t$, o produto $t\vec v$ representa um deslocamento nessa direção. Assim, os pontos percorridos são
+\[
+X=P+t\vec v,\qquad t\in\mathbb R.
+\]
+Essa expressão é a \textbf{equação vetorial da reta}. O ponto $P$ é um ponto conhecido da reta; $\vec v$ é um \textbf{vetor diretor}; e $t$ é um \textbf{parâmetro real}. A exigência $\vec v\ne\vec0$ é indispensável: caso contrário, $P+t\vec v=P$ descreve um único ponto, e não uma reta.
+
+Em $\mathbb R^3$, se $P=(x_0,y_0,z_0)$ e $\vec v=(a,b,c)$, a igualdade vetorial significa três igualdades de coordenadas:
+\begin{equation}
+	\boxed{r:\quad
+		\begin{cases}
+			x=x_0+at,\\
+			y=y_0+bt,\\
+			z=z_0+ct,
+		\end{cases}\qquad t\in\mathbb R.}
+	\label{eq:param-retas}
+\end{equation}
+Essas são as \textbf{equações paramétricas da reta}. O mesmo valor de $t$ deve ser usado nas três expressões: não se pode escolher um parâmetro independente para cada coordenada.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=.82\textwidth]{figuras_retas_planos/01_reta_ponto_direcao.pdf}
+	\caption{Reta determinada por um ponto $P$ e um vetor diretor $\vec v$. Os pontos mostrados correspondem a diferentes valores de $t$. Figura elaborada em Python.}
+	\label{fig:reta-ponto-direcao}
+\end{figure}
+
+\begin{atencao}[Exemplo resolvido --- ponto e direção]
+	Sejam $P=(1,2,-1)$ e $\vec v=(2,-1,3)$. Alguns deslocamentos a partir de $P$ são
+	\[
+	\begin{aligned}
+		P+\vec v&=(3,1,2),\\
+		P+2\vec v&=(5,0,5),\\
+		P-\vec v&=(-1,3,-4).
+	\end{aligned}
+	\]
+	Ao substituir esses três números particulares por um parâmetro real $t$, obtemos
+	\[
+	X=(1,2,-1)+t(2,-1,3),\qquad
+	\begin{cases}
+		x=1+2t,\\y=2-t,\\z=-1+3t.
+	\end{cases}
+	\]
+	\textbf{Como testar um ponto?} Para $Q=(5,0,5)$, verificamos separadamente
+	\[
+	1+2t=5\Rightarrow t=2,\qquad
+	2-t=0\Rightarrow t=2,\qquad
+	-1+3t=5\Rightarrow t=2.
+	\]
+	As três coordenadas admitem \emph{o mesmo} parâmetro, $t=2$. Logo, $Q\in r$; de fato, $Q=P+2\vec v$.
+\end{atencao}
+
+\subsection*{O teste de pertinência não é apenas uma substituição}
+
+Um ponto $Q=(q_1,q_2,q_3)$ pertence à reta $r:P+t\vec v$ se, e somente se, \textbf{existe um número real $t$, o mesmo nas três coordenadas,} tal que
+\[
+(q_1,q_2,q_3)=(x_0+at,\;y_0+bt,\;z_0+ct).
+\]
+A afirmação ``cada coordenada produz uma equação com solução'' não é suficiente: as três equações precisam ser satisfeitas simultaneamente. Também não basta que duas coordenadas coincidam.
+
+\begin{atencao}[Vetores diretores não são únicos]
+	Se $\lambda\ne0$, o vetor $\lambda\vec v$ define a \textbf{mesma direção} que $\vec v$. Portanto, para um ponto fixo $P$, as expressões $P+t\vec v$ e $P+s(\lambda\vec v)$ descrevem a mesma reta, porque $t=\lambda s$ percorre todos os números reais quando $s$ percorre $\mathbb R$. O sinal de $\lambda$ pode inverter o sentido do vetor, mas não muda a reta.
+\end{atencao}
+
+\subsection*{Construindo a reta a partir de dois pontos}
+
+Dois pontos distintos $A$ e $B$ determinam uma única reta. A direção pode ser obtida sem recorrer a uma figura: basta calcular o deslocamento
+\[
+\overrightarrow{AB}=B-A\ne\vec0.
+\]
+Assim, uma representação da reta é
+\begin{equation}
+	\boxed{r:\quad X=A+t(B-A),\qquad t\in\mathbb R.}
+	\label{eq:reta-dois-pontos}
+\end{equation}
+O parâmetro $t=0$ produz $A$, enquanto $t=1$ produz $B$; valores intermediários produzem pontos do segmento $AB$, e valores fora de $[0,1]$ descrevem o restante da reta.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=.81\textwidth]{figuras_retas_planos/02_reta_dois_pontos.pdf}
+	\caption{A direção $\overrightarrow{AB}$ determina a reta que passa por $A$ e $B$. O ponto $C$ ilustrado não pertence à reta.}
+	\label{fig:reta-dois-pontos}
+\end{figure}
+
+\begin{atencao}[Exemplo resolvido --- reta por dois pontos]
+	Considere $A=(1,0,2)$, $B=(3,1,-1)$ e $C=(5,2,-3)$. Calculamos
+	\[
+	\overrightarrow{AB}=B-A=(2,1,-3).
+	\]
+	Logo,
+	\[
+	X=(1,0,2)+t(2,1,-3),\qquad
+	\begin{cases}x=1+2t,\\y=t,\\z=2-3t.\end{cases}
+	\]
+	Para investigar $C$, as duas primeiras coordenadas exigem $t=2$. Com esse valor, entretanto,
+	\[
+	z=2-3(2)=-4\ne-3.
+	\]
+	Portanto, $C\notin r$. A terceira coordenada impede a pertinência, mesmo que as outras duas estejam corretas. Além disso, os vetores $\overrightarrow{AB}$ e $2\overrightarrow{AB}$ não produzem duas retas diferentes quando utilizados a partir de $A$: são diretores paralelos da mesma reta.
+\end{atencao}
+
+\subsection*{Equações simétricas: uma forma alternativa}
+
+Se $a$, $b$ e $c$ são todos diferentes de zero, podemos eliminar o parâmetro de \eqref{eq:param-retas}:
+\begin{equation}
+	\boxed{\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}.}
+	\label{eq:reta-simetrica}
+\end{equation}
+Por exemplo, para a reta do primeiro exemplo resolvido,
+\[
+\frac{x-1}{2}=\frac{y-2}{-1}=\frac{z+1}{3}.
+\]
+A apresentação é compacta, mas não é superior à paramétrica em todas as situações. Se alguma componente do vetor diretor é zero, \textbf{não se pode dividir por ela}. Para $P=(1,2,0)$ e $\vec v=(2,0,-1)$, a forma correta é
+\[
+y=2,\qquad \frac{x-1}{2}=\frac{z}{-1}.
+\]
+A equação $y=2$ é uma condição fixa da reta e não pode ser descartada.
+
+\begin{atividade}[Verificar antes de concluir]
+	Considere $r:X=(2,-1,1)+t(1,2,-2)$. Determine dois pontos distintos de $r$. Depois verifique se $Q=(4,3,-3)$ e $S=(4,3,-2)$ pertencem à reta. Registre explicitamente os valores do parâmetro obtidos em cada coordenada.
+\end{atividade}
+
+\section{Planos: ponto e perpendicularidade}
+\label{sec:plano-normal}
+
+\subsection*{O vetor normal e a equação do plano}
+
+Em uma reta, um vetor diretor aponta \emph{ao longo} do objeto. Em um plano, é especialmente útil conhecer um vetor não nulo que aponte \emph{perpendicularmente} ao objeto. Esse vetor é denominado \textbf{vetor normal}. Seja $P=(x_0,y_0,z_0)$ um ponto do plano e $\vec n=(a,b,c)\ne\vec0$ um vetor normal. Um ponto genérico $X=(x,y,z)$ pertence ao plano se, e somente se, o deslocamento $\overrightarrow{PX}=X-P$ for ortogonal a $\vec n$. Usando o produto escalar,
+\[
+\overrightarrow{PX}\cdot\vec n=0.
+\]
+Desenvolvendo,
+\[
+(x-x_0,y-y_0,z-z_0)\cdot(a,b,c)=0,
+\]
+obtemos
+\begin{equation}
+	\boxed{\pi:\quad a(x-x_0)+b(y-y_0)+c(z-z_0)=0.}
+	\label{eq:plano-ponto-normal}
+\end{equation}
+Com $d=ax_0+by_0+cz_0$, essa equação pode ser reescrita na \textbf{forma cartesiana (geral)}
+\begin{equation}
+	\boxed{\pi:\quad ax+by+cz=d,\qquad (a,b,c)\ne(0,0,0).}
+	\label{eq:plano-cartesiano}
+\end{equation}
+Em notação vetorial, $\pi:\vec n\cdot X=d$.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=.79\textwidth]{figuras_retas_planos/03_plano_normal.pdf}
+	\caption{Um vetor normal $\vec n$ é perpendicular a todos os vetores de deslocamento contidos no plano e, portanto, determina sua orientação.}
+	\label{fig:plano-normal}
+\end{figure}
+
+Os coeficientes $(a,b,c)$ não são números arbitrários: são precisamente as componentes de um vetor normal ao plano. Multiplicar a equação inteira por uma constante não nula produz uma equação equivalente e o mesmo plano.
+
+\begin{atencao}[Exemplo resolvido --- ponto e normal]
+	Um plano contém $P=(1,0,2)$ e tem normal $\vec n=(2,-1,2)$. Para $X=(x,y,z)$,
+	\[
+	\overrightarrow{PX}=(x-1,y,z-2).
+	\]
+	A condição $\overrightarrow{PX}\cdot\vec n=0$ fornece
+	\[
+	2(x-1)-y+2(z-2)=0
+	\quad\Longleftrightarrow\quad
+	\boxed{2x-y+2z=6}.
+	\]
+	O ponto $Q=(3,0,0)$ pertence ao plano, pois $2(3)-0+2(0)=6$. \textbf{A verificação} consiste em conferir a igualdade que define o plano, e não apenas em reconhecer visualmente um ponto que parece estar sobre uma superfície desenhada.
+\end{atencao}
+
+\subsection*{Três pontos não colineares determinam um plano}
+
+Se conhecemos três pontos $A$, $B$ e $C$, podemos construir dois vetores no plano:
+\[
+\vec u=\overrightarrow{AB}=B-A,\qquad
+\vec v=\overrightarrow{AC}=C-A.
+\]
+Quando os três pontos \textbf{não são colineares}, os vetores $\vec u$ e $\vec v$ não são paralelos. Por isso, seu produto vetorial é não nulo e perpendicular a ambos:
+\[
+\boxed{\vec n=\overrightarrow{AB}\times\overrightarrow{AC}\ne\vec0.}
+\]
+A equação do plano segue de $\overrightarrow{AX}\cdot\vec n=0$. Se os pontos forem colineares, o produto vetorial será nulo e não haverá um \emph{único} plano determinado por eles: infinitos planos contêm a mesma reta.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=.76\textwidth]{figuras_retas_planos/04_plano_tres_pontos.pdf}
+	\caption{Dois deslocamentos não paralelos no plano produzem, pelo produto vetorial, um vetor normal.}
+	\label{fig:plano-tres-pontos}
+\end{figure}
+
+\begin{atencao}[Exemplo resolvido --- plano por três pontos]
+	Sejam $A=(1,0,0)$, $B=(0,1,0)$ e $C=(0,0,1)$. Então
+	\[
+	\overrightarrow{AB}=(-1,1,0),\qquad
+	\overrightarrow{AC}=(-1,0,1).
+	\]
+	O produto vetorial é
+	\[
+	\overrightarrow{AB}\times\overrightarrow{AC}=
+	\begin{vmatrix}
+		\vec i&\vec j&\vec k\\
+		-1&1&0\\
+		-1&0&1
+	\end{vmatrix}=(1,1,1).
+	\]
+	Assim, a partir de $A$, escrevemos
+	\[
+	(x-1,y,z)\cdot(1,1,1)=0
+	\quad\Longleftrightarrow\quad
+	\boxed{x+y+z=1}.
+	\]
+	Conferimos os dados: $1+0+0=1$, $0+1+0=1$ e $0+0+1=1$. A verificação confirma que a equação contém os três pontos; a não colinearidade garante que este é o único plano que os contém.
+\end{atencao}
+
+\subsection*{A forma paramétrica de um plano}
+
+O plano também pode ser descrito usando \textbf{duas direções independentes contidas nele}. Se $P$ é um ponto do plano e $\vec u$, $\vec v$ são vetores não paralelos, então
+\begin{equation}
+	\boxed{\pi:\quad X=P+s\vec u+t\vec v,\qquad s,t\in\mathbb R,\qquad \vec u\times\vec v\ne\vec0.}
+	\label{eq:plano-parametrico}
+\end{equation}
+Diferentemente da reta, são necessários \textbf{dois parâmetros independentes}, pois o ponto pode se deslocar segundo duas direções não paralelas. No plano do exemplo anterior, uma representação é
+\[
+X=(1,0,0)+s(-1,1,0)+t(-1,0,1),
+\]
+isto é,
+\[
+x=1-s-t,\qquad y=s,\qquad z=t.
+\]
+Somando as componentes, $x+y+z=1$, o que confirma a equivalência com a equação cartesiana encontrada anteriormente. O processo inverso também é possível: a partir de uma equação cartesiana, escolhemos duas variáveis livres e resolvemos a terceira, quando seu coeficiente é não nulo.
+
+\begin{atencao}[Uma diferença essencial]
+	\textbf{Reta:} uma direção e um parâmetro. \textbf{Plano:} duas direções independentes e dois parâmetros; ou uma normal e uma equação escalar. Não se deve confundir um \emph{vetor diretor de reta} com um \emph{vetor normal de plano}: suas funções geométricas são diferentes.
+\end{atencao}
+
+\begin{atividade}[Dois modos de representar o mesmo plano]
+	Considere $\pi:2x+y-z=4$. Encontre três pontos não colineares de $\pi$ e construa uma parametrização $X=P+s\vec u+t\vec v$. Verifique, por substituição, que todo ponto assim parametrizado satisfaz $2x+y-z=4$.
+\end{atividade}
+
+\section{Quando duas retas se encontram?}
+\label{sec:posicao-retas}
+
+No plano, duas retas distintas que não são paralelas possuem um ponto comum. \textbf{No espaço tridimensional, essa conclusão deixa de valer.} Duas retas podem ter direções diferentes e, ainda assim, nunca se encontrar, porque não pertencem a um mesmo plano. Elas são chamadas \textbf{retas reversas}.
+
+Considere
+\[
+r:P+t\vec u,\qquad s:Q+\lambda\vec v,\qquad t,\lambda\in\mathbb R.
+\]
+Para localizar um ponto comum, devemos resolver o sistema
+\begin{equation}
+	\boxed{P+t\vec u=Q+\lambda\vec v.}
+	\label{eq:intersecao-retas}
+\end{equation}
+A igualdade representa \emph{três equações escalares} para os \emph{dois parâmetros} $t$ e $\lambda$. Não basta resolver duas coordenadas e ignorar a terceira.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=.93\textwidth]{figuras_retas_planos/06_concorrentes_reversas.pdf}
+	\caption{Duas retas não paralelas podem ser concorrentes ou reversas. O segundo caso só é possível em $\mathbb R^3$.}
+	\label{fig:retas-reversas}
+\end{figure}
+
+\subsection*{Paralelas, coincidentes, concorrentes e reversas}
+
+Para duas retas em $\mathbb R^3$, existem quatro possibilidades:
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=.35em]
+	\item \textbf{Coincidentes:} são a mesma reta, com infinitos pontos comuns.
+	\item \textbf{Paralelas distintas:} possuem vetores diretores paralelos, mas não compartilham pontos.
+	\item \textbf{Concorrentes:} compartilham exatamente um ponto.
+	\item \textbf{Reversas:} não são paralelas e não possuem ponto comum; não são coplanares.
+\end{enumerate}
+
+Se $\vec u\times\vec v=\vec0$, as direções são paralelas: basta verificar se $Q-P$ também é paralelo a $\vec u$ para distinguir \emph{coincidentes} de \emph{paralelas distintas}. Se $\vec u\times\vec v\ne\vec0$, as retas não são paralelas, mas \textbf{ainda é preciso testar a interseção}.
+
+\begin{atencao}[Exemplo resolvido --- retas não paralelas que não se interceptam]
+	Considere
+	\[
+	r:(x,y,z)=(t,0,0),\qquad
+	s:(x,y,z)=(0,1,\lambda).
+	\]
+	Os vetores diretores são $(1,0,0)$ e $(0,0,1)$, portanto não são paralelos. Uma interseção exigiria, contudo,
+	\[
+	(t,0,0)=(0,1,\lambda).
+	\]
+	A segunda coordenada imporia $0=1$, uma impossibilidade. Portanto, \textbf{as retas são reversas}. A conclusão ``não são paralelas, logo se interceptam'' é falsa em $\mathbb R^3$.
+\end{atencao}
+
+\subsection*{O produto misto e a coplanaridade das retas}
+
+Os vetores $\vec u$, $\vec v$ e $Q-P$ são coplanares precisamente quando o produto misto é nulo:
+\begin{equation}
+	\boxed{(Q-P)\cdot(\vec u\times\vec v)=0.}
+	\label{eq:coplanaridade}
+\end{equation}
+Para \emph{direções não paralelas}, essa condição é um teste direto: se vale, as retas são coplanares e, por não serem paralelas, são concorrentes; se não vale, são reversas. A justificativa é que $\vec u\times\vec v$ é perpendicular ao plano gerado pelas duas direções. O vetor que liga um ponto de uma reta a um ponto da outra precisa pertencer a esse plano para que ambas estejam no mesmo plano. Na Seção~\ref{sec:distancias-projecao}, o mesmo número $(Q-P)\cdot(\vec u\times\vec v)$ fornecerá a distância entre as retas reversas.
+
+\textbf{Atenção ao caso paralelo:} se $\vec u\times\vec v=\vec0$, o produto misto é automaticamente zero e \eqref{eq:coplanaridade} não distingue retas coincidentes de retas paralelas distintas. Por isso, a análise começa pela verificação de paralelismo.
+
+\begin{atividade}[Uma resposta incorreta produzida por IA]
+	Uma resposta automática afirma: ``Em $\mathbb R^3$, se duas retas têm vetores diretores não paralelos, elas se cruzam em um único ponto.'' Identifique a hipótese que falta, forneça um contraexemplo e explique como a equação \eqref{eq:intersecao-retas} ou o produto misto permite verificar a conclusão.
+\end{atividade}
+
+\section{Interseção e posições relativas entre reta e plano}
+\label{sec:intersecao-reta-plano}
+
+Considere uma reta e um plano apresentados nas formas
+\[
+r:X=P+t\vec v,\qquad \pi:\vec n\cdot X=d,
+\]
+onde $\vec v\ne\vec0$ e $\vec n\ne\vec0$. Para que $X$ pertença a ambos, substituímos a reta na equação do plano:
+\[
+\vec n\cdot(P+t\vec v)=d
+\quad\Longleftrightarrow\quad
+\vec n\cdot P+t(\vec n\cdot\vec v)=d.
+\]
+O resultado é uma equação \textbf{linear em apenas uma incógnita}, o parâmetro $t$.
+
+\begin{atencao}[Exemplo resolvido --- onde a reta encontra o plano?]
+	Temos
+	\[
+	r:(x,y,z)=(1,0,0)+t(1,2,1),\qquad \pi:x+y+z=5.
+	\]
+	Primeiro, escrevemos $x=1+t$, $y=2t$ e $z=t$. Em seguida, substituímos no plano:
+	\[
+	(1+t)+2t+t=5\ \Longleftrightarrow\ 1+4t=5
+	\ \Longleftrightarrow\ \boxed{t=1}.
+	\]
+	O ponto obtido é $I=(1+1,2,1)=(2,2,1)$. \textbf{Verificação na reta:} $(1,0,0)+1(1,2,1)=(2,2,1)$. \textbf{Verificação no plano:} $2+2+1=5$. Logo, $I\in r\cap\pi$. Como a equação em $t$ teve solução única, esse é o único ponto comum.
+\end{atencao}
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=.78\textwidth]{figuras_retas_planos/05_intersecao_reta_plano.pdf}
+	\caption{Uma reta transversal encontra o plano em um único ponto $I$. Os dados ilustrados são os do exemplo resolvido.}
+	\label{fig:intersecao-reta-plano}
+\end{figure}
+
+\subsection*{As três possibilidades}
+
+O número $\vec n\cdot\vec v$ determina o que acontece:
+\begin{enumerate}[label=\textbf{Caso \arabic*.},leftmargin=*,itemsep=.5em]
+	\item \textbf{$\vec n\cdot\vec v\ne0$:} há uma única solução,
+	\[
+	t=\frac{d-\vec n\cdot P}{\vec n\cdot\vec v},
+	\]
+	e a reta é \textbf{transversal} ao plano.
+	\item \textbf{$\vec n\cdot\vec v=0$ e $\vec n\cdot P=d$:} todos os valores de $t$ satisfazem a equação; a reta está \textbf{contida} no plano.
+	\item \textbf{$\vec n\cdot\vec v=0$ e $\vec n\cdot P\ne d$:} nenhum $t$ satisfaz a equação; a reta é \textbf{paralela distinta} do plano.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=.96\textwidth]{figuras_retas_planos/07_posicoes_reta_plano.pdf}
+	\caption{Posições relativas de uma reta e um plano: transversal, paralela distinta e contida.}
+	\label{fig:posicoes-reta-plano}
+\end{figure}
+
+\begin{atencao}[Exemplo resolvido --- três retas e o mesmo plano]
+	Considere $\pi:z=0$, cujo vetor normal é $(0,0,1)$.
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.25em]
+		\item $r:X=(0,0,1)+t(1,0,-1)$ é transversal: $1-t=0$ fornece $t=1$ e $I=(1,0,0)$.
+		\item $s:X=(0,0,1)+t(1,0,0)$ é paralela distinta: a coordenada $z$ vale sempre $1$.
+		\item $q:X=(0,0,0)+t(1,2,0)$ está contida no plano: a coordenada $z$ vale sempre $0$.
+	\end{enumerate}
+\end{atencao}
+
+\section{Posições relativas entre dois planos}
+\label{sec:dois-planos}
+
+Considere dois planos
+\[
+\pi_1:\vec n_1\cdot X=d_1,\qquad
+\pi_2:\vec n_2\cdot X=d_2.
+\]
+Se os vetores normais são paralelos, os planos são \textbf{coincidentes} ou \textbf{paralelos distintos}. Se os normais não são paralelos, os planos se cortam em uma \textbf{reta}, cuja direção é perpendicular a ambos os vetores normais:
+\[
+\boxed{\vec v=\vec n_1\times\vec n_2\ne\vec0.}
+\]
+Um ponto dessa reta pode ser encontrado resolvendo simultaneamente as equações dos dois planos. Uma vez obtido o ponto $P$, escrevemos $X=P+t\vec v$.
+
+\begin{atencao}[Exemplo resolvido --- interseção de dois planos]
+	Considere $\pi_1:x+y+z=1$ e $\pi_2:x-y+z=1$. Subtraindo as duas equações, obtemos $2y=0$, isto é, $y=0$; em seguida, $x+z=1$. Se $z=t$, então $x=1-t$. Logo,
+	\[
+	\pi_1\cap\pi_2:\quad X=(1,0,0)+t(-1,0,1),\qquad t\in\mathbb R.
+	\]
+	O vetor diretor $(-1,0,1)$ é paralelo a $\vec n_1\times\vec n_2$, já que $\vec n_1=(1,1,1)$ e $\vec n_2=(1,-1,1)$, e $\vec n_1\times\vec n_2=(2,0,-2)$.
+\end{atencao}
+
+\begin{atencao}[Como identificar planos coincidentes]
+	Se $\vec n_2=\lambda\vec n_1$ para algum $\lambda\ne0$, as equações representam o mesmo plano \textbf{somente se} $d_2=\lambda d_1$. Caso contrário, são planos paralelos distintos. Compare sempre a \emph{equação inteira}, não apenas os coeficientes de $x,y,z$.
+\end{atencao}
+
+\begin{atencao}[Planos e sistemas lineares: o mesmo problema]
+	Intersectar planos é resolver um sistema $AX=B$ em que cada linha de $A$ é um vetor normal e cada entrada de $B$ é o termo independente de um plano. A classificação pelo posto, estudada no capítulo de sistemas lineares, ganha uma leitura geométrica. Para dois planos em $\mathbb R^3$:
+	\begin{itemize}[leftmargin=*,itemsep=.15em]
+		\item $\operatorname{posto}(A)=\operatorname{posto}([A\,|\,B])=2$: há $3-2=1$ variável livre, e a interseção é uma \textbf{reta};
+		\item $\operatorname{posto}(A)=\operatorname{posto}([A\,|\,B])=1$: normais paralelas e equações proporcionais; os planos são \textbf{coincidentes};
+		\item $\operatorname{posto}(A)=1<\operatorname{posto}([A\,|\,B])=2$: normais paralelas, sistema impossível; os planos são \textbf{paralelos distintos}.
+	\end{itemize}
+	Três planos cujas normais são linearmente independentes, isto é, com $\det A\ne0$, encontram-se em um único ponto.
+\end{atencao}
+
+\section{Ângulos e distâncias: o que os vetores acrescentam}
+\label{sec:angulos-distancias}
+
+A construção de retas e planos também fornece procedimentos para medir inclinações e distâncias. Esta seção amplia as ideias de norma, produto escalar e projeção ortogonal já estudadas.
+
+\subsection*{Ângulo entre duas retas e entre dois planos}
+
+Para retas com vetores diretores não nulos $\vec u$ e $\vec v$, o \textbf{menor ângulo} $\theta\in[0,90^\circ]$ entre suas direções satisfaz
+\[
+\boxed{\cos\theta=\frac{|\vec u\cdot\vec v|}{\|\vec u\|\,\|\vec v\|}.}
+\]
+O valor absoluto garante a escolha do menor ângulo, independentemente dos sentidos dos vetores. Para planos com normais não nulas $\vec n_1$ e $\vec n_2$, o menor ângulo entre os planos é obtido da mesma maneira, substituindo os vetores diretores pelos vetores normais.
+
+O menor ângulo $\varphi\in[0,90^\circ]$ entre a direção de uma reta $\vec v$ e um plano de normal $\vec n$ é complementar ao ângulo agudo entre $\vec v$ e $\vec n$; portanto,
+\[
+\boxed{\sin\varphi=\frac{|\vec n\cdot\vec v|}{\|\vec n\|\,\|\vec v\|}.}
+\]
+Se $\vec n\cdot\vec v=0$, a direção da reta é paralela ao plano, embora a reta possa estar contida nele ou ser paralela distinta.
+
+\subsection*{Distâncias como projeções}
+\label{sec:distancias-projecao}
+
+A distância de um ponto $Q$ a uma reta ou a um plano é a \textbf{menor} distância entre $Q$ e os pontos da figura. A Seção~\ref{sec:vetores-projecao} já indicou como obtê-la: decompõe-se um deslocamento que sai da figura e chega a $Q$ em uma parte \emph{ao longo} da figura e uma parte \emph{perpendicular} a ela. A distância é o comprimento da parte perpendicular. O ponto da figura em que essa parte começa é o \textbf{pé da perpendicular}, o ponto da figura mais próximo de $Q$. A Figura~\ref{fig:distancias-projecao} mostra os dois casos.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=\textwidth]{figuras_retas_planos/08_distancias_projecao.pdf}
+	\caption{Distâncias obtidas por projeção ortogonal. À esquerda, retira-se de $\overrightarrow{PQ}$ a parte ao longo da reta; o que sobra é perpendicular a $r$. À direita, guarda-se de $Q-P$ apenas a parte na direção normal. Em ambos os casos, $F$ é o ponto da figura mais próximo de $Q$. Figura elaborada em Python.}
+	\label{fig:distancias-projecao}
+\end{figure}
+
+\paragraph{Distância de um ponto a uma reta.} Sejam $r:X=P+t\vec v$, com $\vec v\ne\vec0$, e $Q$ um ponto do espaço. Decompomos $\overrightarrow{PQ}$ segundo a direção da reta:
+\[
+\overrightarrow{PQ}
+=\underbrace{\operatorname{proj}_{\vec v}\overrightarrow{PQ}}_{\text{ao longo de }r}
++\underbrace{\bigl(\overrightarrow{PQ}-\operatorname{proj}_{\vec v}\overrightarrow{PQ}\bigr)}_{\text{perpendicular a }r}.
+\]
+O pé da perpendicular é $F=P+\operatorname{proj}_{\vec v}\overrightarrow{PQ}$, e
+\begin{equation}
+	\boxed{d(Q,r)=\bigl\|\overrightarrow{PQ}-\operatorname{proj}_{\vec v}\overrightarrow{PQ}\bigr\|=\frac{\|\overrightarrow{PQ}\times\vec v\|}{\|\vec v\|}.}
+	\label{eq:dist-ponto-reta}
+\end{equation}
+A segunda expressão é equivalente à primeira. Se $\theta$ é o ângulo entre $\overrightarrow{PQ}$ e $\vec v$, a parte perpendicular tem comprimento $\|\overrightarrow{PQ}\|\sin\theta$, e $\|\overrightarrow{PQ}\times\vec v\|=\|\overrightarrow{PQ}\|\,\|\vec v\|\sin\theta$ é a área do paralelogramo de lados $\overrightarrow{PQ}$ e $\vec v$. Dividir a área pela base $\|\vec v\|$ fornece a altura, que é a distância procurada.
+
+\begin{atencao}[Exemplo resolvido --- distância de um ponto a uma reta]
+	Sejam $r:X=(1,0,0)+t(1,2,2)$ e $Q=(4,3,0)$. Com $P=(1,0,0)$ e $\vec v=(1,2,2)$, temos $\overrightarrow{PQ}=(3,3,0)$, $\overrightarrow{PQ}\cdot\vec v=9$ e $\|\vec v\|^2=9$. Logo,
+	\[
+	\operatorname{proj}_{\vec v}\overrightarrow{PQ}=\frac99(1,2,2)=(1,2,2),
+	\qquad
+	\overrightarrow{PQ}-\operatorname{proj}_{\vec v}\overrightarrow{PQ}=(2,1,-2).
+	\]
+	O pé da perpendicular é $F=(1,0,0)+(1,2,2)=(2,2,2)$, e $d(Q,r)=\|(2,1,-2)\|=3$.
+
+	\textbf{Verificações.} $(2,1,-2)\cdot(1,2,2)=0$, de modo que $\overrightarrow{FQ}$ é de fato perpendicular a $r$. Pelo produto vetorial, $\overrightarrow{PQ}\times\vec v=(6,-6,3)$, cuja norma é $9$; e $9/3=3$.
+\end{atencao}
+
+\paragraph{Distância de um ponto a um plano.} Sejam $\pi:\vec n\cdot X=d$, com $\vec n=(a,b,c)\ne\vec0$, um ponto $P\in\pi$ e um ponto $Q$ do espaço. Agora a parte que interessa é a que segue a \emph{normal}: a parte de $Q-P$ paralela ao plano apenas desloca o ponto sobre ele. Assim,
+\[
+d(Q,\pi)=\bigl\|\operatorname{proj}_{\vec n}(Q-P)\bigr\|
+=\frac{|\vec n\cdot(Q-P)|}{\|\vec n\|}.
+\]
+Como $P\in\pi$, vale $\vec n\cdot P=d$, e o ponto $P$ desaparece da fórmula:
+\begin{equation}
+	\boxed{d(Q,\pi)=\frac{|\vec n\cdot Q-d|}{\|\vec n\|}=\frac{|aq_1+bq_2+cq_3-d|}{\sqrt{a^2+b^2+c^2}}.}
+	\label{eq:dist-ponto-plano}
+\end{equation}
+O pé da perpendicular é $F=Q-\operatorname{proj}_{\vec n}(Q-P)$. O denominador $\|\vec n\|$ é o que torna a distância independente da escala da equação: multiplicar a equação do plano por $2$ dobra o numerador e o denominador. A fórmula fornece $0$ exatamente quando $Q\in\pi$.
+
+\begin{atencao}[Exemplo resolvido --- distância de um ponto a um plano]
+	Sejam $\pi:x+2y+2z=3$ e $Q=(4,2,2)$. O ponto $P=(1,1,0)$ pertence a $\pi$, e $Q-P=(3,1,2)$. Com $\vec n=(1,2,2)$, temos $\vec n\cdot(Q-P)=9$ e $\|\vec n\|^2=9$:
+	\[
+	\operatorname{proj}_{\vec n}(Q-P)=(1,2,2),\qquad
+	d(Q,\pi)=\|(1,2,2)\|=3,\qquad
+	F=Q-(1,2,2)=(3,0,0).
+	\]
+	\textbf{Verificações.} $F\in\pi$, pois $3+0+0=3$. Pela fórmula \eqref{eq:dist-ponto-plano}, $|4+4+4-3|/3=9/3=3$.
+\end{atencao}
+
+\paragraph{Distância entre retas reversas.} Sejam $r:P+t\vec u$ e $s:Q+\lambda\vec v$ reversas. O vetor $\vec u\times\vec v$ é perpendicular às duas retas, e a distância entre elas é o comprimento da projeção de $Q-P$ sobre essa direção comum:
+\begin{equation}
+	\boxed{d(r,s)=\bigl\|\operatorname{proj}_{\vec u\times\vec v}(Q-P)\bigr\|=\frac{|(Q-P)\cdot(\vec u\times\vec v)|}{\|\vec u\times\vec v\|}.}
+	\label{eq:dist-reversas}
+\end{equation}
+O numerador é o módulo do produto misto de \eqref{eq:coplanaridade}. A fórmula, portanto, reúne os dois resultados: o produto misto é nulo exatamente quando a distância é nula e as retas são concorrentes. No exemplo das retas $r:(t,0,0)$ e $s:(0,1,\lambda)$, temos $\vec u\times\vec v=(0,-1,0)$ e $Q-P=(0,1,0)$; logo, $d(r,s)=|-1|/1=1$.
+
+\begin{atividade}[Distâncias como projeções]
+	\begin{enumerate}[label=\alph*)]
+		\item Para $r:X=(0,1,1)+t(2,1,2)$ e $Q=(1,2,4)$, calcule $\operatorname{proj}_{\vec v}\overrightarrow{PQ}$, o pé da perpendicular $F$ e a distância $d(Q,r)$. Confira o resultado com a fórmula do produto vetorial.
+		\item Para $\pi:2x-2y+z=5$ e $Q=(6,-4,3)$, escolha um ponto $P\in\pi$, calcule $\operatorname{proj}_{\vec n}(Q-P)$, a distância $d(Q,\pi)$ e o ponto $F$ do plano mais próximo de $Q$. Verifique que $F\in\pi$.
+		\item Uma ferramenta de IA afirmou que a distância de $Q$ ao plano do item (b) é $|2(6)-2(-4)+3-5|=18$. Reescreva o plano como $4x-4y+2z=10$, aplique o mesmo procedimento e use o resultado para explicar o erro.
+	\end{enumerate}
+\end{atividade}
+
+\section{Aplicação integradora: planos que separam leituras do sensor}
+\label{sec:aplicacao-sensores}
+
+No capítulo anterior (Seção~\ref{sec:vetores-sensor}), cada leitura do acelerômetro do módulo inercial do Projeto Integrador, com o sensor parado, foi representada por um vetor $\vec a=(a_1,a_2,a_3)\in\mathbb R^3$. Uma regra simples para reconhecer a orientação compara $\vec a$ com as seis referências $\pm\vec e_1$, $\pm\vec e_2$, $\pm\vec e_3$ e escolhe a de maior similaridade do cosseno. Esta seção mostra que essa regra é feita de \textbf{planos}.
+
+\subsection*{A fronteira entre duas classes é um plano}
+
+Compare apenas as classes $+Z$ e $+X$. Como $\operatorname{sim}_{\cos}(\vec a,\vec e_3)=a_3/\|\vec a\|$ e $\operatorname{sim}_{\cos}(\vec a,\vec e_1)=a_1/\|\vec a\|$, a regra prefere $+Z$ quando $a_3>a_1$ e prefere $+X$ quando $a_1>a_3$. As leituras igualmente semelhantes às duas referências satisfazem
+\[
+a_3-a_1=0
+\quad\Longleftrightarrow\quad
+\vec n\cdot\vec a=0,\qquad \vec n=(-1,0,1).
+\]
+Trata-se de um plano que passa pela origem, com vetor normal $\vec n$. O plano divide o espaço das leituras em dois \textbf{semiespaços}: no lado $\vec n\cdot\vec a>0$, a regra escolhe $+Z$; no lado $\vec n\cdot\vec a<0$, escolhe $+X$. Repetindo o argumento para as outras referências, a região em que a regra escolhe $+Z$ é limitada pelos quatro planos $a_3=a_1$, $a_3=-a_1$, $a_3=a_2$ e $a_3=-a_2$.
+
+\subsection*{A distância à fronteira mede a margem}
+
+O sinal de $\vec n\cdot\vec a$ decide a classe. A \textbf{distância} da leitura ao plano, dada por \eqref{eq:dist-ponto-plano} com $d=0$, informa quanto a leitura precisaria mudar para que a decisão se invertesse. Considere duas leituras fictícias, em m/s$^2$:
+\[
+\vec a=(3;\;1;\;9),\qquad \vec b=(6;\;0{,}5;\;7).
+\]
+Ambas são classificadas como $+Z$ em relação a $+X$, pois $\vec n\cdot\vec a=6>0$ e $\vec n\cdot\vec b=1>0$. As distâncias à fronteira, porém, são muito diferentes:
+\[
+d(\vec a,\text{fronteira})=\frac{6}{\sqrt2}\approx4{,}24,
+\qquad
+d(\vec b,\text{fronteira})=\frac{1}{\sqrt2}\approx0{,}71.
+\]
+Uma perturbação de norma $0{,}71$ na direção de $-\vec n$, como a causada por ruído ou por um reposicionamento imperfeito, basta para levar $\vec b$ à fronteira. A leitura $\vec a$ suporta perturbações seis vezes maiores. A distância a um plano, obtida por projeção sobre a normal, torna-se uma medida de \textbf{confiança} da decisão.
+
+\begin{atencao}[O plano está no espaço das leituras, não na sala]
+	O plano $a_3=a_1$ não é uma superfície física. Seus pontos são \emph{leituras possíveis}, não posições do sensor. Uma leitura de aceleração não é uma posição: para obter trajetórias seriam necessários referencial, calibração, condições iniciais e integração no tempo. Os mesmos objetos geométricos (retas, planos, distâncias) servem a espaços com significados diferentes, e a interpretação depende de saber em que espaço se está.
+\end{atencao}
+
+\begin{conexaoia}[Classificadores lineares: o plano como fronteira de decisão]
+	Em $\mathbb R^n$, a equação $\vec w\cdot\vec x=b$ define um \textbf{hiperplano}, a generalização do plano. Um \textbf{classificador linear} decide a classe de um vetor de dados $\vec x$ (uma leitura de sensor, um \textit{embedding} de frase) pelo sinal de $\vec w\cdot\vec x-b$, e o número
+	\[
+	\frac{\vec w\cdot\vec x-b}{\|\vec w\|}
+	\]
+	é a \textbf{distância com sinal} de $\vec x$ ao hiperplano, a mesma fórmula \eqref{eq:dist-ponto-plano}, sem o valor absoluto. Métodos como as máquinas de vetores de suporte escolhem, entre os hiperplanos que separam os dados de treinamento, aquele que torna a menor dessas distâncias a maior possível, a chamada \textbf{margem} \cite{deisenroth2020mathematics,boyd2018introduction}. A regra por similaridade do capítulo anterior é um caso particular, com fronteiras fixadas pelas referências e não aprendidas a partir dos dados.
+\end{conexaoia}
+
+\begin{atividade}[Planos de decisão para o sensor]
+	Considere a regra de classificação por similaridade e as leituras fictícias, em m/s$^2$,
+	\[
+	\vec c_1=(1;\;2;\;9{,}5),\qquad \vec c_2=(0{,}5;\;6{,}6;\;7).
+	\]
+	\begin{enumerate}[label=\alph*)]
+		\item Mostre que as leituras igualmente semelhantes a $+Z$ e a $+Y$ formam um plano que passa pela origem. Escreva sua equação e um vetor normal.
+		\item Classifique $\vec c_1$ e $\vec c_2$ entre $+Z$ e $+Y$ e calcule a distância de cada leitura a esse plano.
+		\item Uma variação de $0{,}5$ m/s$^2$ entre reposicionamentos é comum nas coletas do PI. Qual das duas classificações é frágil? Justifique com as distâncias do item (b).
+		\item Admita que, em repouso, a leitura aponta na direção vertical. O plano da placa tem normal $\vec e_3$ no referencial do sensor, e o plano horizontal tem normal $\vec c_1$. Calcule o ângulo entre esses dois planos, que é a inclinação da placa.
+		\item Uma ferramenta de IA afirmou: ``como a leitura satisfaz $a_3=a_2$, o sensor estava fisicamente apoiado sobre o plano $z=y$ da sala''. Explique o erro.
+	\end{enumerate}
+\end{atividade}
+
+\section{Exercícios de consolidação}
+\label{sec:exercicios-retas-planos}
+
+Os exemplos resolvidos deste capítulo mostraram cada procedimento com verificação. Os exercícios a seguir exigem escolher a representação apropriada e justificar a conclusão, não apenas reproduzir uma fórmula.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=1em]
+	\item \textbf{Reta e pertinência.} Escreva a equação vetorial e as equações paramétricas da reta que passa por $P=(2,-1,3)$ e tem diretor $\vec v=(-1,2,1)$. Verifique se $Q=(0,3,5)$ pertence a ela.
+	\item \textbf{Dois pontos.} Determine uma equação da reta que contém $A=(0,2,-1)$ e $B=(2,0,3)$. Encontre o ponto correspondente a $t=\frac12$ na parametrização com origem em $A$ e diretor $B-A$.
+	\item \textbf{Normal e plano.} Determine a equação do plano que contém $P=(2,-1,0)$ e possui normal $\vec n=(1,3,-2)$. Verifique se $Q=(1,0,1)$ pertence a ele.
+	\item \textbf{Três pontos.} Determine a equação do plano que contém $A=(0,0,0)$, $B=(1,1,0)$ e $C=(0,1,1)$. Explique por que os pontos determinam um único plano.
+	\item \textbf{Reta e plano.} Para $r:X=(1,1,0)+t(2,-1,1)$ e $\pi:x+y+z=4$, identifique a posição relativa e, se houver, determine o ponto comum.
+	\item \textbf{Retas no espaço.} Classifique o par $r:X=(t,0,0)$ e $s:X=(0,1,\lambda)$ e explique por que suas direções não paralelas não bastam para garantir um encontro.
+	\item \textbf{Dois planos.} Determine a reta de interseção entre $\pi_1:x+y+z=2$ e $\pi_2:x-y+z=0$. Indique o posto da matriz dos coeficientes e o da matriz ampliada.
+	\item \textbf{Distância a um plano.} Calcule a distância de $Q=(0,0,5)$ ao plano $2x-y+2z=6$ como o comprimento de uma projeção sobre a normal. Determine também o ponto do plano mais próximo de $Q$.
+	\item \textbf{Validação de IA.} Uma ferramenta fornece para os pontos $A=(1,0,0)$, $B=(0,1,0)$ e $C=(0,0,1)$ a equação $x+y+z=0$. Sem redesenhar a figura, identifique o erro por uma verificação mínima e apresente a equação correta.
+	\item \textbf{Distância a uma reta.} Para $r:X=t(1,1,0)$ e $Q=(1,3,2)$, determine o ponto $F\in r$ mais próximo de $Q$ e a distância $d(Q,r)$. Verifique que $\overrightarrow{FQ}$ é perpendicular a $r$.
+	\item \textbf{Retas reversas.} Mostre que $r:X=(1,0,0)+t(1,1,0)$ e $s:X=(0,0,2)+\lambda(0,1,1)$ são reversas e calcule a distância entre elas.
+	\item \textbf{Planos paralelos.} Mostre que $\pi_1:x+2y+2z=3$ e $\pi_2:x+2y+2z=12$ são paralelos distintos e calcule a distância entre eles. Explique por que basta calcular a distância de um único ponto de $\pi_1$ a $\pi_2$.
+\end{enumerate}
+
+\begin{frasechave}
+	As equações de retas e planos traduzem deslocamentos, direções, perpendicularidade e condições de pertinência. Medir a distância até elas é projetar: guarda-se a parte perpendicular de um deslocamento. Em dados, a mesma operação mede quão longe uma observação está de uma fronteira de decisão.
+\end{frasechave}

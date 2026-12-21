@@ -1,0 +1,1009 @@
+% =====================================================================
+% Caderno Digital de GAAL -- Capítulo 6: O Espaço Vetorial R^n
+% Chamado no main por \input{Capitulos/Cap06_Espacos_Rn}
+% Figuras: figuras/figuras_espacos_rn/ (01, 15 a 26; .pdf, produzidas em Python)
+% Link do notebook: macro \linkCapSeis, definida no main.
+% Depende das Seções 4.6 (sec:vetores-projecao) e 5.6 (distâncias).
+% =====================================================================
+
+\chapter{O Espaço Vetorial $\mathbb R^n$}
+\label{cap:espacos-rn}
+
+\begin{perguntanorteadora}
+	\textit{Como descrever o conjunto de todos os vetores que podem ser construídos a partir de alguns vetores conhecidos? Quantas direções são realmente necessárias? Como comparar representações numéricas e o que muda quando escolhemos outras coordenadas?}
+\end{perguntanorteadora}
+
+No início deste caderno, a pergunta ``Como as matrizes são usadas em inteligência artificial?'' levou à representação numérica de palavras e à matriz de \textit{embeddings}. Depois, foram estudados sistemas lineares, matriz inversa, vetores, retas e planos. Neste último capítulo, essas ferramentas são reunidas para investigar os espaços $\mathbb R^n$, onde vivem os \textit{embeddings} reais, com centenas de componentes.
+
+O capítulo também fecha o fio das projeções que atravessa o caderno. No capítulo sobre sistemas lineares, ficou em aberto como encontrar a combinação das colunas de $A$ \textbf{mais próxima} de $B$ quando $AX=B$ não tem solução. A projeção sobre uma direção (capítulo sobre vetores) e as distâncias a retas e planos (capítulo sobre retas e planos) foram passos nesse caminho. A Seção~\ref{sec:rn-projecao-subespacos} completa a resposta com a projeção sobre um subespaço, que também explica como \textit{embeddings} de 384 componentes são reduzidos a duas para serem desenhados.
+
+A estratégia será partir do que se consegue desenhar e calcular. Antes de cada novo conceito, há uma pergunta matemática concreta. Por exemplo: dados dois vetores, \textbf{como descobrir o conjunto inteiro que eles geram}? Essa descrição nos levará à dependência linear, aos subespaços, às bases e à dimensão. As conexões com IA aparecerão nos momentos em que a Matemática efetivamente participa do problema.
+
+\begin{atencao}[Como estudar este capítulo]
+	Em cada exemplo, o estudante deve acompanhar quatro movimentos: \textbf{(1)} escrever um vetor genérico do conjunto; \textbf{(2)} reorganizar suas coordenadas; \textbf{(3)} interpretar a expressão obtida; \textbf{(4)} justificar por que a descrição vale para todos os vetores do conjunto, e não apenas para os que desenhamos. É essa passagem entre Álgebra e Geometria que será retomada ao longo do capítulo.
+\end{atencao}
+
+% =====================================================================
+\section{O espaço vetorial $\mathbb R^n$ e combinações lineares}
+\label{sec:rn-combinacoes}
+
+\subsection*{Do plano e do espaço para $\mathbb R^n$}
+
+Um vetor do plano pode ser descrito por duas componentes: $\vec u=(u_1,u_2)\in\mathbb R^2$. No espaço, utilizamos três componentes: $\vec v=(v_1,v_2,v_3)\in\mathbb R^3$. Nada impede que um vetor tenha quatro, dez ou centenas de componentes. Definimos
+\begin{equation}
+	\boxed{\mathbb R^n=\{(x_1,\ldots,x_n):x_i\in\mathbb R,\ i=1,\ldots,n\},\qquad n\ge1.}
+	\label{eq:rn-definicao}
+\end{equation}
+Para $\vec u=(u_1,\ldots,u_n)$, $\vec v=(v_1,\ldots,v_n)$ e $a\in\mathbb R$, as operações são realizadas componente a componente:
+\[
+\vec u+\vec v=(u_1+v_1,\ldots,u_n+v_n),\qquad
+a\vec u=(au_1,\ldots,au_n).
+\]
+Essas operações satisfazem as propriedades usuais da adição e da multiplicação por escalares; por isso $\mathbb R^n$ é um \textbf{espaço vetorial}. Em dimensões maiores que três não podemos representar diretamente todos os eixos no espaço físico, mas as operações continuam perfeitamente definidas.
+
+Em $\mathbb R^2$, os vetores $\vec e_1=(1,0)$ e $\vec e_2=(0,1)$ permitem escrever $(3,2)=3\vec e_1+2\vec e_2$. Analogamente, em $\mathbb R^n$, os \textbf{vetores canônicos} $\vec e_1,\ldots,\vec e_n$ possuem uma única componente igual a $1$ e satisfazem
+\[
+(x_1,\ldots,x_n)=x_1\vec e_1+\cdots+x_n\vec e_n.
+\]
+Essa escrita já é um exemplo de \emph{combinação linear}.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.35\textwidth]{figuras_espacos_rn/01_componentes_R2.pdf}
+	\caption{O vetor $(3,2)$ resulta da combinação de deslocamentos nos eixos coordenados. A mesma ideia de combinar vetores será utilizada para descrever conjuntos inteiros. Figura elaborada em Python.}
+	\label{fig:rn-componentes}
+\end{figure}
+
+\subsection*{De uma combinação linear ao conjunto de todas as combinações}
+
+Sejam $\vec v_1,\ldots,\vec v_k\in\mathbb R^n$. Qualquer vetor da forma
+\begin{equation}
+	\vec w=a_1\vec v_1+\cdots+a_k\vec v_k,\qquad a_1,\ldots,a_k\in\mathbb R,
+	\label{eq:rn-combinacao}
+\end{equation}
+é uma \textbf{combinação linear} desses vetores. Se permitimos que os coeficientes assumam \emph{todos} os valores reais, obtemos o \textbf{espaço gerado}:
+\begin{equation}
+	\boxed{\operatorname{span}\{\vec v_1,\ldots,\vec v_k\}=
+		\{a_1\vec v_1+\cdots+a_k\vec v_k:a_1,\ldots,a_k\in\mathbb R\}.}
+	\label{eq:rn-span}
+\end{equation}
+A notação $\operatorname{span}$ vem do inglês \textit{linear span}. O espaço gerado é um conjunto de vetores, não um único vetor. Por isso precisamos descrevê-lo por meio de uma regra que permita identificar \emph{todos} os seus elementos.
+
+\subsection*{Primeiro exemplo completo: dois vetores que geram uma reta}
+
+Considere $\vec u=(1,2)$ e $\vec v=(2,4)$, ambos de $\mathbb R^2$. Vamos descrever geometricamente $W=\operatorname{span}\{\vec u,\vec v\}$.
+
+\textbf{Passo 1 --- Escrever um elemento qualquer do conjunto.} Pela definição, cada $\vec w\in W$ tem a forma
+\[
+\vec w=a(1,2)+b(2,4),\qquad a,b\in\mathbb R.
+\]
+\textbf{Passo 2 --- Calcular e reorganizar as componentes.}
+\begin{align*}
+	\vec w&=(a+2b,\,2a+4b)\\
+	&=(a+2b,\,2(a+2b)).
+\end{align*}
+\textbf{Passo 3 --- Substituir a expressão repetida por um parâmetro.} Definimos $t=a+2b$. Portanto, todo vetor gerado pode ser escrito como $(t,2t)$. Reciprocamente, \emph{qualquer} valor real de $t$ é possível: basta escolher $a=t$ e $b=0$. Assim, não estamos descrevendo apenas uma parte do conjunto:
+\begin{equation}
+	\boxed{W=\{(t,2t):t\in\mathbb R\}.}
+	\label{eq:rn-primeiro-span-reta}
+\end{equation}
+\textbf{Passo 4 --- Interpretar geometricamente.} Se a extremidade de um vetor gerado possui coordenadas $(x,y)=(t,2t)$, então $y=2x$. Logo, $W$ corresponde à \textbf{reta inteira $y=2x$, que passa pela origem}. Não é apenas o segmento entre $(1,2)$ e $(2,4)$, nem somente uma semirreta: $t$ também pode ser negativo.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.40\textwidth]{figuras_espacos_rn/19_span_ld_reta_passo_a_passo.pdf}
+	\caption{Os vetores $\vec u=(1,2)$ e $\vec v=(2,4)$ apontam na mesma direção. Ao variar $t$ em $(t,2t)$, percorremos toda a reta $y=2x$, inclusive o sentido negativo e o vetor nulo. Figura elaborada em Python.}
+	\label{fig:rn-span-reta-didatico}
+\end{figure}
+
+Para conferir a descrição, observe três escolhas: $t=0$ fornece $(0,0)$, $t=3$ fornece $(3,6)$ e $t=-1$ fornece $(-1,-2)$. Já $(1,3)$ \emph{não} pertence a $W$, pois $3\ne2\cdot1$.
+
+\begin{atencao}[O significado geométrico da redundância]
+	Como $\vec v=2\vec u$, o segundo vetor não introduz uma nova direção. Portanto, $\operatorname{span}\{\vec u,\vec v\}=\operatorname{span}\{\vec u\}$. Mais adiante chamaremos esse par de \emph{linearmente dependente}; por enquanto, o essencial é perceber \textbf{o efeito dessa relação sobre o conjunto gerado}.
+\end{atencao}
+
+\subsection*{Segundo exemplo completo: duas direções que geram todo o plano}
+
+Mantenhamos $\vec u=(1,2)$, mas substituamos o segundo vetor por $\vec v=(2,3)$. O que muda em $W=\operatorname{span}\{\vec u,\vec v\}$?
+
+\textbf{Passo 1 --- Escrever a combinação linear.}
+\[
+a(1,2)+b(2,3)=(a+2b,\,2a+3b).
+\]
+\textbf{Passo 2 --- Perguntar quais pontos $(x,y)$ podem ser obtidos.} Para que a combinação resulte em $(x,y)$, precisamos resolver
+\[
+\begin{cases}a+2b=x,\\2a+3b=y.\end{cases}
+\]
+Subtraindo duas vezes a primeira equação da segunda, obtemos $-b=y-2x$ e, portanto,
+\[
+\boxed{b=2x-y,\qquad a=2y-3x.}
+\]
+\textbf{Passo 3 --- Interpretar a solução.} Para \emph{qualquer} par real $(x,y)$, encontramos coeficientes reais $a,b$ que o produzem. Portanto,
+\begin{equation}
+	\boxed{\operatorname{span}\{(1,2),(2,3)\}=\mathbb R^2.}
+	\label{eq:rn-span-plano-todo}
+\end{equation}
+Geometricamente, duas direções diferentes permitem atingir todos os pontos do plano por somas de múltiplos dos dois vetores.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.50\textwidth]{figuras_espacos_rn/20_comparacao_span_ld_li_R2.pdf}
+	\caption{Comparação essencial: à esquerda, duas direções coincidentes geram uma reta; à direita, duas direções não paralelas permitem construir qualquer vetor de $\mathbb R^2$. A região representada à direita é apenas uma janela do plano ilimitado. Figura elaborada em Python.}
+	\label{fig:rn-compara-span-r2}
+\end{figure}
+
+\begin{atencao}[Pergunta que orienta os próximos conceitos]
+	Os dois exemplos utilizam \textbf{dois vetores em $\mathbb R^2$}, mas produzem conjuntos diferentes: uma reta no primeiro caso e todo o plano no segundo. A quantidade de vetores apresentados não basta; precisamos saber \textbf{quantas direções independentes} eles fornecem. Isso motivará a Seção~\ref{sec:rn-independencia} e, depois, o conceito de dimensão.
+\end{atencao}
+
+\subsection*{Terceiro exemplo: descrever um plano em $\mathbb R^3$}
+
+Considere $\vec u=(1,0,1)$ e $\vec v=(0,1,1)$. Como antes, escrevemos
+\[
+\vec w=s\vec u+t\vec v=(s,t,s+t),\qquad s,t\in\mathbb R.
+\]
+Se $\vec w=(x,y,z)$, então $x=s$, $y=t$ e $z=s+t$. Eliminando os parâmetros,
+\[
+\boxed{z=x+y.}
+\]
+Portanto,
+\begin{equation}
+	\boxed{\operatorname{span}\{(1,0,1),(0,1,1)\}
+		=\{(x,y,z)\in\mathbb R^3:z=x+y\}.}
+	\label{eq:rn-span-plano-r3}
+\end{equation}
+Não basta mostrar que cada combinação satisfaz $z=x+y$. Precisamos também verificar o sentido contrário: se um ponto satisfaz essa equação, então $(x,y,z)=x\vec u+y\vec v$. Assim, \emph{todos} os pontos desse plano são combinações dos dois vetores.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.40\textwidth]{figuras_espacos_rn/21_span_plano_z_x_mais_y.pdf}
+	\caption{O conjunto $\{(s,t,s+t):s,t\in\mathbb R\}$ é o plano $z=x+y$ em $\mathbb R^3$. Os parâmetros $s$ e $t$ controlam duas direções do plano. Figura elaborada em Python.}
+	\label{fig:rn-span-plano-didatico}
+\end{figure}
+
+Por exemplo, $(2,-1,1)$ pertence ao plano, pois $1=2+(-1)$, enquanto $(2,-1,0)$ não pertence. Observe que o plano contém a origem, obtida com $s=t=0$.
+
+\subsection*{Um roteiro para descrever espaços gerados}
+
+Diante de $W=\operatorname{span}\{\vec v_1,\ldots,\vec v_k\}$, o seguinte procedimento organiza o trabalho:
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=.18em]
+	\item Escreva $\vec w=a_1\vec v_1+\cdots+a_k\vec v_k$, deixando os coeficientes livres.
+	\item Faça as operações, componente a componente.
+	\item Simplifique os parâmetros ou elimine-os para obter condições entre as coordenadas de $\vec w$.
+	\item Verifique os dois sentidos: toda combinação satisfaz as condições, e todo vetor que satisfaz as condições pode ser obtido por uma combinação.
+	\item Só então faça a descrição geométrica: origem, reta, plano ou espaço inteiro, conforme o caso.
+\end{enumerate}
+
+Para decidir se um vetor $\vec p$ pertence a $W$, também podemos resolver o sistema
+\begin{equation}
+	\underbrace{\begin{bmatrix}\vert&&\vert\\ \vec v_1&\cdots&\vec v_k\\ \vert&&\vert\end{bmatrix}}_{A}
+	\begin{pmatrix}a_1\\\vdots\\a_k\end{pmatrix}=\vec p.
+	\label{eq:rn-pertence-span-sistema}
+\end{equation}
+A pergunta ``$\vec p\in W$?'' equivale a ``esse sistema linear é possível?''. Aqui reaproveitamos diretamente o estudo de sistemas lineares dos capítulos anteriores.
+
+\begin{atividade}[Da combinação linear à geometria]
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.22em]
+		\item Para $\vec u=(2,-1)$ e $\vec v=(-4,2)$, determine $\operatorname{span}\{\vec u,\vec v\}$ na forma $\{(x,y):\ldots\}$ e descreva-o geometricamente.
+		\item Substitua $\vec v$ por $(0,1)$. O conjunto gerado muda? Mostre isso resolvendo um sistema para um ponto genérico $(x,y)$.
+		\item Para $\vec p=(1,0,1)$ e $\vec q=(0,1,1)$, verifique se $(3,-2,1)$ e $(3,-2,0)$ pertencem ao espaço gerado.
+	\end{enumerate}
+\end{atividade}
+
+% =====================================================================
+\section{Dependência e independência linear}
+\label{sec:rn-independencia}
+
+\subsection*{Uma relação que já vimos nos espaços gerados}
+
+Quando $\vec v=2\vec u$, um dos vetores não acrescenta nenhuma direção nova. Em outras palavras, é possível escrever $-2\vec u+\vec v=\vec0$ usando coeficientes que não são ambos nulos. Essa é a ideia de \textbf{dependência linear}.
+
+\begin{atencao}[Definição --- LI e LD]
+	O conjunto $\{\vec v_1,\ldots,\vec v_k\}$ é \textbf{linearmente independente (LI)} se a igualdade
+	\[
+	a_1\vec v_1+\cdots+a_k\vec v_k=\vec0
+	\]
+	implica necessariamente $a_1=\cdots=a_k=0$. É \textbf{linearmente dependente (LD)} quando existe ao menos uma solução com algum coeficiente diferente de zero. A solução com todos os coeficientes iguais a zero é chamada \textbf{trivial} e existe sempre.
+\end{atencao}
+
+No primeiro exemplo da Seção~\ref{sec:rn-combinacoes}, $-2\vec u+\vec v=\vec0$: os vetores são LD e geram uma reta. No segundo exemplo, verificar
+\[
+a(1,2)+b(2,3)=(0,0)
+\]
+leva ao sistema $a+2b=0$, $2a+3b=0$, cuja única solução é $a=b=0$: os vetores são LI e geram o plano todo.
+
+\subsection*{Como testar LI e LD com um sistema homogêneo}
+
+Colocamos os vetores nas colunas de uma matriz $A$. Em seguida, resolvemos
+\begin{equation}
+	\boxed{A\vec a=\vec0.}
+	\label{eq:rn-li-sistema-homogeneo}
+\end{equation}
+Se apenas a solução trivial for possível, as colunas são LI. Se houver alguma solução não trivial, são LD.
+
+\begin{atencao}[Não confundir os critérios]
+	\textbf{Todo sistema homogêneo tem ao menos a solução trivial.} Se $A$ é \emph{quadrada}, $\det(A)\ne0$ implica solução trivial única (LI), enquanto $\det(A)=0$ implica soluções não triviais (LD). Para matrizes não quadradas, utilizamos escalonamento ou posto, não o determinante.
+\end{atencao}
+
+\subsection*{Três vetores no espaço: o terceiro acrescenta uma direção?}
+
+Retomemos $\vec u=(1,0,1)$ e $\vec v=(0,1,1)$, que geram o plano $z=x+y$.
+
+Escolhendo $\vec w=(1,1,2)$, observamos que $\vec w=\vec u+\vec v$. Logo, os três vetores são LD e o espaço gerado continua sendo o mesmo plano. Mas se escolhermos $\vec z=(1,1,3)$, então $\vec z$ \emph{não} está no plano, pois $3\ne1+1$. A terceira direção permite sair do plano.
+
+Algebricamente,
+\[
+\det\begin{pmatrix}1&0&1\\0&1&1\\1&1&3\end{pmatrix}=1\ne0.
+\]
+Assim, $\{\vec u,\vec v,\vec z\}$ é LI. Como veremos na seção sobre bases, esses três vetores geram todo $\mathbb R^3$.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.60\textwidth]{figuras_espacos_rn/22_tres_vetores_plano_ou_espaco.pdf}
+	\caption{À esquerda, o terceiro vetor permanece no plano gerado pelos dois primeiros; à direita, aponta para fora desse plano, permitindo atingir pontos de todo $\mathbb R^3$. Figura elaborada em Python.}
+	\label{fig:rn-tres-vetores-interpretacao}
+\end{figure}
+
+\subsection*{Consequências úteis antes de continuar}
+
+Se um conjunto contém o vetor nulo, ele é LD, pois podemos multiplicar esse vetor por um coeficiente não nulo e obter $\vec0$. Se dois vetores são proporcionais, também são LD. Em $\mathbb R^n$, qualquer coleção com mais de $n$ vetores é LD: não existem mais de $n$ direções linearmente independentes nesse espaço.
+
+Atenção: uma relação de dependência linear é uma \textbf{afirmação algébrica exata}. Ela não é sinônimo de semelhança entre textos ou imagens.
+
+\subsection*{Aplicação em IA: variáveis redundantes em um modelo linear}
+
+Considere um sistema que estima o tempo necessário para processar solicitações. Para simplificar, ele considera \textbf{somente a modalidade da solicitação}: texto, imagem ou áudio. Cada solicitação pertence exatamente a uma dessas categorias. Uma solicitação de texto pode conter frases diferentes de outra solicitação de texto; aqui importa apenas a categoria, não o conteúdo.
+
+Usamos a codificação \textit{one-hot}. As quatro solicitações do exemplo são representadas pela tabela:
+\begin{center}
+	\begin{tabular}{lccc}
+		\hline
+		Solicitação & $x_t$ (texto) & $x_i$ (imagem) & $x_a$ (áudio)\\ \hline
+		1 --- texto & 1&0&0\\
+		2 --- imagem &0&1&0\\
+		3 --- áudio &0&0&1\\
+		4 --- outro texto &1&0&0\\ \hline
+	\end{tabular}
+\end{center}
+Em cada linha, \emph{exatamente uma} variável vale 1. Portanto,
+\begin{equation}
+	\boxed{x_t+x_i+x_a=1.}
+	\label{eq:rn-onehot-soma}
+\end{equation}
+Essa igualdade resulta da regra de classificação escolhida, não de uma propriedade de todos os sistemas de IA. Se a solicitação pudesse conter simultaneamente texto e imagem, precisaríamos de outra convenção.
+
+Um \textbf{modelo linear simples} poderia prever o tempo de processamento, em milissegundos, por
+\begin{equation}
+	\boxed{\widehat T=100+20x_t+80x_i+50x_a.}
+	\label{eq:rn-modelo-tempo}
+\end{equation}
+Neste exemplo didático, os coeficientes são escolhidos para facilitar a interpretação: $100$ é uma parcela constante (\emph{intercepto}); os demais termos modificam a previsão conforme a categoria. Não são coeficientes obtidos de um treinamento real.
+
+\begin{center}
+	\begin{tabular}{lcc}
+		\hline
+		Categoria & Substituição no modelo & Tempo previsto\\ \hline
+		Texto & $100+20(1)+80(0)+50(0)$ & $120$ ms\\
+		Imagem & $100+20(0)+80(1)+50(0)$ & $180$ ms\\
+		Áudio & $100+20(0)+80(0)+50(1)$ & $150$ ms\\ \hline
+	\end{tabular}
+\end{center}
+A coluna constante e as três colunas indicadoras, para as quatro observações, são
+\[
+\vec c=\begin{pmatrix}1\\1\\1\\1\end{pmatrix},\quad
+\vec t=\begin{pmatrix}1\\0\\0\\1\end{pmatrix},\quad
+\vec i=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
+\vec a=\begin{pmatrix}0\\0\\1\\0\end{pmatrix}.
+\]
+Como $\vec c=\vec t+\vec i+\vec a$, essas quatro colunas são \textbf{LD}. O que isso significa para o modelo? Usando $x_a=1-x_t-x_i$, obtemos
+\[
+\widehat T=100+20x_t+80x_i+50(1-x_t-x_i)
+=\boxed{150-30x_t+30x_i}.
+\]
+As duas expressões produzem \emph{exatamente os mesmos tempos previstos} para texto, imagem e áudio. Logo, a parametrização com intercepto e as três categorias contém uma redundância. Em um modelo linear sem restrições adicionais, esses quatro coeficientes não são identificáveis de maneira única a partir dos dados: é possível alterar os coeficientes mantendo todas as previsões. Uma solução é escolher uma categoria de referência e retirar sua coluna indicadora.
+
+\begin{atencao}[Qual é a aplicação verdadeira da LI/LD?]
+	A dependência linear não está sendo usada para decidir se dois textos têm significados próximos. Ela aparece aqui nas \textbf{colunas de uma matriz de características} e ajuda a identificar redundância na parametrização de um modelo linear. A interpretação é matemática e tem consequência prática: simplificar a representação sem perder as previsões neste exemplo.
+\end{atencao}
+
+\begin{atividade}[Explicando a redundância]
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.22em]
+		\item Explique por que as solicitações 1 e 4 possuem a mesma codificação, embora seus textos possam ser diferentes.
+		\item Mostre a relação de dependência linear entre $\vec c,\vec t,\vec i,\vec a$.
+		\item Calcule as previsões para texto, imagem e áudio usando $\widehat T=150-30x_t+30x_i$ e compare com a tabela.
+		\item Explique, em uma frase, qual problema da representação foi identificado usando LI/LD.
+	\end{enumerate}
+\end{atividade}
+
+% =====================================================================
+\section{Subespaços vetoriais e espaço gerado}
+\label{sec:rn-subespacos}
+
+\subsection*{Afinal, o espaço gerado é um subespaço?}
+
+Até agora descrevemos $\operatorname{span}\{\vec u,\vec v\}$ como reta, plano ou todo o espaço. Agora perguntamos: o que esses conjuntos têm em comum? Todos contêm o vetor nulo e, quando combinamos quaisquer de seus elementos, permanecemos no mesmo conjunto.
+
+Um subconjunto $W\subseteq\mathbb R^n$ é um \textbf{subespaço vetorial} quando
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=.12em]
+	\item $\vec0\in W$;
+	\item se $\vec p,\vec q\in W$, então $\vec p+\vec q\in W$;
+	\item se $\vec p\in W$ e $\lambda\in\mathbb R$, então $\lambda\vec p\in W$.
+\end{enumerate}
+A segunda e a terceira condições são chamadas \textbf{fechamento} para soma e multiplicação por escalar. Podemos reuni-las em uma única verificação: para quaisquer $\vec p,\vec q\in W$ e $a,b\in\mathbb R$, deve valer $a\vec p+b\vec q\in W$.
+
+\subsection*{Por que todo espaço gerado é subespaço}
+
+Considere $W=\operatorname{span}\{\vec v_1,\ldots,\vec v_k\}$. O vetor nulo pertence a $W$ porque todos os coeficientes podem ser zero. Se
+\[
+\vec p=\sum_{j=1}^k a_j\vec v_j,\qquad
+\vec q=\sum_{j=1}^k b_j\vec v_j,
+\]
+então, para quaisquer $\lambda,\mu\in\mathbb R$,
+\[
+\lambda\vec p+\mu\vec q
+=\sum_{j=1}^k(\lambda a_j+\mu b_j)\vec v_j\in W.
+\]
+Portanto, \textbf{o espaço gerado por vetores é sempre um subespaço}. As duas expressões não representam objetos diferentes: \emph{subespaço gerado} é precisamente o subespaço constituído por todas as combinações lineares dos geradores.
+
+\subsection*{A reta pela origem e a reta transladada}
+
+Retomemos $W=\{(t,2t):t\in\mathbb R\}$. Ele é subespaço, pois é $\operatorname{span}\{(1,2)\}$. Compare com
+\[
+R=\{(t,2t+1):t\in\mathbb R\},
+\]
+que é a reta $y=2x+1$. Em $R$, o vetor nulo não pertence ao conjunto, pois $0\ne2\cdot0+1$. Logo, $R$ não é subespaço.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.30\textwidth]{figuras_espacos_rn/23_reta_subespaco_transladada_didatico.pdf}
+	\caption{As duas figuras são retas. Apenas a que passa pela origem é um subespaço de $\mathbb R^2$. Figura elaborada em Python.}
+	\label{fig:rn-subespaco-retas}
+\end{figure}
+
+Não se deve concluir, porém, que \emph{todo conjunto que contém a origem} seja subespaço. O conjunto formado pelos dois eixos coordenados contém $\vec0$, mas $(1,0)$ e $(0,1)$ pertencem ao conjunto enquanto $(1,1)$ não pertence: falta fechamento para a soma.
+
+\subsection*{Do plano gerado ao conjunto de soluções de um sistema homogêneo}
+
+Já provamos que
+\[
+W=\operatorname{span}\{(1,0,1),(0,1,1)\}
+=\{(x,y,z):z=x+y\}.
+\]
+Reescrevendo a condição como $x+y-z=0$, reconhecemos o conjunto solução do sistema homogêneo
+\[
+\begin{pmatrix}1&1&-1\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}=0.
+\]
+Esse conjunto é um subespaço. De maneira geral, para qualquer matriz $A$ com $n$ colunas, o conjunto $\{\vec x\in\mathbb R^n:A\vec x=\vec0\}$ é subespaço: se $A\vec p=A\vec q=\vec0$, então $A(a\vec p+b\vec q)=aA\vec p+bA\vec q=\vec0$.
+
+Um sistema \emph{não homogêneo}, como $x+y-z=1$, não tem o vetor nulo como solução, logo seu conjunto de soluções não é subespaço.
+
+\subsection*{Um exemplo em $\mathbb R^4$: escrever os geradores a partir das equações}
+
+Considere
+\[
+U=\{(x,y,z,t)\in\mathbb R^4:x+z=0,\; y-t=0\}.
+\]
+As equações fornecem $z=-x$ e $t=y$. Portanto, cada vetor de $U$ tem a forma
+\begin{align*}
+	(x,y,z,t)&=(x,y,-x,y)\\
+	&=x(1,0,-1,0)+y(0,1,0,1).
+\end{align*}
+Reciprocamente, toda combinação desses dois vetores satisfaz as duas equações. Concluímos que
+\begin{equation}
+	\boxed{U=\operatorname{span}\{(1,0,-1,0),(0,1,0,1)\}.}
+	\label{eq:rn-r4-geradores}
+\end{equation}
+Não precisamos desenhar $\mathbb R^4$ para compreender o conjunto. O método é o mesmo: \textbf{resolver as restrições, escolher parâmetros livres e explicitar os vetores geradores}.
+
+\begin{atividade}[Das equações aos geradores]
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.22em]
+		\item Escreva $\{(x,y,z)\in\mathbb R^3:x-2y+z=0\}$ como espaço gerado por dois vetores.
+		\item O conjunto $\{(x,y,z):x-2y+z=1\}$ é subespaço? Justifique antes de tentar encontrar geradores.
+		\item Mostre que $\{(x,y)\in\mathbb R^2:xy=0\}$ não é subespaço, apesar de conter a origem.
+	\end{enumerate}
+\end{atividade}
+
+% =====================================================================
+\section{Base e dimensão}
+\label{sec:rn-base-dimensao}
+
+\subsection*{Dos geradores à base: quais vetores são necessários?}
+
+No primeiro exemplo do capítulo, $\vec u=(1,2)$ e $\vec v=(2,4)$ geram a reta $y=2x$. Mas $\vec v=2\vec u$: um único vetor não nulo já é suficiente para gerar o mesmo conjunto. Queremos, então, escolher \textbf{geradores sem redundância}.
+
+\begin{atencao}[Definição --- Base]
+	Uma \textbf{base} de um subespaço $W$ é um conjunto de vetores que satisfaz, simultaneamente, duas condições: \textbf{gera $W$} (todo vetor de $W$ é uma combinação deles) e é \textbf{linearmente independente} (não contém geradores redundantes). As duas condições são indispensáveis.
+\end{atencao}
+
+Para $W=\operatorname{span}\{(1,2),(2,4)\}$, o conjunto $\mathcal B=\{(1,2)\}$ é base: gera a reta e contém um vetor não nulo, portanto LI. Para $\mathbb R^2=\operatorname{span}\{(1,2),(2,3)\}$, o par $\{(1,2),(2,3)\}$ é base: como vimos, gera \emph{todo} o plano e é LI.
+
+\subsection*{Dimensão: contar os vetores de uma base, não os geradores apresentados}
+
+Em um espaço vetorial de dimensão finita, todas as bases possuem a mesma quantidade de vetores. Essa quantidade define a \textbf{dimensão}. Convencionamos que o subespaço $\{\vec0\}$ possui dimensão zero (sua base é o conjunto vazio).
+
+Compare os dois casos anteriores:
+\[
+\underbrace{\operatorname{span}\{(1,2),(2,4)\}}_{\text{reta pela origem}}
+\quad\Longrightarrow\quad\dim W=1,
+\]
+\[
+\underbrace{\operatorname{span}\{(1,2),(2,3)\}}_{\mathbb R^2}
+\quad\Longrightarrow\quad\dim\mathbb R^2=2.
+\]
+\textbf{Ter dois vetores na apresentação não significa ter dimensão dois.} No primeiro caso, um dos geradores pode ser eliminado sem alterar o espaço.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.60\textwidth]{figuras_espacos_rn/24_geradores_base_dimensao.pdf}
+	\caption{Uma reta pode aparecer como espaço gerado por dois vetores LD, mas uma base contém somente uma direção. No plano todo, dois vetores LI formam uma base de dimensão 2. Figura elaborada em Python.}
+	\label{fig:rn-base-dimensao-comparacao}
+\end{figure}
+
+\subsection*{Base de um plano contido em $\mathbb R^3$}
+
+Retomemos $W=\{(x,y,z):z=x+y\}$ e sua descrição por geradores:
+\[
+W=\operatorname{span}\{\vec u,\vec v\},\quad
+\vec u=(1,0,1),\;\vec v=(0,1,1).
+\]
+Os vetores são LI, porque de $a\vec u+b\vec v=\vec0$ as duas primeiras componentes exigem $a=b=0$. Assim, $\{\vec u,\vec v\}$ é base de $W$ e
+\[
+\boxed{\dim W=2.}
+\]
+O conjunto $W$ pertence a $\mathbb R^3$, mas \textbf{não tem dimensão 3}: trata-se de um plano passando pela origem. Acrescentar $\vec w=\vec u+\vec v=(1,1,2)$ ao conjunto gerador não altera o espaço nem sua dimensão.
+
+\subsection*{Uma base permite representar cada vetor de forma única}
+
+Para uma base ordenada $\mathcal B=(\vec b_1,\ldots,\vec b_k)$ de $W$, cada $\vec w\in W$ admite uma única combinação
+\[
+\vec w=c_1\vec b_1+\cdots+c_k\vec b_k.
+\]
+Se houvesse duas combinações diferentes, a subtração entre elas produziria uma relação linear não trivial entre os vetores da base, contrariando sua independência. Os coeficientes $c_i$ serão chamados \textbf{coordenadas de $\vec w$ na base $\mathcal B$}; voltaremos a eles na Seção~\ref{sec:rn-mudanca-base}.
+
+\subsection*{Como encontrar uma base eliminando geradores redundantes}
+
+Considere os vetores de $\mathbb R^3$
+\[
+\vec a=(1,0,1),\quad \vec b=(0,1,1),\quad
+\vec c=(1,1,2),\quad \vec d=(1,2,4)
+\]
+e seja $V=\operatorname{span}\{\vec a,\vec b,\vec c,\vec d\}$. Colocamos os vetores como \textbf{colunas} de uma matriz:
+\[
+A=\begin{pmatrix}1&0&1&1\\0&1&1&2\\1&1&2&4\end{pmatrix}.
+\]
+Aplicando $L_3\leftarrow L_3-L_1-L_2$, obtemos
+\[
+\begin{pmatrix}1&0&1&1\\0&1&1&2\\0&0&0&1\end{pmatrix}.
+\]
+As colunas pivô são a primeira, a segunda e a quarta. Portanto, tomamos os \textbf{vetores das colunas correspondentes na matriz original}:
+\[
+\boxed{\mathcal B=\{\vec a,\vec b,\vec d\},\qquad \dim V=3.}
+\]
+A terceira coluna era redundante, pois $\vec c=\vec a+\vec b$. Como encontramos três vetores LI de $\mathbb R^3$, concluímos também que $V=\mathbb R^3$.
+
+\begin{atencao}[Atenção ao escalonamento]
+	As operações sobre as linhas ajudam a \emph{localizar} quais colunas são independentes. Para construir uma base do \textbf{espaço gerado pelas colunas originais}, escolhemos as colunas pivô da \emph{matriz original}, não os vetores-coluna da matriz escalonada. O posto de $A$ é o número de pivôs e coincide com a dimensão do espaço gerado por suas colunas.
+\end{atencao}
+
+\subsection*{O que a dimensão significa em representações numéricas}
+
+Um modelo pode produzir vetores com 384 componentes, ou seja, elementos de $\mathbb R^{384}$. Isso não significa que um conjunto particular de três desses vetores gere um espaço de dimensão 384: o espaço gerado por três vetores tem dimensão \emph{no máximo três}. A dimensão do ambiente e a dimensão do subespaço gerado por um conjunto de dados são informações diferentes.
+
+O estudo de bases e dimensão é relevante para investigar redundâncias em conjuntos de características e para fundamentar a representação de dados em espaços menores, assunto da Seção~\ref{sec:rn-projecao-subespacos}. Mas uma dependência linear, por si só, não determina a relação semântica entre textos.
+
+\begin{atividade}[Geradores, base e dimensão]
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.22em]
+		\item Determine uma base e a dimensão de $\operatorname{span}\{(2,1),(4,2),(-2,-1)\}$.
+		\item Determine uma base e a dimensão de $\operatorname{span}\{(1,0,1),(0,1,1),(1,1,2)\}$.
+		\item Descreva o subespaço $U$ da Equação~\eqref{eq:rn-r4-geradores} por uma base e determine $\dim U$.
+		\item Explique por que conhecer apenas a quantidade de vetores da lista geradora não é suficiente para determinar a dimensão.
+	\end{enumerate}
+\end{atividade}
+
+% =====================================================================
+\section{Produto escalar em $\mathbb R^n$: ortogonalidade e bases ortonormais}
+\label{sec:rn-produto-escalar}
+
+\subsection*{Como comparar vetores com muitas componentes?}
+
+Comprimento, ângulo, ortogonalidade e projeção sobre uma direção foram estudados no capítulo sobre vetores, até a Seção~\ref{sec:vetores-projecao}, com exemplos em $\mathbb R^2$, $\mathbb R^3$ e $\mathbb R^4$. As mesmas definições valem em $\mathbb R^n$. Para $\vec u=(u_1,\ldots,u_n)$ e $\vec v=(v_1,\ldots,v_n)$, o \textbf{produto escalar usual} é
+\begin{equation}
+	\boxed{\vec u\cdot\vec v=u_1v_1+u_2v_2+\cdots+u_nv_n.}
+	\label{eq:rn-produto-escalar}
+\end{equation}
+A norma e, quando os vetores são não nulos, o cosseno do ângulo são definidos por
+\[
+\|\vec u\|=\sqrt{\vec u\cdot\vec u},\qquad
+\cos\theta=\frac{\vec u\cdot\vec v}{\|\vec u\|\,\|\vec v\|}.
+\]
+Por exemplo, em $\mathbb R^4$, se $\vec u=(1,2,0,-1)$ e $\vec v=(2,0,1,2)$, então
+\[
+\vec u\cdot\vec v=1(2)+2(0)+0(1)+(-1)(2)=0.
+\]
+Logo, são \textbf{ortogonais}, ainda que não possamos desenhá-los como setas em quatro dimensões.
+
+\subsection*{De conjuntos LI a bases ortogonais e ortonormais}
+
+Um conjunto de vetores não nulos é \textbf{ortogonal} quando o produto escalar entre quaisquer dois vetores distintos é zero. Se, além disso, cada vetor possui norma $1$, o conjunto é \textbf{ortonormal}. Quando esses vetores geram um subespaço, formam, respectivamente, uma \textbf{base ortogonal} ou uma \textbf{base ortonormal} desse subespaço.
+
+Vetores não nulos dois a dois ortogonais são LI. Em particular, uma base ortonormal de $\mathbb R^n$ contém exatamente $n$ vetores.
+
+Considere, por exemplo, os vetores
+\[
+\vec u=(1,1),\qquad\vec v=(1,-1).
+\]
+Como $\vec u\cdot\vec v=1-1=0$, eles são ortogonais. Como $\|\vec u\|=\|\vec v\|=\sqrt2$, os vetores
+\[
+\boxed{\vec e'_1=\frac{1}{\sqrt2}(1,1),\qquad
+	\vec e'_2=\frac{1}{\sqrt2}(1,-1)}
+\]
+formam uma base ortonormal de $\mathbb R^2$.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.62\textwidth]{figuras_espacos_rn/25_base_ortonormal_r2.pdf}
+	\caption{Dois vetores perpendiculares que não têm norma unitária tornam-se ortonormais quando divididos por seus comprimentos. Figura elaborada em Python.}
+	\label{fig:rn-base-ortonormal}
+\end{figure}
+
+\subsection*{Uma construção de base ortonormal: ideia de Gram--Schmidt}
+
+Nem toda base é ortogonal. O procedimento de \textit{Gram--Schmidt} permite construir, a partir de vetores LI, uma base ortonormal para o \emph{mesmo} espaço gerado.
+
+Por exemplo, sejam $\vec u=(1,0)$ e $\vec v=(1,1)$, que são LI e geram $\mathbb R^2$. Normalizamos o primeiro vetor:
+\[
+\vec e_1=\frac{\vec u}{\|\vec u\|}=(1,0).
+\]
+Retiramos de $\vec v$ sua projeção na direção de $\vec e_1$, dada pela fórmula da Seção~\ref{sec:vetores-projecao} com $\|\vec e_1\|=1$:
+\[
+\vec v_\perp=\vec v-(\vec v\cdot\vec e_1)\vec e_1
+=(1,1)-(1,0)=(0,1).
+\]
+Depois, normalizamos $\vec v_\perp$ e obtemos $\vec e_2=(0,1)$. O par $\{\vec e_1,\vec e_2\}$ é ortonormal e gera o mesmo plano que o par original.
+
+\begin{atencao}[O que foi preservado?]
+	O procedimento mudou os vetores escolhidos para representar a base, mas \textbf{não mudou o subespaço gerado}. Essa distinção prepara o estudo de mudança de coordenadas: o mesmo espaço admite muitas bases diferentes. Com mais vetores, o procedimento continua da mesma forma: de cada novo vetor retiram-se as projeções sobre todos os vetores ortonormais já obtidos, e o resultado é normalizado. Um exemplo em $\mathbb R^3$ aparece na Seção~\ref{sec:rn-projecao-subespacos}.
+\end{atencao}
+
+\subsection*{Similaridade do cosseno como pontuação}
+
+Um sistema de busca vetorial pode representar uma consulta $\vec q$ e documentos $\vec d_i$ por vetores não nulos no mesmo espaço e atribuir a cada documento a \textbf{pontuação}
+\begin{equation}
+	\boxed{s_i=\operatorname{sim}_{\cos}(\vec q,\vec d_i)
+		=\frac{\vec q\cdot\vec d_i}{\|\vec q\|\,\|\vec d_i\|}.}
+	\label{eq:rn-cosine-score}
+\end{equation}
+A pontuação é um número entre $-1$ e $1$. Quanto maior o alinhamento entre os vetores, maior a pontuação. Os documentos podem então ser \textbf{ordenados pela pontuação}, do maior para o menor valor. Essa operação é matematicamente definida; a relevância semântica da ordenação depende de como os vetores foram produzidos.
+
+\subsection*{Exemplo inteiramente calculado: busca por características de termos}
+
+Antes de utilizar um modelo de IA, construiremos uma representação simples, para que cada operação seja verificável. Definimos três características numéricas, associadas a termos de interesse: \textit{matrizes}, \textit{IA} e \textit{sensores}. Os valores abaixo são \textbf{pesos didáticos definidos para o exemplo}, não saídas de um modelo treinado:
+\[
+\vec q=(1,2,0),\quad
+\vec d_A=(1,1,0),\quad
+\vec d_B=(0,1,1),\quad
+\vec d_C=(1,0,0).
+\]
+A consulta dá peso 1 a \textit{matrizes}, 2 a \textit{IA} e 0 a \textit{sensores}. Cada documento possui seu próprio vetor de pesos. Esses são vetores em $\mathbb R^3$; portanto, podemos compará-los.
+
+Primeiro calculamos as normas:
+\[
+\|\vec q\|=\sqrt5,\quad\|\vec d_A\|=\sqrt2,\quad
+\|\vec d_B\|=\sqrt2,\quad\|\vec d_C\|=1.
+\]
+Os produtos escalares são
+\[
+\vec q\cdot\vec d_A=3,\qquad
+\vec q\cdot\vec d_B=2,\qquad
+\vec q\cdot\vec d_C=1.
+\]
+Logo, as \textbf{pontuações} são
+\begin{align*}
+	s_A&=\frac3{\sqrt{10}}\approx0{,}9487,\\
+	s_B&=\frac2{\sqrt{10}}\approx0{,}6325,\\
+	s_C&=\frac1{\sqrt5}\approx0{,}4472.
+\end{align*}
+A ordenação produzida por esse critério é $\boxed{A>B>C}$.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.79\textwidth]{figuras_espacos_rn/15_pontuacoes_busca_termos.pdf}
+	\caption{Pontuações calculadas a partir dos vetores didáticos do exemplo: $A$ fica acima de $B$, que fica acima de $C$. Os valores não são probabilidades de correção nem pontuações produzidas por um modelo de linguagem. Figura elaborada em Python.}
+	\label{fig:rn-pontuacoes-exemplo}
+\end{figure}
+
+A operação real aqui é \textbf{calcular uma pontuação geométrica e utilizá-la para ordenar os candidatos}. Como os pesos foram escolhidos por nós, o exemplo não prova que uma IA compreendeu os documentos; ele ensina precisamente o cálculo que será usado na etapa seguinte.
+
+\subsection*{Agora, uma busca com \textit{embeddings} de um modelo real}
+
+Retomemos a pergunta inicial: \textit{``Como as matrizes são usadas em inteligência artificial?''}. Considere três possíveis textos recuperados:
+\begin{enumerate}[label=\Alph*),leftmargin=*,itemsep=.13em]
+	\item Matrizes e vetores permitem representar dados e realizar operações em modelos de inteligência artificial.
+	\item Sistemas lineares podem ser resolvidos por escalonamento de matrizes.
+	\item O acelerômetro do módulo inercial mede acelerações em três eixos.
+\end{enumerate}
+No \textit{notebook} complementar, o modelo pré-treinado \texttt{paraphrase-multilingual-MiniLM-L12-v2}, da biblioteca \textit{Sentence Transformers} \cite{reimers2020making}, produz um vetor de 384 componentes para cada sentença. Denotaremos esses vetores por $\vec q,\vec d_A,\vec d_B,\vec d_C\in\mathbb R^{384}$. O programa calcula os valores $s_A,s_B,s_C$ pela Equação~\eqref{eq:rn-cosine-score} e \textbf{ordena os três textos usando essas pontuações}.
+
+\begin{atencao}[Do cálculo manual ao modelo real]
+	Agora os vetores \emph{não} foram escolhidos por nós: são produzidos pelo modelo. A pontuação do cosseno continua sendo uma medida geométrica, mas uma ordenação semanticamente útil depende da qualidade da representação aprendida. \textbf{Pontuação elevada não significa probabilidade de acerto.} Não atribuímos valores numéricos fictícios a esse experimento: eles devem ser observados na execução.
+\end{atencao}
+
+\blocolink{\linkCapSeis}{Abrir o \textit{notebook} de busca com \textit{embeddings} no Google Colab}
+
+\begin{atividade}[Interpretação das pontuações]
+	Antes de executar o \textit{notebook}, preveja qual texto deve receber a maior pontuação. Depois, registre as três pontuações calculadas, a ordenação obtida e uma possível explicação para o resultado. Se a ordenação diferir de sua previsão, discuta a diferença: não altere os dados para forçar a resposta esperada.
+\end{atividade}
+
+% =====================================================================
+\section{Mudança de base e de coordenadas}
+\label{sec:rn-mudanca-base}
+
+\subsection*{O vetor é o mesmo; as coordenadas dependem da base}
+
+Até aqui, quase todos os vetores foram apresentados em relação à base canônica. Entretanto, um mesmo vetor pode ser descrito por diferentes listas de coordenadas, dependendo dos vetores escolhidos como base.
+
+Considere a base ordenada $\mathcal B=((1,0),(1,1))$ de $\mathbb R^2$ e o vetor $\vec x=(3,2)$. Queremos números $a,b$ tais que
+\[
+a(1,0)+b(1,1)=(3,2).
+\]
+Isso equivale a $a+b=3$ e $b=2$, logo $a=1$. Portanto,
+\begin{equation}
+	\boxed{\vec x=1\vec b_1+2\vec b_2,\qquad
+		[\vec x]_{\mathcal B}=\begin{pmatrix}1\\2\end{pmatrix}.}
+	\label{eq:rn-coordenadas-base}
+\end{equation}
+O vetor geométrico continua sendo aquele que termina no ponto $(3,2)$, mas suas coordenadas na base $\mathcal B$ são $(1,2)$. Observe que \textbf{coordenadas são coeficientes de uma combinação linear relativa a uma base ordenada}.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.40\textwidth]{figuras_espacos_rn/26_vetor_mesmo_duas_bases.pdf}
+	\caption{O mesmo vetor $\vec x=(3,2)$ escrito na base canônica e na base $\mathcal B=((1,0),(1,1))$. Os números que o representam mudam, não o vetor. Figura elaborada em Python.}
+	\label{fig:rn-duas-bases}
+\end{figure}
+
+\subsection*{Por que uma matriz aparece naturalmente?}
+
+Colocamos os vetores de $\mathcal B$ como colunas de uma matriz
+\[
+B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+A igualdade $\vec x=a\vec b_1+b\vec b_2$ pode ser reescrita como
+\begin{equation}
+	\boxed{\vec x=B[\vec x]_{\mathcal B}.}
+	\label{eq:rn-matriz-base}
+\end{equation}
+Como $B$ é invertível, também podemos calcular as coordenadas usando
+\begin{equation}
+	\boxed{[\vec x]_{\mathcal B}=B^{-1}\vec x.}
+	\label{eq:rn-inversa-coordenadas}
+\end{equation}
+Neste exemplo, $B^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$; então $B^{-1}(3,2)^T=(1,2)^T$.
+
+Agora considere duas bases ordenadas $\mathcal B$ e $\mathcal C$, com matrizes $B$ e $C$ formadas por suas colunas (escritas na base canônica). Como
+\[
+\vec x=B[\vec x]_{\mathcal B}=C[\vec x]_{\mathcal C},
+\]
+temos a \textbf{fórmula de mudança de coordenadas}
+\begin{equation}
+	\boxed{[\vec x]_{\mathcal C}=C^{-1}B[\vec x]_{\mathcal B}.}
+	\label{eq:rn-mudanca-geral}
+\end{equation}
+A matriz $C^{-1}B$ converte as coordenadas da base $\mathcal B$ para as da base $\mathcal C$.
+
+\subsection*{Bases ortonormais simplificam a mudança de coordenadas}
+
+Se $Q$ é uma matriz cujas colunas formam uma base ortonormal de $\mathbb R^n$, então $Q^TQ=I$ e $Q^{-1}=Q^T$. Portanto,
+\[
+\boxed{[\vec x]_{\mathcal Q}=Q^T\vec x.}
+\]
+No plano, uma base ortonormal obtida ao girar a base canônica em $45^\circ$ tem matriz
+\[
+Q=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+\]
+As novas coordenadas são calculadas pelo produto $Q^T\vec x$. Nesse caso, a mudança de coordenadas preserva também o produto escalar usual entre quaisquer vetores:
+\begin{align*}
+	(Q^T\vec u)\cdot(Q^T\vec v)
+	&=(Q^T\vec u)^T(Q^T\vec v)\\
+	&=\vec u^TQQ^T\vec v
+	=\vec u\cdot\vec v.
+\end{align*}
+Consequentemente, preserva as normas e a similaridade do cosseno.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.40\textwidth]{figuras_espacos_rn/16_mudanca_base_ortonormal_R2.pdf}
+	\caption{Uma mudança entre bases ortonormais altera as coordenadas dos vetores, mas preserva produtos escalares, normas e ângulos. Figura elaborada em Python.}
+	\label{fig:rn-mudanca-ortonormal}
+\end{figure}
+
+\subsection*{A pontuação de busca muda quando usamos outras coordenadas?}
+
+Esta pergunta conecta a mudança de base a uma operação \emph{efetivamente utilizada} em busca vetorial. Considere a consulta $\vec q=(1,0)$ e os documentos $\vec d_A=(1,1)$ e $\vec d_B=(0,1)$. Suas pontuações são
+\[
+s_A=\frac{\vec q\cdot\vec d_A}{\|\vec q\|\,\|\vec d_A\|}=\frac1{\sqrt2},
+\qquad s_B=0.
+\]
+Assim, o documento $A$ fica acima de $B$. Se representarmos \emph{todos} os vetores na base ortonormal $\mathcal Q$, usando $Q^T\vec q$, $Q^T\vec d_A$ e $Q^T\vec d_B$, a demonstração anterior garante
+\[
+\boxed{s'_A=s_A=\frac1{\sqrt2},\qquad s'_B=s_B=0.}
+\]
+A \textbf{ordem da busca é preservada}. A pontuação compara o alinhamento dos vetores, não os números isolados que aparecem em uma determinada base ortonormal.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.80\textwidth]{figuras_espacos_rn/17_invariancia_pontuacoes.pdf}
+	\caption{Pontuações de similaridade do cosseno antes e depois de uma mudança ortonormal de coordenadas: as alturas das barras permanecem iguais. Figura elaborada em Python.}
+	\label{fig:rn-pontuacoes-invariantes}
+\end{figure}
+
+\subsection*{Por que a base precisa ser ortonormal para usar diretamente a fórmula usual?}
+
+Uma mudança de base invertível qualquer continua descrevendo os mesmos vetores, mas as novas coordenadas não precisam preservar o produto escalar euclidiano \emph{calculado diretamente entre listas}. Um contraexemplo mostra isso.
+
+Na base $\mathcal B=((1,0),(1,1))$, os vetores $\vec x=(1,0)$ e $\vec y=(0,1)$ possuem coordenadas
+\[
+[\vec x]_{\mathcal B}=(1,0),\qquad[\vec y]_{\mathcal B}=(-1,1).
+\]
+Os vetores originais são ortogonais: $\vec x\cdot\vec y=0$. Entretanto, o produto escalar \emph{usual das novas listas} é $(1,0)\cdot(-1,1)=-1$. Isso não significa que os vetores tenham deixado de ser ortogonais: precisamos considerar a geometria da base escolhida.
+
+Para uma matriz de base $B$, definimos a \textbf{matriz de Gram} $G=B^TB$. Nesse caso,
+\[
+G=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+\boxed{\vec x\cdot\vec y=[\vec x]_{\mathcal B}^TG[\vec y]_{\mathcal B}.}
+\]
+Efetivamente, $(1,0)G(-1,1)^T=0$. Assim, a propriedade geométrica é preservada se utilizarmos a forma correta de calcular o produto escalar nas novas coordenadas.
+
+\begin{atencao}[Não confundir mudança de base e projeção]
+	Uma mudança de base em $\mathbb R^n$ é \textbf{invertível}: o mesmo vetor recebe novas coordenadas, sem perda de informação. Uma projeção para um subespaço de dimensão menor pode descartar componentes e alterar ângulos e similaridades. São operações matemáticas diferentes; a prova de invariância para mudanças \emph{ortonormais} não se aplica automaticamente a uma redução de dimensionalidade. A projeção é o tema da próxima seção.
+\end{atencao}
+
+\begin{atividade}[Reconstruir o vetor e interpretar a pontuação]
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.22em]
+		\item Na base $\mathcal B=((1,0),(1,1))$, calcule as coordenadas de $\vec z=(4,3)$ e verifique o resultado por combinação linear.
+		\item Se uma consulta e dois documentos forem todos representados em uma nova base ortonormal, o que acontece com suas pontuações do cosseno? Justifique sem recalcular todas as componentes.
+		\item Por que, na base não ortonormal $\mathcal B$, não podemos usar indiscriminadamente o produto escalar usual das coordenadas para calcular a similaridade dos vetores originais?
+	\end{enumerate}
+\end{atividade}
+
+% =====================================================================
+\section{Projeção sobre subespaços}
+\label{sec:rn-projecao-subespacos}
+
+\begin{perguntanorteadora}
+	\textit{Qual é o vetor de um subespaço mais próximo de um vetor dado? O que acontece com um sistema sem solução quando se procura a combinação das colunas mais próxima? E o que se perde quando vetores de 384 componentes são vistos em apenas duas?}
+\end{perguntanorteadora}
+
+A projeção ortogonal sobre uma direção (Seção~\ref{sec:vetores-projecao}) separou um vetor em uma parte ao longo de $\vec v$ e uma parte perpendicular. No capítulo sobre retas e planos, essa separação forneceu distâncias. Agora a direção única é substituída por um \textbf{subespaço} $W$ de dimensão $k$: uma reta, um plano ou um subespaço de $\mathbb R^n$ que não pode ser desenhado. A pergunta é a mesma: qual parte de $\vec x$ está em $W$, e qual parte é perpendicular a ele?
+
+\subsection*{Com uma base ortonormal, projetar é somar projeções}
+
+Seja $\{\vec q_1,\ldots,\vec q_k\}$ uma base ortonormal de $W$. A projeção de $\vec x$ sobre $W$ é a soma das projeções sobre cada direção da base:
+\begin{equation}
+	\boxed{\operatorname{proj}_W\vec x=(\vec x\cdot\vec q_1)\,\vec q_1+\cdots+(\vec x\cdot\vec q_k)\,\vec q_k.}
+	\label{eq:rn-proj-subespaco}
+\end{equation}
+Os números $\vec x\cdot\vec q_i$ são as coordenadas de $\operatorname{proj}_W\vec x$ na base $(\vec q_1,\ldots,\vec q_k)$. A diferença $\vec x-\operatorname{proj}_W\vec x$ é perpendicular a todos os $\vec q_j$. De fato, como $\vec q_i\cdot\vec q_j=0$ para $i\ne j$ e $\vec q_j\cdot\vec q_j=1$,
+\[
+\bigl(\vec x-\operatorname{proj}_W\vec x\bigr)\cdot\vec q_j
+=\vec x\cdot\vec q_j-(\vec x\cdot\vec q_j)=0.
+\]
+Sendo perpendicular a todos os vetores da base, a diferença é perpendicular a todo vetor de $W$.
+
+\begin{atencao}[Por que a base precisa ser ortonormal]
+	Com uma base qualquer, somar as projeções sobre cada vetor \textbf{não} fornece a projeção sobre $W$. Os vetores $(1,0)$ e $(1,1)$ geram $\mathbb R^2$; logo, a projeção de $\vec x=(0,1)$ sobre $\mathbb R^2$ é o próprio $\vec x$. Entretanto,
+	\[
+	\operatorname{proj}_{(1,0)}\vec x+\operatorname{proj}_{(1,1)}\vec x=(0,0)+\left(\tfrac12,\tfrac12\right)=\left(\tfrac12,\tfrac12\right)\ne\vec x.
+	\]
+	As duas projeções ``contam'' duas vezes a parte comum às duas direções. Por isso o procedimento de Gram--Schmidt é apresentado antes desta seção: ele fornece a base ortonormal que torna a fórmula \eqref{eq:rn-proj-subespaco} válida.
+\end{atencao}
+
+\begin{tcolorbox}[caderno, title={Propriedade: a projeção é o ponto de $W$ mais próximo},
+	colback=CorClara, colframe=CorPrincipal, colbacktitle=CorPrincipal,
+	coltitle=white]
+	Seja $\vec p=\operatorname{proj}_W\vec x$. Para todo $\vec w\in W$,
+	\[
+	\|\vec x-\vec w\|\ge\|\vec x-\vec p\|,
+	\]
+	com igualdade somente quando $\vec w=\vec p$.
+	
+	\textbf{Demonstração.} Escrevemos $\vec x-\vec w=(\vec x-\vec p)+(\vec p-\vec w)$. A primeira parcela é perpendicular a $W$; a segunda pertence a $W$, pois é diferença de dois vetores de $W$. Pelo teorema de Pitágoras,
+	\[
+	\|\vec x-\vec w\|^2=\|\vec x-\vec p\|^2+\|\vec p-\vec w\|^2\ge\|\vec x-\vec p\|^2,
+	\]
+	e a igualdade exige $\|\vec p-\vec w\|=0$, isto é, $\vec w=\vec p$. \hfill$\square$
+\end{tcolorbox}
+
+A distância de $\vec x$ ao subespaço $W$ é, portanto, $\|\vec x-\operatorname{proj}_W\vec x\|$. Quando $W$ é uma reta ou um plano de $\mathbb R^3$, essa é a mesma distância obtida no capítulo sobre retas e planos.
+
+\subsection*{Exemplo completo: projetar sobre o plano $z=x+y$}
+
+Retomemos $W=\operatorname{span}\{\vec u,\vec v\}$, com $\vec u=(1,0,1)$ e $\vec v=(0,1,1)$, o plano $z=x+y$. Esses geradores não são ortogonais ($\vec u\cdot\vec v=1$). Pelo procedimento de Gram--Schmidt,
+\[
+\vec q_1=\frac{(1,0,1)}{\sqrt2},\qquad
+\vec v-(\vec v\cdot\vec q_1)\vec q_1=(0,1,1)-\tfrac12(1,0,1)=\left(-\tfrac12,1,\tfrac12\right),\qquad
+\vec q_2=\frac{(-1,2,1)}{\sqrt6}.
+\]
+Para $\vec x=(3,0,0)$, temos $\vec x\cdot\vec q_1=3/\sqrt2$ e $\vec x\cdot\vec q_2=-3/\sqrt6$. Logo,
+\[
+\operatorname{proj}_W\vec x=\frac32(1,0,1)-\frac12(-1,2,1)=(2,-1,1),
+\qquad
+\vec x-\operatorname{proj}_W\vec x=(1,1,-1).
+\]
+\textbf{Verificações.} O ponto $(2,-1,1)$ satisfaz $z=x+y$, pois $1=2+(-1)$. O vetor $(1,1,-1)$ é ortogonal a $\vec u$ e a $\vec v$; na verdade, é um vetor normal ao plano $x+y-z=0$. A distância de $\vec x$ ao plano é $\|(1,1,-1)\|=\sqrt3$, o mesmo valor dado pela fórmula da distância de ponto a plano: $|3+0-0|/\sqrt3=\sqrt3$.
+
+\subsection*{A projeção como matriz}
+
+Se $Q$ é a matriz $n\times k$ cujas colunas são $\vec q_1,\ldots,\vec q_k$, então $(\vec x\cdot\vec q_1,\ldots,\vec x\cdot\vec q_k)=Q^T\vec x$, e a fórmula \eqref{eq:rn-proj-subespaco} se torna
+\begin{equation}
+	\boxed{\operatorname{proj}_W\vec x=QQ^T\vec x,\qquad P=QQ^T.}
+	\label{eq:rn-proj-matriz}
+\end{equation}
+No exemplo do plano $z=x+y$,
+\[
+P=\frac13\begin{pmatrix}2&-1&1\\-1&2&1\\1&1&2\end{pmatrix},\qquad
+P\begin{pmatrix}3\\0\\0\end{pmatrix}=\begin{pmatrix}2\\-1\\1\end{pmatrix}.
+\]
+A matriz $P$ é simétrica e satisfaz $P^2=P$: projetar uma segunda vez não altera o resultado. Como $P\vec n=\vec0$ para o vetor normal $\vec n=(1,1,-1)$, a matriz $P$ não é invertível, e $\det P=0$, como no exemplo de projeção do capítulo sobre matriz inversa. A matriz $\vec v\vec v^T/(\vec v^T\vec v)$ do capítulo sobre vetores é o caso $k=1$.
+
+\begin{atencao}[$Q^TQ$ e $QQ^T$ não são a mesma matriz]
+	Quando $Q$ tem $k<n$ colunas ortonormais, $Q^TQ=I_k$ (a matriz identidade $k\times k$), mas $QQ^T=P$ é a projeção $n\times n$, diferente de $I_n$. Só quando $k=n$, isto é, quando $Q$ é quadrada, vale também $QQ^T=I_n$ e a projeção se reduz à mudança de base ortonormal da seção anterior, sem perda de informação.
+\end{atencao}
+
+\subsection*{Resposta à pergunta do capítulo sobre sistemas lineares}
+
+No capítulo sobre sistemas lineares, ficou em aberto o que fazer quando $AX=B$ não tem solução porque $B$ não é combinação das colunas de $A$. O conjunto de todas as combinações $AX$ é um subespaço: o \textbf{espaço coluna} de $A$. A combinação mais próxima de $B$ é, pela propriedade anterior, a \textbf{projeção de $B$ sobre o espaço coluna}. Ela é caracterizada pelo resíduo $B-A\widehat X$ ser perpendicular a todas as colunas de $A$:
+\[
+A^T\bigl(B-A\widehat X\bigr)=\vec0
+\quad\Longleftrightarrow\quad
+\boxed{A^TA\,\widehat X=A^TB.}
+\]
+Essas são as \textbf{equações normais}, e $\widehat X$ é a solução de \textbf{mínimos quadrados}: ela torna mínima a soma dos quadrados das componentes do resíduo. É o que a função \texttt{np.linalg.lstsq} calcula.
+
+\begin{atencao}[Exemplo resolvido --- dois medidores de energia que discordam]
+	No problema das três instalações, suponha que a energia tenha sido registrada por dois medidores: um indica $820\,\mathrm{kWh}$ e o outro, $826\,\mathrm{kWh}$. O sistema passa a ter quatro equações e três incógnitas,
+	\[
+	\begin{pmatrix}1&1&1\\0{,}70&0{,}95&0{,}82\\0{,}80&0{,}05&0{,}20\\0{,}70&0{,}95&0{,}82\end{pmatrix}
+	\begin{pmatrix}x\\y\\z\end{pmatrix}
+	=\begin{pmatrix}1000\\820\\350\\826\end{pmatrix},
+	\]
+	e é impossível: a segunda e a quarta linhas de $A$ são iguais, mas os termos independentes diferem. Em termos de posto, $\operatorname{posto}(A)=3<\operatorname{posto}([A\,|\,B])=4$.
+	
+	A solução de mínimos quadrados é $\widehat X=(332{,}5;\;330;\;337{,}5)$ GPU-h, a mesma que resolveria o sistema original com energia igual à \textbf{média} $823\,\mathrm{kWh}$. O resíduo é
+	\[
+	B-A\widehat X=(0,\,-3,\,0,\,3),
+	\]
+	e a verificação $A^T(B-A\widehat X)=\vec0$ é imediata: em cada coluna de $A$, o segundo e o quarto coeficientes são iguais e multiplicam $-3$ e $3$. A distância de $B$ ao espaço coluna é $\|(0,-3,0,3)\|=3\sqrt2$.
+	
+	\textbf{Interpretação.} A projeção não descobriu qual medidor está certo: ela distribuiu a discordância igualmente entre os dois. Se um dos medidores estiver defeituoso, a auditoria dos dados continua necessária, como na atividade computacional do capítulo sobre sistemas lineares. Além disso, a diferença de $3\,\mathrm{kWh}$ em relação a $820$ deslocou a solução de $(325,300,375)$ para $(332{,}5;\,330;\,337{,}5)$: é a sensibilidade $\Delta X=A^{-1}\Delta B$ estudada no capítulo sobre matriz inversa.
+\end{atencao}
+
+\begin{conexaoia}[Treinar um modelo linear é projetar]
+	Ajustar um modelo linear aos dados, como o modelo de tempo de processamento da Seção~\ref{sec:rn-independencia}, consiste em escolher os coeficientes $\widehat X$ que tornam as previsões $A\widehat X$ mais próximas dos tempos observados $B$. Com o critério dos quadrados, a resposta é a projeção de $B$ sobre o espaço coluna da matriz de características $A$ \cite{boyd2018introduction,deisenroth2020mathematics}. Quando as colunas de $A$ são LD, como na codificação \textit{one-hot} com intercepto, a projeção $A\widehat X$ continua única, mas $A^TA$ não é invertível e infinitos vetores de coeficientes produzem as mesmas previsões: é a falta de identificabilidade discutida naquela seção, vista agora pela projeção.
+\end{conexaoia}
+
+\subsection*{Reduzir a dimensão de \textit{embeddings}}
+
+Os \textit{embeddings} do \textit{notebook} deste capítulo têm 384 componentes. Para desenhá-los, é preciso escolher um subespaço $W$ de dimensão $2$, com base ortonormal $\{\vec q_1,\vec q_2\}$, e representar cada vetor pelas coordenadas de sua projeção, $(\vec x\cdot\vec q_1,\;\vec x\cdot\vec q_2)=Q^T\vec x$. Cada vetor de $\mathbb R^{384}$ vira um ponto do plano.
+
+A projeção, porém, descarta a componente perpendicular a $W$, e comparações feitas depois dela podem mudar. Um exemplo pequeno, em $\mathbb R^4$, mostra o efeito. Considere
+\[
+\vec a=(2,0,1,1),\qquad \vec b=(0,2,1,1),\qquad
+\vec q_1=\frac{(1,1,0,0)}{\sqrt2},\qquad \vec q_2=\frac{(0,0,1,1)}{\sqrt2}.
+\]
+Em $\mathbb R^4$, $\operatorname{sim}_{\cos}(\vec a,\vec b)=\dfrac{2}{6}=\dfrac13$. As coordenadas das projeções são
+\[
+Q^T\vec a=(\sqrt2,\sqrt2),\qquad Q^T\vec b=(\sqrt2,\sqrt2),
+\]
+e, no plano, os dois vetores \textbf{coincidem}: a similaridade passa a ser $1$. A diferença entre $\vec a$ e $\vec b$ estava inteiramente na direção $(1,-1,0,0)$, perpendicular a $W$, e foi descartada. Em termos de norma, cada vetor perdeu $2$ das $6$ unidades de $\|\vec x\|^2$.
+
+\begin{conexaoia}[Mapas de \textit{embeddings} são projeções]
+	Visualizações de \textit{embeddings} em duas dimensões costumam ser obtidas por projeção. Na \textbf{análise de componentes principais} (PCA), $\vec q_1$ e $\vec q_2$ são escolhidos como as direções que preservam a maior parte da variação dos dados \cite{deisenroth2020mathematics,strang2019learning}. Mesmo com a melhor escolha, a parte perpendicular é perdida. Dois textos próximos no mapa podem estar distantes em $\mathbb R^{384}$, como $\vec a$ e $\vec b$ acima. Conclusões sobre semelhança devem ser conferidas no espaço original, e a fração de $\|\vec x\|^2$ preservada pela projeção indica quanto o mapa é confiável.
+\end{conexaoia}
+
+\begin{atividade}[Projeções sobre subespaços]
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.22em]
+		\item Seja $W=\operatorname{span}\{(1,1,0),(0,0,1)\}$. Verifique que os geradores são ortogonais, construa uma base ortonormal e calcule $\operatorname{proj}_W(3,1,2)$. Confira que o resíduo é perpendicular aos dois geradores e calcule a distância de $(3,1,2)$ a $W$.
+		\item Para o subespaço do item (a), escreva a matriz $P=QQ^T$ e verifique que $P^2=P$.
+		\item Três leituras da norma da aceleração de um sensor parado foram $9{,}7$, $9{,}8$ e $10{,}2$ m/s$^2$. O modelo é $x\cdot(1,1,1)=(9{,}7;\;9{,}8;\;10{,}2)$, com uma incógnita $x$. Resolva as equações normais e interprete o resultado. Verifique que o resíduo é perpendicular a $(1,1,1)$.
+		\item Para $\vec a=(1,0,2,0)$ e $\vec b=(0,1,0,2)$, calcule $\operatorname{sim}_{\cos}(\vec a,\vec b)$ em $\mathbb R^4$ e depois a similaridade das coordenadas $Q^T\vec a$ e $Q^T\vec b$, com $\vec q_1$ e $\vec q_2$ do exemplo do texto. Que fração de $\|\vec a\|^2$ foi preservada?
+		\item Uma ferramenta de IA gerou um mapa 2D de \textit{embeddings} e concluiu: ``os textos $A$ e $B$ aparecem no mesmo ponto; portanto, têm o mesmo significado para o modelo''. Use o item (d) para avaliar a conclusão.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	Projetar sobre um subespaço é encontrar o vetor mais próximo dentro dele. A mesma operação resolve sistemas impossíveis por mínimos quadrados, ajusta modelos lineares e reduz a dimensão de \textit{embeddings}; em todos os casos, o resíduo perpendicular é a informação descartada.
+\end{frasechave}
+
+% =====================================================================
+\section{Aplicação integradora: da representação à recuperação de textos}
+\label{sec:rn-aplicacao-integradora}
+
+\subsection*{Retornando ao problema que abriu o caderno}
+
+No Capítulo 1, estudamos a pergunta \textit{``Como as matrizes são usadas em inteligência artificial?''}. Para entendermos como o texto pode ser convertido em números, usamos uma tokenização simplificada, um vocabulário e a codificação \textit{one-hot}. Uma matriz $X\in\mathbb R^{8\times12}$ identificava oito \textit{tokens} em um vocabulário de doze elementos. Uma matriz de \textit{embeddings} $E\in\mathbb R^{12\times d}$ permitia construir $H=XE\in\mathbb R^{8\times d}$.
+
+Agora sabemos interpretar matematicamente a situação: cada linha de $H$ é um vetor de $\mathbb R^d$; seus conjuntos geradores podem ser investigados por combinações lineares, subespaços e bases. Entretanto, o \textbf{cálculo de pontuações para comparar sentenças completas} exige uma representação da consulta e de cada texto como vetores comparáveis. No Capítulo 1, a média das linhas de $H$ forneceu um primeiro vetor para a frase inteira. O modelo do \textit{notebook} faz algo semelhante, mas só depois de transformar os vetores dos \textit{tokens} por várias camadas treinadas, de modo que cada um passe a depender do contexto da frase \cite{reimers2019sentence}. O vetor de uma sentença, portanto, não é a seleção de uma linha de $E$, nem a simples média das linhas de $XE$.
+
+\subsection*{O percurso matemático completo}
+
+A Figura~\ref{fig:rn-sintese} organiza as etapas. O texto é representado numericamente, os vetores são comparados por uma pontuação geométrica e os documentos podem ser ordenados. A Álgebra Linear nos permite compreender e justificar as operações; a qualidade do resultado semântico depende também do modelo e dos dados.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=.95\textwidth]{figuras_espacos_rn/18_sintese_capitulo.pdf}
+	\caption{Síntese do percurso: representação vetorial, comparação por similaridade e ordenação dos textos. O diagrama é esquemático e não atribui valores fictícios a \textit{embeddings} reais. Figura elaborada em Python.}
+	\label{fig:rn-sintese}
+\end{figure}
+
+\begin{atencao}[O que cada conceito acrescentou]
+	\textbf{Combinação linear e espaço gerado:} descrever quais vetores podem ser construídos.\par
+	\textbf{LI/LD:} identificar relações exatas e redundâncias entre vetores.\par
+	\textbf{Subespaço, base e dimensão:} determinar conjuntos estáveis sob combinações lineares e representá-los sem geradores redundantes.\par
+	\textbf{Produto escalar:} calcular a similaridade do cosseno como \emph{pontuação} para comparar e ordenar textos.\par
+	\textbf{Mudança ortonormal de coordenadas:} demonstrar que as pontuações e a ordenação permanecem inalteradas quando o mesmo conjunto de vetores é representado em outra base ortonormal.\par
+	\textbf{Projeção sobre subespaços:} encontrar a combinação mais próxima, por mínimos quadrados, e reduzir a dimensão dos vetores sabendo o que é descartado.
+\end{atencao}
+
+\begin{atividade}[Síntese investigativa: pontuação e mudança de coordenadas]
+	Utilize o \textit{notebook} da Seção~\ref{sec:rn-produto-escalar}, ou realize manualmente os cálculos com os vetores didáticos da Seção~\ref{sec:rn-produto-escalar}.
+	\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=.22em]
+		\item Identifique a consulta, os documentos e a dimensão de seus vetores. Diferencie os vetores escolhidos didaticamente dos produzidos pelo modelo.
+		\item Calcule ou registre as pontuações de similaridade e a ordenação resultante. Explique por que esses valores são \emph{pontuações de comparação}, e não probabilidades de acerto.
+		\item Represente todos os vetores em uma mesma base ortonormal distinta. Justifique por que o produto escalar e as pontuações são preservados.
+		\item Discuta por que reduzir a dimensão por projeção não tem, necessariamente, o mesmo efeito.
+		\item No \textit{notebook}, registre a fração de $\|\vec x\|^2$ preservada quando os quatro vetores são projetados em duas dimensões e compare as similaridades antes e depois da projeção. A ordenação dos textos foi mantida?
+	\end{enumerate}
+\end{atividade}
+
+\subsection*{Encerramento}
+
+Uma ideia atravessa o capítulo: \textbf{descrever um conjunto de vetores exige compreender quais combinações são possíveis}. A partir dessa descrição, é possível reconhecer dependências, escolher bases e determinar dimensões. Na comparação de representações numéricas, o produto escalar fornece uma pontuação, e a mudança de coordenadas mostra o que pertence ao vetor e o que pertence apenas à forma de representá-lo.
+
+O caderno termina onde o fio das projeções chega ao fim. No capítulo sobre matriz inversa, a projeção apareceu como uma transformação que perde informação e não pode ser desfeita. No capítulo sobre vetores, tornou-se a decomposição de um vetor segundo uma direção. No capítulo sobre retas e planos, forneceu distâncias e margens de decisão. Neste capítulo, respondeu à pergunta deixada pelos sistemas lineares e explicou como \textit{embeddings} são vistos em menos dimensões. Em cada etapa, a mesma pergunta acompanhou o cálculo: \textbf{o que foi preservado e o que foi descartado?} Saber respondê-la é o que distingue o uso informado de uma ferramenta de IA do uso que apenas confia no resultado.
+
+% =====================================================================
+\section{Exercícios de consolidação}
+\label{sec:rn-exercicios-consolidacao}
+
+Os exercícios estão organizados na ordem da construção conceitual do capítulo. Nos primeiros, \textbf{descreva o conjunto gerado antes de concluir sua forma geométrica}. Quando possível, mostre tanto que as combinações satisfazem a condição encontrada quanto que todos os vetores que a satisfazem podem ser obtidos.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=.9em]
+	\item \textbf{De geradores a uma reta.} Para $\vec u=(2,1)$ e $\vec v=(4,2)$, calcule $a\vec u+b\vec v$, descreva $W=\operatorname{span}\{\vec u,\vec v\}$ com um parâmetro e como uma equação cartesiana. Verifique se $(6,3)$ e $(6,4)$ pertencem a $W$.
+	
+	\item \textbf{De dois vetores ao plano inteiro.} Para $\vec u=(1,2)$ e $\vec v=(2,3)$, mostre como escrever um vetor genérico $(x,y)$ como combinação de $\vec u$ e $\vec v$. Qual é o espaço gerado? Justifique por que o par é LI.
+	
+	\item \textbf{Uma direção nova.} Compare $\operatorname{span}\{(1,2),(2,4)\}$ com $\operatorname{span}\{(1,2),(0,1)\}$. Descreva geometricamente os dois conjuntos e indique uma base e a dimensão de cada um.
+	
+	\item \textbf{Do parâmetro à equação do plano.} Sejam $\vec u=(1,0,2)$ e $\vec v=(0,1,-1)$. Determine a forma paramétrica de $W=\operatorname{span}\{\vec u,\vec v\}$ e elimine os parâmetros para obter uma equação em $x,y,z$. Teste a pertinência de $(2,3,1)$ e $(2,3,0)$.
+	
+	\item \textbf{Equação e geradores.} Escreva $W=\{(x,y,z)\in\mathbb R^3:x-y+2z=0\}$ como espaço gerado por dois vetores LI. Qual é a dimensão? Justifique por que o conjunto é um subespaço.
+	
+	\item \textbf{Reta transladada.} Compare $R_0=\{(x,y):y=-x\}$ com $R_1=\{(x,y):y=-x+2\}$. Qual é um subespaço? Descreva $R_0$ como espaço gerado e explique por que não há um conjunto de vetores cujo espaço gerado seja exatamente $R_1$.
+	
+	\item \textbf{Um contraexemplo.} Seja $S=\{(x,y)\in\mathbb R^2:xy=0\}$. Mostre que $\vec0\in S$, mas que $S$ não é subespaço. Dê dois vetores que mostrem a falha de fechamento.
+	
+	\item \textbf{Sistema homogêneo e LI/LD.} Considere $\vec a=(1,0,1)$, $\vec b=(0,1,1)$ e $\vec c=(1,1,2)$. Resolva o sistema homogêneo associado e conclua LI ou LD. Substitua $\vec c$ por $\vec d=(1,1,3)$ e refaça a conclusão.
+	
+	\item \textbf{Espaço gerado e base em $\mathbb R^4$.} Seja $U=\{(x,y,z,t)\in\mathbb R^4:x+z=0,\ y-t=0\}$. Encontre geradores, verifique que são LI e determine uma base e a dimensão de $U$. Escreva $(2,3,-2,3)$ nessa base.
+	
+	\item \textbf{Encontrar base por escalonamento.} Considere $\vec a=(1,0,1)$, $\vec b=(0,1,1)$, $\vec c=(1,1,2)$ e $\vec d=(1,2,4)$. Encontre uma base do espaço gerado pelas quatro colunas, diga quais vetores eram redundantes e determine a dimensão.
+	
+	\item \textbf{A redundância de um modelo linear.} Quatro solicitações são, respectivamente, texto, imagem, áudio e texto. Monte as três colunas indicadoras e uma coluna de uns. Mostre uma relação linear não trivial e explique por que $100+20x_t+80x_i+50x_a$ tem as mesmas previsões que $150-30x_t+30x_i$.
+	
+	\item \textbf{Produto escalar e ortonormalidade.} Considere $\vec u=(1,1,0)$ e $\vec v=(1,0,1)$. Calcule o produto escalar, as normas e a similaridade do cosseno. Esses vetores são ortogonais? Encontre dois vetores ortonormais que gerem o mesmo plano.
+	
+	\item \textbf{Pontuações de uma busca.} Considere $\vec q=(1,2,0)$ e $\vec d_A=(1,1,0)$, $\vec d_B=(0,1,1)$, $\vec d_C=(1,0,0)$. Calcule as pontuações do cosseno e ordene os documentos. Qual é o significado matemático dessas pontuações? Por que não são probabilidades?
+	
+	\item \textbf{Coordenadas em outra base.} Seja $\mathcal B=((1,0),(1,1))$ e $\vec x=(4,3)$. Calcule $[\vec x]_{\mathcal B}$ por sistema e por matriz inversa. Reconstrua o vetor com as coordenadas encontradas.
+	
+	\item \textbf{Preservação geométrica.} Se $Q$ é uma matriz ortogonal, demonstre que $(Q^T\vec u)\cdot(Q^T\vec v)=\vec u\cdot\vec v$ e conclua que as pontuações do cosseno e a ordem de uma busca não mudam quando todos os vetores são expressos na mesma nova base ortonormal.
+	
+	\item \textbf{O limite da conclusão.} Considere $P(x,y,z)=(x,y,0)$, $\vec q=(1,0,1)$ e $\vec d=(1,0,-1)$. Calcule a similaridade antes e depois de aplicar $P$. Explique por que a projeção não constitui uma mudança de base invertível e por que a similaridade pode mudar.
+	
+	\item \textbf{Projeção sobre um plano.} Seja $W=\operatorname{span}\{(1,1,1),(1,-1,0)\}$. Verifique que os geradores são ortogonais, normalize-os e calcule $\operatorname{proj}_W(1,2,3)$ e a distância de $(1,2,3)$ a $W$. Confira o resultado observando que $W$ é o plano $x+y-2z=0$.
+	
+	\item \textbf{Mínimos quadrados e reta de regressão.} Deseja-se ajustar $y=a+bt$ aos pontos $(0,1)$, $(1,1)$ e $(2,3)$. Escreva o sistema $A\begin{psmallmatrix}a\\b\end{psmallmatrix}=B$, mostre que é impossível, resolva as equações normais e verifique que o resíduo é perpendicular às colunas de $A$.
+	
+	\item \textbf{Matriz de projeção.} Para $Q$ com colunas ortonormais $\vec q_1,\ldots,\vec q_k$ de $\mathbb R^n$, demonstre que $P=QQ^T$ satisfaz $P^T=P$ e $P^2=P$. Explique por que, se $k<n$, $P$ não é invertível.
+\end{enumerate}

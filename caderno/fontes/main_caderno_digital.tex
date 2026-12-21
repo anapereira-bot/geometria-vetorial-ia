@@ -1,0 +1,491 @@
+% ============================================================
+% CADERNO DIGITAL -- MATPA2703 -- GAAL -- UNIFEI
+% Arquivo principal: main_caderno_digital.tex
+%
+% ESTRUTURA DE PASTAS ESPERADA
+%   Caderno_Digital/
+%   ├── main_caderno_digital.tex
+%   ├── Capitulos/                  (sem acento: ver observação abaixo)
+%   │   ├── Cap00_Apresentacao.tex
+%   │   ├── Cap01_Matrizes.tex          ├── Gabarito_Cap01_Matrizes.tex
+%   │   ├── Cap02_Sistemas_Lineares.tex ├── Gabarito_Cap02_Sistemas_Lineares.tex
+%   │   └── ...
+%   ├── atividades_computacionais/
+%   │   └── Atividade_Computacional_01_Operacoes_Matriciais.tex
+%   └── figuras/
+%       ├── assin_hor_compl_RGB_pos.png      (logo da capa)
+%       ├── figuras_vetores/
+%       ├── figuras_retas_planos/
+%       └── figuras_espacos_rn/
+%
+% OBSERVAÇÃO: não use acentos nem espaços em nomes de pastas ou de
+% arquivos chamados por \input ou \includegraphics. "Capítulos" pode
+% falhar com pdflatex; renomeie a pasta para "Capitulos".
+%
+% COMPILAÇÃO: pdflatex duas vezes (sumário, LastPage e referências).
+% ============================================================
+
+\documentclass[a4paper,11pt,openany,oneside]{book}
+
+% ============================================================
+% CODIFICAÇÃO, IDIOMA E TIPOGRAFIA
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+
+\usepackage[autostyle=true]{csquotes}
+
+% ============================================================
+% MATEMÁTICA, TABELAS E FIGURAS
+% ============================================================
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array,booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+
+% ============================================================
+% PÁGINA E ORGANIZAÇÃO DO TEXTO
+% ============================================================
+\usepackage[
+a4paper,
+top=2.25cm,
+bottom=2.15cm,
+inner=2.25cm,
+outer=2.05cm,
+headheight=22pt,
+headsep=0.55cm,
+footskip=0.85cm
+]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage[hypertexnames=false]{hyperref}
+\usepackage{qrcode}
+
+% Sumário: capítulos e seções
+\setcounter{tocdepth}{1}
+
+% ------------------------------------------------------------
+% Links dos notebooks do Colab (atualizar a cada nova versão)
+% O mesmo endereço alimenta o link clicável, o QR code e o texto impresso.
+% ------------------------------------------------------------
+
+\newcommand{\linkACum}{https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC01_Matrizes_Aluno.ipynb}
+
+\newcommand{\linkACdois}{https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC02_Sistemas_Aluno.ipynb}
+
+\newcommand{\linkACtres}{https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/AC03_Inversa_Aluno.ipynb}
+
+% Notebook do Cap. 6 (GAAL_Cap06_Embeddings_Projecoes.ipynb)
+\newcommand{\linkCapSeis}{https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/notebooks/GAAL_Cap06_Embeddings_Projecoes.ipynb}
+
+% \blocolink{endereço}{texto do link}: link clicável + QR code + URL visível
+
+\newcommand{\blocolink}[2]{%
+	\begin{center}
+		\begin{tabular}{@{}m{2.4cm}@{\hspace{0.8em}}m{0.62\textwidth}@{}}
+			\qrcode[height=2.2cm]{#1} &
+			\href{#1}{\textbf{#2}}\par\vspace{2pt}
+			{\scriptsize\nolinkurl{#1}}
+		\end{tabular}
+\end{center}}
+\usepackage{bookmark}
+\usepackage{indentfirst}
+
+% ============================================================
+% IDENTIDADE VISUAL
+% ============================================================
+\definecolor{CorPrincipal}{HTML}{123B5D}
+\definecolor{CorSecundaria}{HTML}{187A8A}
+\definecolor{CorDestaque}{HTML}{E3A72F}
+\definecolor{CorTexto}{HTML}{263238}
+\definecolor{CorClara}{HTML}{EEF4F7}
+\definecolor{CorVerdeClara}{HTML}{EAF5F2}
+\definecolor{CorAmarelaClara}{HTML}{FFF7E2}
+\definecolor{CorCinza}{HTML}{667680}
+
+\color{CorTexto}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=CorPrincipal,
+	urlcolor=CorSecundaria,
+	citecolor=CorPrincipal,
+	pdftitle={Caderno Digital de Geometria Analítica e Álgebra Linear},
+	pdfauthor={Ana P. P. Pereira}
+}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.48em}
+\setcounter{MaxMatrixCols}{20}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.25em,topsep=0.35em}
+\renewcommand{\arraystretch}{1.18}
+% Todas as figuras ficam em figuras/ (ver estrutura de pastas no início
+% deste arquivo). Os capítulos chamam, por exemplo,
+% figuras_vetores/01_segmentos_equivalentes.pdf, que é procurado em
+% figuras/figuras_vetores/.
+\graphicspath{{figuras/}}
+
+% ============================================================
+% DADOS DO CADERNO
+% ============================================================
+% VERSÃO DO ARQUIVO
+% Na última linha deste bloco, troque false por true para gerar a versão
+% de impressão (capa clara e verso da capa em branco). Com false, sai a
+% versão para a tela (capa escura). Não altere a linha \newif.
+\newif\ifversaoimpressa
+\versaoimpressafalse
+%\versaoimpressatrue
+\newcommand{\disciplina}{Geometria Analítica e Álgebra Linear}
+\newcommand{\codigodisciplina}{MATPA2703}
+\newcommand{\sigladisciplina}{GAAL}
+\newcommand{\nomedocente}{Ana P. P. Pereira}
+\newcommand{\professora}{Profa. \nomedocente}
+\newcommand{\semestre}{2026.2}
+\newcommand{\tituloprojeto}{A Geometria Vetorial da Inteligência Artificial}
+\newcommand{\subtituloprojeto}{Matrizes, projeções e \textit{embeddings} como contextos\\para a aprendizagem de Álgebra Linear}
+\newcommand{\versaocaderno}{$1^a$ edição -- dezembro de 2026}
+
+% ============================================================
+% TÍTULOS E CABEÇALHOS
+% ============================================================
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\color{CorPrincipal}}
+{\filleft\fontsize{46}{46}\selectfont\color{CorSecundaria!35}\thechapter}
+{-2.1ex}
+{\titlerule[1.2pt]\vspace{0.8ex}\Huge}
+\titlespacing*{\chapter}{0pt}{-1.2cm}{1.2cm}
+
+\titleformat{\section}
+{\Large\bfseries\color{CorPrincipal}}
+{\thesection}{0.65em}{}
+\titleformat{\subsection}
+{\large\bfseries\color{CorSecundaria}}
+{\thesubsection}{0.65em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{CorCinza}\codigodisciplina\ -- \sigladisciplina}
+\fancyhead[R]{\small\color{CorCinza}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\color{CorCinza}\professora}
+\fancyfoot[R]{\small\color{CorCinza}\thepage\ de \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CorSecundaria!55}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[L]{\small\color{CorCinza}\professora}
+	\fancyfoot[R]{\small\color{CorCinza}\thepage\ de \pageref*{LastPage}}
+	\renewcommand{\headrulewidth}{0pt}
+	\renewcommand{\footrulewidth}{0pt}
+}
+
+% ============================================================
+% AMBIENTES DIDÁTICOS REUTILIZÁVEIS
+% ============================================================
+\tcbset{
+	caderno/.style={
+		enhanced,
+		breakable,
+		boxrule=0.7pt,
+		arc=1.5mm,
+		left=3mm,
+		right=3mm,
+		top=2.4mm,
+		bottom=2.4mm,
+		before skip=0.8em,
+		after skip=0.8em,
+		fonttitle=\bfseries
+	}
+}
+
+\newtcolorbox{perguntanorteadora}[1][Pergunta norteadora]{
+	caderno,
+	title={#1},
+	colback=CorClara,
+	colframe=CorPrincipal,
+	colbacktitle=CorPrincipal,
+	coltitle=white
+}
+
+\newtcolorbox{conexaoia}[1][Conexão com Inteligência Artificial]{
+	caderno,
+	title={#1},
+	colback=CorVerdeClara,
+	colframe=CorSecundaria,
+	colbacktitle=CorSecundaria,
+	coltitle=white
+}
+
+\newtcolorbox{atencao}[1][Atenção]{
+	caderno,
+	title={#1},
+	colback=CorAmarelaClara,
+	colframe=CorDestaque,
+	colbacktitle=CorDestaque,
+	coltitle=CorTexto
+}
+
+\newtcolorbox{atividade}[1][Para pensar e discutir]{
+	caderno,
+	breakable=false,
+	title={#1},
+	colback=white,
+	colframe=CorSecundaria,
+	colbacktitle=CorSecundaria!12,
+	coltitle=CorPrincipal
+}
+
+\newtcolorbox{frasechave}{
+	caderno,
+	breakable=false,
+	colback=CorPrincipal,
+	colframe=CorPrincipal,
+	coltext=white,
+	boxrule=0pt,
+	borderline west={3.5pt}{0pt}{CorDestaque},
+	fontupper=\large\itshape,
+	halign=center
+}
+
+% ============================================================
+% CAPA
+% ============================================================
+\newcommand{\capaCaderno}{%
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\begin{tikzpicture}[remember picture,overlay]
+			% --- fundo e faixas laterais ---
+			\fill[CorPrincipal]
+			(current page.south west) rectangle (current page.north east);
+			\fill[CorSecundaria]
+			(current page.south west) rectangle
+			($(current page.south west)+(1.05cm,\paperheight)$);
+			\fill[CorDestaque]
+			($(current page.south west)+(1.05cm,0)$) rectangle
+			($(current page.south west)+(1.22cm,\paperheight)$);
+			
+			% --- motivo geométrico: projeção ortogonal e nuvem de pontos ---
+			% No sistema girado, a reta de projeção é o eixo horizontal:
+			% um ponto (x,y) é projetado em (x,0).
+			\begin{scope}[shift={($(current page.south west)+(7.6cm,7.2cm)$)},
+				rotate=18]
+				% reta (subespaço) sobre a qual se projeta
+				\draw[white!40!CorPrincipal, line width=0.7pt] (-5.5,0) -- (16,0);
+				% nuvem de pontos e suas projeções
+				\foreach \x/\y in {-3.2/1.1, -2.1/-0.9, -0.8/1.6, 0.4/-1.4,
+					1.7/0.7, 2.9/-0.6, 4.4/1.9, 5.6/-1.7,
+					7.1/1.2, 8.3/-0.8, 9.6/1.5, 10.9/-1.2,
+					12.2/0.6, 13.4/-1.6}{
+					\draw[white!35!CorPrincipal, densely dashed, line width=0.45pt]
+					(\x,\y) -- (\x,0);
+					\fill[white!65!CorPrincipal] (\x,\y) circle (2pt);
+					\fill[CorDestaque!85!white] (\x,0) circle (1.3pt);
+				}
+				% vetores u e v e a projeção de u sobre v
+				\coordinate (O) at (0,0);
+				\coordinate (U) at (6.39,4.81);
+				\coordinate (P) at (6.39,0);
+				\draw[white!75!CorPrincipal, densely dashed, line width=0.7pt]
+				(U) -- (P);
+				\draw[white!75!CorPrincipal, line width=0.6pt]
+				($(P)+(-0.32,0)$) -- ($(P)+(-0.32,0.32)$) -- ($(P)+(0,0.32)$);
+				\draw[-latex, white!85!CorPrincipal, line width=1.3pt] (O) -- (9.6,0)
+				node[pos=1, below right, white!85!CorPrincipal, font=\large] {$\vec v$};
+				\draw[-latex, CorDestaque, line width=2.2pt] (O) -- (P);
+				\draw[-latex, white, line width=1.6pt] (O) -- (U)
+				node[pos=1, above left, white, font=\large] {$\vec u$};
+				\node[CorDestaque, below=5pt, font=\normalsize] at ($(O)!0.55!(P)$)
+				{$\operatorname{proj}_{\vec v}\vec u$};
+				\fill[white] (O) circle (2pt);
+			\end{scope}
+			
+			% --- logo institucional ---
+			\node[
+			anchor=north east,
+			fill=white,
+			rounded corners=1.5mm,
+			inner xsep=5mm,
+			inner ysep=3.5mm
+			] at ($(current page.north east)+(-1.25cm,-1.2cm)$) {%
+				\IfFileExists{figuras/assin_hor_compl_RGB_pos.png}
+				{\includegraphics[height=1.25cm]{assin_hor_compl_RGB_pos.png}}
+				{\textcolor{CorPrincipal}{\bfseries\Large UNIFEI}}%
+			};
+		\end{tikzpicture}
+		
+		\vspace*{3.6cm}
+		\hspace*{0.75cm}
+		\begin{minipage}{0.84\textwidth}
+			{\color{CorDestaque}\large\bfseries CADERNO DIGITAL\par}
+			\vspace{0.3cm}
+			{\color{CorDestaque}\rule{3.2cm}{1.5pt}\par}
+			\vspace{0.6cm}
+			{\color{white}\fontsize{30}{35}\selectfont\bfseries
+				Geometria Analítica e\\Álgebra Linear\par}
+			\vspace{0.8cm}
+			{\color{white}\Large\bfseries \tituloprojeto\par}
+			\vspace{0.3cm}
+			{\color{white!80!CorPrincipal}\large \subtituloprojeto\par}
+		\end{minipage}
+		
+		\vfill
+		\hspace*{0.75cm}
+		\begin{minipage}{0.84\textwidth}
+			{\color{CorDestaque}\rule{\linewidth}{0.6pt}\par}
+			\vspace{0.3cm}
+			{\color{white}\large\bfseries \codigodisciplina\ -- \sigladisciplina
+				\hfill \normalsize\mdseries Semestre \semestre\par}
+			\vspace{0.2cm}
+			{\color{white!80!CorPrincipal}\small
+				Engenharia de Software (ESO) e Bacharelado em Inteligência Artificial (BIA)\\
+				Docente: \nomedocente \hfill Versão: \versaocaderno\par}
+		\end{minipage}
+		\vspace*{1.1cm}
+	\end{titlepage}
+}
+
+
+% ============================================================
+% CAPA PARA IMPRESSÃO
+% Fundo branco e motivo em traço fino: pouca tinta, boa leitura em
+% impressora a laser ou jato de tinta, colorida ou em tons de cinza.
+% ============================================================
+\newcommand{\capaImpressa}{%
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\begin{tikzpicture}[remember picture,overlay]
+			% --- faixa lateral estreita ---
+			\fill[CorPrincipal]
+			(current page.south west) rectangle
+			($(current page.south west)+(0.45cm,\paperheight)$);
+			\fill[CorDestaque]
+			($(current page.south west)+(0.45cm,0)$) rectangle
+			($(current page.south west)+(0.57cm,\paperheight)$);
+			
+			% --- motivo geométrico em traço: projeção ortogonal ---
+			\begin{scope}[shift={($(current page.south west)+(7.6cm,7.2cm)$)},
+				rotate=18]
+				\draw[CorCinza!45, line width=0.6pt] (-5.5,0) -- (16,0);
+				\foreach \x/\y in {-3.2/1.1, -2.1/-0.9, -0.8/1.6, 0.4/-1.4,
+					1.7/0.7, 2.9/-0.6, 4.4/1.9, 5.6/-1.7,
+					7.1/1.2, 8.3/-0.8, 9.6/1.5, 10.9/-1.2,
+					12.2/0.6, 13.4/-1.6}{
+					\draw[CorCinza!40, densely dashed, line width=0.4pt] (\x,\y) -- (\x,0);
+					\draw[CorSecundaria!70, line width=0.6pt, fill=white] (\x,\y) circle (2pt);
+					\fill[CorDestaque] (\x,0) circle (1.3pt);
+				}
+				\coordinate (O) at (0,0);
+				\coordinate (U) at (6.39,4.81);
+				\coordinate (P) at (6.39,0);
+				\draw[CorPrincipal!60, densely dashed, line width=0.7pt] (U) -- (P);
+				\draw[CorPrincipal!60, line width=0.6pt]
+				($(P)+(-0.32,0)$) -- ($(P)+(-0.32,0.32)$) -- ($(P)+(0,0.32)$);
+				\draw[-latex, CorSecundaria, line width=1.2pt] (O) -- (9.6,0)
+				node[pos=1, below right, CorSecundaria, font=\large] {$\vec v$};
+				\draw[-latex, CorDestaque, line width=2.2pt] (O) -- (P);
+				\draw[-latex, CorPrincipal, line width=1.6pt] (O) -- (U)
+				node[pos=1, above left, CorPrincipal, font=\large] {$\vec u$};
+				\node[CorDestaque!80!black, below=5pt, font=\normalsize] at ($(O)!0.55!(P)$)
+				{$\operatorname{proj}_{\vec v}\vec u$};
+				\fill[CorPrincipal] (O) circle (2pt);
+			\end{scope}
+			
+			% --- logo institucional (versão positiva, sem caixa) ---
+			\node[anchor=north east] at ($(current page.north east)+(-1.25cm,-1.2cm)$) {%
+				\IfFileExists{figuras/assin_hor_compl_RGB_pos.png}
+				{\includegraphics[height=1.25cm]{assin_hor_compl_RGB_pos.png}}
+				{\textcolor{CorPrincipal}{\bfseries\Large UNIFEI}}%
+			};
+		\end{tikzpicture}
+		
+		\vspace*{3.6cm}
+		\hspace*{0.75cm}
+		\begin{minipage}{0.84\textwidth}
+			{\color{CorSecundaria}\large\bfseries CADERNO DE ESTUDOS\par}
+			\vspace{0.3cm}
+			{\color{CorDestaque}\rule{3.2cm}{1.5pt}\par}
+			\vspace{0.6cm}
+			{\color{CorPrincipal}\fontsize{30}{35}\selectfont\bfseries
+				Geometria Analítica e\\Álgebra Linear\par}
+			\vspace{0.8cm}
+			{\color{CorPrincipal}\Large\bfseries \tituloprojeto\par}
+			\vspace{0.3cm}
+			{\color{CorCinza}\large \subtituloprojeto\par}
+		\end{minipage}
+		
+		\vfill
+		\hspace*{0.75cm}
+		\begin{minipage}{0.84\textwidth}
+			{\color{CorDestaque}\rule{\linewidth}{0.6pt}\par}
+			\vspace{0.3cm}
+			{\color{CorPrincipal}\large\bfseries \codigodisciplina\ -- \sigladisciplina
+				\hfill \normalsize\mdseries Semestre \semestre\par}
+			\vspace{0.2cm}
+			{\color{CorCinza}\small
+				Engenharia de Software (ESO) e Bacharelado em Inteligência Artificial (BIA)\\
+				Docente: \nomedocente \hfill Versão: \versaocaderno\par}
+		\end{minipage}
+		\vspace*{1.1cm}
+	\end{titlepage}
+	% Verso da capa em branco: a Apresentação começa numa página ímpar
+	% quando o caderno é impresso frente e verso.
+	\thispagestyle{empty}\mbox{}\newpage
+}
+
+% ============================================================
+% DOCUMENTO
+% ============================================================
+\begin{document}
+	
+	\ifversaoimpressa
+	\capaImpressa
+	\else
+	\capaCaderno
+	\fi
+	
+	\pagenumbering{arabic}
+	
+	\input{Capitulos/Cap000_Licenca}
+	
+	
+	\input{Capitulos/Cap00_Apresentacao}
+	
+	\tableofcontents
+	
+	% ------------------------------------------------------------
+	% Capítulos e gabaritos
+	% Descomente cada par à medida que o capítulo revisado for
+	% colocado em Capitulos/ com o nome indicado.
+	% ------------------------------------------------------------
+	
+	\input{Capitulos/Cap01_Matrizes}
+	\input{Capitulos/Gabarito_Cap01_Matrizes}
+	
+	\input{Capitulos/Cap02_Sistemas_Lineares}
+	\input{Capitulos/Gabarito_Cap02_Sistemas_Lineares}
+	
+	\input{Capitulos/Cap03_Matriz_Inversa_Determinantes}
+	\input{Capitulos/Gabarito_Cap03_Matriz_Inversa_Determinantes}
+	
+	\input{Capitulos/Cap04_Vetores}
+	\input{Capitulos/Gabarito_Cap04_Vetores}
+	
+	\input{Capitulos/Cap05_Retas_Planos}
+	\input{Capitulos/Gabarito_Cap05_Retas_Planos}
+	
+	\input{Capitulos/Cap06_Espacos_Rn}
+	\input{Capitulos/Gabarito_Cap06_Espacos_Rn}
+	
+	% ------------------------------------------------------------
+	% Referências (lista comentada, ABNT)
+	% ------------------------------------------------------------
+	\input{Capitulos/Referencias}
+	
+\end{document}

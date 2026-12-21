@@ -1,0 +1,196 @@
+\section{Atividade computacional -- Operações matriciais}
+\label{sec:atividade-computacional-matrizes}
+
+A atividade a seguir deverá ser desenvolvida em um \textit{notebook}, como parte
+das atividades do projeto.
+
+\begin{perguntanorteadora}[Questão orientadora]
+	Como utilizar um \textit{notebook} para realizar operações com matrizes de
+	ordens maiores sem perder o controle sobre as condições matemáticas que tornam
+	essas operações válidas?
+\end{perguntanorteadora}
+
+\subsection*{Objetivos}
+
+Ao concluir a atividade, espera-se que o estudante seja capaz de:
+
+\begin{itemize}
+	\item construir matrizes a partir de regras matemáticas;
+	\item distinguir multiplicação elemento a elemento e multiplicação matricial;
+	\item prever e verificar as ordens das matrizes envolvidas;
+	\item conferir computacionalmente propriedades da transposta e da simetria;
+	\item relacionar índices matemáticos aos índices utilizados pelo NumPy;
+	\item interpretar resultados e mensagens de erro, em vez de apenas executar
+	comandos.
+\end{itemize}
+
+% --- Orientações (antes em Orientacoes_Atividades_Computacionais.tex) ---
+\subsection*{Orientações para a atividade no Google Colab}
+
+Esta atividade articula três registros: a previsão matemática, a execução em
+Python e a interpretação do resultado. O código não substitui a justificativa
+matemática. Antes de executar cada operação, registre no \textit{notebook} o
+resultado esperado, ao menos quanto à existência da operação, à ordem da matriz
+obtida e à propriedade que será verificada.
+
+\begin{atencao}[Antes de começar]
+	Os índices de uma matriz são indicados matematicamente a partir de $1$.
+	No NumPy, os índices começam em $0$. Assim, o elemento $c_{11}$ é acessado
+	por \texttt{C[0, 0]}, enquanto $c_{45}$ é acessado por
+	\texttt{C[3, 4]}.
+\end{atencao}
+
+\begin{enumerate}[label=\arabic*.]
+	
+	\item Acesse o \textit{notebook} da atividade pelo endereço:
+	
+	\blocolink{\linkACum}{Abrir o \textit{notebook} no Google Colab}
+	
+	\item Em seguida, abra-o no \textit{Google Colab} e salve uma cópia em seu Google Drive.
+	
+	\item Renomeie a cópia segundo o padrão
+	\begin{center}
+		\small\texttt{Atividade\_Computacional\_01\_Matrizes\_TURMA\_NomeSobrenome.ipynb}
+	\end{center}
+	e preencha a identificação solicitada.
+	
+	\item Mantenha os enunciados e a ordem das seções. Novas células podem ser
+	acrescentadas sempre que ajudarem a organizar o raciocínio.
+	
+	\item Em cada etapa, apresente:
+	\begin{enumerate}[label=\alph*)]
+		\item a previsão ou justificativa matemática;
+		\item o código utilizado;
+		\item o resultado obtido;
+		\item uma interpretação breve do resultado.
+	\end{enumerate}
+	
+	\item Quando uma mensagem de erro fizer parte da investigação, registre-a e
+	explique o que ela informa. Não basta apenas reproduzir a mensagem.
+	
+	\item Antes de finalizar a atividade, reinicie o ambiente de execução e
+	utilize a opção \textit{Executar tudo}. O arquivo final deve concluir a
+	execução sem erros não explicados e preservar as saídas produzidas.
+	
+	\item Caso a entrega seja solicitada, envie o arquivo \texttt{.ipynb} e o
+	endereço de compartilhamento com permissão de visualização, conforme o canal
+	indicado pela professora.
+\end{enumerate}
+
+\begin{conexaoia}[Uso responsável de ferramentas de IA]
+	O uso de uma ferramenta de IA deve ser registrado no próprio
+	\textit{notebook}, indicando sua finalidade e como os resultados foram
+	verificados. O estudante continua responsável pelo código, pelos cálculos e
+	pelas explicações apresentadas e deve ser capaz de justificá-los.
+\end{conexaoia}
+
+\subsection*{O que será observado}
+
+\begin{itemize}
+	\item compreensão das ordens e da compatibilidade das operações;
+	\item correção e legibilidade do código;
+	\item presença de verificações matemáticas ou computacionais;
+	\item interpretação dos resultados e das mensagens de erro;
+	\item clareza do registro e declaração do eventual uso de IA.
+\end{itemize}
+% --- Fim das orientações ---
+
+\subsection*{Enunciado}
+
+Considere as matrizes
+
+$$
+A=(a_{ij})_{12\times 8},
+\qquad
+a_{ij}=\bigl((i+2j)\bmod 5\bigr)-2,
+$$
+
+e
+
+$$
+B=(b_{jk})_{8\times 6},
+\qquad
+b_{jk}=\bigl((3j+k)\bmod 7\bigr)-3,
+$$
+
+\noindent em que $r\bmod q$ representa o resto da divisão de $r$ por $q$,
+pertencente ao conjunto $\{0,1,\ldots,q-1\}$. Nas fórmulas acima, os índices
+matemáticos começam em $1$.
+
+Desenvolva as etapas seguintes utilizando Python e a biblioteca NumPy.
+
+\begin{enumerate}[label=\alph*)]
+	\item Construa as matrizes $A$ e $B$, apresente-as no
+	\textit{notebook} e verifique se suas ordens são as esperadas.
+	
+	\item Determine, \textbf{antes de executar o código}, se o produto
+	
+	$$
+	C=AB
+	$$
+	
+	está definido e qual deve ser sua ordem. Registre a justificativa.
+	
+	\item Calcule $C$ utilizando o operador matricial apropriado e apresente a
+	matriz obtida.
+	
+	\item Registre separadamente os valores de
+	
+	$$
+	c_{11},\qquad c_{45}
+	\qquad\text{e}\qquad c_{12,6}.
+	$$
+	
+	Tenha atenção à diferença entre os índices matemáticos e os índices do
+	NumPy.
+	
+	\item Confirme manualmente o valor de $c_{11}$, apresentando o produto
+	entre a primeira linha de $A$ e a primeira coluna de $B$.
+	
+	\item Verifique computacionalmente a propriedade
+	
+	$$
+	(AB)^{T}=B^{T}A^{T}.
+	$$
+	
+	Informe qual comando foi utilizado para testar a igualdade e explique por
+	que ele é adequado neste caso.
+	
+	\item Calcule
+	
+	$$
+	D=A^{T}A
+	$$
+	
+	e verifique computacionalmente se $D$ é simétrica. Em seguida, justifique
+	matematicamente por que esse resultado era esperado.
+	
+	\item Compare, separadamente, os comandos
+	
+	\begin{center}
+		\texttt{A * B}
+		\qquad\text{e}\qquad
+		\texttt{A @ B}.
+	\end{center}
+	
+	Explique a operação que cada um tenta realizar e interprete a mensagem
+	obtida no primeiro caso. A mensagem de erro deve ser capturada no
+	\textit{notebook}, para que a execução das células seguintes não seja
+	interrompida.
+	
+	\item Em um parágrafo curto, explique por que o uso do
+	\textit{notebook} se torna útil quando as matrizes assumem ordens maiores
+	que aquelas utilizadas nos cálculos manuais. Sua resposta deve mencionar
+	também o que ainda precisa ser compreendido ou verificado pelo usuário.
+\end{enumerate}
+
+\begin{atividade}[Síntese individual]
+	Sem consultar a saída do programa, responda: se $A$ fosse substituída por
+	uma matriz de ordem $20\times 8$, mantendo-se $B$, quais itens da atividade
+	teriam seus resultados alterados? Justifique sem refazer os cálculos.
+\end{atividade}
+
+\begin{frasechave}
+	Automatizar o cálculo não automatiza a escolha da operação nem a interpretação
+	do resultado.
+\end{frasechave}

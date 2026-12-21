@@ -1,0 +1,632 @@
+% ================================================================
+% Gabarito do Capítulo 4 -- Vetores
+% ================================================================
+
+\section{Gabarito}
+%\addcontentsline{toc}{chapter}{Respostas e resoluções --- Capítulo 4}
+%\markboth{Gabarito --- Capítulo 4}{Gabarito --- Capítulo 4}
+
+São resolvidas as \textbf{14 atividades} distribuídas ao longo do
+capítulo e os \textbf{36 exercícios de consolidação}. Nas questões conceituais, as
+respostas indicam os argumentos matemáticos essenciais; formulações
+alternativas equivalentes são admissíveis.
+
+\section*{Respostas às atividades do capítulo}
+
+\noindent\textbf{Atividade 1 --- Observação geométrica.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Não. Duas setas podem ter mesmo comprimento e direções ou sentidos diferentes; por exemplo, $(1,0)$ e $(0,1)$ têm norma $1$, mas não são iguais.
+\item Preservam-se comprimento, direção e sentido, isto é, o deslocamento representado pela seta.
+\item Em geral, não: $\overrightarrow{BA}=-\overrightarrow{AB}$. Os comprimentos são iguais e os sentidos opostos. Se $A=B$, ambos representam o vetor nulo.
+\end{enumerate}
+
+\noindent\textbf{Atividade 2 --- Da seta para as coordenadas.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\overrightarrow{AB}=(1+2,3-1)=(3,2)$ e $\overrightarrow{CD}=(5-2,1+1)=(3,2)$.
+\item Sim. As coordenadas coincidem, logo os segmentos orientados representam o mesmo vetor livre.
+\item $\overrightarrow{BA}=(-3,-2)=-\overrightarrow{AB}$.
+\item $X-B=-2(3,2)=(-6,-4)$ e, como $B=(1,3)$, $\boxed{X=(-5,-1)}$. O fator $-2$ inverte o sentido e duplica o comprimento.
+\end{enumerate}
+
+\noindent\textbf{Atividade 3 --- Primeiro contato com $\mathbb R^n$.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Cinco componentes. Dois vetores de $\mathbb R^5$ são iguais se, e somente se, todas as cinco coordenadas correspondentes são iguais.
+\item $\overrightarrow{AB}=(3-1,1-0,-2+2,-1-3)=\boxed{(2,1,0,-4)}$.
+\item O desenho em $\mathbb R^2$ ilustra relações como soma, escala e produto interno. As regras algébricas estendem-se por componentes a $\mathbb R^{100}$, sem exigir representação espacial de cem eixos.
+\end{enumerate}
+
+\noindent\textbf{Atividade 4 --- Da regra ponta-cauda a uma condição geométrica.}
+Em um paralelogramo $ABCD$, as arestas opostas orientadas
+$\overrightarrow{AB}$ e $\overrightarrow{DC}$ são iguais. Assim,
+$B-A=C-D$, isto é, $D=A+C-B$. Para os pontos dados,
+\[
+D=(0,1)+(4,5)-(3,2)=\boxed{(1,4)}.
+\]
+Conferência: $\overrightarrow{AB}=(3,1)$ e $\overrightarrow{DC}=(3,1)$.
+
+\noindent\textbf{Atividade 5 --- Propriedades e identificação de erro.}
+Dados $\vec u=(2,-1,3)$ e $\vec v=(-1,4,0)$:
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u+\vec v=(1,3,3)$ e $2(\vec u+\vec v)=(2,6,6)$;
+$2\vec u+2\vec v=(4,-2,6)+(-2,8,0)=(2,6,6)$. A igualdade decorre da distributividade real em cada componente.
+\item $2(\vec u+\vec v)-\vec u=\vec u+2\vec v=\boxed{(0,7,3)}$.
+\item $2\vec x=3\vec v-\vec u=(-5,13,-3)$; portanto,
+$\boxed{\vec x=(-5/2,13/2,-3/2)}$.
+\item A distributividade exige multiplicar os \emph{dois} termos:
+$2(\vec u-\vec v)=2\vec u-2\vec v=(6,-10,6)$,
+mas $2\vec u-\vec v=(5,-6,6)$. Logo, a igualdade proposta é falsa.
+\end{enumerate}
+
+\noindent\textbf{Atividade 6 --- Interpretação e cálculo.}
+Para $\vec u=(1,2,-1)$ e $\vec v=(3,-1,2)$:
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u+\vec v=\boxed{(4,1,1)}$,
+$\vec u-\vec v=\boxed{(-2,3,-3)}$ e
+$2\vec u-\vec v=\boxed{(-1,5,-4)}$.
+\item $-\vec u=(-1,-2,1)$ preserva a direção e o comprimento de $\vec u$, invertendo o sentido.
+\item A adição componente a componente exige vetores do mesmo espaço. Não há soma canônica entre vetores de $\mathbb R^2$ e $\mathbb R^3$ sem definir previamente uma identificação ou uma transformação.
+\end{enumerate}
+
+\noindent\textbf{Atividade 7 --- Norma e distância.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\|(3,4)\|=\sqrt{3^2+4^2}=\boxed{5}$, o comprimento do vetor.
+\item $\overrightarrow{PQ}=(2,3,-2)$ e
+$d(P,Q)=\sqrt{4+9+4}=\boxed{\sqrt{17}}$.
+\item A diferença é $(2,1,-3,0)$; a distância é
+$\boxed{\sqrt{4+1+9}=\sqrt{14}}$.
+\item Não: $(1,0)$ e $(0,1)$ possuem norma $1$, mas são vetores distintos.
+\end{enumerate}
+
+\noindent\textbf{Atividade 8 --- Incógnita e ortogonalidade.}
+\[
+\vec u\cdot\vec v_t=(1,2,-1)\cdot(t,1,1)=t+1.
+\]
+Como ambos são não nulos para todo $t$, o ângulo é reto se
+$\boxed{t=-1}$, agudo se $\boxed{t>-1}$ e obtuso se $\boxed{t<-1}$.
+
+\noindent\textbf{Atividade 9 --- Definição e geometria do produto interno.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $(1,2)\cdot(2,-1)=2-2=\boxed{0}$. Os vetores não nulos são ortogonais.
+\item $(2,-1,2)\cdot(2,-1,2)=4+1+4=9=\|(2,-1,2)\|^2$.
+\item O produto escalar é $1$, ambas as normas são $\sqrt2$ e
+$\cos\theta=1/2$. Portanto, $\boxed{\theta=60^\circ}$.
+\item O denominador $\|\vec u\|\,\|\vec v\|$ seria zero; por isso o ângulo entre vetores não está definido quando algum deles é nulo.
+\item A frase desconsidera o significado geométrico: o produto interno determina comprimentos, ângulos, ortogonalidade e projeções, sob um produto interno especificado.
+\end{enumerate}
+
+\noindent\textbf{Atividade 10 --- Comparar medidas e decidir.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\operatorname{sim}_{\cos}(\vec p,\vec q)=1$ e
+$\operatorname{sim}_{\cos}(\vec p,\vec r)=1/\sqrt2$.
+O mais alinhado é $\vec q$.
+\item $d(\vec p,\vec q)=3$ e $d(\vec p,\vec r)=1$.
+O mais próximo, sem normalização, é $\vec r$.
+\item $\widehat{\vec p}=\widehat{\vec q}=(1,0)$ e
+$\widehat{\vec r}=(1/\sqrt2,1/\sqrt2)$.
+Logo, $d(\widehat{\vec p},\widehat{\vec q})=0$ e
+$\displaystyle d(\widehat{\vec p},\widehat{\vec r})=\sqrt{2-\sqrt2}$.
+Após a normalização, maior cosseno e menor distância são equivalentes.
+\item Não sem justificativa: normalizar elimina a informação de módulo, que pode representar a intensidade física relevante.
+\end{enumerate}
+
+\noindent\textbf{Atividade 11 --- Projeção ortogonal.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\cdot\vec v=4$ e $\|\vec v\|^2=2$; logo
+$\operatorname{proj}_{\vec v}\vec u=2(1,1)=\boxed{(2,2)}$ e a componente
+ortogonal é $\boxed{(1,-1)}$. Verificação: $(1,-1)\cdot(1,1)=0$ e
+$\|\vec u\|^2=10=8+2$.
+\item $\vec u\cdot\vec v=2-3=-1$ e $\|\vec v\|^2=2$; logo
+$\operatorname{proj}_{\vec v}\vec u=-\tfrac12(1,0,-1)=\boxed{\left(-\tfrac12,0,\tfrac12\right)}$.
+O sentido é oposto ao de $\vec v$ porque $\vec u\cdot\vec v<0$, isto é, o
+ângulo entre os vetores é obtuso. A componente ortogonal é
+$\left(\tfrac52,-1,\tfrac52\right)$, e de fato
+$\tfrac52-\tfrac52=0$.
+\item
+$\displaystyle\operatorname{proj}_{\mu\vec v}\vec u
+=\frac{\vec u\cdot(\mu\vec v)}{\|\mu\vec v\|^2}\,\mu\vec v
+=\frac{\mu^2\,(\vec u\cdot\vec v)}{\mu^2\|\vec v\|^2}\,\vec v
+=\operatorname{proj}_{\vec v}\vec u.$
+\item $\vec a\cdot\vec r=2$ e $\|\vec r\|=1$; componente vertical
+$\boxed{(0,0,2)}$, de comprimento $2$; componente horizontal
+$\boxed{(1,2,0)}$, de comprimento $\sqrt5$. Confere: $9=4+5=\|\vec a\|^2$.
+\item Falsa. Pelo item (a),
+$\operatorname{proj}_{\vec v}\vec u=(2,2)$, enquanto
+$\operatorname{proj}_{\vec u}\vec v=\tfrac{4}{10}(3,1)=\left(\tfrac65,\tfrac25\right)$.
+A primeira é paralela a $\vec v$; a segunda, a $\vec u$.
+\end{enumerate}
+
+\noindent\textbf{Atividade 12 --- Produto vetorial.}
+Para $\vec u=(2,-1,0)$ e $\vec v=(0,1,2)$:
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\times\vec v=\boxed{(-2,-4,2)}$ e
+$\vec v\times\vec u=\boxed{(2,4,-2)}$; a ordem inverte o sinal.
+\item $(-2,-4,2)\cdot(2,-1,0)=-4+4=0$ e
+$(-2,-4,2)\cdot(0,1,2)=-4+4=0$. A área do triângulo é
+$\tfrac12\sqrt{4+16+4}=\boxed{\sqrt6}$.
+\item $\vec u\times(4,-2,t)=(-t,-2t,0)$; logo
+$\boxed{t=0}$. Nesse caso $\vec w_0=2\vec u$.
+\item O produto vetorial usual associa a dois vetores de $\mathbb R^3$ um vetor de $\mathbb R^3$ perpendicular a ambos, com orientação determinada; sua fórmula de três componentes não define um produto vetorial usual análogo em $\mathbb R^4$.
+\end{enumerate}
+
+\noindent\textbf{Atividade 13 --- Produto misto.}
+Com $\vec a=(1,0,1)$, $\vec b=(0,2,1)$ e $\vec c_t=(t,1,2)$:
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec a\times\vec b=(-2,-1,2)$ e
+$[\vec a,\vec b,\vec c_t]=-2t-1+4=\boxed{3-2t}$.
+\item $\begin{vmatrix}1&0&1\\0&2&1\\t&1&2\end{vmatrix}
+=4-1-2t=3-2t$, confirmando o resultado.
+\item A coplanaridade ocorre quando $3-2t=0$, ou seja,
+$\boxed{t=3/2}$; o volume do paralelepípedo é nulo.
+\item Em $t=1$, o produto misto vale $1$; o paralelepípedo tem volume $1$ e o tetraedro, $1/6$. Trocar os dois primeiros vetores muda apenas o sinal do produto misto, não os volumes.
+\end{enumerate}
+
+\noindent\textbf{Atividade 14 --- Duas leituras com a mesma norma.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\|\vec a\|=10$ e $\|\vec b'\|=\sqrt{36+64}=10$,
+mas $(0,0,10)\neq(0,6,8)$.
+\item $\cos\theta=\dfrac{80}{100}=\boxed{4/5}$ e
+$\vec a\times\vec b'=\boxed{(-60,0,0)}$.
+\item As leituras possuem a mesma intensidade e não estão alinhadas perfeitamente; o ângulo entre elas é $\arccos(4/5)$. Isso não determina a orientação completa do dispositivo: um acelerômetro isolado não identifica, por exemplo, a rotação em torno da direção da gravidade.
+\end{enumerate}
+
+\clearpage
+\section*{Exercícios de consolidação --- Bloco I}
+\noindent\emph{Representação, operações e relações geométricas.}
+
+\noindent\textbf{Exercício 1 --- Reconstrução de deslocamentos.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $B=A+\vec u=(2,-1,3)+(-2,4,1)=\boxed{(0,3,4)}$ e
+$D=C+\vec u=(0,2,-2)+(-2,4,1)=\boxed{(-2,6,-1)}$.
+\item $\overrightarrow{BA}=-\vec u=(2,-4,-1)=\overrightarrow{DC}$.
+A igualdade expressa deslocamentos equivalentes, não coincidência dos pontos de partida ou chegada.
+\end{enumerate}
+
+\noindent\textbf{Exercício 2 --- Equação vetorial.}
+Como $\overrightarrow{PQ}=Q-P=(6,-1,-2)$,
+\[
+3\vec x=\overrightarrow{PQ}+2\vec u-\vec v
+=(6,-1,-2)+(2,-4,4)-(2,1,-1)=(6,-6,3).
+\]
+Logo, $\boxed{\vec x=(2,-2,1)}$. Verificação:
+$3\vec x-2\vec u+\vec v=(6,-6,3)-(2,-4,4)+(2,1,-1)=(6,-1,-2)$.
+
+\noindent\textbf{Exercício 3 --- Paralelogramo sem desenho.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $D=A+C-B=(1,0)+(6,5)-(4,2)=\boxed{(3,3)}$.
+\item O ponto médio de $AC$ é $((1+6)/2,(0+5)/2)=(7/2,5/2)$.
+O de $BD$ é $((4+3)/2,(2+3)/2)=(7/2,5/2)$; as diagonais se bissetam.
+\item Não. Conhecer apenas $A$ e $B$ não determina $C$, nem $D$; há infinitos paralelogramos com o mesmo lado $AB$.
+\end{enumerate}
+
+\noindent\textbf{Exercício 4 --- Colinearidade no espaço.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\overrightarrow{PQ}=(1,2,2)$ e $\overrightarrow{PR}=(3,6,6)=3\overrightarrow{PQ}$; portanto, os pontos são colineares.
+\item Como os vetores são paralelos, $\overrightarrow{PQ}\times\overrightarrow{PR}=\vec0$, o critério equivalente, pois $\overrightarrow{PQ}\ne\vec0$.
+\item $\overrightarrow{PS}=(2,4,5)$ não é múltiplo de $(1,2,2)$: as duas primeiras componentes exigem $t=2$, mas a última exigiria $5=4$. Portanto, $S$ não pertence ao mesmo alinhamento.
+\end{enumerate}
+
+\noindent\textbf{Exercício 5 --- Divisão de um deslocamento.}
+$\overrightarrow{AB}=(6,-3,3)$, então
+$M=A+\frac23\overrightarrow{AB}=(-1,2,0)+(4,-2,2)=\boxed{(3,0,2)}$.
+Além disso, $\overrightarrow{MB}=B-M=(2,-1,1)=\frac13\overrightarrow{AB}$.
+Como $0<2/3<1$, o ponto $M$ está no segmento $AB$.
+
+\section*{Exercícios de consolidação --- Bloco II}
+\noindent\emph{Norma, produto escalar, similaridade e ortogonalidade.}
+
+\noindent\textbf{Exercício 6 --- Uma condição de distância, duas soluções.}
+\[
+d(A,B_t)^2=(t-1)^2+(1+2)^2+(0-2)^2=(t-1)^2+13.
+\]
+Exigir $d(A,B_t)=\sqrt{14}$ equivale a $(t-1)^2=1$.
+Assim, $\boxed{t=0\ \text{ou}\ t=2}$. São exatamente duas soluções porque a equação quadrática foi completamente resolvida.
+
+\noindent\textbf{Exercício 7 --- Ângulos sem arco cosseno.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\cdot\vec v_t=t+1=0$ fornece $\boxed{t=-1}$.
+\item Como ambos os vetores são não nulos, o ângulo é agudo para $t>-1$, reto para $t=-1$ e obtuso para $t<-1$, segundo o sinal de $t+1$.
+\item Não: $\vec v_t=(t,1,1)$ sempre possui duas componentes iguais a $1$. A não nulidade garante que o ângulo esteja definido.
+\end{enumerate}
+
+\noindent\textbf{Exercício 8 --- Duas informações sobre o mesmo par.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\cdot\vec v=1$, $\|\vec u\|=\|\vec v\|=\sqrt2$,
+portanto $\cos\theta=1/2$ e $\boxed{\theta=60^\circ}$.
+Como $\vec u-\vec v=(0,1,-1)$, $\boxed{\|\vec u-\vec v\|=\sqrt2}$.
+\item $\|\vec u-\vec v\|^2=2$ e
+$\|\vec u\|^2+\|\vec v\|^2-2\vec u\cdot\vec v=2+2-2=2$.
+\item A distância depende também do ângulo ou do produto escalar:
+$\|\vec u-\vec v\|^2=\|\vec u\|^2+\|\vec v\|^2-2\vec u\cdot\vec v$.
+As normas sozinhas não determinam o último termo.
+\end{enumerate}
+
+\noindent\textbf{Exercício 9 --- Diagonais de um paralelogramo.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Partindo de uma origem comum, uma diagonal é $\vec a+\vec b$; a outra é representada por $\vec a-\vec b$ ou por seu oposto.
+\item $(\vec a+\vec b)\cdot(\vec a-\vec b)=\|\vec a\|^2-\|\vec b\|^2=0$
+quando os lados adjacentes têm igual comprimento. Logo, \textbf{as diagonais de um losango são perpendiculares}.
+\item Se $\vec a=(2,0)$ e $\vec b=(0,1)$, então
+$(\vec a+\vec b)\cdot(\vec a-\vec b)=4-1=3\ne0$.
+\end{enumerate}
+
+\noindent\textbf{Exercício 10 --- Reconstrução de vetor com norma prescrita.}
+As duas equações escalares são $x_1+x_2=4$ e $x_1-x_2=0$.
+Portanto, $x_1=x_2=2$. Da norma,
+\[
+\|\vec x\|^2=2^2+2^2+x_3^2=9
+\quad\Longrightarrow\quad x_3^2=1.
+\]
+As duas soluções são $\boxed{(2,2,1)\ \text{e}\ (2,2,-1)}$.
+A condição quadrática de norma admite os dois sinais da terceira coordenada; por isso, três condições não implicam necessariamente solução única.
+
+\noindent\textbf{Exercício 11 --- Geometria em $\mathbb R^4$.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\|\vec p\|=\|\vec q\|=\sqrt2$ e $\|\vec r\|=2\sqrt2$.
+Temos $\vec p\cdot\vec q=1$ e $\vec p\cdot\vec r=-4$;
+logo $\boxed{\angle(\vec p,\vec q)=60^\circ}$ e
+$\boxed{\angle(\vec p,\vec r)=180^\circ}$.
+\item $d(\vec p,\vec q)=\sqrt{0^2+1^2+(-1)^2+0^2}=\boxed{\sqrt2}$;
+$d(\vec p,\vec r)=\|(3,3,0,0)\|=\boxed{3\sqrt2}$.
+\item A multiplicação por $-2$ preserva a reta-direção (paralelismo), inverte o sentido e duplica a norma. Por isso, a similaridade do cosseno é $-1$, não $1$.
+\end{enumerate}
+
+\noindent\textbf{Exercício 12 --- Alinhamento não é proximidade.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Para $\vec u=(2,0)$, $\vec v=(5,0)$ e
+$\vec w=(3/2,1/2)$,
+\[
+\operatorname{sim}_{\cos}(\vec u,\vec v)=1,
+\qquad \operatorname{sim}_{\cos}(\vec u,\vec w)=\frac3{\sqrt{10}},
+\]
+\[
+d(\vec u,\vec v)=3,\qquad
+ d(\vec u,\vec w)=\sqrt{(1/2)^2+(-1/2)^2}=\frac1{\sqrt2}.
+\]
+\item O maior cosseno escolhe $\vec v$, enquanto a menor distância escolhe $\vec w$. O primeiro critério valoriza direção; o segundo, separação entre as extremidades.
+\item Para $\widehat{\vec a}=\vec a/\|\vec a\|$ e
+$\widehat{\vec b}=\vec b/\|\vec b\|$,
+\[
+\|\widehat{\vec a}-\widehat{\vec b}\|^2
+=\|\widehat{\vec a}\|^2+\|\widehat{\vec b}\|^2
+-2\widehat{\vec a}\cdot\widehat{\vec b}
+=2-2\operatorname{sim}_{\cos}(\vec a,\vec b).
+\]
+Assim, depois de normalizar, maximizar cosseno e minimizar distância produzem a mesma ordenação.
+\end{enumerate}
+
+\noindent\textbf{Exercício 13 --- Limiar entre duas referências.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Como $\|\vec x_t\|=\sqrt{t^2+2}$, $\|\vec p\|=\sqrt2$ e $\|\vec q\|=2$,
+\[
+\operatorname{sim}_{\cos}(\vec x_t,\vec p)=
+\frac{t+1}{\sqrt2\sqrt{t^2+2}},\qquad
+\operatorname{sim}_{\cos}(\vec x_t,\vec q)=\frac1{\sqrt{t^2+2}}.
+\]
+\item O empate ocorre se $t+1=\sqrt2$, isto é,
+$\boxed{t=\sqrt2-1}$. Para $t>\sqrt2-1$, vence $\vec p$; para $t<\sqrt2-1$, vence $\vec q$.
+\item O empate exige uma regra adicional de desempate. Não há valor de $t$ que torne a similaridade indefinida, pois as leituras $\vec x_t=(t,1,1)$ e as duas referências nunca são nulas.
+\end{enumerate}
+
+\section*{Exercícios de consolidação --- Bloco III}
+\noindent\emph{Produto vetorial: perpendicularidade, paralelismo e áreas.}
+
+\noindent\textbf{Exercício 14 --- Cálculo e verificação independente.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\times\vec v=\boxed{(2,-3,-4)}$.
+\item $(2,-3,-4)\cdot(1,2,-1)=2-6+4=0$ e
+$(2,-3,-4)\cdot(2,0,1)=4-4=0$.
+\item A área do triângulo é $\tfrac12\|\vec u\times\vec v\|=\boxed{\sqrt{29}/2}$.
+\end{enumerate}
+
+\noindent\textbf{Exercício 15 --- Paralelismo com parâmetro.}
+\[
+(2,k,-2)\times(1,3,-1)=(6-k,0,6-k).
+\]
+A condição de paralelismo é $\boxed{k=6}$. Com esse valor,
+$\vec u=(2,6,-2)=2(1,3,-1)=2\vec v$, confirmando a proporcionalidade.
+
+\noindent\textbf{Exercício 16 --- Colinearidade e área.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\overrightarrow{AB}=(2,1,1)$ e $\overrightarrow{AC_k}=(4,k,2)$;
+\[
+\overrightarrow{AB}\times\overrightarrow{AC_k}
+=(2-k,0,2k-4)=(2-k)(1,0,-2).
+\]
+A colinearidade ocorre se $\boxed{k=2}$.
+\item $\displaystyle \boxed{A_{ABC_k}=\frac{\sqrt5}{2}|k-2|}$.
+\item A área anula-se quando os vetores que partem de $A$ são paralelos, isto é, quando os três pontos são colineares.
+\end{enumerate}
+
+\noindent\textbf{Exercício 17 --- Vetor perpendicular com condição adicional.}
+Por equações escalares, $x_1+x_3=0$, $x_2+x_3=0$ e $x_3=3$;
+logo, $\boxed{\vec x=(-3,-3,3)}$.
+Alternativamente, $\vec u\times\vec v=(-1,-1,1)$ e
+$\vec x=3(\vec u\times\vec v)$. A última condição fixa o fator multiplicativo.
+
+\noindent\textbf{Exercício 18 --- Produto vetorial sem coordenadas.}
+Pela bilinearidade e antissimetria,
+\[
+(2\vec u-\vec v)\times(\vec u+3\vec v)
+=6(\vec u\times\vec v)-\vec v\times\vec u
+=7(\vec u\times\vec v).
+\]
+Consequentemente, o módulo solicitado é $\boxed{7\cdot6=42}$.
+
+\noindent\textbf{Exercício 19 --- Áreas relacionadas.}
+$\overrightarrow{PQ}=(2,1,1)$ e $\overrightarrow{PR}=(1,3,2)$, logo
+$\overrightarrow{PQ}\times\overrightarrow{PR}=(-1,-3,5)$.
+Assim, $\boxed{A_{PQR}=\sqrt{35}/2}$. Como
+$\overrightarrow{PM}=(\overrightarrow{PQ}+\overrightarrow{PR})/2$,
+\[
+\overrightarrow{PQ}\times\overrightarrow{PM}
+=\frac12\overrightarrow{PQ}\times\overrightarrow{PR}.
+\]
+Portanto $\boxed{A_{PQM}=\sqrt{35}/4}$.
+
+\noindent\textbf{Exercício 20 --- Produtos diferentes.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\cdot\vec v=2\cdot5\cos30^\circ=\boxed{5\sqrt3}$;
+$\|\vec u\times\vec v\|=10\sin30^\circ=\boxed{5}$;
+$\boxed{A_{\triangle}=5/2}$.
+\item Para $150^\circ$, o produto escalar torna-se $-5\sqrt3$;
+o módulo do produto vetorial permanece $5$ e a área do triângulo, $5/2$.
+\item Não: as normas e o ângulo fixam o \emph{módulo} do produto vetorial,
+mas não as coordenadas de sua direção normal, que dependem da posição e orientação dos vetores no referencial.
+\end{enumerate}
+
+\section*{Exercícios de consolidação --- Bloco IV}
+\noindent\emph{Síntese, problemas inversos e análise crítica.}
+
+\noindent\textbf{Exercício 21 --- Reconstrução a partir de produto vetorial.}
+Primeiro, $\vec u\cdot\vec v=3-3=0$, como é necessário para existir
+$\vec x$ com $\vec u\times\vec x=\vec v$.
+Para $\vec x=(x_1,x_2,x_3)$,
+\[
+(1,1,0)\times\vec x=(x_3,-x_3,x_2-x_1)=(3,-3,-3).
+\]
+Portanto $x_3=3$ e $x_2-x_1=-3$. A condição
+$\vec x\cdot(1,0,0)=x_1=2$ fornece $x_2=-1$.
+Concluímos $\boxed{\vec x=(2,-1,3)}$.
+A segunda igualdade elimina a liberdade que restaria na componente paralela a $\vec u$.
+
+\noindent\textbf{Exercício 22 --- Diagonais do cubo.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec d\cdot\vec f=2$, $\|\vec d\|=\sqrt3$ e
+$\|\vec f\|=\sqrt2$. Assim,
+$\displaystyle\boxed{\cos\theta=\frac{2}{\sqrt6}=\sqrt{\frac23}}$ e
+$\boxed{\theta=\arccos(\sqrt{2/3})}$.
+\item Para a direção $(1,0,0)$, o cosseno é $1/\sqrt3$.
+Como $\sqrt{2/3}>1/\sqrt3$ e o arco cosseno é decrescente em $[-1,1]$,
+\emph{o ângulo com a aresta é maior} do que o ângulo com a diagonal da face.
+\end{enumerate}
+
+\noindent\textbf{Exercício 23 --- Leituras de sensor e classificação.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\|\vec a\|=\|\vec b\|=10$ e $\|\vec c\|=9$;
+$\operatorname{sim}_{\cos}(\vec a,\vec b)=80/100=\boxed{4/5}$ e
+$\operatorname{sim}_{\cos}(\vec a,\vec c)=\boxed{1}$.
+\item $d(\vec a,\vec b)=\sqrt{6^2+(-2)^2}=\boxed{2\sqrt{10}}$,
+$d(\vec a,\vec c)=\boxed{1}$;
+$\vec a\times\vec b=\boxed{(-60,0,0)}$ e
+$\vec a\times\vec c=\vec0$.
+O vetor $\vec c$ é paralelo a $\vec a$ e muito próximo dele; $\vec b$ tem mesmo módulo de $\vec a$, mas outra direção.
+\item Na ordem $(+\vec e_1,-\vec e_1,+\vec e_2,-\vec e_2,+\vec e_3,-\vec e_3)$,
+as seis similaridades com $\vec b$ são
+\[
+\boxed{(0,0,3/5,-3/5,4/5,-4/5)}.
+\]
+Vence $+\vec e_3$. Para $\vec b'=(0,1,1)$, há empate entre
+$+\vec e_2$ e $+\vec e_3$, ambas com similaridade $1/\sqrt2$; a regra
+não produz classe única sem desempate.
+\item A afirmação é falsa: igualdade de módulos não implica igualdade de direções, ainda menos orientação completa da placa. Um acelerômetro isolado não determina o ângulo de rotação em torno da gravidade (\emph{yaw}); movimento e ruído também afetam as leituras.
+\end{enumerate}
+
+\noindent\textbf{Exercício 24 --- Métrica em $\mathbb R^4$.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Como $\vec q=2\vec p$, tem-se
+$\operatorname{sim}_{\cos}(\vec p,\vec q)=\boxed{1}$.
+Além disso, $\vec p\cdot\vec r=2$, $\|\vec p\|=\sqrt6$ e
+$\|\vec r\|=\sqrt2$, então
+$\operatorname{sim}_{\cos}(\vec p,\vec r)=\boxed{1/\sqrt3}$.
+As distâncias são $\boxed{d(\vec p,\vec q)=\sqrt6}$ e
+$\boxed{d(\vec p,\vec r)=2}$.
+\item Por cosseno vence $\vec q$, pois $1>1/\sqrt3$.
+Por distância vence $\vec r$, pois $2<\sqrt6$.
+\item Normalizados, $\widehat{\vec q}=\widehat{\vec p}$ e
+$\|\widehat{\vec p}-\widehat{\vec q}\|=0$,
+enquanto
+$\|\widehat{\vec p}-\widehat{\vec r}\|=\sqrt{2-2/\sqrt3}>0$.
+Logo, não há divergência: os dois critérios preferem $\vec q$.
+Similaridade é uma medida geométrica, não uma probabilidade calibrada de classe.
+\item Não. O produto vetorial usual de três componentes está definido para
+$\mathbb R^3$, e aqui os vetores pertencem a $\mathbb R^4$.
+\end{enumerate}
+
+\noindent\textbf{Exercício 25 --- Auditoria de afirmações de IA.}
+\begin{enumerate}[label=\Roman*),leftmargin=*]
+\item \textbf{Incorreta.} Para vetores não nulos, produto interno zero indica
+\emph{ortogonalidade}, não paralelismo: $(1,0)\cdot(0,1)=0$.
+Se um vetor for nulo, o produto também será zero, mas o ângulo não estará definido.
+\item \textbf{Incorreta.} O módulo do produto vetorial é a área do
+\emph{paralelogramo}; a área do triângulo é
+$\tfrac12\|\vec u\times\vec v\|$.
+Por exemplo, $(1,0,0)$ e $(0,1,0)$ produzem área de triângulo $1/2$.
+\item \textbf{Incorreta.} A fórmula usual do produto vetorial produz
+um vetor tridimensional; não se aplica diretamente a $\mathbb R^{100}$.
+\item \textbf{Incorreta nas duas partes.} Cosseno igual a $1$ significa
+vetores não nulos com mesmo sentido, não necessariamente iguais:
+$(1,0)$ e $(3,0)$ têm similaridade $1$. Similaridade $0{,}9$
+não corresponde, por si, a uma probabilidade de $90\%$ de mesma classe.
+Com vetor nulo, a similaridade nem sequer está definida.
+\end{enumerate}
+
+\noindent\textbf{Exercício 26 --- Demonstração em qualquer dimensão.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Expandindo os quadrados por produto interno,
+\begin{align*}
+\|\vec u+\vec v\|^2&=\|\vec u\|^2+2\vec u\cdot\vec v+\|\vec v\|^2,\\
+\|\vec u-\vec v\|^2&=\|\vec u\|^2-2\vec u\cdot\vec v+\|\vec v\|^2.
+\end{align*}
+Somando, obtemos
+$\boxed{\|\vec u+\vec v\|^2+\|\vec u-\vec v\|^2=2\|\vec u\|^2+2\|\vec v\|^2}$.
+\item $(\vec u+\vec v)\cdot(\vec u-\vec v)=\|\vec u\|^2-\|\vec v\|^2=0$ se as normas forem iguais. Logo, os vetores resultantes são ortogonais no sentido do produto interno, mesmo se algum deles for nulo (nesse caso não há ângulo geométrico definido).
+\item O Exercício 9 é a interpretação bidimensional: os vetores
+$\vec u+\vec v$ e $\vec u-\vec v$ representam as diagonais do paralelogramo construído com os lados $\vec u$ e $\vec v$.
+\end{enumerate}
+
+\section*{Exercícios de consolidação --- Bloco V}
+\noindent\emph{Produto misto, coplanaridade, volume e orientação.}
+
+\noindent\textbf{Exercício 27 --- Produto vetorial e volume.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Para $\vec u=(1,2,0)$, $\vec v=(-1,1,1)$ e $\vec w=(2,0,1)$,
+\[
+\vec u\times\vec v=(2,-1,3),\qquad
+(\vec u\times\vec v)\cdot\vec w=4+0+3=\boxed{7}.
+\]
+Pelo determinante,
+$\begin{vmatrix}1&2&0\\-1&1&1\\2&0&1\end{vmatrix}=\boxed{7}$.
+\item Volume do paralelepípedo: $\boxed{7}$.
+Volume do tetraedro: $\boxed{7/6}$, pois corresponde a um sexto do paralelepípedo construído sobre os mesmos três vetores.
+\item $[\vec v,\vec u,\vec w]=\boxed{-7}$ pela troca de duas linhas.
+O volume é não negativo e usa valor absoluto, portanto permanece $7$ (ou $7/6$ para o tetraedro).
+\end{enumerate}
+
+\noindent\textbf{Exercício 28 --- Coplanaridade com parâmetro.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\times\vec v=(5,-2,1)$ e
+$[\vec u,\vec v,\vec w_k]=(5,-2,1)\cdot(3,k,1)=16-2k$.
+Portanto $\boxed{k=8}$.
+\item Para $k=8$, $\vec w_8=(3,8,1)$ e
+$\boxed{\vec w_8=3\vec u+2\vec v}$, pois
+$3(1,2,-1)+2(0,1,2)=(3,8,1)$.
+\item Os vetores $\vec u,\vec v$ são independentes porque
+$\vec u\times\vec v\ne\vec0$; eles geram um plano. Produto misto nulo indica que $\vec w_8$ pertence a esse plano. Se os dois primeiros vetores fossem paralelos, o produto misto seria zero para todo $\vec w$, sem garantir uma combinação linear deles.
+\end{enumerate}
+
+\noindent\textbf{Exercício 29 --- Tetraedro por quatro pontos.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\overrightarrow{AB}=(2,1,0)$,
+$\overrightarrow{AC}=(0,2,1)$ e
+$\overrightarrow{AD}=(1,1,3)$.
+Como $\overrightarrow{AB}\times\overrightarrow{AC}=(1,-2,4)$,
+\[
+[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}]
+=(1,-2,4)\cdot(1,1,3)=1-2+12=\boxed{11}.
+\]
+\item $\boxed{V_{ABCD}=11/6}$. O fator $1/6$ decorre da relação entre o volume do tetraedro e o paralelepípedo com três arestas que partem de $A$.
+\item Trocar $B$ e $C$ muda o produto misto para $-11$, mas não seu módulo; assim, o volume continua $11/6$.
+\end{enumerate}
+
+\noindent\textbf{Exercício 30 --- Propriedades sem coordenadas.}
+Sabendo que $[\vec u,\vec v,\vec w]=-12$:
+\[
+\begin{aligned}
+[\vec v,\vec w,\vec u]&=\boxed{-12}&&\text{(permutação cíclica)},\\
+[\vec v,\vec u,\vec w]&=\boxed{12}&&\text{(troca de duas linhas)},\\
+[2\vec u,\vec v-\vec w,\vec w]&=\boxed{-24}&&\text{(linearidade; termo repetido nulo)},\\
+[\vec u,\vec v+\vec u,\vec w]&=\boxed{-12}&&\text{(linearidade; termo repetido nulo)}.
+\end{aligned}
+\]
+O número $-12$ indica orientação, não volume negativo.
+O volume geométrico associado vale $\boxed{12}$.
+
+\noindent\textbf{Exercício 31 --- Inversão do volume orientado.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item O produto misto é
+$[\vec u,\vec v,\vec w_t]=-2t$, logo $-2t=4$ fornece
+$\boxed{t=-2}$.
+\item Para coplanaridade, $-2t=0$, portanto $\boxed{t=0}$.
+\item Para \emph{volume geométrico} $4$, exige-se
+$|-2t|=4$; logo $\boxed{t=\pm2}$. O item (a) fixa também o sinal da orientação, enquanto o volume ignora esse sinal.
+\end{enumerate}
+
+\noindent\textbf{Exercício 32 --- Auditoria de conclusões sobre coplanaridade.}
+\begin{enumerate}[label=\Roman*),leftmargin=*]
+\item \textbf{Falsa.} Produto misto nulo significa dependência linear e
+coplanaridade dos três vetores (considerados com origem comum), não
+paralelismo de todos. Contraexemplo:
+$\vec u=(1,0,0)$, $\vec v=(0,1,0)$, $\vec w=(1,1,0)$ têm
+produto misto zero, mas não são todos paralelos.
+\item \textbf{Falsa.} Se os dois primeiros vetores forem dependentes,
+$[\vec u,\vec v,\vec w]=0$ para qualquer $\vec w$, mesmo quando
+$\vec w\notin\operatorname{span}\{\vec u,\vec v\}$.
+Por exemplo, com $\vec u=(1,0,0)$, $\vec v=(2,0,0)$ e
+$\vec w=(0,1,0)$ o produto misto vale zero, mas não existem
+$a,b$ tais que $\vec w=a\vec u+b\vec v$.
+A inferência de combinação linear é válida quando $\vec u,\vec v$
+são linearmente independentes.
+\item \textbf{Falsa.} Trocar duas linhas do determinante muda o
+\emph{sinal} do produto misto, mas não seu módulo. Como o volume do
+tetraedro é $|[\vec u,\vec v,\vec w]|/6$, ele é preservado.
+\end{enumerate}
+
+\section*{Exercícios de consolidação --- Bloco VI}
+
+\noindent\textbf{Exercício 33 --- Decomposição completa.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec u\cdot\vec v=8-2+2=8$ e $\|\vec v\|^2=9$. Logo,
+$$
+\operatorname{proj}_{\vec v}\vec u=\tfrac89(2,1,2)=\left(\tfrac{16}9,\tfrac89,\tfrac{16}9\right),
+\qquad
+\vec u-\operatorname{proj}_{\vec v}\vec u=\left(\tfrac{20}9,-\tfrac{26}9,-\tfrac79\right).
+$$
+\item $\left(\tfrac{20}9,-\tfrac{26}9,-\tfrac79\right)\cdot(2,1,2)
+=\tfrac{40-26-14}{9}=0$. Além disso,
+$\|\operatorname{proj}_{\vec v}\vec u\|^2=\tfrac{64}{9}$ e
+$\|\vec u-\operatorname{proj}_{\vec v}\vec u\|^2=\tfrac{1125}{81}=\tfrac{125}{9}$,
+cuja soma é $\tfrac{189}{9}=21=\|\vec u\|^2$.
+\item Componente escalar: $\dfrac{\vec u\cdot\vec v}{\|\vec v\|}=\boxed{\tfrac83}$;
+$\cos\theta=\dfrac{8}{\sqrt{21}\cdot3}=\dfrac{8}{3\sqrt{21}}$.
+\end{enumerate}
+
+\noindent\textbf{Exercício 34 --- Distância de um ponto a uma reta pela origem.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\overrightarrow{OA}\cdot\vec v=3+8=11$ e $\|\vec v\|^2=25$; o ponto
+mais próximo é $\tfrac{11}{25}(3,4)=\boxed{\left(\tfrac{33}{25},\tfrac{44}{25}\right)}$.
+\item A componente ortogonal é
+$\left(-\tfrac{8}{25},\tfrac{6}{25}\right)$, de comprimento
+$\tfrac{10}{25}=\boxed{\tfrac25}$.
+\item Para qualquer ponto $t\vec v$ da reta,
+$\overrightarrow{OA}-t\vec v=(\overrightarrow{OA}-\operatorname{proj}_{\vec v}\overrightarrow{OA})
++(\operatorname{proj}_{\vec v}\overrightarrow{OA}-t\vec v)$, e as duas parcelas
+são ortogonais. Por Pitágoras, o quadrado da distância é
+$\tfrac{4}{25}+\|\operatorname{proj}_{\vec v}\overrightarrow{OA}-t\vec v\|^2\ge\tfrac{4}{25}$,
+com igualdade apenas no ponto encontrado em (a).
+\end{enumerate}
+
+\noindent\textbf{Exercício 35 --- Matriz de projeção.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $P=\dfrac15\begin{pmatrix}1&2\\2&4\end{pmatrix}$ e
+$P\begin{pmatrix}5\\0\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$, que é
+$\operatorname{proj}_{\vec v}(5,0)$.
+\item $P^2=\dfrac1{25}\begin{pmatrix}5&10\\10&20\end{pmatrix}=P$ e
+$\det(P)=\dfrac{1\cdot4-2\cdot2}{25}=0$.
+\item $\vec h=(-2,1)$ satisfaz $P\vec h=\vec0$: toda a direção perpendicular a
+$\vec v$ é levada ao vetor nulo. Vetores que diferem por um múltiplo de
+$\vec h$ têm a mesma projeção, e por isso $P$ não é invertível.
+\end{enumerate}
+
+\noindent\textbf{Exercício 36 --- Retirar uma direção altera as comparações.}
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item $\vec x\cdot\vec y=3+3+4=10$ e $\|\vec x\|=\|\vec y\|=\sqrt{14}$; logo
+$\operatorname{sim}_{\cos}(\vec x,\vec y)=\tfrac{10}{14}=\boxed{\tfrac57}$.
+\item $\vec x\cdot\vec b=\vec y\cdot\vec b=4$ e $\|\vec b\|^2=2$, de modo que as
+duas projeções valem $(2,2,0)$. Assim, $\vec x'=(1,-1,2)$ e
+$\vec y'=(-1,1,2)$, e ambos têm produto escalar nulo com $(1,1,0)$.
+\item $\vec x'\cdot\vec y'=-1-1+4=2$ e $\|\vec x'\|=\|\vec y'\|=\sqrt6$; logo
+$\operatorname{sim}_{\cos}(\vec x',\vec y')=\boxed{\tfrac13}$. A parte que os
+vetores compartilhavam na direção de $\vec b$ foi retirada; sobrou apenas o
+que difere fora dessa direção, e o alinhamento diminuiu.
+\item Não. Todos os vetores $\vec x'+t\vec b$, com $t\in\mathbb R$, têm a
+mesma componente ortogonal a $\vec b$; conhecer $\vec x'$ não permite saber
+qual deles era o original.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Orientação para correção.}
+Valorizar a justificativa e a verificação das hipóteses: vetores não
+nulos para ângulos e cossenos; representação no mesmo espaço;
+independência dos dois primeiros vetores quando se conclui que um
+terceiro é combinação linear; valor absoluto para volumes.
+Respostas por métodos matematicamente equivalentes são aceitáveis.

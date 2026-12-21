@@ -1,0 +1,3328 @@
+% ============================================================
+% CAPÍTULO 03 -- MATRIZ INVERSA E DETERMINANTES
+% Fragmento para inclusão no Caderno Digital de GAAL
+% ============================================================
+
+\chapter{Matriz Inversa e Determinantes}
+\label{cap:inversa-determinantes}
+
+\begin{perguntanorteadora}
+	\textit{Se um sistema armazena apenas combinações de dados originais, em que
+		condições é possível recuperar exatamente os valores que deram origem a essas
+		combinações?}
+\end{perguntanorteadora}
+
+Nos capítulos anteriores, utilizamos matrizes para organizar dados e sistemas
+lineares para determinar valores desconhecidos a partir de relações entre
+variáveis. Agora vamos retomar essas duas ideias a partir de uma nova pergunta:
+\textbf{quando os dados originais podem ser recuperados depois de terem sido
+	combinados?}
+
+Essa pergunta conduzirá naturalmente à ideia de \textbf{matriz inversa}. Em
+seguida, veremos que o \textbf{determinante} fornece um critério importante para
+decidir se uma matriz quadrada admite ou não essa inversa.
+
+% ============================================================
+\section{Problema Gerador -- Podemos recuperar os dados originais?}
+\label{sec:cap03-problema-gerador}
+% ============================================================
+
+Imagine que um sistema receba dois valores numéricos, $x_1$ e $x_2$. Em vez de
+armazená-los separadamente, o sistema registra duas combinações desses valores:
+
+$$
+y_1=x_1+x_2,
+\qquad
+y_2=x_1-x_2.
+$$
+
+Depois de algum tempo, os valores originais foram perdidos e restaram apenas os
+registros
+
+$$
+y_1=8,
+\qquad
+y_2=2.
+$$
+
+A primeira pergunta é simples:
+
+\begin{center}
+	\textbf{É possível descobrir quais eram os valores originais $x_1$ e $x_2$?}
+\end{center}
+
+Os registros conduzem ao sistema
+
+$$
+\begin{cases}
+	x_1+x_2=8,\\
+	x_1-x_2=2.
+\end{cases}
+$$
+
+\noindent Somando as duas equações,
+
+$$
+2x_1=10,
+$$
+
+\noindent de modo que
+
+$$
+x_1=5.
+$$
+
+Substituindo esse valor em qualquer uma das equações,
+
+$$
+x_2=3.
+$$
+
+Portanto, os dados originais eram
+
+$$
+X=
+\begin{pmatrix}
+	5\\3
+\end{pmatrix}.
+$$
+
+Até aqui, não utilizamos nenhuma ideia nova: resolvemos apenas um sistema linear,
+como no capítulo anterior. Entretanto, podemos organizar o processo em linguagem
+matricial. Se definirmos
+
+$$
+X=
+\begin{pmatrix}
+	x_1\\x_2
+\end{pmatrix},
+\qquad
+Y=
+\begin{pmatrix}
+	y_1\\y_2
+\end{pmatrix},
+$$
+
+\noindent então as duas combinações podem ser escritas como
+
+$$
+Y=AX,
+\qquad
+A=
+\begin{pmatrix}
+	1&1\\
+	1&-1
+\end{pmatrix}.
+$$
+
+Para o caso considerado,
+
+$$
+\begin{pmatrix}
+	8\\2
+\end{pmatrix}
+=
+\begin{pmatrix}
+	1&1\\
+	1&-1
+\end{pmatrix}
+\begin{pmatrix}
+	5\\3
+\end{pmatrix}.
+$$
+
+Agora surge uma pergunta mais interessante. Se o sistema realizasse esse mesmo
+tipo de combinação muitas vezes, com diferentes valores de $x_1$ e $x_2$, seria
+necessário resolver um novo sistema linear a cada conjunto de registros? Ou existe uma matriz associada a $A$ que permita \textbf{desfazer a combinação}
+e recuperar diretamente os dados originais?
+
+Neste exemplo, podemos escrever
+
+$$
+x_1=\frac{y_1+y_2}{2},
+\qquad
+x_2=\frac{y_1-y_2}{2}.
+$$
+
+Logo,
+
+$$
+X=
+\frac12
+\begin{pmatrix}
+	1&1\\
+	1&-1
+\end{pmatrix}Y.
+$$
+
+A matriz
+
+$$
+\frac12
+\begin{pmatrix}
+	1&1\\
+	1&-1
+\end{pmatrix}
+$$
+
+\noindent permite recuperar $X$ a partir de $Y$. Ela desfaz o efeito da matriz
+$A$.
+
+Mas isso será possível para qualquer matriz?
+
+Considere agora outra forma de armazenar os mesmos dois valores:
+
+$$
+z_1=x_1+x_2,
+\qquad
+z_2=2x_1+2x_2.
+$$
+
+Em forma matricial,
+
+$$
+Z=CX,
+\qquad
+C=
+\begin{pmatrix}
+	1&1\\
+	2&2
+\end{pmatrix}.
+$$
+
+Suponha que o sistema tenha armazenado
+
+$$
+Z=
+\begin{pmatrix}
+	8\\16
+\end{pmatrix}.
+$$
+
+Nesse caso, sabemos apenas que
+
+$$
+x_1+x_2=8.
+$$
+
+A segunda equação não acrescenta uma nova informação, pois é apenas o dobro da
+primeira. Assim, todos os pares
+
+$$
+(5,3),\qquad(4,4),\qquad(6,2),\qquad(7,1)
+$$
+
+\noindent produzem exatamente os mesmos registros:
+
+$$
+C
+\begin{pmatrix}
+	5\\3
+\end{pmatrix}
+=
+C
+\begin{pmatrix}
+	4\\4
+\end{pmatrix}
+=
+C
+\begin{pmatrix}
+	6\\2
+\end{pmatrix}
+=
+\begin{pmatrix}
+	8\\16
+\end{pmatrix}.
+$$
+
+Portanto, conhecer $Z$ não é suficiente para descobrir qual foi o vetor original
+$X$. Nesse processo, parte da informação foi perdida.
+
+Chegamos, então, às perguntas que orientarão este capítulo:
+
+\begin{center}
+	\textbf{Quando uma matriz permite recuperar os dados originais?}
+	
+	\textbf{Como construir a matriz que desfaz uma operação matricial?}
+	
+	\textbf{Como reconhecer quando essa recuperação é impossível?}
+\end{center}
+
+\begin{atividade}[Atividade para pensar e discutir do Problema Gerador]
+	Considere novamente
+	
+	$$
+	A=
+	\begin{pmatrix}
+		1&1\\
+		1&-1
+	\end{pmatrix},
+	\qquad
+	C=
+	\begin{pmatrix}
+		1&1\\
+		2&2
+	\end{pmatrix}.
+	$$
+	
+	Sem utilizar ainda a definição formal de matriz inversa, responda:
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Se os registros forem $y_1=12$ e $y_2=4$, quais eram os valores
+		originais $x_1$ e $x_2$?
+		
+		\item Se os registros forem $y_1=7$ e $y_2=-1$, quais eram os valores
+		originais?
+		
+		\item O procedimento utilizado nos itens anteriores depende dos valores de
+		$y_1$ e $y_2$ ou apenas da forma como eles foram construídos a partir de
+		$x_1$ e $x_2$?
+		
+		\item Para $C$, encontre três pares distintos $(x_1,x_2)$ que produzam
+		$Z=(10,20)^T$.
+		
+		\item Explique, com suas palavras, por que o primeiro processo permite
+		recuperar os dados originais e o segundo não.
+		
+		\item Relacione os dois casos com a classificação de sistemas lineares
+		estudada no capítulo anterior: que tipo de solução aparece em cada situação?
+	\end{enumerate}
+\end{atividade}
+
+\begin{conexaoia}[Por que essa ideia aparece em sistemas computacionais?]
+	Dados numéricos frequentemente passam por combinações lineares antes de serem
+	utilizados por algoritmos. Em sistemas de Inteligência Artificial - IA, vetores de
+	características e representações numéricas podem ser multiplicados por matrizes
+	para produzir novas representações. Dependendo da matriz utilizada, diferentes
+	entradas podem permanecer distinguíveis ou podem passar a produzir a mesma
+	saída.
+	
+	Neste capítulo, não precisamos compreender ainda a arquitetura de um modelo de
+	IA. A questão matemática é anterior e mais fundamental: \textbf{quando uma
+		operação matricial preserva informação suficiente para que a entrada possa ser
+		recuperada?}
+\end{conexaoia}
+
+\begin{atencao}[Nem toda transformação precisa ser reversível]
+	Em aplicações reais, perder parte da informação nem sempre é um problema. Há
+	situações em que reduzir ou combinar informações é justamente o objetivo do
+	processamento. Portanto, não estamos afirmando que toda transformação utilizada
+	em computação ou IA deva possuir inversa.
+	
+	Nosso objetivo é compreender matematicamente quando a recuperação exata é
+	possível e quais propriedades da matriz determinam esse comportamento.
+\end{atencao}
+
+% ============================================================
+\section{Matriz inversa}
+\label{sec:cap03-matriz-inversa}
+% ============================================================
+
+Todo número real não nulo $a$ possui um inverso multiplicativo $a^{-1}$ tal
+que
+
+$$
+aa^{-1}=a^{-1}a=1.
+$$
+
+Para matrizes, a ideia é semelhante, mas existe uma diferença decisiva: nem
+toda matriz não nula possui inversa.
+
+\subsection*{Definição}
+
+Seja $A\in\mathbb{R}^{n\times n}$. Dizemos que $A$ é
+\textbf{invertível}, ou \textbf{não singular}, quando existe uma matriz
+$B\in\mathbb{R}^{n\times n}$ tal que
+
+$$
+AB=BA=I_n.
+$$
+
+Nesse caso, $B$ é chamada \textbf{matriz inversa} de $A$ e é denotada por
+
+$$
+B=A^{-1}.
+$$
+
+Portanto,
+
+$$
+AA^{-1}=A^{-1}A=I_n.
+$$
+
+Se não existir uma matriz com essa propriedade, $A$ é chamada
+\textbf{singular} ou \textbf{não invertível}.
+
+\begin{atencao}[$A^{-1}$ não significa $1/A$]
+	A notação $A^{-1}$ indica a matriz inversa. Ela não representa uma divisão
+	entrada a entrada nem uma potência calculada sobre cada elemento de $A$.
+	Também não se define, em geral, uma operação $B/A$ entre matrizes.
+\end{atencao}
+
+\begin{atencao}[É necessário verificar os dois produtos?]
+	Para matrizes quadradas $A$ e $B$ de mesma ordem, se
+	
+	\[
+	AB=I_n,
+	\]
+	
+	\noindent então necessariamente
+	
+	\[
+	BA=I_n.
+	\]
+	
+	\noindent
+	Por isso, em muitos textos, basta verificar um dos produtos para concluir que
+	$B=A^{-1}$. Neste material, adotamos a definição completa,
+	
+	\[
+	AB=BA=I_n,
+	\]
+	
+	\noindent
+	para reforçar que a relação de inversão é simétrica.
+\end{atencao}
+
+\subsection*{Somente matrizes quadradas podem possuir inversa}
+
+Para que as duas igualdades
+
+$$
+AB=I
+\qquad\text{e}\qquad
+BA=I
+$$
+
+\noindent tenham a mesma ordem, $A$ e $B$ precisam ser matrizes quadradas de
+mesma ordem. Assim, no sentido adotado neste curso, somente matrizes quadradas
+podem ser invertíveis.
+
+Isso não significa que toda matriz quadrada seja invertível. A matriz
+
+$$
+C=
+\begin{pmatrix}
+	1&1\\2&2
+\end{pmatrix}
+$$
+
+\noindent do problema gerador é quadrada e, ainda assim, não possui inversa.
+
+\subsection*{Verificando uma candidata a inversa}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	2&1\\1&1
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+	1&-1\\-1&2
+\end{pmatrix}.
+$$
+
+Calculando,
+
+$$
+AB=
+\begin{pmatrix}
+	2&1\\1&1
+\end{pmatrix}
+\begin{pmatrix}
+	1&-1\\-1&2
+\end{pmatrix}
+=
+\begin{pmatrix}
+	1&0\\0&1
+\end{pmatrix}
+=I_2.
+$$
+
+Pela observação anterior, já podemos concluir que $B=A^{-1}$, pois $AB=I_2$.
+De fato, também vale $BA=I_2$. Portanto,
+
+$$
+A^{-1}=B=
+\begin{pmatrix}
+	1&-1\\-1&2
+\end{pmatrix}.
+$$
+
+\begin{atividade}[Verificando inversas]
+	Para cada par de matrizes, determine se $B=A^{-1}$. Não conclua apenas por
+	inspeção: realize os produtos necessários.
+	
+	\begin{enumerate}[label=\alph*)]
+		\item
+		$$
+		A=\begin{pmatrix}3&1\\2&1\end{pmatrix},
+		\qquad
+		B=\begin{pmatrix}1&-1\\-2&3\end{pmatrix}.
+		$$
+		
+		\item
+		$$
+		A=\begin{pmatrix}1&2\\0&1\end{pmatrix},
+		\qquad
+		B=\begin{pmatrix}1&-2\\0&1\end{pmatrix}.
+		$$
+		
+		\item
+		$$
+		A=\begin{pmatrix}1&1\\2&2\end{pmatrix},
+		\qquad
+		B=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.
+		$$
+	\end{enumerate}
+\end{atividade}
+
+\subsection*{A inversa, quando existe, é única}
+
+Suponha que $B$ e $C$ sejam inversas de uma mesma matriz $A$. Então
+
+$$
+AB=BA=I_n
+\qquad\text{e}\qquad
+AC=CA=I_n.
+$$
+
+Logo,
+
+$$
+B=BI_n=B(AC)=(BA)C=I_nC=C.
+$$
+
+Portanto, uma matriz invertível não pode possuir duas inversas diferentes.
+
+\begin{frasechave}
+	A inversa de uma matriz, quando existe, é única e desfaz a ação multiplicativa
+	da matriz.
+\end{frasechave}
+
+% ============================================================
+\section{Propriedades da inversa}
+\label{sec:cap03-propriedades-inversa}
+% ============================================================
+
+As propriedades a seguir permitem manipular expressões com matrizes
+invertíveis sem tratar a inversão como se fosse uma operação escalar.
+
+Se $A$ e $B$ são matrizes quadradas invertíveis de mesma ordem, então:
+
+\begin{enumerate}[label=\arabic*.]
+	\item
+	$$
+	(A^{-1})^{-1}=A;
+	$$
+	
+	\item
+	$$
+	(AB)^{-1}=B^{-1}A^{-1};
+	$$
+	
+	\item
+	$$
+	(A^T)^{-1}=(A^{-1})^T;
+	$$
+	
+	\item para todo inteiro positivo $k$,
+	$$
+	(A^k)^{-1}=(A^{-1})^k.
+	$$
+\end{enumerate}
+
+A segunda propriedade merece atenção especial. A ordem é invertida:
+
+$$
+(AB)^{-1}=B^{-1}A^{-1},
+$$
+
+\noindent e não $A^{-1}B^{-1}$ em geral.
+
+De fato,
+
+$$
+(AB)(B^{-1}A^{-1})
+=A(BB^{-1})A^{-1}
+=AI_nA^{-1}
+=I_n.
+$$
+
+\begin{atividade}[Auditando propriedades da inversa]
+	Classifique cada afirmação como verdadeira ou falsa e justifique.
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Se $A$ é invertível, então $A^{-1}$ também é invertível.
+		\item Se $A$ e $B$ são invertíveis, então $(AB)^{-1}=A^{-1}B^{-1}$.
+		\item Se $A$ é invertível e simétrica, então $A^{-1}$ também é simétrica.
+		\item Se $A^2=I_n$, então $A^{-1}=A$.
+		\item Se $A$ é não invertível, então $A^T$ é necessariamente não invertível.
+	\end{enumerate}
+\end{atividade}
+
+% ============================================================
+\section{Calculando a inversa por Gauss--Jordan}
+\label{sec:cap03-inversa-gauss-jordan}
+% ============================================================
+
+O capítulo anterior desenvolveu o método de Gauss--Jordan para transformar uma
+matriz por operações elementares. A mesma técnica fornece um procedimento para
+calcular a inversa de uma matriz quadrada.
+
+Queremos encontrar uma matriz $X$ tal que
+
+$$
+AX=I_n.
+$$
+
+Podemos interpretar as colunas de $X$ como soluções de $n$ sistemas lineares,
+todos com a mesma matriz de coeficientes $A$ e com termos independentes dados
+pelas colunas de $I_n$. Em vez de resolver esses sistemas separadamente,
+organizamos todos de uma vez na matriz aumentada
+
+$$
+[A\mid I_n].
+$$
+
+Se as operações elementares transformarem o bloco da esquerda em $I_n$, então
+o bloco da direita se transforma em $A^{-1}$:
+
+$$
+[A\mid I_n]
+\sim
+[I_n\mid A^{-1}].
+$$
+
+Se o bloco da esquerda não puder ser reduzido a $I_n$, a matriz $A$ não é
+invertível.
+
+\subsection*{Exemplo completo}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1&2&0\\
+	0&1&1\\
+	1&0&1
+\end{pmatrix}.
+$$
+
+Construímos
+
+$$
+[A\mid I_3]
+=
+\left(
+\begin{array}{ccc|ccc}
+	1&2&0&1&0&0\\
+	0&1&1&0&1&0\\
+	1&0&1&0&0&1
+\end{array}
+\right).
+$$
+
+Aplicando
+
+$$
+L_3\leftarrow L_3-L_1,
+$$
+
+\noindent obtemos
+
+$$
+\left(
+\begin{array}{ccc|ccc}
+	1&2&0&1&0&0\\
+	0&1&1&0&1&0\\
+	0&-2&1&-1&0&1
+\end{array}
+\right).
+$$
+
+Em seguida,
+
+$$
+L_3\leftarrow L_3+2L_2,
+$$
+
+\noindent resulta em
+
+$$
+\left(
+\begin{array}{ccc|ccc}
+	1&2&0&1&0&0\\
+	0&1&1&0&1&0\\
+	0&0&3&-1&2&1
+\end{array}
+\right).
+$$
+
+Dividindo a terceira linha por $3$,
+
+$$
+L_3\leftarrow \frac13L_3,
+$$
+
+\noindent temos
+
+$$
+\left(
+\begin{array}{ccc|ccc}
+	1&2&0&1&0&0\\
+	0&1&1&0&1&0\\
+	0&0&1&-\frac13&\frac23&\frac13
+\end{array}
+\right).
+$$
+
+Agora eliminamos o elemento acima do terceiro pivô:
+
+$$
+L_2\leftarrow L_2-L_3,
+$$
+
+\noindent chegando a
+
+$$
+\left(
+\begin{array}{ccc|ccc}
+	1&2&0&1&0&0\\
+	0&1&0&\frac13&\frac13&-\frac13\\
+	0&0&1&-\frac13&\frac23&\frac13
+\end{array}
+\right).
+$$
+
+Por fim,
+
+$$
+L_1\leftarrow L_1-2L_2,
+$$
+
+\noindent e obtemos
+
+$$
+\left(
+\begin{array}{ccc|ccc}
+	1&0&0&\frac13&-\frac23&\frac23\\
+	0&1&0&\frac13&\frac13&-\frac13\\
+	0&0&1&-\frac13&\frac23&\frac13
+\end{array}
+\right).
+$$
+
+Portanto,
+
+$$
+A^{-1}
+=
+\frac13
+\begin{pmatrix}
+	1&-2&2\\
+	1&1&-1\\
+	-1&2&1
+\end{pmatrix}.
+$$
+
+A verificação final é feita por produto matricial:
+
+$$
+AA^{-1}
+=
+\begin{pmatrix}
+	1&2&0\\
+	0&1&1\\
+	1&0&1
+\end{pmatrix}
+\cdot
+\frac13
+\begin{pmatrix}
+	1&-2&2\\
+	1&1&-1\\
+	-1&2&1
+\end{pmatrix}
+=
+\frac13
+\begin{pmatrix}
+	3&0&0\\
+	0&3&0\\
+	0&0&3
+\end{pmatrix}
+=
+I_3.
+$$
+
+\begin{atencao}[O escalonamento decide se a inversa existe]
+	Não é necessário saber antecipadamente se $A$ possui inversa para iniciar o
+	método. Se o bloco esquerdo de $[A\mid I_n]$ não puder ser transformado em
+	$I_n$, o próprio escalonamento revela que $A$ é singular.
+\end{atencao}
+
+\begin{atividade}[Calculando uma inversa por Gauss--Jordan]
+	Considere
+	
+	$$
+	A=
+	\begin{pmatrix}
+		2&1&0\\
+		1&1&1\\
+		0&2&1
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Construa $[A\mid I_3]$.
+		\item Aplique Gauss--Jordan até obter $[I_3\mid A^{-1}]$.
+		\item Registre as operações elementares utilizadas.
+		\item Verifique o resultado calculando $AA^{-1}$.
+		\item Explique qual característica do bloco esquerdo durante o escalonamento
+		garante que a inversa existe.
+	\end{enumerate}
+\end{atividade}
+
+\begin{atividade}[Reconhecendo uma matriz singular pelo escalonamento]
+	Tente calcular a inversa de
+	
+	$$
+	C=
+	\begin{pmatrix}
+		1&2&1\\
+		2&4&2\\
+		0&1&1
+	\end{pmatrix}
+	$$
+	
+	\noindent pelo método $[C\mid I_3]$. Interrompa quando ficar claro que o bloco
+	da esquerda não poderá se transformar em $I_3$. Identifique a relação entre as
+	linhas de $C$ que explica o resultado.
+\end{atividade}
+
+% ============================================================
+\section{Matriz inversa e sistemas lineares}
+\label{sec:cap03-inversa-sistemas}
+% ============================================================
+
+Se $A$ é uma matriz quadrada invertível, o sistema
+
+$$
+AX=B
+$$
+
+\noindent pode ser resolvido multiplicando os dois lados à esquerda por
+$A^{-1}$:
+
+$$
+A^{-1}AX=A^{-1}B.
+$$
+
+Como
+
+$$
+A^{-1}A=I_n,
+$$
+
+\noindent segue que
+
+$$
+\boxed{X=A^{-1}B}.
+$$
+
+Essa expressão não introduz um novo conjunto de soluções mas descreve a mesma
+solução que seria obtida por Gauss ou Gauss--Jordan.
+
+Além disso, como $A$ é invertível, o sistema $AX=B$ é \textbf{sempre compatível},
+ou seja, possui solução para qualquer vetor $B$ de ordem compatível. A
+existência da inversa garante que podemos calcular explicitamente essa solução.
+
+\subsection*{Exemplo}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	2&1\\
+	1&1
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+	7\\4
+\end{pmatrix}.
+$$
+
+Como
+
+$$
+A^{-1}=
+\begin{pmatrix}
+	1&-1\\-1&2
+\end{pmatrix},
+$$
+
+\noindent temos
+
+$$
+X=A^{-1}B
+=
+\begin{pmatrix}
+	1&-1\\-1&2
+\end{pmatrix}
+\begin{pmatrix}
+	7\\4
+\end{pmatrix}
+=
+\begin{pmatrix}
+	3\\1
+\end{pmatrix}.
+$$
+
+A verificação é
+
+$$
+AX=
+\begin{pmatrix}
+	2&1\\1&1
+\end{pmatrix}
+\begin{pmatrix}
+	3\\1
+\end{pmatrix}
+=
+\begin{pmatrix}
+	7\\4
+\end{pmatrix}
+=B.
+$$
+
+\subsection*{Como uma mudança nos dados se propaga para a solução}
+
+A expressão $X=A^{-1}B$ também mostra como a solução reage a uma alteração
+nos dados. Se o vetor $B$ muda para $B+\Delta B$, então
+$$
+A^{-1}(B+\Delta B)=A^{-1}B+A^{-1}\Delta B,
+\qquad\text{isto é,}\qquad
+\Delta X=A^{-1}\Delta B.
+$$
+No problema dos centros de dados do capítulo anterior, o registro de água
+passou hipoteticamente de $350\,\mathrm{L}$ para $360\,\mathrm{L}$. Como
+$\Delta B=(0,0,10)^T$, a variação da solução é $10$ vezes a terceira coluna
+de $A^{-1}$:
+$$
+\Delta X=10\begin{pmatrix}13/6\\2\\-25/6\end{pmatrix}
+=\begin{pmatrix}65/3\\20\\-125/3\end{pmatrix}
+\approx\begin{pmatrix}21{,}67\\20\\-41{,}67\end{pmatrix}\ \mathrm{GPU\text{-}h}.
+$$
+Somando $\Delta X$ à solução $(325,300,375)$, obtemos exatamente os valores
+$(346{,}\overline{6};\ 320;\ 333{,}\overline{3})$ encontrados naquele capítulo,
+sem resolver um novo sistema. Cada coluna de $A^{-1}$ indica, portanto, como a
+solução responde a uma variação unitária em um dos registros.
+
+\subsection*{Por que a solução é única?}
+
+Se $A$ é invertível e dois vetores $X_1$ e $X_2$ satisfazem
+
+$$
+AX_1=B
+\qquad\text{e}\qquad
+AX_2=B,
+$$
+
+\noindent então
+
+$$
+AX_1=AX_2.
+$$
+
+Multiplicando à esquerda por $A^{-1}$,
+
+$$
+X_1=X_2.
+$$
+
+Portanto, quando $A$ é invertível, o sistema $AX=B$ possui uma única solução
+para todo vetor $B$ de ordem compatível.
+
+% ============================================================
+\section{Inversa, solução única e sistema homogêneo}
+\label{sec:cap03-consolidacao-inversa-sistemas}
+% ============================================================
+
+Antes de introduzir o determinante, vamos consolidar uma relação que é central
+para todo o capítulo: \textbf{matriz inversa, pivôs, solução única e sistema
+	homogêneo não são ideias separadas}. Elas descrevem, por caminhos diferentes, a
+mesma estrutura algébrica.
+
+\begin{atencao}[Posto e invertibilidade]
+	Como vimos no capítulo sobre sistemas lineares, o \textbf{posto} de uma
+	matriz é o número de pivôs de sua forma escalonada. Uma matriz quadrada de
+	ordem $n$ é invertível se, e somente se, seu posto é $n$, isto é, se possui
+	um pivô em cada linha e em cada coluna.
+\end{atencao}
+
+% ------------------------------------------------------------
+\subsection*{A ideia central: toda diferença entre duas soluções resolve o sistema homogêneo}
+% ------------------------------------------------------------
+
+Considere o sistema
+
+$$
+AX=B.
+$$
+
+Suponha que $X_1$ e $X_2$ sejam duas soluções, distintas, desse mesmo sistema. Então
+
+$$
+AX_1=B
+\qquad\text{e}\qquad
+AX_2=B.
+$$
+
+Subtraindo as duas igualdades,
+
+$$
+AX_1-AX_2=0.
+$$
+
+Podemos reescrever esta equação matricial,
+
+$$
+A(X_1-X_2)=0.
+$$
+
+\noindent Como $X_1 \neq X_2$, 
+
+$$
+H=X_1-X_2 \neq 0, 
+$$
+
+\noindent logo $H$ é uma solução não trivial do sistema homogêneo
+
+$$
+AH=0.
+$$
+
+\begin{frasechave}
+	Um sistema linear $AX=B$ possui zero, uma ou infinitas soluções.
+	Se existem pelo menos duas soluções distintas, então existem infinitas
+	soluções. Nesse caso, o sistema homogêneo associado $AX=0$ possui uma solução
+	não trivial.
+\end{frasechave}
+
+A recíproca também é importante. Suponha que $X_p$ seja uma solução particular
+de $AX=B$ e que exista $H\neq0$ tal que
+
+$$
+AH=0.
+$$
+
+Para qualquer número real $t$,
+
+$$
+A(X_p+tH)
+=AX_p+tAH
+=B+t0
+=B.
+$$
+
+\noindent Assim, todos os vetores
+
+$$
+X=X_p+tH,
+\qquad t\in\mathbb{R},
+$$
+
+\noindent também são soluções. Portanto, se o sistema é compatível e o
+homogêneo possui uma solução não trivial, a solução não pode ser única.
+
+Podemos resumir:
+
+% Caso 1
+\begin{center}
+	\begin{minipage}{0.94\textwidth}
+		\begin{tcolorbox}[
+			colback=white,
+			colframe=black!55,
+			boxrule=0.6pt,
+			arc=2mm,
+			left=3mm,
+			right=3mm,
+			top=2mm,
+			bottom=2mm,
+			title=\textbf{Caso 1 -- O sistema homogêneo possui somente a solução trivial},
+			fonttitle=\normalsize
+			]
+			\[
+			AX=0 \qquad\Longrightarrow\qquad X=0
+			\]
+			\noindent
+			Não existe vetor não nulo que seja levado ao vetor zero por $A$.
+			
+			Se o sistema $AX=B$ for compatível, duas soluções distintas não podem existir.
+			Para matrizes quadradas, isso implica que $A$ é invertível e, portanto,
+			para todo $B$, o sistema $AX=B$ possui exatamente uma solução.
+			
+			\[
+			\boxed{AX=B \text{ possui solução única para todo } B.}
+			\]
+		\end{tcolorbox}
+	\end{minipage}
+\end{center}
+
+% Caso 2
+\begin{center}
+	\begin{minipage}{0.94\textwidth}
+		\begin{tcolorbox}[
+			colback=white,
+			colframe=black!55,
+			boxrule=0.6pt,
+			arc=2mm,
+			left=3mm,
+			right=3mm,
+			top=2mm,
+			bottom=2mm,
+			title=\textbf{Caso 2 -- O sistema homogêneo possui solução não trivial},
+			fonttitle=\normalsize
+			]
+			Existe um vetor $H\neq0$ tal que
+			\[
+			AH=0.
+			\]
+			
+			\noindent
+			Se $X_p$ é uma solução particular de $AX=B$, então, para qualquer
+			$t\in\mathbb{R}$,
+			
+			\[
+			A(X_p+tH) = AX_p+tAH = B.
+			\]
+			
+			\noindent
+			Logo,
+			
+			\[
+			\boxed{ X=X_p+tH, \qquad t\in\mathbb{R}, }
+			\]
+			
+			\noindent
+			é uma família infinita de soluções. Portanto,
+			
+			\[
+			\boxed{AX=B \text{ possui infinitas soluções}.}
+			\]
+		\end{tcolorbox}
+	\end{minipage}
+\end{center}
+
+Para uma matriz quadrada $A\in\mathbb{R}^{n\times n}$, a presença de um pivô
+em cada coluna garante também compatibilidade para todo $B\in\mathbb{R}^{n \times 1}$.
+Nesse caso, a expressão ``no máximo uma solução'' torna-se ``exatamente uma
+solução para todo $B$''.
+
+% ------------------------------------------------------------
+\subsection*{Exemplo 1 -- A mesma solução por três métodos}
+% ------------------------------------------------------------
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1&1&0\\
+	0&1&1\\
+	1&1&1
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+	1\\2\\4
+\end{pmatrix}.
+$$
+
+Queremos resolver
+
+$$
+AX=B.
+$$
+
+\subsubsection*{Método 1 -- Eliminação de Gauss}
+
+A matriz aumentada é
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&1&0&1\\
+	0&1&1&2\\
+	1&1&1&4
+\end{array}
+\right).
+$$
+
+Aplicando
+
+$$
+L_3\leftarrow L_3-L_1,
+$$
+
+\noindent obtemos
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&1&0&1\\
+	0&1&1&2\\
+	0&0&1&3
+\end{array}
+\right).
+$$
+
+A matriz já está em forma escalonada. Pela substituição retroativa,
+
+$$
+x_3=3,
+$$
+
+$$
+x_2+x_3=2
+\quad\Longrightarrow\quad
+x_2=-1,
+$$
+
+$$
+x_1+x_2=1
+\quad\Longrightarrow\quad
+x_1=2.
+$$
+
+Portanto,
+
+$$
+X=
+\begin{pmatrix}
+	2\\-1\\3
+\end{pmatrix}.
+$$
+
+Nesse procedimento, não foi necessário transformar a matriz dos coeficientes em
+$I_3$. O objetivo era apenas obter uma forma triangular e, em seguida, realizar
+substituição retroativa.
+
+\subsubsection*{Método 2 -- Gauss--Jordan}
+
+Partimos da forma escalonada já obtida:
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&1&0&1\\
+	0&1&1&2\\
+	0&0&1&3
+\end{array}
+\right).
+$$
+
+Agora eliminamos os elementos acima dos pivôs:
+
+$$
+L_2\leftarrow L_2-L_3,
+$$
+
+\noindent obtendo
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&1&0&1\\
+	0&1&0&-1\\
+	0&0&1&3
+\end{array}
+\right).
+$$
+
+Em seguida,
+
+$$
+L_1\leftarrow L_1-L_2,
+$$
+
+\noindent e chegamos a
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&0&0&2\\
+	0&1&0&-1\\
+	0&0&1&3
+\end{array}
+\right).
+$$
+
+Logo,
+
+$$
+X=
+\begin{pmatrix}
+	2\\-1\\3
+\end{pmatrix}.
+$$
+
+O método de Gauss--Jordan exige operações adicionais, mas deixa a solução e a
+estrutura dos pivôs explícitas na própria matriz reduzida.
+
+\subsubsection*{Método 3 -- Utilizando a matriz inversa}
+
+Para essa matriz,
+
+$$
+A^{-1}=
+\begin{pmatrix}
+	0&-1&1\\
+	1&1&-1\\
+	-1&0&1
+\end{pmatrix}.
+$$
+
+Como $AX=B$,
+
+$$
+X=A^{-1}B.
+$$
+
+Assim,
+
+$$
+X=
+\begin{pmatrix}
+	0&-1&1\\
+	1&1&-1\\
+	-1&0&1
+\end{pmatrix}
+\begin{pmatrix}
+	1\\2\\4
+\end{pmatrix}
+=
+\begin{pmatrix}
+	2\\-1\\3
+\end{pmatrix}.
+$$
+
+Os três métodos produzem a mesma solução. A diferença está no procedimento e
+na informação que cada método evidencia.
+
+\begin{atencao}[A inversa não torna o sistema ``mais resolvido'']
+	Escrever $X=A^{-1}B$ é uma consequência da invertibilidade de $A$. Se
+	$A^{-1}$ ainda precisar ser calculada apenas para resolver um único sistema,
+	o número de operações pode ser maior do que aplicar diretamente eliminação de
+	Gauss. A vantagem conceitual da inversa é mostrar que uma mesma transformação
+	pode ser desfeita para qualquer vetor $B$.
+\end{atencao}
+
+% ------------------------------------------------------------
+\subsection*{O sistema homogêneo do Exemplo 1}
+% ------------------------------------------------------------
+
+Considere agora
+
+$$
+AX=0,
+$$
+
+\noindent com a mesma matriz
+
+$$
+A=
+\begin{pmatrix}
+	1&1&0\\
+	0&1&1\\
+	1&1&1
+\end{pmatrix}.
+$$
+
+As mesmas operações de escalonamento levam a
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&0&0&0\\
+	0&1&0&0\\
+	0&0&1&0
+\end{array}
+\right).
+$$
+
+Portanto,
+
+$$
+X=0
+$$
+
+\noindent é a única solução do sistema homogêneo. Não existe uma variável
+livre e não existe um vetor não nulo que seja levado a zero por $A$.
+
+Isso explica a unicidade do sistema anterior sem precisar repetir toda a
+resolução. Se $X_1$ e $X_2$ fossem duas soluções de $AX=B$, então
+
+$$
+A(X_1-X_2)=0.
+$$
+
+Como a única solução homogênea é o vetor nulo,
+
+$$
+X_1-X_2=0,
+$$
+
+\noindent e, portanto,
+
+$$
+X_1=X_2.
+$$
+
+Há ainda uma segunda forma de chegar à mesma conclusão usando a inversa. Se
+
+$$
+AX=0,
+$$
+
+\noindent então
+
+$$
+A^{-1}AX=A^{-1}0,
+$$
+
+\noindent de onde
+
+$$
+X=0.
+$$
+
+As duas justificativas são equivalentes, mas o escalonamento tem uma vantagem
+pedagógica: ele mostra diretamente os pivôs e a ausência de variáveis livres.
+
+% ------------------------------------------------------------
+\subsection*{Exemplo 2 -- Quando o homogêneo possui solução não trivial}
+% ------------------------------------------------------------
+
+Considere agora
+
+$$
+C=
+\begin{pmatrix}
+	1&2&-1\\
+	2&4&-2\\
+	1&1&0
+\end{pmatrix}.
+$$
+
+Comecemos pelo sistema homogêneo
+
+$$
+CX=0.
+$$
+
+A matriz aumentada é
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&2&-1&0\\
+	2&4&-2&0\\
+	1&1&0&0
+\end{array}
+\right).
+$$
+
+Aplicando
+
+$$
+L_2\leftarrow L_2-2L_1,
+\qquad
+L_3\leftarrow L_3-L_1,
+$$
+
+\noindent obtemos
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&2&-1&0\\
+	0&0&0&0\\
+	0&-1&1&0
+\end{array}
+\right).
+$$
+
+Trocando a segunda e a terceira linhas e multiplicando a nova segunda linha por
+$-1$,
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&2&-1&0\\
+	0&1&-1&0\\
+	0&0&0&0
+\end{array}
+\right).
+$$
+
+Eliminando o elemento acima do segundo pivô,
+
+$$
+L_1\leftarrow L_1-2L_2,
+$$
+
+\noindent resulta em
+
+$$
+\left(
+\begin{array}{ccc|c}
+	1&0&1&0\\
+	0&1&-1&0\\
+	0&0&0&0
+\end{array}
+\right).
+$$
+
+Temos duas variáveis pivô e uma variável livre. Fazendo
+
+$$
+x_3=t,
+$$
+
+\noindent segue que
+
+$$
+x_1=-t,
+\qquad
+x_2=t.
+$$
+
+Portanto,
+
+$$
+X=t
+\begin{pmatrix}
+	-1\\1\\1
+\end{pmatrix},
+\qquad t\in\mathbb{R}.
+$$
+
+Em particular,
+
+$$
+H=
+\begin{pmatrix}
+	-1\\1\\1
+\end{pmatrix}
+$$
+
+\noindent é uma solução não trivial de $CH=0$.
+
+\subsubsection*{Duas entradas diferentes podem produzir a mesma saída}
+
+Escolha
+
+$$
+X_0=
+\begin{pmatrix}
+	1\\0\\2
+\end{pmatrix}.
+$$
+
+Então
+
+$$
+CX_0=
+\begin{pmatrix}
+	-1\\-2\\1
+\end{pmatrix}.
+$$
+
+Agora defina
+
+$$
+X_1=X_0+H
+=
+\begin{pmatrix}
+	0\\1\\3
+\end{pmatrix}.
+$$
+
+Como $CH=0$,
+
+$$
+CX_1
+=C(X_0+H)
+=CX_0+CH
+=CX_0.
+$$
+
+Logo,
+
+$$
+CX_0=CX_1=
+\begin{pmatrix}
+	-1\\-2\\1
+\end{pmatrix},
+$$
+
+\noindent embora
+
+$$
+X_0\neq X_1.
+$$
+
+Essa é a razão estrutural pela qual $C$ não pode possuir inversa: uma operação
+reversível não pode levar duas entradas diferentes à mesma saída.
+
+\subsubsection*{Matriz singular não significa sempre ``infinitas soluções''}
+
+Considere primeiro
+
+$$
+CX=
+\begin{pmatrix}
+	-1\\-2\\1
+\end{pmatrix}.
+$$
+
+Já sabemos que $X_0=(1,0,2)^T$ é uma solução. Como $H$ resolve o sistema
+homogêneo, todas as soluções são
+
+$$
+X=X_0+tH
+=
+\begin{pmatrix}
+	1\\0\\2
+\end{pmatrix}
++t
+\begin{pmatrix}
+	-1\\1\\1
+\end{pmatrix},
+\qquad t\in\mathbb{R}.
+$$
+
+Portanto, esse sistema possui infinitas soluções.
+
+Agora altere apenas o vetor do lado direito:
+
+$$
+CX=
+\begin{pmatrix}
+	1\\0\\1
+\end{pmatrix}.
+$$
+
+A segunda linha de $C$ é o dobro da primeira. Logo, em qualquer sistema
+compatível com essa matriz, o segundo termo independente também teria de ser o
+dobro do primeiro. Entretanto,
+
+$$
+0\neq2\cdot1.
+$$
+
+Assim, o sistema é incompatível.
+
+\begin{frasechave}
+	Quando a matriz é singular, o sistema $AX=B$ não possui solução única para todo
+	$B$. Dependendo de $B$, ele pode ter infinitas soluções ou nenhuma solução.
+\end{frasechave}
+
+\begin{conexaoia}[Núcleo e perda de informação]
+	A solução não trivial $H$ de $CH=0$ identifica uma direção que a transformação
+	associada a $C$ elimina. Para qualquer vetor $X$,
+	
+	$$
+	C(X+H)=CX+CH=CX.
+	$$
+	
+	Assim, $X$ e $X+H$ tornam-se indistinguíveis depois da multiplicação por $C$.
+	Em representações numéricas utilizadas em sistemas computacionais, essa é uma
+	forma precisa de descrever perda de informação: uma direção não nula do espaço
+	de entrada é enviada para o vetor nulo.
+\end{conexaoia}
+
+\begin{conexaoia}[Projeções: perder informação de propósito]
+	Algumas transformações descartam informação deliberadamente. A matriz
+	$$
+	P=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix},
+	\qquad
+	P\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}x\\y\\0\end{pmatrix},
+	$$
+	\textbf{projeta} cada ponto do espaço no plano $xy$. O vetor
+	$H=(0,0,1)^T$ satisfaz $PH=0$: toda a direção do eixo $z$ é apagada, e os
+	pontos $(x,y,z)$ e $(x,y,z+t)$ têm a mesma imagem. Por isso, $P$ não possui
+	inversa. Observe também que $P^2=P$: projetar duas vezes produz o mesmo
+	resultado que projetar uma vez.
+	
+	Reduzir a dimensão de \textit{embeddings} para visualizá-los ou armazená-los
+	é uma operação desse tipo. Ela pode ser útil, mas não é reversível: o que foi
+	projetado fora não pode ser recuperado. As projeções serão construídas no
+	capítulo de vetores e generalizadas no capítulo sobre o espaço
+	$\mathbb{R}^n$.
+\end{conexaoia}
+
+% ------------------------------------------------------------
+\subsection*{O que cada método revela?}
+% ------------------------------------------------------------
+
+Gauss, Gauss--Jordan e matriz inversa não são três teorias diferentes. Eles
+respondem ao mesmo problema por procedimentos distintos. A escolha do método
+depende do que se deseja descobrir.
+
+\begin{center}
+	\small
+	\begin{tabularx}{0.98\textwidth}{p{3.0cm}XXX}
+		\toprule
+		\textbf{Questão} & \textbf{Gauss} & \textbf{Gauss--Jordan} & \textbf{Matriz inversa} \\
+		\midrule
+		Resolver um único sistema & Muito adequado; para após obter forma escalonada e usa substituição retroativa. & Adequado; continua até a forma reduzida. & Possível somente se $A$ for quadrada e invertível. \\
+		\addlinespace
+		Identificar pivôs e variáveis livres & Sim, a partir da forma escalonada. & Sim, de forma especialmente explícita na forma reduzida. & Não é o objetivo principal do método. \\
+		\addlinespace
+		Classificar sistemas singulares & Sim. & Sim, com leitura direta da forma reduzida da matriz aumentada. & Não se aplica, pois a inversa não existe. \\
+		\addlinespace
+		Estudar o sistema homogêneo & Sim. & Sim; evidencia diretamente as variáveis livres. & Se a inversa já existe, prova imediatamente que $AX=0$ implica $X=0$. \\
+		\addlinespace
+		Resolver vários sistemas com a mesma $A$ & Pode reutilizar parte do processo de eliminação. & Pode trabalhar com vários vetores do lado direito simultaneamente. & Se $A^{-1}$ já foi calculada, basta multiplicá-la por cada novo $B$. \\
+		\addlinespace
+		Calcular $A^{-1}$ & Não diretamente na forma usual. & Sim, aplicando $[A\mid I]\sim[I\mid A^{-1}]$. & É o próprio objeto a ser utilizado. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+\begin{atencao}[Comparar métodos não significa procurar um vencedor]
+	Para um único sistema, calcular explicitamente $A^{-1}$ costuma exigir mais
+	trabalho do que resolver diretamente por eliminação. Gauss--Jordan, por sua vez,
+	realiza mais operações do que Gauss, mas torna a estrutura da solução muito
+	transparente. O objetivo é saber escolher uma ferramenta coerente com a
+	pergunta matemática, e não transformar um método em regra universal.
+\end{atencao}
+
+% ------------------------------------------------------------
+\subsection*{Prática orientada 1 -- Solução única sem usar determinante}
+% ------------------------------------------------------------
+
+Considere
+
+$$
+P=
+\begin{pmatrix}
+	1&1&1\\
+	1&2&3\\
+	1&3&6
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+	2\\2\\1
+\end{pmatrix}.
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item Escalone $[P\mid B]$ pelo método de Gauss e resolva o sistema por
+	substituição retroativa.
+	\item Continue o processo até a forma escalonada reduzida e confirme a mesma
+	solução por Gauss--Jordan.
+	\item Escalone $[P\mid 0]$ e determine todas as soluções do sistema
+	homogêneo.
+	\item A partir do item anterior, explique por que $PX=B$ não pode possuir
+	duas soluções distintas.
+	\item Calcule $P^{-1}$ por $[P\mid I_3]$ e use a inversa para verificar a
+	solução obtida nos itens anteriores.
+	\item Compare o número e o tipo de operações realizadas nos três
+	procedimentos.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsection*{Prática orientada 2 -- Um caso de ordem 4}
+% ------------------------------------------------------------
+
+Considere
+
+$$
+D=
+\begin{pmatrix}
+	1&1&0&0\\
+	0&1&1&0\\
+	0&0&1&1\\
+	0&0&0&1
+\end{pmatrix}.
+$$
+
+Sem utilizar determinantes, responda:
+
+\begin{enumerate}[label=\alph*)]
+	\item Quantos pivôs $D$ possui?
+	\item O sistema homogêneo $DX=0$ possui alguma solução não trivial?
+	\item O que isso permite concluir sobre a unicidade de $DX=B$?
+	\item Calcule $D^{-1}$ por Gauss--Jordan.
+	\item Resolva, usando a inversa calculada,
+	$$
+	DX=
+	\begin{pmatrix}
+		3\\1\\2\\3
+	\end{pmatrix}
+	$$
+	\noindent e
+	$$
+	DX=
+	\begin{pmatrix}
+		1\\3\\0\\-2
+	\end{pmatrix}.
+	$$
+	\item Para o primeiro vetor do lado direito, resolva novamente o sistema por
+	Gauss. Qual método exigiu menos trabalho para esse único sistema?
+	\item Considerando que $D^{-1}$ já esteja disponível, qual procedimento é
+	mais direto quando dez novos vetores $B$ precisam ser processados?
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsection*{Prática orientada 3 -- Diagnóstico a partir do homogêneo}
+% ------------------------------------------------------------
+
+Considere uma matriz quadrada $Q$ de ordem $4$ para a qual o escalonamento de
+$QX=0$ produziu
+
+$$
+\begin{pmatrix}
+	1&0&2&0\\
+	0&1&-1&0\\
+	0&0&0&1\\
+	0&0&0&0
+\end{pmatrix}.
+$$
+
+Sem calcular inversa e sem utilizar determinante:
+
+\begin{enumerate}[label=\alph*)]
+	\item identifique as variáveis pivô e as variáveis livres;
+	\item escreva uma solução não trivial de $QX=0$;
+	\item explique por que $Q$ não pode possuir inversa;
+	\item suponha que $QX=B$ possua uma solução particular $X_p$. Construa uma
+	família infinita de soluções usando a solução homogênea encontrada;
+	\item é possível afirmar, apenas com essas informações, que $QX=B$ é
+	compatível para todo $B$? Justifique;
+	\item explique por que a existência de uma solução homogênea não trivial é
+	suficiente para excluir solução única, mas não é suficiente para decidir
+	entre ``nenhuma solução'' e ``infinitas soluções'' para um $B$ específico.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsection*{Síntese antes de introduzir o determinante}
+% ------------------------------------------------------------
+
+Até aqui, sem utilizar determinantes, já podemos decidir a invertibilidade de
+uma matriz quadrada pelo escalonamento.
+
+Para $A\in\mathbb{R}^{n\times n}$, as afirmações seguintes são equivalentes:
+
+\begin{enumerate}[label=\arabic*.]
+	\item $A$ possui inversa;
+	\item $A$ possui $n$ pivôs (posto $n$);
+	\item $\operatorname{rref}(A)=I_n$;
+	\item o sistema homogêneo $AX=0$ possui somente a solução trivial;
+	\item para todo $B\in\mathbb{R}^n$, o sistema $AX=B$ possui exatamente uma
+	solução;
+	\item a transformação $X\mapsto AX$ é injetiva: entradas distintas produzem
+	saídas distintas.
+\end{enumerate}
+
+A próxima seção acrescentará uma nova linguagem para reconhecer essa mesma
+propriedade: o determinante. Ele não substituirá o escalonamento; fornecerá
+outro critério para identificar quando uma matriz quadrada é ou não invertível.
+
+\begin{frasechave}
+	A unicidade de $AX=B$ e a trivialidade de $AX=0$ são duas faces do mesmo fato:
+	se nenhuma direção não nula é apagada por $A$, duas soluções diferentes não
+	podem produzir o mesmo vetor $B$.
+\end{frasechave}
+
+% ============================================================
+\section{Determinante: um número associado a uma matriz quadrada}
+\label{sec:cap03-determinante}
+% ============================================================
+
+O escalonamento permite decidir se uma matriz é invertível. Existe também um
+número associado a cada matriz quadrada que fornece outro critério de
+invertibilidade: o \textbf{determinante}.
+
+Denotaremos o determinante de uma matriz $A$ por
+
+$$
+\det(A)
+$$
+
+\noindent ou, quando não houver ambiguidade, por barras verticais em torno da
+matriz.
+
+O determinante não deve ser interpretado como uma simples ``operação para
+resolver sistemas''. Ele possui significado algébrico e geométrico e será útil
+para reconhecer singularidade, acompanhar o efeito de operações elementares e
+medir fatores de escala de área e volume em transformações lineares.
+
+% ============================================================
+\subsection*{Determinante de uma matriz \texorpdfstring{$2\times2$}{2x2}}
+% ============================================================
+
+Para
+
+$$
+A=
+\begin{pmatrix}
+	a&b\\c&d
+\end{pmatrix},
+$$
+
+\noindent definimos
+
+$$
+\boxed{\det(A)=ad-bc}.
+$$
+
+Por exemplo,
+
+$$
+A=
+\begin{pmatrix}
+	3&1\\2&4
+\end{pmatrix}
+$$
+
+\noindent possui
+
+$$
+\det(A)=3\cdot4-1\cdot2=10.
+$$
+
+Já
+
+$$
+C=
+\begin{pmatrix}
+	1&1\\2&2
+\end{pmatrix}
+$$
+
+\noindent possui
+
+$$
+\det(C)=1\cdot2-1\cdot2=0.
+$$
+
+A segunda matriz é exatamente a transformação não reversível do problema
+gerador.
+
+\begin{atividade}[Determinantes de ordem 2]
+	Calcule o determinante de cada matriz e, com base no resultado, formule uma
+	hipótese sobre quais delas podem possuir inversa.
+	
+	\begin{enumerate}[label=\alph*)]
+		\item $A=\begin{pmatrix}2&3\\1&4\end{pmatrix}$;
+		\item $B=\begin{pmatrix}1&-2\\-3&6\end{pmatrix}$;
+		\item $C=\begin{pmatrix}0&5\\2&1\end{pmatrix}$;
+		\item $D=\begin{pmatrix}4&0\\0&-3\end{pmatrix}$.
+	\end{enumerate}
+\end{atividade}
+
+% ============================================================
+\subsection*{Menores e cofatores}
+% ============================================================
+
+Para definir determinantes de ordem maior, utilizaremos \textbf{menores} e
+\textbf{cofatores}.
+
+Se $A=(a_{ij})$ é uma matriz quadrada, o \textbf{menor} $M_{ij}$ é o
+determinante da matriz obtida após retirar a linha $i$ e a coluna $j$ de $A$.
+O \textbf{cofator} associado à entrada $a_{ij}$ é
+
+$$
+C_{ij}=(-1)^{i+j}M_{ij}.
+$$
+
+Os sinais dos cofatores seguem o padrão
+
+$$
+\begin{pmatrix}
+	+&-&+&\cdots\\
+	-&+&-&\cdots\\
+	+&-&+&\cdots\\
+	\vdots&\vdots&\vdots&\ddots
+\end{pmatrix}.
+$$
+
+% ============================================================
+\subsection*{Expansão por cofatores}
+% ============================================================
+
+O determinante de uma matriz $n\times n$ pode ser calculado expandindo por
+qualquer linha ou coluna.
+
+Pela linha $i$,
+
+$$
+\det(A)=
+\sum_{j=1}^{n}a_{ij}C_{ij}.
+$$
+
+Pela coluna $j$,
+
+$$
+\det(A)=
+\sum_{i=1}^{n}a_{ij}C_{ij}.
+$$
+
+Na prática, convém escolher uma linha ou coluna que contenha muitos zeros para
+reduzir o número de cálculos.
+
+\subsection*{Exemplo de ordem 3}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1&2&0\\
+	3&-1&2\\
+	0&4&1
+\end{pmatrix}.
+$$
+
+Expandindo pela primeira linha,
+
+$$
+\det(A)
+=
+1\begin{vmatrix}-1&2\\4&1\end{vmatrix}
+-2\begin{vmatrix}3&2\\0&1\end{vmatrix}
++0\begin{vmatrix}3&-1\\0&4\end{vmatrix}.
+$$
+
+Logo,
+
+$$
+\det(A)
+=1(-1-8)-2(3-0)
+=-9-6
+=-15.
+$$
+
+Como veremos adiante, o fato de o determinante ser diferente de zero garante
+que $A$ é invertível.
+
+\begin{atencao}[Regra de Sarrus]
+	Para matrizes $3\times3$, a regra de Sarrus pode ser utilizada como um atalho
+	de cálculo. Ela não é uma definição geral de determinante e \textbf{não se
+		estende diretamente a matrizes de ordem 4 ou maior}. O método por cofatores e
+	o método baseado em escalonamento são os procedimentos que generalizam.
+\end{atencao}
+
+\begin{atividade}[Escolhendo uma expansão eficiente]
+	Considere
+	
+	$$
+	A=
+	\begin{pmatrix}
+		2&0&0&1\\
+		0&3&0&-2\\
+		0&0&4&5\\
+		1&0&0&2
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Indique uma linha ou coluna conveniente para iniciar a expansão por
+		cofatores e justifique sua escolha.
+		\item Calcule $\det(A)$.
+		\item A matriz pode ser invertível? Antecipe a resposta antes da próxima
+		seção.
+	\end{enumerate}
+\end{atividade}
+
+% ============================================================
+\section{Propriedades do determinante}
+\label{sec:cap03-propriedades-determinante}
+% ============================================================
+
+As propriedades do determinante tornam possível calcular determinantes de
+matrizes maiores sem repetir expansões longas por cofatores.
+
+Se $A$ e $B$ são matrizes quadradas de ordem $n$, então:
+
+\begin{enumerate}[label=\arabic*.]
+	\item
+	$$
+	\det(I_n)=1;
+	$$
+	
+	\item
+	$$
+	\det(A^T)=\det(A);
+	$$
+	
+	\item
+	$$
+	\det(AB)=\det(A)\det(B);
+	$$
+	
+	\item se $A$ é triangular superior, triangular inferior ou diagonal, então
+	$$
+	\det(A)=a_{11}a_{22}\cdots a_{nn};
+	$$
+	
+	\item se duas linhas de $A$ são iguais ou proporcionais, então
+	$$
+	\det(A)=0.
+	$$
+\end{enumerate}
+
+As operações elementares sobre linhas alteram o determinante de maneira
+controlada.
+
+\begin{center}
+	\small
+	\begin{tabularx}{0.96\textwidth}{p{4.0cm}X}
+		\toprule
+		\textbf{Operação elementar} & \textbf{Efeito sobre o determinante} \\
+		\midrule
+		Trocar duas linhas & Multiplica o determinante por $-1$. \\
+		Multiplicar uma linha por $k$ & Multiplica o determinante por $k$. \\
+		Somar a uma linha um múltiplo de outra & Não altera o determinante. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+\subsection*{Calculando determinante por escalonamento}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1&2&1\\
+	2&5&3\\
+	1&0&2
+\end{pmatrix}.
+$$
+
+Aplicamos
+
+$$
+L_2\leftarrow L_2-2L_1,
+\qquad
+L_3\leftarrow L_3-L_1.
+$$
+
+Essas duas operações não alteram o determinante. Assim,
+
+$$
+\det(A)=
+\det\begin{pmatrix}
+	1&2&1\\
+	0&1&1\\
+	0&-2&1
+\end{pmatrix}.
+$$
+
+Em seguida,
+
+$$
+L_3\leftarrow L_3+2L_2,
+$$
+
+\noindent também sem alterar o determinante:
+
+$$
+\det(A)=
+\det\begin{pmatrix}
+	1&2&1\\
+	0&1&1\\
+	0&0&3
+\end{pmatrix}.
+$$
+
+Como a matriz final é triangular,
+
+$$
+\det(A)=1\cdot1\cdot3=3.
+$$
+
+\begin{atencao}[Não normalize pivôs automaticamente]
+	Quando o objetivo é calcular apenas o determinante por escalonamento, dividir
+	uma linha pelo pivô altera o determinante e exige compensação posterior. Por
+	isso, o procedimento mais eficiente não é necessariamente executar
+	Gauss--Jordan até a forma reduzida. Basta triangularizar a matriz e acompanhar
+	as trocas e multiplicações de linhas realizadas.
+\end{atencao}
+
+\begin{atividade}[Determinante por operações elementares]
+	Calcule o determinante de
+	
+	$$
+	A=
+	\begin{pmatrix}
+		2&1&3\\
+		4&3&7\\
+		-2&1&0
+	\end{pmatrix}
+	$$
+	
+	\noindent por escalonamento. Registre cada operação e indique explicitamente se
+	ela altera ou não o determinante.
+\end{atividade}
+
+% ============================================================
+\section{Determinante e invertibilidade}
+\label{sec:cap03-det-invertibilidade}
+% ============================================================
+
+A relação central deste capítulo é:
+
+$$
+\boxed{A\text{ é invertível}\quad\Longleftrightarrow\quad\det(A)\neq0.}
+$$
+
+Se $\det(A)=0$, a matriz é singular.
+
+Essa equivalência conecta três linguagens já estudadas:
+
+\begin{center}
+	\small
+	\begin{tabularx}{0.96\textwidth}{p{3.2cm}XX}
+		\toprule
+		\textbf{Linguagem} & \textbf{Matriz invertível} & \textbf{Matriz singular} \\
+		\midrule
+		Gauss--Jordan & $n$ pivôs; $\operatorname{rref}(A)=I_n$ & Menos de $n$ pivôs \\
+		Sistema homogêneo & $AX=0$ possui apenas $X=0$ & $AX=0$ possui solução não trivial \\
+		Determinante & $\det(A)\neq0$ & $\det(A)=0$ \\
+		Sistema $AX=B$ & Solução única para todo $B$ & Não há solução única para todo $B$ \\
+		Transformação & É injetiva: entradas distintas produzem saídas distintas & Não é injetiva: existem entradas distintas com a mesma saída \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+\subsection*{Retornando ao problema gerador}
+
+Para
+
+$$
+A=
+\begin{pmatrix}
+	1&1\\1&-1
+\end{pmatrix},
+$$
+
+\noindent temos
+
+$$
+\det(A)=1(-1)-1(1)=-2\neq0.
+$$
+
+Logo, $A$ é invertível.
+
+Para
+
+$$
+C=
+\begin{pmatrix}
+	1&1\\2&2
+\end{pmatrix},
+$$
+
+\noindent temos
+
+$$
+\det(C)=1(2)-1(2)=0.
+$$
+
+Logo, $C$ é singular. Essa conclusão coincide com o que observamos diretamente:
+diferentes vetores podem produzir a mesma saída por meio de $C$.
+
+\subsection*{Determinante da inversa}
+
+Se $A$ é invertível,
+
+$$
+AA^{-1}=I_n.
+$$
+
+Tomando determinantes,
+
+$$
+\det(A)\det(A^{-1})=1.
+$$
+
+Portanto,
+
+$$
+\boxed{\det(A^{-1})=\frac{1}{\det(A)}}.
+$$
+
+\begin{atividade}[Três critérios para a mesma decisão]
+	Para cada matriz, decida se ela é invertível usando pelo menos dois critérios
+	diferentes entre: pivôs, sistema homogêneo e determinante.
+	
+	\begin{enumerate}[label=\alph*)]
+		\item
+		$$
+		A=\begin{pmatrix}1&2\\3&5\end{pmatrix};
+		$$
+		\item
+		$$
+		B=\begin{pmatrix}2&4\\1&2\end{pmatrix};
+		$$
+		\item
+		$$
+		C=\begin{pmatrix}
+			1&0&2\\
+			0&1&-1\\
+			2&1&3
+		\end{pmatrix};
+		$$
+		\item a matriz de projeção $P$ do quadro \emph{Projeções: perder
+			informação de propósito}. Interprete geometricamente o resultado.
+	\end{enumerate}
+\end{atividade}
+
+% ============================================================
+\section{Fórmula da inversa de uma matriz \texorpdfstring{$2\times2$}{2x2}}
+\label{sec:cap03-inversa-2x2}
+% ============================================================
+
+Para
+
+$$
+A=
+\begin{pmatrix}
+	a&b\\c&d
+\end{pmatrix},
+$$
+
+\noindent com
+
+$$
+\det(A)=ad-bc\neq0,
+$$
+
+\noindent a inversa é
+
+$$
+\boxed{
+	A^{-1}
+	=
+	\frac{1}{ad-bc}
+	\begin{pmatrix}
+		d&-b\\-c&a
+	\end{pmatrix}.
+}
+$$
+
+\noindent A condição $ad-bc\neq0$ não é apenas uma restrição da fórmula: ela é exatamente
+a condição de invertibilidade.
+
+\begin{atividade}[Inversa de ordem 2]
+	Calcule, quando existir, a inversa de cada matriz e verifique por multiplicação.
+	
+	\begin{enumerate}[label=\alph*)]
+		\item $A=\begin{pmatrix}4&1\\2&1\end{pmatrix}$;
+		\item $B=\begin{pmatrix}3&-2\\6&-4\end{pmatrix}$;
+		\item $C=\begin{pmatrix}0&2\\-3&1\end{pmatrix}$.
+	\end{enumerate}
+\end{atividade}
+
+% ============================================================
+\section{Regra de Cramer}
+\label{sec:cap03-regra-cramer}
+% ============================================================
+
+A relação entre determinantes e sistemas lineares fornece ainda um método
+clássico para resolver sistemas quadrados com solução única: a
+\textbf{Regra de Cramer}.
+
+Considere o sistema
+
+$$
+AX=B,
+$$
+
+\noindent em que $A\in\mathbb{R}^{n\times n}$ e
+
+$$
+\det(A)\neq0.
+$$
+
+\noindent Como $A$ é invertível, o sistema possui uma única solução. Para cada
+$i=1,\ldots,n$, seja $A_i$ a matriz obtida substituindo a $i$-ésima coluna de
+$A$ pelo vetor $B$. Então
+
+$$
+\boxed{
+	x_i=\frac{\det(A_i)}{\det(A)},
+	\qquad i=1,\ldots,n.
+}
+$$
+
+Portanto, a Regra de Cramer transforma o problema de determinar as incógnitas em
+um conjunto de cálculos de determinantes.
+
+\subsection*{Exemplo de ordem 2}
+
+Considere
+
+$$
+\begin{cases}
+	2x+y=5,\\
+	x-y=1.
+\end{cases}
+$$
+
+A matriz dos coeficientes e o vetor dos termos independentes são
+
+$$
+A=
+\begin{pmatrix}
+	2&1\\
+	1&-1
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+	5\\1
+\end{pmatrix}.
+$$
+
+Primeiro,
+
+$$
+\det(A)=
+\begin{vmatrix}
+	2&1\\
+	1&-1
+\end{vmatrix}
+=-2-1=-3\neq0.
+$$
+
+Logo, o sistema possui solução única. Para calcular $x$, substituímos a primeira
+coluna de $A$ por $B$:
+
+$$
+A_1=
+\begin{pmatrix}
+	5&1\\
+	1&-1
+\end{pmatrix},
+\qquad
+\det(A_1)=-5-1=-6.
+$$
+
+Assim,
+
+$$
+x=\frac{\det(A_1)}{\det(A)}
+=\frac{-6}{-3}=2.
+$$
+
+Para calcular $y$, substituímos a segunda coluna de $A$ por $B$:
+
+$$
+A_2=
+\begin{pmatrix}
+	2&5\\
+	1&1
+\end{pmatrix},
+\qquad
+\det(A_2)=2-5=-3.
+$$
+
+Portanto,
+
+$$
+y=\frac{\det(A_2)}{\det(A)}
+=\frac{-3}{-3}=1.
+$$
+
+Logo,
+
+$$
+\boxed{(x,y)=(2,1).}
+$$
+
+\begin{atencao}[A condição $\det(A)\neq0$ é indispensável]
+	A Regra de Cramer somente se aplica, na forma apresentada aqui, a sistemas
+	quadrados cuja matriz dos coeficientes possui determinante diferente de zero.
+	Se $\det(A)=0$, não podemos dividir por $\det(A)$, e a regra não permite
+	decidir se o sistema é incompatível ou se possui infinitas soluções. Nessa
+	situação, devemos analisar a matriz aumentada por escalonamento.
+\end{atencao}
+
+\begin{atividade}[Aplicando a Regra de Cramer]
+	Resolva por Cramer o sistema
+	
+	$$
+	\begin{cases}
+		x+y+z=6,\\
+		2x-y+z=3,\\
+		x+2y-z=2.
+	\end{cases}
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Escreva a matriz $A$ e o vetor $B$.
+		\item Calcule $\det(A)$ e verifique se a regra pode ser aplicada.
+		\item Construa $A_1$, $A_2$ e $A_3$.
+		\item Calcule $x$, $y$ e $z$.
+		\item Verifique a solução no sistema original.
+	\end{enumerate}
+\end{atividade}
+
+\subsection*{Quando Cramer é útil?}
+
+A Regra de Cramer é especialmente útil como ferramenta conceitual e para
+sistemas pequenos, pois evidencia de forma direta a relação entre solução única
+e determinante não nulo. Entretanto, ela não deve ser interpretada como o método
+padrão para resolver sistemas de ordem elevada.
+
+Para um sistema com $n$ incógnitas, é necessário calcular $n+1$ determinantes:
+$\det(A)$ e os determinantes de $A_1,\ldots,A_n$. Se cada determinante for
+calculado por expansão de cofatores, o trabalho cresce muito rapidamente com a
+ordem da matriz. Mesmo utilizando procedimentos mais eficientes para os
+determinantes, resolver diretamente o sistema por eliminação ou fatoração é, em
+geral, computacionalmente mais apropriado.
+
+\begin{frasechave}
+	A Regra de Cramer é uma consequência elegante da teoria dos determinantes, mas
+	sua principal importância neste curso é conceitual: ela reforça que
+	$\det(A)\neq0$ equivale à existência de uma solução única para $AX=B$.
+\end{frasechave}
+
+% ============================================================
+\section{Interpretação geométrica do determinante}
+\label{sec:cap03-interpretacao-geometrica}
+% ============================================================
+
+Além do papel algébrico, o valor absoluto do determinante descreve um fator de
+escala geométrico.
+
+Em $\mathbb{R}^2$, considere os vetores coluna de
+
+$$
+A=
+\begin{pmatrix}
+	a&b\\c&d
+\end{pmatrix}.
+$$
+
+Eles formam os lados de um paralelogramo. A área desse paralelogramo é
+
+$$
+|\det(A)|.
+$$
+
+Se $\det(A)=0$, a área é zero. Geometricamente, isso significa que os vetores
+coluna estão alinhados e não determinam uma região bidimensional. A
+transformação colapsa alguma direção.
+
+Em $\mathbb{R}^3$, o valor absoluto do determinante de uma matriz $3\times3$
+mede o fator de escala de volume do paralelepípedo formado por suas colunas.
+Novamente, determinante zero significa volume zero e perda de dimensão.
+
+O sinal do determinante registra orientação. Neste capítulo, quando o objetivo
+for medir área ou volume, utilizaremos o valor absoluto.
+
+\begin{conexaoia}[Determinante zero e colapso de dimensão]
+	A interpretação geométrica ajuda a compreender a singularidade. Se uma
+	transformação leva uma região bidimensional inteira a uma reta, ou um volume
+	tridimensional a um plano, ela elimina pelo menos uma direção independente.
+	Não é possível recuperar unicamente os pontos originais a partir da imagem.
+	A projeção $P$ no plano $xy$ é um exemplo: ela leva qualquer sólido a uma
+	região plana, de volume zero, e de fato $\det(P)=1\cdot1\cdot0=0$.
+	Em espaços de dimensão maior, a mesma ideia permanece válida, embora não
+	possamos visualizar diretamente a geometria.
+\end{conexaoia}
+
+\begin{atividade}[Área e determinante]
+	Considere os vetores
+	
+	$$
+	U=\begin{pmatrix}3\\1\end{pmatrix},
+	\qquad
+	V=\begin{pmatrix}1\\2\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Forme a matriz $A$ cujas colunas são $U$ e $V$.
+		\item Calcule $\det(A)$.
+		\item Determine a área do paralelogramo gerado por $U$ e $V$.
+		\item Substitua $V$ por $2U$. O que acontece com o determinante e com a
+		área? Relacione o resultado à invertibilidade da nova matriz.
+	\end{enumerate}
+\end{atividade}
+
+% ============================================================
+\section{Limitações do determinante e de seu cálculo}
+\label{sec:cap03-limites-determinante}
+% ============================================================
+
+O determinante é uma ferramenta poderosa, mas possui um campo de aplicação bem
+definido. É importante distinguir duas questões: \textbf{o que o determinante
+	pode informar} e \textbf{como seu cálculo deve ser realizado}.
+
+\subsection*{Limitações de interpretação}
+
+\begin{enumerate}[label=\arabic*.]
+	\item O determinante, na forma estudada neste capítulo, está associado a
+	matrizes quadradas. Para uma matriz retangular, não utilizamos $\det(A)$ para
+	decidir diretamente a existência ou a unicidade das soluções de $AX=B$.
+	
+	\item $\det(A)\neq0$ garante que $A$ é invertível e que $AX=B$ possui solução
+	única para todo $B$, mas o valor de $\det(A)$, sozinho, não fornece essa
+	solução.
+	
+	\item $\det(A)=0$ indica singularidade, mas não permite concluir, para um
+	vetor $B$ específico, se o sistema $AX=B$ é incompatível ou se possui infinitas
+	soluções. Para distinguir esses casos, é necessário analisar a matriz aumentada
+	$[A\mid B]$.
+	
+	\item Um determinante numericamente muito pequeno não deve ser interpretado,
+	isoladamente, como sinônimo de ``matriz quase singular''. Em cálculo numérico,
+	escala, arredondamento e condicionamento também precisam ser considerados.
+\end{enumerate}
+
+\subsection*{Limitações dos métodos de cálculo}
+
+Os diferentes procedimentos para calcular determinantes não têm a mesma
+conveniência em todas as ordens.
+
+\begin{center}
+	\small
+	\begin{tabularx}{0.97\textwidth}{p{3.3cm}p{3.2cm}X}
+		\toprule
+		\textbf{Procedimento} & \textbf{Quando é adequado} & \textbf{Limitação principal} \\
+		\midrule
+		Fórmula $ad-bc$ & Matrizes $2\times2$ & Não se aplica diretamente a ordens maiores. \\
+		\addlinespace
+		Regra de Sarrus & Matrizes $3\times3$ & É apenas um atalho para ordem $3$; não existe extensão direta para $4\times4$ ou maior. \\
+		\addlinespace
+		Expansão por cofatores & Matrizes pequenas ou linhas/colunas com muitos zeros & O número de determinantes menores cresce rapidamente com a ordem da matriz. \\
+		\addlinespace
+		Escalonamento & Matrizes de ordem maior & Exige acompanhar corretamente trocas e multiplicações de linhas para não alterar o valor final. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+A expansão por cofatores é matematicamente geral, mas pode se tornar longa
+muito rapidamente. Uma expansão de um determinante $n\times n$ gera
+subdeterminantes de ordem $n-1$; cada um deles gera novos subdeterminantes, e
+assim sucessivamente. Por isso, a expansão direta é apropriada principalmente
+quando a matriz é pequena ou quando existe uma linha ou coluna com muitos
+zeros.
+
+Para matrizes maiores, a estratégia mais eficiente neste curso é normalmente
+triangularizar a matriz por operações elementares e utilizar o fato de que o
+determinante de uma matriz triangular é o produto dos elementos de sua diagonal
+principal.
+
+\begin{atencao}[Escolha o método antes de começar a calcular]
+	Não existe vantagem em expandir por cofatores uma matriz $4\times4$ densa se
+	ela pode ser triangularizada com poucas operações elementares. Da mesma forma,
+	uma matriz com uma linha contendo três zeros pode tornar a expansão por
+	cofatores extremamente simples. O método deve ser escolhido a partir da
+	estrutura da matriz.
+\end{atencao}
+
+\subsection*{Limitações da Regra de Cramer}
+
+A Regra de Cramer também precisa ser colocada em perspectiva:
+
+\begin{enumerate}[label=\arabic*.]
+	\item aplica-se diretamente apenas a sistemas quadrados com
+	$\det(A)\neq0$;
+	\item não classifica sistemas singulares, pois quando $\det(A)=0$ aparece uma
+	divisão por zero;
+	\item para $n$ incógnitas, exige o cálculo de $n+1$ determinantes;
+	\item para sistemas grandes, eliminação de Gauss, Gauss--Jordan ou métodos de
+	fatoração são mais adequados computacionalmente;
+	\item seu valor pedagógico está em tornar explícita a relação entre
+	determinante não nulo, invertibilidade e solução única.
+\end{enumerate}
+
+\begin{atencao}[Determinante não substitui o raciocínio sobre sistemas]
+	Concluir que $\det(A)=0$ não é o mesmo que concluir que $AX=B$ não possui
+	solução. Uma matriz singular pode produzir, dependendo de $B$, um sistema
+	incompatível ou um sistema com infinitas soluções. Para distinguir esses casos,
+	é necessário analisar a matriz aumentada $[A\mid B]$.
+\end{atencao}
+
+% ============================================================
+\section{Verificação computacional}
+\label{sec:cap03-verificacao-computacional}
+% ============================================================
+
+O NumPy oferece funções para calcular determinantes, resolver sistemas e
+calcular inversas. Essas funções são úteis para verificação, mas seu uso não
+substitui a decisão matemática sobre o que está sendo calculado.
+
+Considere
+
+\begin{verbatim}
+	import numpy as np
+	
+	A = np.array([
+	[1., 2., 0.],
+	[0., 1., 1.],
+	[1., 0., 1.]
+	])
+	
+	B = np.array([5., 4., 3.])
+	
+	print("det(A) =", np.linalg.det(A))
+	print("rank(A) =", np.linalg.matrix_rank(A))
+	
+	A_inv = np.linalg.inv(A)
+	print("A^{-1} =")
+	print(A_inv)
+	
+	print("A @ A_inv =")
+	print(A @ A_inv)
+	
+	X1 = A_inv @ B
+	X2 = np.linalg.solve(A, B)
+	
+	print("X por inversa =", X1)
+	print("X por solve =", X2)
+	print("residuo =", A @ X2 - B)
+\end{verbatim}
+
+Alguns pontos devem ser observados:
+
+\begin{itemize}
+	\item \texttt{np.linalg.det(A)} calcula numericamente o determinante;
+	\item \texttt{np.linalg.matrix\_rank(A)} fornece o posto numérico;
+	\item \texttt{np.linalg.inv(A)} calcula uma inversa numérica quando a matriz
+	é tratada como invertível;
+	\item \texttt{np.linalg.solve(A, B)} resolve diretamente $AX=B$ sem exigir
+	que o estudante forme explicitamente $A^{-1}$;
+	\item o resíduo $AX-B$ permite verificar a solução obtida.
+\end{itemize}
+
+\begin{atencao}[Calcular a inversa não é o método computacional padrão para resolver um sistema]
+	A identidade $X=A^{-1}B$ é matematicamente correta quando $A$ é invertível, mas
+	um programa não precisa calcular explicitamente $A^{-1}$ para resolver o
+	sistema. Rotinas como \texttt{np.linalg.solve} utilizam métodos de fatoração
+	mais apropriados. Na Parte 1 do Projeto Integrador, a inversa é calculada por Gauss--Jordan
+	porque ela é um objeto de aprendizagem; isso não significa que seja a estratégia
+	computacional recomendada para todo sistema real.
+\end{atencao}
+
+% ============================================================
+\section{Atividade computacional -- Reversibilidade de transformações}
+\label{sec:atividade-computacional-cap03}
+% ============================================================
+
+Nesta atividade, o \textit{notebook} será utilizado como \textbf{ambiente obrigatório de
+	investigação}. As matrizes fornecidas terão ordem maior do que as utilizadas nos
+exemplos manuais e serão analisadas por diferentes critérios. O objetivo não é
+apenas obter um número com uma função pronta, mas verificar a concordância entre
+pivôs, posto, determinante, existência de inversa e comportamento do sistema
+homogêneo.
+
+\subsection*{Questão orientadora}
+
+\textit{Como decidir computacionalmente se uma transformação linear é
+	reversível e como demonstrar, quando ela é singular, que entradas diferentes
+	podem produzir a mesma saída?}
+
+\subsection*{Objetivos}
+
+Ao concluir a atividade, espera-se que o estudante seja capaz de:
+
+\begin{itemize}
+	\item classificar matrizes quadradas como invertíveis ou singulares por mais
+	de um critério;
+	\item relacionar determinante não nulo, posto completo e presença de pivô em
+	todas as colunas;
+	\item verificar numericamente uma inversa por meio do produto com a matriz
+	identidade;
+	\item resolver $AX=B$ e interpretar o resíduo;
+	\item encontrar uma solução não trivial de $CX=0$ quando $C$ é singular;
+	\item construir duas entradas distintas que produzam a mesma saída por uma
+	transformação singular;
+	\item distinguir evidência computacional de justificativa matemática.
+\end{itemize}
+
+\subsection*{Estrutura do notebook}
+
+\blocolink{\linkACtres}{Abrir o \textit{notebook} da Atividade Computacional 03}
+
+\noindent Salve uma cópia no Drive e renomeie-a segundo o padrão
+\begin{center}
+	\small\texttt{Atividade\_Computacional\_03\_Inversa\_TURMA\_NomeSobrenome.ipynb}
+\end{center}
+
+O \textit{notebook} fornecerá duas matrizes quadradas $A$ e $C$, ambas de ordem superior
+à dos exemplos desenvolvidos manualmente no capítulo, além de um conjunto de
+vetores de teste. Os dados serão carregados por uma célula que não deverá ser
+alterada.
+
+Para cada etapa, registre:
+
+\begin{enumerate}[label=\arabic*.]
+	\item a previsão matemática;
+	\item o procedimento computacional utilizado;
+	\item o resultado obtido;
+	\item a interpretação do resultado.
+\end{enumerate}
+
+\subsection*{Etapa 1 -- Auditoria estrutural}
+
+Para cada matriz fornecida:
+
+\begin{enumerate}[label=\alph*)]
+	\item registre sua ordem;
+	\item calcule a forma escalonada reduzida e identifique as colunas de pivô;
+	\item determine o posto;
+	\item calcule o determinante;
+	\item classifique a matriz como invertível ou singular;
+	\item explique por que os três critérios anteriores devem concordar.
+\end{enumerate}
+
+\subsection*{Etapa 2 -- A transformação invertível}
+
+Para a matriz classificada como invertível:
+
+\begin{enumerate}[label=\alph*)]
+	\item calcule a inversa numericamente;
+	\item verifique $AA^{-1}\approx I$ utilizando tolerância numérica;
+	\item selecione os vetores de teste fornecidos, calcule $Y=AX$ e recupere
+	$X$ a partir de $Y$;
+	\item calcule, para todos os vetores, o maior erro de recuperação;
+	\item explique por que a existência da inversa garante unicidade no modelo
+	matemático exato.
+\end{enumerate}
+
+\subsection*{Etapa 3 -- A transformação singular}
+
+Para a matriz classificada como singular:
+
+\begin{enumerate}[label=\alph*)]
+	\item resolva o sistema homogêneo $CX=0$ por meio da forma reduzida;
+	\item escolha uma solução não trivial $H$;
+	\item verifique computacionalmente que $CH=0$ dentro da tolerância adotada;
+	\item escolha um vetor de teste $X_0$ e construa
+	$$
+	X_1=X_0+H;
+	$$
+	\item mostre numericamente que
+	$$
+	CX_0=CX_1,
+	$$
+	embora $X_0\neq X_1$;
+	\item explique por que esse resultado impede a existência de uma inversa de
+	$C$.
+\end{enumerate}
+
+\begin{atencao}[Obtendo a forma reduzida e o núcleo no Python]
+	Para obter a forma escalonada reduzida, pode-se utilizar a biblioteca SymPy:
+	\begin{verbatim}
+		from sympy import Matrix
+		M = Matrix(C)
+		rref, pivots = M.rref()
+		print(rref)
+		print("Colunas pivô:", pivots)
+	\end{verbatim}
+	Alternativamente, para obter uma base do núcleo de $C$, pode-se usar
+	\texttt{scipy.linalg.null\_space(C)}.
+\end{atencao}
+
+\subsection*{Etapa 4 -- Comparação entre métodos de resolução}
+
+Utilizando a matriz invertível $A$ e os vetores $B$ fornecidos no \textit{notebook}:
+
+\begin{enumerate}[label=\alph*)]
+	\item resolva cada sistema por \texttt{np.linalg.solve};
+	\item resolva também por $A^{-1}B$;
+	\item compare as soluções e os resíduos;
+	\item explique por que a igualdade matemática entre os métodos não implica
+	que calcular explicitamente a inversa seja a melhor estratégia computacional.
+\end{enumerate}
+
+\subsection*{Etapa 5 -- Síntese}
+
+Produza uma tabela final com as colunas:
+
+\begin{center}
+	\small
+	\begin{tabularx}{0.96\textwidth}{p{1.6cm}p{1.3cm}p{2.4cm}p{2.4cm}X}
+		\toprule
+		\textbf{Matriz} & \textbf{Posto} & \textbf{Determinante} &
+		\textbf{Classificação} & \textbf{Evidência decisiva} \\
+		\midrule
+		$A$ & & & & \\
+		$C$ & & & & \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+Em seguida, responda em um parágrafo:
+
+\begin{quote}
+	Qual é a relação entre pivôs, determinante, núcleo, unicidade de solução e
+	possibilidade de recuperar a entrada de uma transformação linear?
+\end{quote}
+
+\begin{atencao}[Uso responsável de ferramentas de IA]
+	Se uma ferramenta de IA for utilizada para sugerir código ou revisar uma
+	explicação, o estudante continua responsável por testar o código, verificar as
+	igualdades matemáticas e justificar a classificação das matrizes. Uma resposta
+	produzida por IA que apenas afirme ``determinante zero significa sem inversa''
+	sem relacionar o resultado aos pivôs, ao núcleo e à perda de unicidade não
+	atende ao objetivo completo da atividade.
+\end{atencao}
+
+% ============================================================
+\section{Exercícios de consolidação}
+\label{sec:cap03-exercicios}
+% ============================================================
+
+Os exercícios a seguir retomam os procedimentos centrais do capítulo. A
+\textbf{Parte A} concentra cálculos numéricos; a \textbf{Parte B} exige comparar
+métodos e interpretar os resultados.
+
+\subsection*{Parte A -- Exercícios numéricos}
+
+\subsubsection*{Exercício 1 -- Inversa de ordem 2}
+
+Considere
+
+$$
+A=\begin{pmatrix}2&1\\5&3\end{pmatrix}.
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item Calcule $\det(A)$.
+	\item Determine $A^{-1}$ pela fórmula de ordem $2$.
+	\item Verifique $AA^{-1}=I_2$.
+	\item Resolva
+	$$
+	AX=\begin{pmatrix}7\\19\end{pmatrix}
+	$$
+	\noindent utilizando a inversa.
+\end{enumerate}
+
+\subsubsection*{Exercício 2 -- Inversa por Gauss--Jordan}
+
+Calcule, se existir, a inversa de
+
+$$
+A=
+\begin{pmatrix}
+	1&1&0\\
+	2&1&1\\
+	1&0&1
+\end{pmatrix}
+$$
+
+\noindent pelo método $[A\mid I_3]$ e verifique o resultado por multiplicação.
+
+\subsubsection*{Exercício 3 -- Matriz singular e sistema homogêneo}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1&2&-1\\
+	2&4&-2\\
+	0&1&3
+\end{pmatrix}.
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item Calcule $\det(A)$.
+	\item Classifique $A$ quanto à invertibilidade.
+	\item Resolva $AX=0$.
+	\item Use uma solução não trivial para construir dois vetores distintos
+	$X_1$ e $X_2$ tais que $AX_1=AX_2$.
+\end{enumerate}
+
+\subsubsection*{Exercício 4 -- Determinante por cofatores}
+
+Calcule por expansão de cofatores:
+
+$$
+A=
+\begin{pmatrix}
+	2&0&1\\
+	3&-1&2\\
+	0&4&5
+\end{pmatrix}.
+$$
+
+Repita o cálculo escolhendo uma linha ou coluna diferente e confirme o mesmo
+resultado.
+
+\subsubsection*{Exercício 5 -- Determinante por escalonamento}
+
+Calcule o determinante de
+
+$$
+A=
+\begin{pmatrix}
+	1&2&3&0\\
+	2&5&8&1\\
+	0&1&2&2\\
+	1&0&1&3
+\end{pmatrix}
+$$
+
+\noindent usando operações elementares até obter uma matriz triangular. Registre
+o efeito de cada operação sobre o determinante.
+
+\subsubsection*{Exercício 6 -- Escolha do método para calcular o determinante}
+
+Calcule os determinantes abaixo escolhendo, em cada caso, um procedimento
+adequado entre fórmula de ordem $2$, Sarrus, cofatores ou escalonamento. Antes de
+calcular, escreva qual método escolheu e por quê.
+
+\begin{enumerate}[label=\alph*)]
+	\item
+	$$
+	A=\begin{pmatrix}7&-2\\3&5\end{pmatrix};
+	$$
+	\item
+	$$
+	B=\begin{pmatrix}
+		1&0&2\\
+		3&-1&4\\
+		2&5&0
+	\end{pmatrix};
+	$$
+	\item
+	$$
+	C=\begin{pmatrix}
+		2&0&0&3\\
+		0&1&0&-1\\
+		0&0&4&2\\
+		1&0&0&5
+	\end{pmatrix};
+	$$
+	\item
+	$$
+	D=\begin{pmatrix}
+		1&2&1&0\\
+		2&5&3&1\\
+		0&1&2&2\\
+		3&1&0&1
+	\end{pmatrix}.
+	$$
+\end{enumerate}
+
+\subsubsection*{Exercício 7 -- Regra de Cramer: sistema $2\times2$}
+
+Resolva pela Regra de Cramer:
+
+$$
+\begin{cases}
+	3x-2y=7,\\
+	2x+y=4.
+\end{cases}
+$$
+
+Em seguida, resolva o mesmo sistema por eliminação e confirme a solução.
+
+\subsubsection*{Exercício 8 -- Regra de Cramer: sistema $3\times3$}
+
+Resolva pela Regra de Cramer:
+
+$$
+\begin{cases}
+	x+y+z=4,\\
+	2x-y+z=1,\\
+	x+2y-z=3.
+\end{cases}
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item Calcule $\det(A)$.
+	\item Construa $A_1$, $A_2$ e $A_3$.
+	\item Calcule $x$, $y$ e $z$.
+	\item Verifique a solução no sistema original.
+\end{enumerate}
+
+\subsubsection*{Exercício 9 -- Quando Cramer não pode ser aplicado}
+
+Considere
+
+$$
+\begin{cases}
+	x+2y=3,\\
+	2x+4y=6.
+\end{cases}
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item Calcule o determinante da matriz dos coeficientes.
+	\item Explique por que a Regra de Cramer não pode ser utilizada para obter uma
+	solução única.
+	\item Resolva o sistema por escalonamento e classifique-o.
+	\item Substitua o segundo termo independente $6$ por $7$ e classifique o novo
+	sistema.
+\end{enumerate}
+
+\subsubsection*{Exercício 10 -- Parâmetro e invertibilidade}
+
+Determine os valores de $k$ para os quais
+
+$$
+A=
+\begin{pmatrix}
+	1&2\\
+	k&4
+\end{pmatrix}
+$$
+
+\noindent é invertível. Para os valores invertíveis, escreva $A^{-1}$ em função
+de $k$.
+
+\subsubsection*{Exercício 11 -- Determinante e sistema linear com parâmetro}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1&1&1\\
+	2&k&3\\
+	1&0&2
+\end{pmatrix}.
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item Calcule $\det(A)$ em função de $k$.
+	\item Determine para quais valores de $k$ o sistema $AX=B$ possui solução
+	única para todo $B\in\mathbb{R}^{3\times1}$.
+	\item Para o valor singular de $k$, determine o posto de $A$.
+	\item Explique por que ainda seria necessário conhecer $B$ para decidir entre
+	nenhuma solução e infinitas soluções.
+\end{enumerate}
+
+\subsubsection*{Exercício 12 -- Propriedades do determinante}
+
+Se
+
+$$
+\det(A)=-2,
+\qquad
+\det(B)=5,
+$$
+
+\noindent determine:
+
+\begin{enumerate}[label=\alph*)]
+	\item $\det(AB)$;
+	\item $\det(A^T)$;
+	\item $\det(B^{-1})$;
+	\item $\det(A^2B^{-1})$;
+	\item $\det(3A)$, supondo que $A$ seja de ordem $3$.
+\end{enumerate}
+
+\subsubsection*{Exercício 13 -- Área, volume e determinante}
+
+\begin{enumerate}[label=\alph*)]
+	\item Calcule a área do paralelogramo gerado por
+	$$
+	U=\begin{pmatrix}4\\1\end{pmatrix},
+	\qquad
+	V=\begin{pmatrix}2\\3\end{pmatrix}.
+	$$
+	\item Calcule o volume do paralelepípedo determinado pelas colunas de
+	$$
+	A=
+	\begin{pmatrix}
+		1&0&2\\
+		0&3&1\\
+		0&0&-2
+	\end{pmatrix}.
+	$$
+	\item Em cada caso, diga se a matriz formada pelos vetores é invertível.
+\end{enumerate}
+
+\subsubsection*{Exercício 14 -- Comparação numérica de métodos}
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	2&1&0\\
+	1&2&1\\
+	0&1&2
+\end{pmatrix},
+\qquad
+B=
+\begin{pmatrix}
+	1\\4\\5
+\end{pmatrix}.
+$$
+
+\begin{enumerate}[label=\alph*)]
+	\item Resolva $AX=B$ por eliminação de Gauss.
+	\item Calcule $A^{-1}$ por Gauss--Jordan e obtenha novamente a solução.
+	\item Resolva o mesmo sistema pela Regra de Cramer.
+	\item Compare a quantidade e o tipo de cálculos exigidos nos três métodos.
+\end{enumerate}
+
+\subsection*{Parte B -- Propriedades e interpretação}
+
+\subsubsection*{Exercício 15 -- Propriedades da inversa}
+
+Sejam $A$ e $B$ matrizes invertíveis de ordem $n$. Simplifique, justificando
+cada passo:
+
+\begin{enumerate}[label=\alph*)]
+	\item $(AB)^{-1}AB$;
+	\item $A^{-1}(AB)B^{-1}$;
+	\item $(A^T)^{-1}A^T$;
+	\item $(ABA^{-1})^{-1}$.
+\end{enumerate}
+
+\subsubsection*{Exercício 16 -- Análise crítica}
+
+Um sistema de IA respondeu:
+
+\begin{quote}
+	``Se o determinante de $A$ é zero, então o sistema $AX=B$ não possui solução.''
+\end{quote}
+
+Analise criticamente a afirmação. Apresente dois exemplos com a mesma matriz
+singular $A$: um sistema incompatível e outro sistema com infinitas soluções.
+Explique qual informação adicional, além de $\det(A)=0$, é necessária para
+classificar $AX=B$.
+
+\subsubsection*{Exercício 17 -- Limitações dos métodos}
+
+Explique por que cada procedimento abaixo é inadequado ou insuficiente na
+situação indicada.
+
+\begin{enumerate}[label=\alph*)]
+	\item aplicar a Regra de Sarrus a uma matriz $4\times4$;
+	\item concluir que um sistema é incompatível apenas porque $\det(A)=0$;
+	\item calcular a inversa explicitamente apenas para resolver um único sistema
+	grande;
+	\item usar a Regra de Cramer em um sistema com $\det(A)=0$;
+	\item expandir mecanicamente por cofatores uma matriz grande e densa quando o
+	escalonamento exige poucas operações.
+\end{enumerate}
+
+% ============================================================
+\section{Síntese do capítulo}
+\label{sec:cap03-sintese}
+% ============================================================
+
+Neste capítulo, a ideia de reversibilidade conectou matrizes, sistemas lineares
+e determinantes.
+
+\begin{enumerate}[label=\arabic*.]
+	\item Uma matriz quadrada $A$ é invertível quando existe $A^{-1}$ tal que
+	$$
+	AA^{-1}=A^{-1}A=I_n.
+	$$
+	
+	\item A inversa, quando existe, é única.
+	
+	\item O método de Gauss--Jordan calcula a inversa por
+	$$
+	[A\mid I_n]\sim[I_n\mid A^{-1}].
+	$$
+	
+	\item Se $A$ é invertível, então
+	$$
+	AX=B
+	\quad\Longrightarrow\quad
+	X=A^{-1}B,
+	$$
+	e a solução é única.
+	
+	\item Uma matriz quadrada é invertível exatamente quando possui um pivô em
+	cada coluna (posto $n$), quando seu sistema homogêneo possui somente a solução
+	trivial e quando seu determinante é diferente de zero.
+	
+	\item Para uma matriz $2\times2$,
+	$$
+	\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc.
+	$$
+	
+	\item Determinantes de ordem maior podem ser calculados por cofatores ou por
+	escalonamento, acompanhando o efeito das operações elementares.
+	
+	\item Se $A$ é triangular, seu determinante é o produto dos elementos da
+	diagonal principal.
+	
+	\item O determinante é multiplicativo:
+	$$
+	\det(AB)=\det(A)\det(B).
+	$$
+	
+	\item Geometricamente, $|\det(A)|$ mede um fator de escala de área, volume
+	ou, em dimensão maior, de volume $n$-dimensional. Determinante zero indica
+	colapso de pelo menos uma direção.
+	
+	\item A Regra de Cramer resolve sistemas quadrados com $\det(A)\neq0$ por
+	meio de quocientes de determinantes, mas não classifica sistemas singulares e
+	não é o procedimento computacional recomendado para sistemas grandes.
+	
+	\item O método de cálculo do determinante deve ser escolhido de acordo com a
+	estrutura da matriz: Sarrus vale somente para ordem $3$, cofatores são mais
+	adequados para matrizes pequenas ou esparsas e o escalonamento costuma ser mais
+	conveniente em ordens maiores.
+	
+	\item Em computação, calcular explicitamente $A^{-1}$ não é necessário para
+	resolver todo sistema. A inversa é central como conceito, mas rotinas de
+	solução direta são geralmente mais apropriadas para o cálculo numérico.
+\end{enumerate}
+
+\begin{atividade}[Questões de síntese]
+	\begin{enumerate}
+		\item Explique por que uma matriz retangular não possui inversa no sentido
+		definido neste capítulo.
+		
+		\item Qual é a diferença entre verificar que uma matriz é invertível por
+		pivôs e verificar por determinante?
+		
+		\item Por que $\det(A)=0$ não basta para classificar completamente o sistema
+		$AX=B$?
+		
+		\item Explique, sem usar apenas a expressão ``porque a fórmula diz'', por
+		que uma matriz singular não pode desfazer uma transformação linear de modo
+		único.
+		
+		\item Mostre como uma solução não trivial de $AX=0$ permite construir duas
+		entradas diferentes com a mesma imagem por $A$.
+		
+		\item Compare os papéis de Gauss, Gauss--Jordan, matriz inversa e
+		determinante na análise de um sistema linear.
+		
+		\item Em que condições a Regra de Cramer pode ser aplicada? Compare seu papel
+		com o da eliminação de Gauss para sistemas pequenos e para sistemas de ordem
+		maior.
+		
+		\item Em um programa, por que \texttt{np.linalg.solve(A, B)} pode ser
+		preferível a calcular \texttt{np.linalg.inv(A) @ B}, mesmo quando a matriz é
+		invertível?
+		
+		\item Retome o problema gerador e explique, em linguagem matemática, o que
+		significa afirmar que a transformação associada a $C$ perde informação.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	Invertibilidade significa reversibilidade: pivôs, núcleo e determinante são
+	formas diferentes de reconhecer quando uma transformação linear preserva
+	informação suficiente para ser desfeita de modo único.
+\end{frasechave}

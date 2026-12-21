@@ -1,0 +1,656 @@
+% ================================================================
+% Gabarito do Capítulo 6 -- O Espaço Vetorial R^n
+% Chamado no main logo após \input{Capitulos/Cap06_Espacos_Rn}
+% ================================================================
+
+\section{Gabarito}
+%\chapter*{Gabarito do Capítulo 6\\O Espaço Vetorial $\mathbb R^n$}
+%\addcontentsline{toc}{chapter}{Respostas e resoluções --- Capítulo 6}
+%\markboth{Gabarito --- Capítulo 6}{Gabarito --- Capítulo 6}
+
+São resolvidas as \textbf{8 atividades} das Seções~\ref{sec:rn-combinacoes} a~\ref{sec:rn-aplicacao-integradora} e os
+\textbf{19 exercícios de consolidação}. Os exemplos resolvidos
+já integram o corpo do capítulo e não são reproduzidos aqui.
+Em questões abertas, as respostas apresentadas constituem referências
+para correção, não a única redação aceitável. Nos exercícios sobre
+espaços gerados, deve-se exigir tanto o cálculo das combinações lineares
+quanto a justificativa do conjunto obtido.
+
+\section*{Respostas às atividades do capítulo}
+
+\noindent\textbf{Atividade 1 --- Da combinação linear à geometria (Seção~\ref{sec:rn-combinacoes}).}
+
+\noindent\textbf{a)} Com $\vec u=(2,-1)$ e $\vec v=(-4,2)=-2\vec u$,
+\[
+a\vec u+b\vec v=(2a-4b,-a+2b)=(2t,-t),\qquad t=a-2b.
+\]
+Todo valor de $t$ é possível, escolhendo, por exemplo, $a=t$ e $b=0$.
+Portanto,
+\[
+\boxed{\operatorname{span}\{\vec u,\vec v\}
+	=\{(2t,-t):t\in\mathbb R\}
+	=\{(x,y)\in\mathbb R^2:x+2y=0\}.}
+\]
+Geometricamente, trata-se da reta $y=-x/2$ que passa pela origem.
+A igualdade entre os conjuntos vale nos dois sentidos: toda combinação
+satisfaz $x+2y=0$ e, se $(x,y)$ satisfaz essa equação, podemos tomar
+$t=x/2$ e recuperar $(x,y)=(2t,-t)$.
+
+\noindent\textbf{b)} Substituindo $\vec v$ por $(0,1)$,
+\[
+a(2,-1)+b(0,1)=(2a,-a+b).
+\]
+Para um vetor arbitrário $(x,y)$, o sistema $2a=x$, $-a+b=y$
+possui a solução
+\[
+\boxed{a=\frac x2,\qquad b=y+\frac x2.}
+\]
+Logo, \emph{todo} vetor do plano pode ser obtido e
+$\boxed{\operatorname{span}\{(2,-1),(0,1)\}=\mathbb R^2}$.
+O conjunto mudou: de uma reta para todo o plano.
+
+\noindent\textbf{c)} Para $\vec p=(1,0,1)$ e $\vec q=(0,1,1)$,
+\[
+s\vec p+t\vec q=(s,t,s+t).
+\]
+Assim, o espaço gerado é $z=x+y$. O vetor $(3,-2,1)$ pertence,
+pois $1=3+(-2)$, com coeficientes $s=3$ e $t=-2$.
+Já $(3,-2,0)$ não pertence, porque $0\ne3+(-2)$.
+
+\medskip
+\noindent\textbf{Atividade 2 --- Explicando a redundância (Seção~\ref{sec:rn-independencia}).}
+
+\noindent\textbf{a)} As solicitações 1 e 4 têm a mesma codificação
+$(1,0,0)$ porque ambas pertencem à categoria \emph{texto}. A codificação
+registra somente a modalidade, não o conteúdo de cada solicitação.
+
+\noindent\textbf{b)} Para as quatro observações, as colunas são
+\[
+\vec c=(1,1,1,1)^T,\quad \vec t=(1,0,0,1)^T,\quad
+\vec i=(0,1,0,0)^T,\quad \vec a=(0,0,1,0)^T.
+\]
+A relação $\boxed{\vec c-\vec t-\vec i-\vec a=\vec0}$ tem
+coeficientes não todos nulos. Portanto, as quatro colunas são LD.
+
+\noindent\textbf{c)} Na expressão $\widehat T=150-30x_t+30x_i$,
+\[
+\begin{array}{ll}
+	\text{texto }(1,0,0):&\widehat T=150-30=\boxed{120\ \mathrm{ms}},\\
+	\text{imagem }(0,1,0):&\widehat T=150+30=\boxed{180\ \mathrm{ms}},\\
+	\text{áudio }(0,0,1):&\widehat T=150=\boxed{150\ \mathrm{ms}}.
+\end{array}
+\]
+As previsões coincidem com as obtidas pela expressão original.
+
+\noindent\textbf{d)} A codificação contém uma coluna redundante:
+como $x_t+x_i+x_a=1$, a constante e as três indicadoras não podem ter
+coeficientes identificados de modo único apenas por essas previsões.
+Eliminar uma indicadora e escolher uma categoria de referência retira
+essa redundância, sem modificar as previsões do exemplo. A igualdade
+$x_t+x_i+x_a=1$ decorre da hipótese de \emph{uma única categoria por
+	solicitação}.
+
+\medskip
+\noindent\textbf{Atividade 3 --- Das equações aos geradores (Seção~\ref{sec:rn-subespacos}).}
+
+\noindent\textbf{a)} Da equação $x-2y+z=0$ resulta $x=2y-z$.
+Escolhendo $y=s$ e $z=t$, obtemos
+\[
+(x,y,z)=(2s-t,s,t)=s(2,1,0)+t(-1,0,1).
+\]
+Reciprocamente, cada combinação desses vetores verifica a equação.
+Assim,
+\[
+\boxed{\{(x,y,z):x-2y+z=0\}
+	=\operatorname{span}\{(2,1,0),(-1,0,1)\}.}
+\]
+
+\noindent\textbf{b)} O conjunto $\{(x,y,z):x-2y+z=1\}$ não é
+subespaço: o vetor nulo daria $0=1$. Em particular, não pode ser
+\emph{exatamente} o espaço gerado por um conjunto de vetores.
+
+\noindent\textbf{c)} O conjunto $S=\{(x,y):xy=0\}$ contém $(0,0)$.
+Entretanto, $(1,0),(0,1)\in S$ e
+$(1,0)+(0,1)=(1,1)\notin S$, pois $1\cdot1\ne0$.
+Não há fechamento para soma, portanto $\boxed{S\text{ não é subespaço}}$.
+
+\medskip
+\noindent\textbf{Atividade 4 --- Geradores, base e dimensão (Seção~\ref{sec:rn-base-dimensao}).}
+
+\noindent\textbf{a)} Os três vetores são múltiplos de $(2,1)$:
+\[
+(4,2)=2(2,1),\qquad(-2,-1)=-(2,1).
+\]
+Portanto, uma base é $\boxed{\{(2,1)\}}$ e a dimensão é $\boxed{1}$.
+
+\noindent\textbf{b)} Como $(1,1,2)=(1,0,1)+(0,1,1)$, o terceiro
+vetor é redundante. Os dois primeiros são LI, pois de
+$a(1,0,1)+b(0,1,1)=\vec0$ seguem $a=b=0$.
+Uma base é $\boxed{\{(1,0,1),(0,1,1)\}}$ e a dimensão é $\boxed{2}$.
+
+\noindent\textbf{c)} Para o subespaço
+$U=\{(x,y,z,t):x+z=0,\ y-t=0\}$,
+\[
+(x,y,z,t)=x(1,0,-1,0)+y(0,1,0,1).
+\]
+Se $a(1,0,-1,0)+b(0,1,0,1)=\vec0$, as duas primeiras componentes
+impõem $a=b=0$. Logo, os geradores são LI;
+\[
+\boxed{\mathcal B=\{(1,0,-1,0),(0,1,0,1)\},\quad\dim U=2.}
+\]
+
+\noindent\textbf{d)} A dimensão conta os vetores de uma \emph{base},
+não os de uma lista geradora arbitrária. Uma lista pode conter múltiplos
+escalares, somas de outros vetores ou mesmo o vetor nulo, sem aumentar a
+dimensão do espaço gerado.
+
+\medskip
+\noindent\textbf{Atividade 5 --- Interpretação das pontuações (Seção~\ref{sec:rn-produto-escalar}).}
+O enunciado pede primeiro uma \emph{previsão qualitativa} e depois os
+valores obtidos pela execução do \textit{notebook} com
+\textit{embeddings} reais. Uma previsão razoável é que o texto A seja o
+mais relacionado à consulta, mas isso \textbf{não substitui a execução}.
+As pontuações do modelo não são fixadas neste gabarito e devem ser
+registradas conforme a execução efetiva, sem ajustes para coincidir com
+a previsão.
+
+Como referência para o \emph{exemplo didático calculado manualmente},
+os dados da Seção~\ref{sec:rn-produto-escalar} fornecem
+\[
+\boxed{s_A=\frac3{\sqrt{10}}\approx0{,}9487,\quad
+	s_B=\frac2{\sqrt{10}}\approx0{,}6325,\quad
+	s_C=\frac1{\sqrt5}\approx0{,}4472,\quad A>B>C.}
+\]
+Esses valores \emph{não são resultados do modelo treinado}.
+Aceitar diferentes previsões iniciais, desde que justificadas. Na
+análise final, exigir comparação com as pontuações realmente observadas
+e a distinção entre pontuação geométrica e probabilidade de acerto.
+
+\medskip
+\noindent\textbf{Atividade 6 --- Reconstruir o vetor e interpretar a pontuação (Seção~\ref{sec:rn-mudanca-base}).}
+
+\noindent\textbf{a)} Na base $\mathcal B=((1,0),(1,1))$, resolvemos
+\[
+a(1,0)+b(1,1)=(4,3)
+\ \Longleftrightarrow\
+\begin{cases}a+b=4,\\b=3.\end{cases}
+\]
+Logo $\boxed{[\vec z]_{\mathcal B}=(1,3)^T}$, e a reconstrução
+$1(1,0)+3(1,1)=(4,3)$ verifica o resultado.
+
+\noindent\textbf{b)} As pontuações de similaridade do cosseno
+\textbf{não mudam} quando \emph{todos} os vetores são expressos na mesma
+nova base ortonormal. Se $Q$ é a matriz ortogonal dessa base, as novas
+coordenadas são $Q^T\vec x$ e
+\[
+(Q^T\vec u)\cdot(Q^T\vec v)
+=\vec u^TQQ^T\vec v=\vec u\cdot\vec v.
+\]
+As normas também permanecem iguais. Consequentemente, cada pontuação
+e a ordenação dos documentos são preservadas.
+
+\noindent\textbf{c)} Uma base não ortonormal não preserva,
+em geral, o produto escalar \emph{usual das listas de coordenadas}.
+É preciso empregar a matriz de Gram $G=B^TB$:
+\[
+\vec u\cdot\vec v=[\vec u]_{\mathcal B}^TG[\vec v]_{\mathcal B}.
+\]
+Por exemplo, para $\mathcal B=((1,0),(1,1))$, os vetores
+$\vec u=(1,0)$ e $\vec v=(0,1)$ são ortogonais, mas suas coordenadas
+$(1,0)$ e $(-1,1)$ têm produto escalar usual igual a $-1$.
+Usando $G=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$,
+recuperamos o produto escalar correto, igual a zero.
+
+\medskip
+\noindent\textbf{Atividade 7 --- Projeções sobre subespaços (Seção~\ref{sec:rn-projecao-subespacos}).}
+
+\noindent\textbf{a)} $(1,1,0)\cdot(0,0,1)=0$: os geradores são ortogonais.
+Normalizando, $\vec q_1=(1,1,0)/\sqrt2$ e $\vec q_2=(0,0,1)$. Para
+$\vec x=(3,1,2)$, $\vec x\cdot\vec q_1=4/\sqrt2$ e $\vec x\cdot\vec q_2=2$, logo
+\[
+\operatorname{proj}_W\vec x=\frac42(1,1,0)+2(0,0,1)=\boxed{(2,2,2)}.
+\]
+O resíduo $(3,1,2)-(2,2,2)=(1,-1,0)$ satisfaz $(1,-1,0)\cdot(1,1,0)=0$ e
+$(1,-1,0)\cdot(0,0,1)=0$. A distância é $\boxed{\sqrt2}$.
+
+\noindent\textbf{b)} Com $Q=\begin{psmallmatrix}1/\sqrt2&0\\1/\sqrt2&0\\0&1\end{psmallmatrix}$,
+\[
+P=QQ^T=\begin{pmatrix}1/2&1/2&0\\1/2&1/2&0\\0&0&1\end{pmatrix},
+\qquad
+P^2=\begin{pmatrix}1/2&1/2&0\\1/2&1/2&0\\0&0&1\end{pmatrix}=P.
+\]
+Conferência: $P(3,1,2)^T=(2,2,2)^T$.
+
+\noindent\textbf{c)} Com $A=(1,1,1)^T$ e $B=(9{,}7;\;9{,}8;\;10{,}2)^T$,
+$A^TA=3$ e $A^TB=29{,}7$. Logo $\boxed{\widehat x=9{,}9\ \mathrm{m/s^2}}$, a
+\textbf{média} das leituras: estimar uma única grandeza medida várias vezes
+por mínimos quadrados é calcular a média. O resíduo é
+$(-0{,}2;\;-0{,}1;\;0{,}3)$, cuja soma das componentes, igual ao produto
+escalar com $(1,1,1)$, é zero.
+
+\noindent\textbf{d)} Em $\mathbb R^4$, $\vec a\cdot\vec b=0$: a similaridade é
+$\boxed{0}$. As coordenadas são
+$Q^T\vec a=\bigl(1/\sqrt2,\;2/\sqrt2\bigr)$ e
+$Q^T\vec b=\bigl(1/\sqrt2,\;2/\sqrt2\bigr)$, iguais; a similaridade no plano
+é $\boxed{1}$. Como $\|\vec a\|^2=5$ e $\|Q^T\vec a\|^2=\frac12+2=\frac52$,
+foi preservada a fração $\boxed{1/2}$ de $\|\vec a\|^2$.
+
+\noindent\textbf{e)} A conclusão não se sustenta. Dois vetores ortogonais,
+com similaridade zero no espaço original, podem ter a mesma projeção, como
+no item (d). Coincidir no mapa significa apenas que a diferença entre eles
+está na parte descartada. A semelhança deve ser avaliada no espaço
+original, e a fração de norma preservada indica quanto o mapa representa os
+dados.
+
+\medskip
+\noindent\textbf{Atividade 8 --- Síntese investigativa: pontuação e mudança de coordenadas (Seção~\ref{sec:rn-aplicacao-integradora}).}
+
+\noindent\textbf{a)} No exemplo didático, a consulta é
+$\vec q=(1,2,0)$, e os documentos são
+$\vec d_A=(1,1,0)$, $\vec d_B=(0,1,1)$, $\vec d_C=(1,0,0)$,
+todos em $\mathbb R^3$. No experimento computacional, a consulta e os
+três textos correspondem a vetores de $\mathbb R^{384}$, calculados pelo
+modelo; não se deve copiar as coordenadas inventadas do exemplo manual
+como se fossem saídas do modelo.
+
+\noindent\textbf{b)} Para os vetores didáticos,
+\[
+\begin{aligned}
+	\vec q\cdot\vec d_A&=3,&\ \vec q\cdot\vec d_B&=2,&\ \vec q\cdot\vec d_C&=1,\\
+	\|\vec q\|&=\sqrt5,&\ \|\vec d_A\|=\|\vec d_B\|&=\sqrt2,&\ \|\vec d_C\|&=1.
+\end{aligned}
+\]
+Logo,
+\[
+\boxed{s_A=3/\sqrt{10},\qquad s_B=2/\sqrt{10},\qquad
+	s_C=1/\sqrt5,\quad A>B>C.}
+\]
+São pontuações de alinhamento calculadas entre vetores; não são
+probabilidades de que um documento esteja correto ou relevante.
+Para os vetores reais, registrar as pontuações efetivamente obtidas no
+\textit{notebook}.
+
+\noindent\textbf{c)} No caso didático, uma escolha simples é trocar os
+dois primeiros eixos por meio da matriz
+\[
+Q=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad
+Q^TQ=I.
+\]
+As novas coordenadas são
+\[
+Q^T\vec q=(2,1,0),\quad
+Q^T\vec d_A=(1,1,0),\quad
+Q^T\vec d_B=(1,0,1),\quad
+Q^T\vec d_C=(0,1,0).
+\]
+Os produtos escalares, as normas e as pontuações permanecem iguais,
+pois
+\[
+(Q^T\vec u)^T(Q^T\vec v)=\vec u^TQQ^T\vec v=\vec u^T\vec v.
+\]
+Para o exemplo em $\mathbb R^{384}$, qualquer matriz ortogonal
+$384\times384$ aplicada da mesma maneira a todos os vetores produz a
+mesma conclusão.
+
+\noindent\textbf{d)} Uma projeção que elimina componentes pode alterar
+normas e produtos escalares e não é, em geral, invertível. Como
+contraexemplo, $\vec q=(1,0,1)$ e $\vec d=(1,0,-1)$ possuem
+similaridade zero, mas, após a projeção $P(x,y,z)=(x,y,0)$,
+ambos se tornam $(1,0,0)$ e a similaridade passa a ser $1$.
+Portanto, uma projeção não tem a garantia de invariância de uma mudança
+para base ortonormal.
+
+\noindent\textbf{e)} Os valores dependem da execução e não são fixados
+neste gabarito. O \textit{notebook} imprime a fração de $\|\vec x\|^2$
+preservada para cada vetor e as similaridades antes e depois da projeção.
+Espera-se que o estudante observe que as similaridades mudam, que a
+ordenação pode ou não ser mantida e que essa diferença decorre da parte
+descartada, perpendicular ao plano escolhido.
+
+\bigskip
+\section*{Exercícios de consolidação}
+
+\noindent\textbf{Exercício 1 --- De geradores a uma reta.}
+Para $\vec u=(2,1)$ e $\vec v=(4,2)=2\vec u$,
+\[
+a\vec u+b\vec v=(2a+4b,a+2b)=(2t,t),\qquad t=a+2b.
+\]
+Todo $t\in\mathbb R$ ocorre, por exemplo, com $a=t$, $b=0$.
+Portanto,
+\[
+\boxed{W=\{(2t,t):t\in\mathbb R\}
+	=\{(x,y)\in\mathbb R^2:x=2y\}.}
+\]
+Geometricamente, $W$ é a reta $y=x/2$, pela origem.
+Como $(6,3)$ satisfaz $6=2(3)$, $\boxed{(6,3)\in W}$.
+Já $(6,4)$ não satisfaz $6=2(4)$, portanto
+$\boxed{(6,4)\notin W}$.
+
+\noindent\textbf{Exercício 2 --- De dois vetores ao plano inteiro.}
+Precisamos resolver $a(1,2)+b(2,3)=(x,y)$, isto é,
+\[
+\begin{cases}a+2b=x,\\2a+3b=y.\end{cases}
+\]
+Subtraindo duas vezes a primeira equação da segunda,
+$-b=y-2x$, logo $b=2x-y$. Da primeira equação,
+$a=x-2b=2y-3x$. Assim,
+\[
+\boxed{(x,y)=(2y-3x)(1,2)+(2x-y)(2,3)}
+\]
+para qualquer $(x,y)\in\mathbb R^2$. Portanto o espaço gerado é
+$\boxed{\mathbb R^2}$. O par é LI, pois o sistema homogêneo
+($x=y=0$) tem somente $a=b=0$, ou porque
+$\det\begin{psmallmatrix}1&2\\2&3\end{psmallmatrix}=-1\ne0$.
+
+\noindent\textbf{Exercício 3 --- Uma direção nova.}
+No primeiro conjunto, $(2,4)=2(1,2)$, então
+\[
+W_1=\operatorname{span}\{(1,2)\}
+=\{(t,2t):t\in\mathbb R\}.
+\]
+É a reta $y=2x$, com base $\{(1,2)\}$ e dimensão 1.
+No segundo,
+\[
+a(1,2)+b(0,1)=(a,2a+b).
+\]
+Para um ponto arbitrário $(x,y)$, tomar $a=x$, $b=y-2x$.
+Logo $W_2=\mathbb R^2$, com base $\{(1,2),(0,1)\}$, que é LI,
+e dimensão 2.
+
+\noindent\textbf{Exercício 4 --- Do parâmetro à equação do plano.}
+\[
+s(1,0,2)+t(0,1,-1)=(s,t,2s-t).
+\]
+Portanto,
+\[
+\boxed{W=\{(s,t,2s-t):s,t\in\mathbb R\}
+	=\{(x,y,z):z=2x-y\}.}
+\]
+A igualdade é nos dois sentidos: cada combinação satisfaz a equação,
+e cada solução $z=2x-y$ é $x\vec u+y\vec v$.
+Para $(2,3,1)$, $2(2)-3=1$; logo pertence.
+Para $(2,3,0)$, $2(2)-3=1\ne0$; logo não pertence.
+
+\noindent\textbf{Exercício 5 --- Equação e geradores.}
+De $x-y+2z=0$ resulta $x=y-2z$. Escolhendo $y=s$, $z=t$,
+\[
+(x,y,z)=(s-2t,s,t)=s(1,1,0)+t(-2,0,1).
+\]
+Logo
+\[
+\boxed{W=\operatorname{span}\{(1,1,0),(-2,0,1)\}.}
+\]
+Os geradores são LI: de
+$a(1,1,0)+b(-2,0,1)=\vec0$ seguem $a=0$ na segunda
+coordenada e $b=0$ na terceira. Assim, são uma base e
+$\boxed{\dim W=2}$. É subespaço porque é um espaço gerado;
+também é o conjunto de soluções de um sistema homogêneo.
+
+\noindent\textbf{Exercício 6 --- Reta transladada.}
+\[
+\boxed{R_0=\operatorname{span}\{(1,-1)\}}
+\]
+pois todo elemento de $R_0$ é $(t,-t)$. Contém a origem e é
+fechado para combinações lineares. Já
+$R_1=\{(t,-t+2):t\in\mathbb R\}$ não contém a origem:
+para $x=y=0$, teríamos $0=2$. Assim, $R_1$ não é subespaço.
+Como \emph{todo} espaço gerado contém $\vec0$, não pode existir
+um conjunto de vetores com espaço gerado exatamente igual a $R_1$.
+Em vez disso, $R_1=(0,2)+\operatorname{span}\{(1,-1)\}$ é uma reta afim.
+
+\noindent\textbf{Exercício 7 --- Um contraexemplo.}
+$\vec0=(0,0)\in S$ porque $0\cdot0=0$. Os vetores
+$(1,0)$ e $(0,1)$ também pertencem a $S$, pois um fator do produto
+é zero. Entretanto, sua soma $(1,1)$ não pertence, porque
+$1\cdot1\ne0$. Portanto $\boxed{S\text{ não é subespaço}}$.
+
+\noindent\textbf{Exercício 8 --- Sistema homogêneo e LI/LD.}
+Colocando $\vec a=(1,0,1)$, $\vec b=(0,1,1)$,
+$\vec c=(1,1,2)$ nas colunas e denotando os coeficientes por
+$\alpha,\beta,\gamma$, obtemos
+\[
+\begin{cases}
+	\alpha+\gamma=0,\\
+	\beta+\gamma=0,\\
+	\alpha+\beta+2\gamma=0.
+\end{cases}
+\]
+Para qualquer $\gamma\in\mathbb R$, podemos tomar
+$\alpha=-\gamma$, $\beta=-\gamma$. Por exemplo,
+$(\alpha,\beta,\gamma)=(-1,-1,1)$ é solução não trivial.
+Logo os três vetores são LD, com $\vec c=\vec a+\vec b$.
+
+Substituindo $\vec c$ por $\vec d=(1,1,3)$, temos
+\[
+\begin{cases}
+	\alpha+\gamma=0,\\
+	\beta+\gamma=0,\\
+	\alpha+\beta+3\gamma=0.
+\end{cases}
+\]
+Subtraindo as duas primeiras equações da terceira,
+$\gamma=0$, então $\alpha=\beta=0$. A solução trivial é única;
+portanto $\boxed{\{\vec a,\vec b,\vec d\}\text{ é LI}}$.
+
+\noindent\textbf{Exercício 9 --- Espaço gerado e base em $\mathbb R^4$.}
+As restrições $x+z=0$ e $y-t=0$ dão $z=-x$ e $t=y$,
+\[
+(x,y,z,t)=(x,y,-x,y)
+=x(1,0,-1,0)+y(0,1,0,1).
+\]
+Portanto uma base é
+\[
+\boxed{\mathcal B=\{(1,0,-1,0),(0,1,0,1)\},\quad \dim U=2.}
+\]
+A independência segue das duas primeiras coordenadas: se
+$a(1,0,-1,0)+b(0,1,0,1)=0$, então $a=b=0$.
+Por fim,
+\[
+\boxed{(2,3,-2,3)=2(1,0,-1,0)+3(0,1,0,1)},
+\]
+logo suas coordenadas na base ordenada indicada são $(2,3)$.
+
+\noindent\textbf{Exercício 10 --- Encontrar base por escalonamento.}
+A matriz de colunas originais é
+\[
+A=\begin{pmatrix}1&0&1&1\\0&1&1&2\\1&1&2&4\end{pmatrix}.
+\]
+Com $L_3\leftarrow L_3-L_1-L_2$,
+\[
+A\sim\begin{pmatrix}1&0&1&1\\0&1&1&2\\0&0&0&1\end{pmatrix}.
+\]
+As colunas pivô são $1$, $2$ e $4$. Selecionamos as colunas
+\emph{originais} correspondentes:
+\[
+\boxed{\mathcal B=\{(1,0,1),(0,1,1),(1,2,4)\},\quad\dim V=3.}
+\]
+A terceira coluna, $(1,1,2)$, é redundante, porque é a soma
+das duas primeiras. A quarta acrescenta nova direção; portanto
+$V=\mathbb R^3$.
+
+\noindent\textbf{Exercício 11 --- A redundância de um modelo linear.}
+Na ordem texto, imagem, áudio e texto, as colunas indicadoras são
+\[
+\vec t=(1,0,0,1)^T,\quad
+\vec i=(0,1,0,0)^T,\quad
+\vec a=(0,0,1,0)^T,
+\quad \vec c=(1,1,1,1)^T.
+\]
+Como $\vec c=\vec t+\vec i+\vec a$, há uma relação não trivial
+$\vec c-\vec t-\vec i-\vec a=\vec0$: as colunas são LD.
+Como cada solicitação é de exatamente uma modalidade,
+$x_a=1-x_t-x_i$. Portanto,
+\[
+\begin{aligned}
+	100+20x_t+80x_i+50x_a
+	&=100+20x_t+80x_i+50(1-x_t-x_i)\\
+	&=\boxed{150-30x_t+30x_i}.
+\end{aligned}
+\]
+As previsões para texto, imagem e áudio são, respectivamente,
+$120$, $180$ e $150$ ms nas duas fórmulas. Trata-se de uma
+redundância entre as variáveis de entrada \emph{e o intercepto};
+a igualdade não significa que modalidades distintas sejam equivalentes.
+
+\noindent\textbf{Exercício 12 --- Produto escalar e ortonormalidade.}
+Para $\vec u=(1,1,0)$ e $\vec v=(1,0,1)$,
+\[
+\vec u\cdot\vec v=1,
+\quad \|\vec u\|=\|\vec v\|=\sqrt2,
+\quad \boxed{\operatorname{sim}_{\cos}(\vec u,\vec v)=\frac12}.
+\]
+Não são ortogonais, pois o produto escalar não é zero.
+Pelo procedimento de \textit{Gram--Schmidt},
+\[
+\vec e_1=\frac{(1,1,0)}{\sqrt2},\qquad
+\vec v_\perp=\vec v-(\vec v\cdot\vec e_1)\vec e_1
+=(1,0,1)-\left(\frac12,\frac12,0\right)
+=\left(\frac12,-\frac12,1\right).
+\]
+Como $\|\vec v_\perp\|=\sqrt6/2$,
+\[
+\boxed{\vec e_2=\frac{(1,-1,2)}{\sqrt6}.}
+\]
+Temos $\vec e_1\cdot\vec e_2=0$ e normas iguais a $1$.
+A construção preserva o espaço gerado:
+$\operatorname{span}\{\vec e_1,\vec e_2\}
+=\operatorname{span}\{\vec u,\vec v\}$.
+
+\noindent\textbf{Exercício 13 --- Pontuações de uma busca.}
+Com $\vec q=(1,2,0)$,
+$\vec d_A=(1,1,0)$, $\vec d_B=(0,1,1)$ e $\vec d_C=(1,0,0)$,
+\[
+\begin{gathered}
+	\|\vec q\|=\sqrt5,\quad
+	\|\vec d_A\|=\|\vec d_B\|=\sqrt2,\quad
+	\|\vec d_C\|=1,\\
+	\vec q\cdot\vec d_A=3,\quad
+	\vec q\cdot\vec d_B=2,\quad
+	\vec q\cdot\vec d_C=1.
+\end{gathered}
+\]
+Logo,
+\[
+\boxed{s_A=\frac3{\sqrt{10}}\approx0{,}9487,\quad
+	s_B=\frac2{\sqrt{10}}\approx0{,}6325,\quad
+	s_C=\frac1{\sqrt5}\approx0{,}4472.}
+\]
+A ordenação decrescente é $\boxed{A>B>C}$. Cada pontuação mede
+alinhamento entre os vetores da consulta e do documento, sob a
+representação adotada. O valor não constitui probabilidade calibrada
+de relevância ou de correção do texto.
+
+\noindent\textbf{Exercício 14 --- Coordenadas em outra base.}
+Se $\mathcal B=((1,0),(1,1))$ e $\vec x=(4,3)$, o sistema
+\[
+a(1,0)+b(1,1)=(4,3)
+\iff\begin{cases}a+b=4,\\b=3\end{cases}
+\]
+fornece $a=1$, $b=3$, logo
+$\boxed{[\vec x]_{\mathcal B}=(1,3)^T}$.
+Pela matriz $B=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$,
+\[
+B^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix},\qquad
+B^{-1}\begin{pmatrix}4\\3\end{pmatrix}
+=\begin{pmatrix}1\\3\end{pmatrix}.
+\]
+A reconstrução é $B(1,3)^T=(4,3)^T$, ou
+$1(1,0)+3(1,1)=(4,3)$.
+
+\noindent\textbf{Exercício 15 --- Preservação geométrica.}
+Se $Q$ é uma matriz ortogonal quadrada, então
+$Q^TQ=QQ^T=I$. Para quaisquer $\vec u,\vec v\in\mathbb R^n$,
+\[
+\begin{aligned}
+	(Q^T\vec u)\cdot(Q^T\vec v)
+	&=(Q^T\vec u)^T(Q^T\vec v)\\
+	&=\vec u^TQQ^T\vec v
+	=\boxed{\vec u^T\vec v=\vec u\cdot\vec v}.
+\end{aligned}
+\]
+Aplicando a igualdade a $\vec u=\vec v$, vemos que as normas
+também são preservadas. Portanto, para vetores não nulos, o quociente
+que define a similaridade do cosseno permanece igual. Se a mesma
+mudança ortonormal é feita em todos os documentos e na consulta, todas
+as pontuações --- e, consequentemente, sua ordenação --- permanecem
+inalteradas. Não vale recalcular as pontuações de apenas um dos lados
+em coordenadas incompatíveis.
+
+\noindent\textbf{Exercício 16 --- O limite da conclusão.}
+Para $\vec q=(1,0,1)$ e $\vec d=(1,0,-1)$,
+\[
+\vec q\cdot\vec d=1-1=0,\qquad
+\|\vec q\|=\|\vec d\|=\sqrt2,
+\]
+portanto $\boxed{\operatorname{sim}_{\cos}(\vec q,\vec d)=0}$.
+Sob a projeção $P(x,y,z)=(x,y,0)$,
+\[
+P\vec q=(1,0,0),\qquad P\vec d=(1,0,0),
+\]
+e a nova similaridade é $\boxed{1}$.
+A transformação tem núcleo não trivial
+($P(0,0,1)=(0,0,0)$) e, portanto, não é invertível:
+ela elimina a terceira coordenada e pode mudar a geometria das
+comparações. Assim, projeção não é mudança invertível de base.
+
+\noindent\textbf{Exercício 17 --- Projeção sobre um plano.}
+$(1,1,1)\cdot(1,-1,0)=0$. Com $\vec q_1=(1,1,1)/\sqrt3$ e
+$\vec q_2=(1,-1,0)/\sqrt2$, para $\vec x=(1,2,3)$,
+\[
+\operatorname{proj}_W\vec x=\frac63(1,1,1)+\frac{-1}{2}(1,-1,0)
+=\boxed{\left(\tfrac32,\tfrac52,2\right)}.
+\]
+O resíduo é $\left(-\tfrac12,-\tfrac12,1\right)=-\tfrac12(1,1,-2)$, paralelo
+à normal do plano $x+y-2z=0$, e
+\[
+d(\vec x,W)=\left\|\left(-\tfrac12,-\tfrac12,1\right)\right\|
+=\boxed{\frac{\sqrt6}{2}}.
+\]
+Conferência pela distância de ponto a plano:
+$|1+2-6|/\sqrt{1+1+4}=3/\sqrt6=\sqrt6/2$.
+
+\noindent\textbf{Exercício 18 --- Mínimos quadrados e reta de regressão.}
+\[
+A=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix},\qquad
+B=\begin{pmatrix}1\\1\\3\end{pmatrix}.
+\]
+As duas primeiras equações dão $a=1$ e $b=0$, e a terceira exigiria
+$1=3$: o sistema é impossível. As equações normais são
+\[
+A^TA=\begin{pmatrix}3&3\\3&5\end{pmatrix},\quad
+A^TB=\begin{pmatrix}5\\7\end{pmatrix}
+\quad\Longrightarrow\quad
+\begin{cases}3a+3b=5,\\3a+5b=7,\end{cases}
+\]
+com solução $\boxed{b=1,\ a=\tfrac23}$; a reta ajustada é
+$y=\tfrac23+t$. O resíduo é
+$B-A\widehat X=\left(\tfrac13,-\tfrac23,\tfrac13\right)$, e
+$\left(\tfrac13,-\tfrac23,\tfrac13\right)\cdot(1,1,1)=0$,
+$\left(\tfrac13,-\tfrac23,\tfrac13\right)\cdot(0,1,2)=0$.
+
+\noindent\textbf{Exercício 19 --- Matriz de projeção.}
+$P^T=(QQ^T)^T=(Q^T)^TQ^T=QQ^T=P$. Como as colunas são ortonormais,
+$Q^TQ=I_k$, e
+\[
+P^2=Q(Q^TQ)Q^T=QI_kQ^T=P.
+\]
+Se $k<n$, existe $\vec y\ne\vec0$ perpendicular a todas as colunas de $Q$
+(o complemento ortogonal de $W$ tem dimensão $n-k\ge1$). Então
+$Q^T\vec y=\vec0$ e $P\vec y=\vec0$: o sistema homogêneo $P\vec x=\vec0$
+tem solução não trivial, e $P$ não é invertível. Equivalentemente,
+$\operatorname{posto}(P)\le k<n$.
+
+\medskip
+\noindent\textbf{Orientação para correção.}
+Em espaços gerados, conferir as duas inclusões entre a forma
+paramétrica e a descrição cartesiana. Em LI/LD, exigir um sistema
+homogêneo ou uma relação linear explícita. Em bases, conferir
+\emph{geração e independência}, não apenas a quantidade de vetores.
+Em mudanças de coordenadas, distinguir o vetor geométrico de suas
+coordenadas em uma base ordenada. Em projeções, exigir base ortonormal
+(ou equações normais) e a verificação de que o resíduo é perpendicular ao
+subespaço. Nas pontuações de IA, exigir
+interpretação geométrica e diferenciação clara entre resultados
+didáticos e valores realmente produzidos pelo modelo. Aceitar
+bases diferentes, parametrizações equivalentes e respostas abertas
+coerentes com as condições matemáticas do enunciado.

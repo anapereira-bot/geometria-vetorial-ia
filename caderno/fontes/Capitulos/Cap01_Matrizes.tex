@@ -1,0 +1,2438 @@
+% --- Capítulo 1: Matrizes ---
+\chapter{Matrizes e Operações}
+\label{cap:matrizes}
+
+
+
+\section{Problema Gerador}
+
+\begin{perguntanorteadora}
+	\textit{Como uma Inteligência Artificial processa uma pergunta escrita em
+		linguagem natural se computadores não operam diretamente com palavras?}
+\end{perguntanorteadora}
+
+Para começar a responder, vamos analisar uma pergunta concreta em português e, passo a passo, transformá‑la em uma matriz — a representação numérica que permite ao computador efetuar as operações necessárias.
+
+
+\begin{center}
+	\begin{tcolorbox}[
+		enhanced,
+		width=0.90\textwidth,
+		colback=white,
+		colframe=CorSecundaria!55,
+		boxrule=0.7pt,
+		arc=1.5mm,
+		left=4mm,right=4mm,top=3mm,bottom=3mm,
+		halign=center
+		]
+		\textbf{Pergunta original}\par
+		\medskip
+		\texttt{``Como as matrizes são usadas em inteligência artificial?''}
+	\end{tcolorbox}
+\end{center}
+
+\subsection*{Da linguagem natural à representação numérica}
+
+\subsubsection{Tokenização: decompondo o texto em unidades}
+
+O primeiro passo é decompor o texto em unidades menores, chamadas
+\textbf{\textit{tokens}}. Um \textit{token} pode ser uma palavra inteira, parte de uma palavra,
+um sinal de pontuação ou até um espaço, dependendo do tokenizador utilizado.
+
+Para tornar o primeiro contato com matrizes mais transparente, adotaremos uma
+\textbf{tokenização simplificada}: retiraremos o ponto de interrogação,
+converteremos o texto para letras minúsculas e trataremos cada palavra como um
+\textit{token}. Assim,
+
+\[
+\text{\textit{tokens}:}\quad
+\texttt{como},\ \texttt{as},\ \texttt{matrizes},\ \texttt{são},\
+\texttt{usadas},\ \texttt{em},\ \texttt{inteligência},\
+\texttt{artificial}.
+\]
+
+Temos, portanto, uma sequência de oito \textit{tokens}.
+
+\begin{atencao}[O que estamos simplificando?]
+	Em um modelo real, a separação acima não é garantida. Por exemplo, uma palavra
+	acentuada pode ser dividida em mais de um \textit{token}. Nosso objetivo, neste momento,
+	não é reproduzir um tokenizador específico, mas construir uma representação
+	matricial cuja estrutura possa ser examinada sem ruído técnico desnecessário.
+\end{atencao}
+
+\subsubsection{Vocabulário: um dicionário de índices}
+
+O tokenizador trabalha com um vocabulário fixo: cada \textit{token} admitido recebe um
+\textbf{índice inteiro}. Para esta demonstração, usaremos um vocabulário
+reduzido, com doze palavras.
+
+\begin{center}
+	\begin{tabular}{>{\centering\arraybackslash}p{2.2cm}p{5.2cm}}
+		\toprule
+		\textbf{Índice} & \textbf{Palavra} \\
+		\midrule
+		0  & a \\
+		1  & aprendizado \\
+		2  & artificial \\
+		3  & as \\
+		4  & como \\
+		5  & de \\
+		6  & em \\
+		7  & inteligência \\
+		8  & matrizes \\
+		9  & máquina \\
+		10 & são \\
+		11 & usadas \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+Com esse vocabulário, a frase passa a ser descrita pela sequência de índices
+
+\[
+(4,\,3,\,8,\,10,\,11,\,6,\,7,\,2).
+\]
+
+Essa sequência já é numérica, mas ainda queremos organizá-la de forma que as
+operações matriciais revelem claramente qual \textit{token} ocupa cada posição.
+
+\subsubsection{Codificação \textit{one-hot}: cada \textit{token} como vetor}
+
+Na codificação \textit{one-hot}, cada \textit{token} é representado por um
+vetor com tantas componentes quanto o número de elementos do vocabulário.
+Todas as componentes são iguais a zero, exceto aquela que corresponde ao
+índice do \textit{token}, que recebe o valor um. Como nosso vocabulário possui
+doze elementos, cada \textit{token} é representado por um vetor de doze
+componentes. Por exemplo,
+
+{\small
+	\begin{align*}
+		\texttt{como}     &\longmapsto (0,0,0,0,1,0,0,0,0,0,0,0) && (\text{índice }4),\\
+		\texttt{as}       &\longmapsto (0,0,0,1,0,0,0,0,0,0,0,0) && (\text{índice }3),\\
+		\texttt{matrizes} &\longmapsto (0,0,0,0,0,0,0,0,1,0,0,0) && (\text{índice }8).
+	\end{align*}
+}
+
+\noindent Os demais \textit{tokens} da pergunta são codificados da mesma
+maneira.
+
+\subsection*{A frase inteira como uma matriz}
+
+Empilhando os oito vetores, na mesma ordem em que os \textit{tokens} aparecem na frase,
+obtemos a matriz \(X\):
+
+\[
+\setlength{\arraycolsep}{3.2pt}
+X=
+\begin{pmatrix}
+	0&0&0&0&1&0&0&0&0&0&0&0\\
+	0&0&0&1&0&0&0&0&0&0&0&0\\
+	0&0&0&0&0&0&0&0&1&0&0&0\\
+	0&0&0&0&0&0&0&0&0&0&1&0\\
+	0&0&0&0&0&0&0&0&0&0&0&1\\
+	0&0&0&0&0&0&1&0&0&0&0&0\\
+	0&0&0&0&0&0&0&1&0&0&0&0\\
+	0&0&1&0&0&0&0&0&0&0&0&0
+\end{pmatrix}
+\in\mathbb{R}^{8\times 12}.
+\]
+
+Cada \textbf{linha} registra um \textit{token} da pergunta; cada \textbf{coluna}
+corresponde a um elemento do vocabulário. A posição do valor \(1\) identifica
+qual \textit{token} está representado naquela linha.
+
+
+\subsubsection{Limitação da codificação \textit{one-hot} e a ideia de \textit{embedding}}
+
+A representação \textit{one-hot} trata todas as palavras como igualmente
+diferentes umas das outras. Os vetores de \texttt{inteligência} e
+\texttt{artificial} têm o valor $1$ em posições distintas, exatamente como os
+vetores de \texttt{como} e \texttt{usadas}. Nada neles registra que
+\texttt{inteligência} e \texttt{artificial} aparecem com frequência nos mesmos
+contextos em textos sobre IA, enquanto \texttt{como} e \texttt{usadas} não têm
+essa afinidade.
+
+Por isso, os sistemas de IA substituem a representação \textit{one-hot} por
+uma representação mais compacta e informativa, chamada
+\textbf{\textit{embedding}}: cada \textit{token} passa a ser representado por
+um vetor menor, formado por $d$ números reais (por exemplo, $d=4$). Esses
+números não são atribuídos manualmente; eles são ajustados durante o
+treinamento do modelo, e \textbf{palavras utilizadas em contextos semelhantes
+	tendem a receber vetores próximos} \cite{mikolov2013efficient}. O que
+significa ``próximo'' será definido com precisão no estudo de vetores, por
+meio de distâncias e ângulos.
+
+Os \textit{embeddings} de todo o vocabulário formam uma tabela com uma linha
+por palavra e $d$ colunas, isto é, uma matriz de ordem $12\times d$. O índice
+de cada \textit{token} indica qual linha dessa tabela deve ser consultada.
+Assim, a pergunta passa a ser representada por uma matriz de ordem $8\times d$,
+cuja linha $i$ é o \textit{embedding} do $i$-ésimo \textit{token}. Na seção
+sobre produto de matrizes, veremos que essa consulta pode ser escrita como um
+produto envolvendo a matriz $X$.
+
+\subsection*{Atividade para pensar e discutir}
+
+\begin{atividade}
+	\begin{enumerate}
+		\item Por que a matriz \(X\) possui dimensão \(8\times 12\)?
+		\item O que mudaria em \(X\) se a palavra \texttt{matrizes} aparecesse duas
+		vezes na frase?
+		\item Como vimos, cada \textit{token} pode ser representado por um
+		\textit{embedding}, que é um vetor de \(d\) números reais. Se cada um dos
+		oito \textit{tokens} da nossa pergunta fosse representado por um
+		\textit{embedding} com \(d=4\) componentes, qual seria a dimensão da
+		matriz que reuniria esses oito \textit{embeddings}?
+		\item A codificação \textit{one-hot} permite identificar alguma relação
+		entre \texttt{inteligência} e \texttt{artificial}? Justifique.
+	\end{enumerate}
+\end{atividade}
+\vspace{0.5cm}
+Começamos com uma pergunta escrita em português e chegamos a uma matriz de
+números. Nas próximas seções, essa matriz será o ponto de partida para
+formalizar a linguagem das matrizes e de suas operações.
+
+\vspace{0.3cm}
+\begin{frasechave}
+	Compreender matrizes significa compreender como sistemas computacionais
+	representam e transformam informações.
+\end{frasechave}
+
+Os conteúdos deste capítulo podem ser aprofundados em
+\cite{boldrini1986algebra} e \cite{santos2014curso}.
+
+
+\section{Definição de uma matriz}
+
+Na seção anterior, organizamos a representação numérica dos oito
+\textit{tokens} da pergunta em uma matriz com oito linhas e doze colunas.
+Agora, vamos formalizar essa estrutura e estabelecer a notação que será
+utilizada ao longo dos capítulos.
+
+\begin{tcolorbox}[
+	caderno,
+	title={Definição},
+	colback=CorClara,
+	colframe=CorPrincipal,
+	colbacktitle=CorPrincipal,
+	coltitle=white
+	]
+	Sejam \(m\) e \(n\) números inteiros positivos. Uma \textbf{matriz real
+		de ordem \(m\times n\)} é uma disposição retangular de \(mn\) números
+	reais, organizados em \(m\) linhas e \(n\) colunas. De modo geral, escrevemos
+	
+	$$
+	A=
+	\begin{pmatrix}
+		a_{11} & a_{12} & \cdots & a_{1n}\\
+		a_{21} & a_{22} & \cdots & a_{2n}\\
+		\vdots & \vdots & \ddots & \vdots\\
+		a_{m1} & a_{m2} & \cdots & a_{mn}
+	\end{pmatrix}
+	=
+	[a_{ij}]_{m\times n}.
+	$$
+	
+	O símbolo \(a_{ij}\) representa a entrada localizada na linha \(i\) e
+	na coluna \(j\), com
+	
+	\[
+	1\leq i\leq m
+	\qquad\text{e}\qquad
+	1\leq j\leq n.
+	\]
+\end{tcolorbox}
+
+\subsection*{Notação e ordem}
+
+As matrizes são geralmente representadas por letras maiúsculas, como
+\(A\), \(B\), \(C\) e \(X\). Suas entradas são representadas pela mesma
+letra minúscula acompanhada de dois índices, $i$ e $j$.
+
+Na notação $A=[a_{ij}]_{m\times n}$, os números $m$ e $n$ indicam a
+quantidade de linhas e de colunas, e $a_{ij}$ é a entrada situada na linha
+$i$ e na coluna $j$.
+
+A expressão \(m\times n\) determina a \textbf{ordem} da matriz. O
+número de linhas é sempre indicado primeiro.
+
+Também podemos escrever
+
+\[
+A\in\mathbb{R}^{m\times n}
+\]
+
+\noindent para indicar que \(A\) é uma matriz de ordem \(m\times n\) cujas
+entradas são números reais.
+
+Assim, uma matriz de ordem $2\times 3$, com duas linhas e três colunas, e uma
+matriz de ordem $3\times 2$ descrevem estruturas diferentes.
+
+\subsection*{Linhas, colunas e entradas}
+
+A matriz
+\[
+A=
+\begin{pmatrix}
+	2 & -1 & 4\\
+	0 &  3 & 5
+\end{pmatrix}
+\in\mathbb{R}^{2\times 3}
+\]
+possui duas linhas, $(2,-1,4)$ e $(0,3,5)$, e três colunas,
+\[
+\begin{pmatrix}2\\0\end{pmatrix},
+\qquad
+\begin{pmatrix}-1\\3\end{pmatrix},
+\qquad
+\begin{pmatrix}4\\5\end{pmatrix}.
+\]
+Algumas de suas entradas são $a_{11}=2$, $a_{12}=-1$, $a_{21}=0$ e
+$a_{23}=5$. Por exemplo, $a_{23}=5$ significa que o número $5$ ocupa a segunda
+linha e a terceira coluna.
+
+\subsection*{Igualdade de matrizes}
+
+Duas matrizes $A=[a_{ij}]_{m\times n}$ e $B=[b_{ij}]_{p\times q}$ são
+\textbf{iguais} quando possuem a mesma ordem e todas as entradas
+correspondentes são iguais:
+\[
+A=B
+\quad\Longleftrightarrow\quad
+m=p,\quad n=q
+\quad\text{e}\quad
+a_{ij}=b_{ij}\ \text{para todos } i \text{ e } j.
+\]
+Não basta que duas matrizes sejam formadas pelos mesmos números: eles
+precisam ocupar exatamente as mesmas posições. Por exemplo,
+\[
+\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\neq
+\begin{pmatrix}1&3\\2&4\end{pmatrix},
+\]
+pois as entradas da primeira linha e segunda coluna são diferentes.
+
+A igualdade também pode ser utilizada para determinar valores desconhecidos.
+De
+\[
+\begin{pmatrix}x+1 & -2\\ 3 & y\end{pmatrix}
+=
+\begin{pmatrix}4 & -2\\ 3 & 5\end{pmatrix},
+\]
+comparando as entradas correspondentes, obtemos $x+1=4$ e $y=5$; portanto,
+$x=3$ e $y=5$.
+
+\subsection*{Retomando a matriz do problema gerador}
+
+A matriz construída para representar a pergunta inicial foi
+
+\[
+X\in\mathbb{R}^{8\times 12}.
+\]
+
+\noindent Na notação geral, podemos escrevê-la como
+
+\[
+X=[x_{ij}]_{8\times 12},
+\]
+
+\noindent em que:
+
+\begin{itemize}
+	\item \(i\) identifica a posição do \textit{token} na pergunta;
+	\item \(j\) identifica uma coluna associada ao vocabulário;
+	\item \(x_{ij}=1\) quando a coluna \(j\) representa o \(i\)-ésimo
+	\textit{token};
+	\item \(x_{ij}=0\) nas demais posições.
+\end{itemize}
+
+Por exemplo, o primeiro \textit{token} da pergunta é \textbf{\texttt{como}}. Essa palavra possui índice computacional \(4\), portanto corresponde à quinta
+coluna da matriz. Assim,
+
+\[
+x_{1,5}=1.
+\]
+
+Da mesma forma, \textbf{\texttt{matrizes}} é o terceiro \textit{token} e possui
+índice computacional \(8\). Portanto,
+
+\[
+x_{3,9}=1.
+\]
+
+\begin{atencao}[Índices computacionais e índices matriciais]
+	No vocabulário simplificado, os índices começam em \(0\). Na notação
+	matemática de matrizes, linhas e colunas começam em \(1\). Por isso, o
+	índice computacional \(4\) corresponde à quinta coluna, enquanto o
+	índice computacional \(8\) corresponde à nona coluna.
+\end{atencao}
+
+\section{Tipos especiais de matrizes}
+
+\label{sec:tipos-especiais-matrizes}
+% ============================================================
+
+Algumas matrizes recebem nomes específicos por causa de sua ordem ou da
+disposição de seus elementos. Reconhecer essas estruturas facilita a leitura
+das expressões matriciais e permite antecipar propriedades que serão
+estudadas nas próximas seções.
+
+\begin{atencao}[As classificações não são excludentes]
+	Uma mesma matriz pode pertencer a várias classes ao mesmo tempo. A matriz
+	identidade, por exemplo, é quadrada, diagonal, escalar, triangular superior e
+	triangular inferior. Portanto, classificar uma matriz não significa escolher
+	um único nome, mas identificar todas as estruturas que ela apresenta.
+\end{atencao}
+
+% ------------------------------------------------------------
+\subsection*{Matriz linha e matriz coluna}
+
+Uma matriz que possui apenas uma linha é chamada \textbf{matriz linha}. De
+modo análogo, uma matriz que possui apenas uma coluna é chamada
+\textbf{matriz coluna}.
+
+\[
+L=
+\begin{pmatrix}
+	2 & -1 & 4
+\end{pmatrix}
+\in\mathbb{R}^{1\times 3},
+\qquad
+C=
+\begin{pmatrix}
+	3\\
+	0\\
+	-2
+\end{pmatrix}
+\in\mathbb{R}^{3\times 1}.
+\]
+
+A matriz \(L\) possui ordem \(1\times 3\) (uma linha, três colunas), enquanto
+\(C\) possui ordem \(3\times 1\) (três linhas, uma coluna).
+
+Neste ponto do curso, passaremos a nos referir a matrizes linha e a matrizes
+coluna também pelo nome \textbf{vetor}. Assim, \(L\) é um vetor linha e
+\(C\) é um vetor coluna. Essa nomenclatura será útil para descrever as
+representações numéricas que construímos no problema gerador — por exemplo,
+cada \textit{token} foi representado inicialmente por um vetor linha de doze
+componentes — e aparecerá com frequência nos próximos capítulos.
+
+\begin{atencao}[Vetor: uma definição provisória]
+	Por ora, trataremos como vetor qualquer matriz que possua uma única linha ou
+	uma única coluna. Mais adiante, quando estudarmos os espaços vetoriais,
+	retomaremos esse conceito e apresentaremos a definição formal de vetor como
+	elemento de um espaço vetorial, unificando as ideias de vetor linha, vetor
+	coluna e outras noções geométricas.
+\end{atencao}
+
+% ------------------------------------------------------------
+\subsection*{Matriz retangular e matriz quadrada}
+% ------------------------------------------------------------
+
+Uma matriz \(A_{m\times n}\) é chamada \textbf{retangular} quando o número de
+linhas é diferente do número de colunas, isto é, quando \(m\neq n\). Por
+exemplo,
+
+\[
+A=
+\begin{pmatrix}
+	1 & 0 & -2\\
+	3 & 4 &  1
+\end{pmatrix}
+\in\mathbb{R}^{2\times 3}.
+\]
+
+Quando o número de linhas é igual ao número de colunas, a matriz é chamada
+\textbf{quadrada}. Se \(A\) possui \(n\) linhas e \(n\) colunas, dizemos que
+\(A\) é uma matriz quadrada de ordem \(n\).
+
+\[
+B=
+\begin{pmatrix}
+	2 & -1 & 0\\
+	4 &  3 & 5\\
+	1 &  2 & 6
+\end{pmatrix}
+\in\mathbb{R}^{3\times 3}.
+\]
+
+Em uma matriz quadrada \(A=(a_{ij})_{n\times n}\), os elementos
+\[
+a_{11},\,a_{22},\,\ldots,\,a_{nn}
+\]
+formam a \textbf{diagonal principal}. Na matriz \(B\), a diagonal principal é
+formada pelos elementos \(2\), \(3\) e \(6\).
+
+% ------------------------------------------------------------
+\subsection*{Matriz nula}
+% ------------------------------------------------------------
+
+Uma matriz é chamada \textbf{matriz nula} quando todos os seus elementos são
+iguais a zero. A matriz nula de ordem \(m\times n\) é indicada por
+\(O_{m\times n}\) ou, quando a ordem estiver clara no contexto, simplesmente
+por \(O\).
+
+\[
+O_{2\times 3}=
+\begin{pmatrix}
+	0 & 0 & 0\\
+	0 & 0 & 0
+\end{pmatrix}.
+\]
+
+O símbolo \(O\) representa uma matriz, e não o número real zero. A ordem da
+matriz nula deverá ser compatível com a operação em que ela aparece.
+
+% ------------------------------------------------------------
+\subsection*{Matriz diagonal, matriz escalar e matriz identidade}
+% ------------------------------------------------------------
+
+Uma matriz quadrada \(D=(d_{ij})_{n\times n}\) é chamada
+\textbf{matriz diagonal} quando todos os elementos que estão fora da diagonal
+principal são iguais a zero:
+
+\[
+d_{ij}=0 \quad \text{sempre que } i\neq j.
+\]
+
+Os elementos da diagonal principal podem assumir quaisquer valores, inclusive
+zero. Por exemplo,
+
+\[
+D=
+\begin{pmatrix}
+	2 &  0 & 0\\
+	0 & -1 & 0\\
+	0 &  0 & 4
+\end{pmatrix}.
+\]
+
+Uma matriz diagonal em que todos os elementos da diagonal principal são iguais
+a um mesmo número \(\lambda\) é chamada \textbf{matriz escalar}:
+
+\[
+S=
+\begin{pmatrix}
+	\lambda & 0 & 0\\
+	0 & \lambda & 0\\
+	0 & 0 & \lambda
+\end{pmatrix}.
+\]
+
+Quando \(\lambda=1\), obtemos a \textbf{matriz identidade}. A matriz identidade
+de ordem \(n\) é indicada por \(I_n\). Por exemplo,
+
+\[
+I_3=
+\begin{pmatrix}
+	1 & 0 & 0\\
+	0 & 1 & 0\\
+	0 & 0 & 1
+\end{pmatrix}.
+\]
+
+O papel da matriz identidade nas operações matriciais é análogo ao papel do
+número \(1\) na multiplicação de números reais. Essa afirmação será
+formalizada quando estudarmos a multiplicação de matrizes.
+
+% ------------------------------------------------------------
+\subsection*{Matriz triangular superior e matriz triangular inferior}
+% ------------------------------------------------------------
+
+Uma matriz quadrada \(A=(a_{ij})_{n\times n}\) é chamada
+\textbf{triangular superior} quando todos os elementos abaixo da diagonal
+principal são iguais a zero:
+
+\[
+a_{ij}=0 \quad \text{para } i>j.
+\]
+
+De modo análogo, \(A\) é chamada \textbf{triangular inferior} quando todos os
+elementos acima da diagonal principal são iguais a zero:
+
+\[
+a_{ij}=0 \quad \text{para } i<j.
+\]
+
+Por exemplo,
+
+\[
+U=
+\begin{pmatrix}
+	2 & -1 & 3\\
+	0 &  4 & 5\\
+	0 &  0 & 1
+\end{pmatrix},
+\qquad
+T=
+\begin{pmatrix}
+	2 & 0 & 0\\
+	-3 & 4 & 0\\
+	1 & 5 & 6
+\end{pmatrix}.
+\]
+
+A matriz \(U\) é triangular superior e a matriz \(T\) é triangular inferior.
+Toda matriz diagonal é, ao mesmo tempo, triangular superior e triangular
+inferior. As matrizes triangulares terão papel importante no escalonamento e
+na resolução de sistemas lineares.
+
+% ------------------------------------------------------------
+\subsection*{Matrizes esparsas e matrizes densas}
+% ------------------------------------------------------------
+
+Em aplicações computacionais, também é útil distinguir matrizes pelo número de
+elementos nulos. Uma matriz com grande quantidade de zeros é chamada
+\textbf{matriz esparsa}; quando uma parcela significativa de seus elementos é
+não nula, dizemos que a matriz é \textbf{densa}.
+
+Essa distinção não depende apenas da ordem da matriz: ela descreve a forma como
+os dados estão distribuídos e pode determinar como a matriz será armazenada e
+processada por um programa. Não existe um percentual único que separe, em
+qualquer situação, matrizes esparsas de matrizes densas; essa avaliação depende
+do tamanho da matriz e do contexto computacional.
+
+\begin{conexaoia}[Retomando a matriz da pergunta]
+	A matriz \textit{one-hot} \(X\in\mathbb{R}^{8\times 12}\), construída no
+	problema inicial, possui \(96\) elementos, mas apenas \(8\) deles são não
+	nulos. Assim, somente
+	\[
+	\frac{8}{96}=\frac{1}{12}\approx 8{,}33\%
+	\]
+	de suas entradas são iguais a \(1\); as demais são iguais a zero. Trata-se,
+	portanto, de uma matriz esparsa. Já as matrizes de \textit{embeddings}
+	costumam ser densas.
+\end{conexaoia}
+
+\begin{atividade}[Identificando estruturas]
+	Considere as matrizes
+	\[
+	A=
+	\begin{pmatrix}
+		1 & 0 & 0\\
+		0 & 1 & 0\\
+		0 & 0 & 1
+	\end{pmatrix},
+	\qquad
+	B=
+	\begin{pmatrix}
+		2 & -1 & 4
+	\end{pmatrix},
+	\qquad
+	C=
+	\begin{pmatrix}
+		3 & 0 & 0\\
+		2 & -1 & 0\\
+		4 & 5 & 2
+	\end{pmatrix}.
+	\]
+	
+	\begin{enumerate}
+		\item Determine a ordem de cada matriz.
+		\item Classifique cada matriz usando todos os nomes algébricos apresentados
+		nesta seção que se aplicam.
+		\item Explique por que \(A\) é simultaneamente diagonal, escalar,
+		triangular superior e triangular inferior.
+		\item A classificação de uma matriz como esparsa ou densa depende somente
+		de sua ordem? Justifique.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	A forma de uma matriz não é apenas uma característica visual: ela antecipa
+	propriedades e orienta as operações que podem ser realizadas.
+\end{frasechave}
+
+
+% ============================================================
+\section{Operações com matrizes}
+\label{sec:operacoes-matrizes}
+% ============================================================
+
+Organizar dados em uma matriz permite identificar sua estrutura, mas o
+interesse principal está nas operações que podemos realizar com esses dados.
+Cada operação matricial possui condições próprias de compatibilidade. Portanto,
+antes de efetuar qualquer cálculo, devemos verificar se a operação está
+definida para as matrizes envolvidas.
+
+% ------------------------------------------------------------
+\subsection*{Adição e subtração}
+\label{subsec:adicao-subtracao}
+% ------------------------------------------------------------
+
+\begin{perguntanorteadora}[Problema gerador]
+	Depois de representar os \textit{tokens} de uma frase por meio de \textit{embeddings},
+	como podemos acrescentar a informação sobre a posição ocupada por cada \textit{token}
+	sem alterar a organização da matriz?
+\end{perguntanorteadora}
+
+Em arquiteturas que utilizam codificação posicional aditiva
+\cite{vaswani2017attention}, cada \textit{token} possui duas representações
+numéricas:
+
+\begin{itemize}
+	\item um vetor que representa o \textit{token};
+	\item um vetor que representa sua posição na sequência.
+\end{itemize}
+
+Os vetores correspondentes são somados entrada a entrada. Para visualizar essa
+operação, considere uma representação simplificada de três \textit{tokens}, com apenas
+duas coordenadas por \textit{token}:
+
+$$
+H=
+\begin{pmatrix}
+	0{,}8 & -0{,}1\\
+	0{,}2 &  0{,}7\\
+	-0{,}4 &  0{,}5
+\end{pmatrix}.
+$$
+
+Cada linha de $H$ corresponde a um \textit{token}. Considere também a matriz
+
+$$
+P=
+\begin{pmatrix}
+	0{,}1 & 0{,}0\\
+	0{,}0 & 0{,}1\\
+	-0{,}1 & 0{,}2
+\end{pmatrix},
+$$
+
+\noindent na qual cada linha contém uma representação numérica da posição ocupada pelo
+\textit{token} correspondente. Como $H$ e $P$ possuem a mesma ordem, podemos somá-las:
+
+$$
+\begin{aligned}
+	Z=H+P
+	&=
+	\begin{pmatrix}
+		0{,}8 & -0{,}1\\
+		0{,}2 &  0{,}7\\
+		-0{,}4 &  0{,}5
+	\end{pmatrix}
+	+
+	\begin{pmatrix}
+		0{,}1 & 0{,}0\\
+		0{,}0 & 0{,}1\\
+		-0{,}1 & 0{,}2
+	\end{pmatrix}
+	\\[0.4cm]
+	&=
+	\begin{pmatrix}
+		0{,}9 & -0{,}1\\
+		0{,}2 &  0{,}8\\
+		-0{,}5 &  0{,}7
+	\end{pmatrix}.
+\end{aligned}
+$$
+
+\noindent Observe que cada elemento de $H$ foi somado ao elemento de $P$ localizado na
+mesma linha e na mesma coluna.
+
+\subsubsection*{Definição de adição}
+
+Sejam $A=(a_{ij})$ e $B=(b_{ij})$ duas matrizes de mesma ordem $m\times n$. A
+\textbf{soma} de $A$ e $B$ é a matriz $C=A+B$, também de ordem $m\times n$,
+obtida pela soma dos elementos correspondentes:
+
+$$
+C=A+B=(a_{ij}+b_{ij})_{m\times n}.
+$$
+
+\noindent Isso significa que cada elemento $c_{ij}$ da matriz resultante é dado por
+
+$$
+c_{ij}=a_{ij}+b_{ij}.
+$$
+
+Por exemplo,
+
+$$
+\begin{pmatrix}
+	2 & -1 & 3\\
+	0 &  4 & 5
+\end{pmatrix}
++
+\begin{pmatrix}
+	-1 & 3 & 0\\
+	2 & 1 & 4
+\end{pmatrix}
+=
+\begin{pmatrix}
+	1 & 2 & 3\\
+	2 & 5 & 9
+\end{pmatrix}.
+$$
+
+A matriz resultante possui a mesma ordem das matrizes que foram somadas.
+
+\begin{atencao}[Condição para a adição]
+	Duas matrizes podem ser somadas somente quando possuem a mesma ordem. Uma
+	matriz $2\times 3$ e uma matriz $3\times 2$ possuem seis elementos cada,
+	mas sua soma não está definida, pois as entradas não ocupam as mesmas
+	posições.
+\end{atencao}
+
+A exigência de mesma ordem também possui um significado no contexto da
+aplicação. Para que a soma seja coerente, as linhas e as colunas das duas
+matrizes devem representar informações correspondentes. Duas matrizes podem
+ter a mesma ordem e, ainda assim, sua soma não possuir uma interpretação
+adequada se seus dados estiverem organizados de maneiras diferentes.
+
+\subsubsection*{Definição de subtração}
+
+Sejam $A=(a_{ij})$ e $B=(b_{ij})$ duas matrizes de mesma ordem $m\times n$. A
+\textbf{subtração} de $B$ de $A$ é a matriz
+
+$$
+A-B=(a_{ij}-b_{ij})_{m\times n}.
+$$
+
+\noindent Portanto, a subtração também é realizada entrada a entrada:
+
+$$
+\begin{pmatrix}
+	5 &  2 & -1\\
+	3 & -4 &  6
+\end{pmatrix}
+-
+\begin{pmatrix}
+	2 & -1 & 3\\
+	1 &  2 & 4
+\end{pmatrix}
+=
+\begin{pmatrix}
+	3 &  3 & -4\\
+	2 & -6 &  2
+\end{pmatrix}.
+$$
+
+A matriz \textbf{oposta} de $B=(b_{ij})$ é obtida trocando o sinal de cada um
+de seus elementos:
+
+$$
+-B=(-b_{ij}).
+$$
+
+\noindent Assim, a subtração pode ser interpretada como a adição da matriz oposta:
+
+$$
+A-B=A+(-B).
+$$
+
+Diferentemente da adição, a ordem das matrizes na subtração altera o
+resultado. Em geral,
+
+$$
+A-B\neq B-A.
+$$
+
+\begin{conexaoia}[Adição e informação posicional]
+	No exemplo inicial desta subseção, a matriz $H$ registra os \textit{embeddings}
+	dos \textit{tokens} e a matriz $P$ registra informações sobre suas posições. Como ambas
+	possuem ordem $3\times 2$, a soma $Z=H+P$ combina as duas informações sem
+	alterar a correspondência entre linhas, \textit{tokens} e coordenadas. Matematicamente, também podemos escrever
+	
+	$$
+	P=Z-H.
+	$$
+	
+	Nem todas as arquiteturas de Inteligência Artificial incorporam a posição por
+	meio dessa soma. Algumas utilizam outros mecanismos. O exemplo mostra uma
+	aplicação importante da adição matricial, mas não representa todas as
+	arquiteturas existentes.
+\end{conexaoia}
+
+\begin{atividade}[Somando e subtraindo matrizes]
+	Considere as matrizes
+	
+	$$
+	A=
+	\begin{pmatrix}
+		3 & -2 & 1\\
+		0 &  4 & 5
+	\end{pmatrix},
+	\qquad
+	B=
+	\begin{pmatrix}
+		-1 & 3 & 2\\
+		2 & 0 & 4
+	\end{pmatrix},
+	\qquad
+	C=
+	\begin{pmatrix}
+		1 & 0\\
+		2 & 3\\
+		4 & 1
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}
+		\item Calcule $A+B$.
+		\item Calcule $A-B$ e $B-A$.
+		\item É possível calcular $A+C$? Justifique sem efetuar cálculos.
+		\item Determine a matriz $X$ que satisfaz $X+B=A$.
+		\item Um estudante afirmou que duas matrizes podem ser somadas sempre que
+		possuem a mesma quantidade de elementos. As matrizes $A$ e $C$ confirmam ou
+		contradizem essa afirmação? Explique.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	A adição e a subtração de matrizes são realizadas entrada a entrada. Por isso,
+	exigem matrizes de mesma ordem e preservam a organização de suas linhas e
+	colunas.
+\end{frasechave}
+
+% ------------------------------------------------------------
+\subsection*{Multiplicação por escalar}
+\label{subsec:multiplicacao-escalar}
+% ------------------------------------------------------------
+
+\begin{perguntanorteadora}[Problema gerador]
+	Durante o treinamento de um modelo de Inteligência Artificial, uma matriz pode
+	representar as correções que devem ser aplicadas aos seus parâmetros. Como aplicar
+	apenas uma parcela dessas correções, sem modificar a organização da matriz?
+\end{perguntanorteadora}
+
+Considere que a matriz
+
+$$
+G=
+\begin{pmatrix}
+	0{,}2 & -0{,}3\\
+	0{,}5 &  0{,}1
+\end{pmatrix}
+$$
+
+\noindent represente os ajustes calculados para quatro parâmetros de um modelo. Suponha que,
+em determinada etapa do treinamento, desejamos aplicar apenas $10\%$ desses
+ajustes.
+
+Para isso, multiplicamos todos os elementos de $G$ pelo número $0{,}1$:
+
+$$
+\begin{aligned}
+	0{,}1G
+	&=
+	0{,}1
+	\begin{pmatrix}
+		0{,}2 & -0{,}3\\
+		0{,}5 &  0{,}1
+	\end{pmatrix}
+	\\[0.3cm]
+	&=
+	\begin{pmatrix}
+		0{,}1\cdot 0{,}2 & 0{,}1\cdot(-0{,}3)\\
+		0{,}1\cdot 0{,}5 & 0{,}1\cdot 0{,}1
+	\end{pmatrix}
+	\\[0.3cm]
+	&=
+	\begin{pmatrix}
+		0{,}02 & -0{,}03\\
+		0{,}05 &  0{,}01
+	\end{pmatrix}.
+\end{aligned}
+$$
+
+O número $0{,}1$ é chamado de \textbf{escalar}. A multiplicação por esse
+escalar alterou os valores dos elementos, mas preservou a quantidade de linhas,
+a quantidade de colunas e a posição de cada informação na matriz.
+
+\subsubsection*{Definição}
+
+Seja $A=(a_{ij})$ uma matriz de ordem $m\times n$ e seja $\lambda$ um número
+real. O produto do escalar $\lambda$ pela matriz $A$ é a matriz
+$\lambda A$, também de ordem $m\times n$, definida por
+
+$$
+\lambda A=(\lambda a_{ij})_{m\times n}.
+$$
+
+Isso significa que cada elemento de $A$ deve ser multiplicado pelo mesmo
+número $\lambda$:
+
+$$
+(\lambda A)_{ij}=\lambda a_{ij}.
+$$
+
+Por exemplo,
+$$
+-2\begin{pmatrix}
+	2 & -1 & 3\\
+	0 &  4 & -2
+\end{pmatrix}
+=
+\begin{pmatrix}
+	(-2)\cdot 2 & (-2)(-1) & (-2)\cdot 3\\
+	(-2)\cdot 0 & (-2)\cdot 4 & (-2)(-2)
+\end{pmatrix}
+=
+\begin{pmatrix}
+	-4 & 2 & -6\\
+	0 & -8 & 4
+\end{pmatrix}.
+$$
+
+\subsubsection*{Efeito do escalar}
+
+O valor do escalar determina como os elementos da matriz são modificados:
+
+\begin{itemize}
+	\item se $\lambda>1$, o valor absoluto de cada elemento não nulo aumenta;
+	\item se $0<\lambda<1$, o valor absoluto de cada elemento não nulo diminui;
+	\item se $\lambda<0$, os sinais dos elementos não nulos são invertidos, e
+	seus valores absolutos são multiplicados por $|\lambda|$;
+	\item se $\lambda=1$, a matriz permanece inalterada;
+	\item se $\lambda=0$, obtemos a matriz nula;
+	\item se $\lambda=-1$, obtemos a matriz oposta de $A$.
+\end{itemize}
+
+Em particular,
+
+$$
+1A=A,
+\qquad
+0A=O_{m\times n},
+\qquad
+(-1)A=-A.
+$$
+
+Observe que $0$, na expressão $0A$, é um escalar, enquanto
+$O_{m\times n}$ representa a matriz nula de ordem $m\times n$.
+
+\begin{atencao}[O que permanece inalterado?]
+	A multiplicação por um escalar não altera a ordem da matriz: se $A$ é
+	$m\times n$, então $\lambda A$ também é $m\times n$. Quando $\lambda\neq0$,
+	as posições dos elementos nulos são preservadas e, com elas, estruturas
+	como diagonalidade e triangularidade.
+\end{atencao}
+
+\begin{conexaoia}[Controlando a intensidade de uma atualização]
+	Durante o treinamento de determinados modelos de IA, os parâmetros podem ser
+	organizados em uma matriz $W$, e a matriz $G$ do problema gerador indica a
+	correção calculada para eles. Uma atualização pode ser escrita, de forma
+	simplificada, como
+	$$
+	W_{\mathrm{nova}}=W-\eta G,
+	$$
+	em que o escalar $\eta$ é a \textbf{taxa de aprendizagem}. Com
+	$\eta=0{,}1$, a matriz $\eta G$ é exatamente a matriz $0{,}1G$ calculada
+	acima. Para
+	$W=\begin{pmatrix}0{,}8 & -0{,}4\\ 0{,}1 & 0{,}6\end{pmatrix}$,
+	obtemos
+	$$
+	W_{\mathrm{nova}}
+	=\begin{pmatrix}0{,}8 & -0{,}4\\ 0{,}1 & 0{,}6\end{pmatrix}
+	-\begin{pmatrix}0{,}02 & -0{,}03\\ 0{,}05 & 0{,}01\end{pmatrix}
+	=\begin{pmatrix}0{,}78 & -0{,}37\\ 0{,}05 & 0{,}59\end{pmatrix}.
+	$$
+	Não precisamos discutir agora como $G$ é calculada. O ponto central é que um
+	único escalar controla a intensidade de todas as correções, sem modificar a
+	organização matricial dos parâmetros.
+\end{conexaoia}
+
+\begin{atividade}[Multiplicando matrizes por escalares]
+	Considere as matrizes
+	
+	$$
+	A=
+	\begin{pmatrix}
+		2 & -1 & 3\\
+		0 &  4 & -2
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	B=
+	\begin{pmatrix}
+		1 & 3 & -1\\
+		2 & 0 & 5
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}
+		\item Calcule $3A$, $-\dfrac{1}{2}A$ e $0A$.
+		
+		\item Calcule $2(A+B)$ e $2A+2B$. Compare os resultados.
+		
+		\item Determine a matriz $X$ que satisfaz $3X=A$.
+		
+		\item Sem efetuar todos os cálculos, explique por que $-A$ possui a mesma
+		ordem de $A$.
+		
+		\item Se $A$ é uma matriz esparsa e $\lambda\neq 0$, a matriz $\lambda A$
+		possui elementos nulos nas mesmas posições de $A$? Justifique.
+		
+		\item Um estudante afirmou que multiplicar uma matriz por $3$ significa
+		triplicar sua quantidade de linhas. Essa afirmação está correta? Explique.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	Multiplicar uma matriz por um escalar significa multiplicar cada uma de suas
+	entradas pelo mesmo número. Os valores se alteram, mas a organização da matriz
+	é preservada.
+\end{frasechave}
+
+% ------------------------------------------------------------
+% ------------------------------------------------------------
+\subsection*{Produto de matrizes}
+\label{subsec:produto-matrizes}
+% ------------------------------------------------------------
+
+\begin{perguntanorteadora}[Retomando o problema gerador]
+	Como transformar a representação esparsa dos \textit{tokens} da pergunta em
+	vetores densos que possam ser processados por um modelo de Inteligência
+	Artificial?
+\end{perguntanorteadora}
+
+Nas operações estudadas anteriormente, trabalhamos com elementos que ocupavam
+a mesma posição nas matrizes. No produto de matrizes, o procedimento é
+diferente: combinamos as linhas da primeira matriz com as colunas da segunda.
+
+Considere uma linha com três elementos,
+
+$$
+\begin{pmatrix}
+	a_1 & a_2 & a_3
+\end{pmatrix},
+$$
+
+\noindent e uma coluna também com três elementos,
+
+$$
+\begin{pmatrix}
+	b_1\\
+	b_2\\
+	b_3
+\end{pmatrix}.
+$$
+
+\noindent A combinação entre essa linha e essa coluna é obtida multiplicando os
+elementos correspondentes e somando os resultados:
+
+$$
+a_1b_1+a_2b_2+a_3b_3.
+$$
+
+\noindent É esse procedimento que utilizamos para determinar cada elemento do produto
+de duas matrizes.
+
+\subsubsection*{Definição}
+
+Sejam
+
+$$
+A=(a_{ik})_{m\times n}
+\qquad\text{e}\qquad
+B=(b_{kj})_{n\times p}.
+$$
+
+O \textbf{produto de $A$ por $B$} é a matriz
+
+$$
+C=AB,
+$$
+
+\noindent cujos elementos são obtidos combinando cada linha de $A$ com cada coluna de
+$B$.
+
+O elemento $c_{ij}$, localizado na linha $i$ e na coluna $j$ da matriz
+resultante, é dado por
+
+$$
+c_{ij}
+=
+a_{i1}b_{1j}
++a_{i2}b_{2j}
++\cdots
++a_{in}b_{nj}.
+$$
+
+Usando o símbolo de somatório, escrevemos
+
+$$
+c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+$$
+
+\noindent Portanto, para calcular $c_{ij}$:
+
+\begin{enumerate}
+	\item selecionamos a linha $i$ da matriz $A$;
+	\item selecionamos a coluna $j$ da matriz $B$;
+	\item multiplicamos os elementos correspondentes;
+	\item somamos os produtos obtidos.
+\end{enumerate}
+
+\subsubsection*{Quando o produto pode ser calculado?}
+
+Para combinar uma linha da primeira matriz com uma coluna da segunda, ambas
+precisam possuir a mesma quantidade de elementos.
+
+Por isso, o produto $AB$ está definido quando a quantidade de colunas de $A$
+é igual à quantidade de linhas de $B$.
+
+Se
+
+$$
+A_{m\times n}
+\qquad\text{e}\qquad
+B_{n\times p},
+$$
+
+\noindent então
+
+$$
+\underbrace{A}_{m\times n}
+\underbrace{B}_{n\times p}
+=
+\underbrace{AB}_{m\times p}.
+$$
+
+Podemos organizar essa verificação da seguinte forma:
+
+$$
+(m\times \boxed{n})(\boxed{n}\times p)=m\times p.
+$$
+
+\noindent As dimensões internas, destacadas nas caixas, precisam ser iguais. As
+dimensões externas determinam a ordem da matriz resultante.
+
+A matriz $AB$ possui $m$ linhas porque utilizamos as linhas de $A$ e possui
+$p$ colunas porque utilizamos as colunas de $B$.
+
+\subsubsection*{Exemplo}
+
+Considere as matrizes
+
+$$
+A=
+\begin{pmatrix}
+	1 & 2 & -1\\
+	0 & 3 & 4
+\end{pmatrix}
+\qquad\text{e}\qquad
+B=
+\begin{pmatrix}
+	2 & 1\\
+	1 & 0\\
+	-1 & 2
+\end{pmatrix}.
+$$
+
+\noindent A matriz $A$ possui ordem $2\times 3$ e a matriz $B$ possui ordem
+$3\times 2$. Como cada linha de $A$ possui três elementos e cada coluna de
+$B$ também possui três elementos, o produto $AB$ pode ser calculado.
+
+A matriz resultante terá duas linhas e duas colunas:
+
+$$
+AB\in\mathbb{R}^{2\times 2}.
+$$
+
+Cada elemento é obtido combinando uma linha de $A$ com uma coluna de $B$:
+$$
+\begin{aligned}
+	c_{11}&=(1,\,2,\,-1)\cdot\text{(coluna 1 de }B)=1\cdot 2+2\cdot 1+(-1)(-1)=5,\\
+	c_{12}&=(1,\,2,\,-1)\cdot\text{(coluna 2 de }B)=1\cdot 1+2\cdot 0+(-1)\cdot 2=-1,\\
+	c_{21}&=(0,\,3,\,4)\cdot\text{(coluna 1 de }B)=0\cdot 2+3\cdot 1+4(-1)=-1,\\
+	c_{22}&=(0,\,3,\,4)\cdot\text{(coluna 2 de }B)=0\cdot 1+3\cdot 0+4\cdot 2=8.
+\end{aligned}
+$$
+Portanto,
+$$
+AB=
+\begin{pmatrix}
+	5 & -1\\
+	-1 & 8
+\end{pmatrix}.
+$$
+
+\subsubsection*{A ordem dos fatores}
+
+Para verificar se o produto $AB$ pode ser calculado, comparamos as colunas de
+$A$ com as linhas de $B$. Para o produto $BA$, a comparação é outra: colunas
+de $B$ com linhas de $A$. Portanto, o fato de $AB$ estar definido não garante
+que $BA$ também esteja e, mesmo quando os dois produtos existem, eles não
+precisam ser iguais. A multiplicação de matrizes \textbf{não é, em geral,
+	comutativa}.
+
+Retomemos as matrizes $A$ e $B$ do exemplo anterior. Já vimos que $AB$ está definido e possui ordem $2\times 2$. Como $B$ possui
+ordem $3\times 2$ e $A$ possui ordem $2\times 3$, o produto $BA$ também está
+definido, mas possui ordem
+$$
+(3\times\boxed{2})(\boxed{2}\times 3)=3\times 3.
+$$
+Calculando,
+$$
+\begin{aligned}
+	BA
+	&=
+	\begin{pmatrix}
+		2 & 1\\
+		1 & 0\\
+		-1 & 2
+	\end{pmatrix}
+	\begin{pmatrix}
+		1 & 2 & -1\\
+		0 & 3 & 4
+	\end{pmatrix}
+	\\[0.4cm]
+	&=
+	\begin{pmatrix}
+		2\cdot1+1\cdot0 & 2\cdot2+1\cdot3 & 2(-1)+1\cdot4\\
+		1\cdot1+0\cdot0 & 1\cdot2+0\cdot3 & 1(-1)+0\cdot4\\
+		(-1)1+2\cdot0 & (-1)2+2\cdot3 & (-1)(-1)+2\cdot4
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		2 & 7 & 2\\
+		1 & 2 & -1\\
+		-1 & 4 & 9
+	\end{pmatrix}.
+\end{aligned}
+$$
+
+Os produtos $AB\in\mathbb{R}^{2\times2}$ e $BA\in\mathbb{R}^{3\times3}$
+não podem ser iguais: nem sequer possuem a mesma ordem. Mesmo para matrizes
+quadradas de mesma ordem, a igualdade costuma falhar, como mostra o exemplo da
+seção de propriedades.
+
+\begin{atencao}[Multiplicar não significa operar entrada a entrada]
+	Mesmo que duas matrizes possuam a mesma ordem, o produto matricial não é obtido
+	multiplicando apenas os elementos que ocupam as mesmas posições.
+	
+	No produto matricial, cada elemento da resposta combina uma linha inteira da
+	primeira matriz com uma coluna inteira da segunda.
+\end{atencao}
+
+\subsubsection{Da matriz esparsa à matriz de \textit{embeddings}}
+
+Como já mencionado, uma codificação \textit{one-hot} distingue os \textit{tokens}, mas não expressa
+semelhanças entre eles. Para obter representações densas, associamos a cada
+elemento do vocabulário um vetor com $d$ componentes. Organizando esses vetores
+como linhas, formamos uma \textbf{matriz de \textit{embeddings}}
+
+$$
+E\in\mathbb{R}^{12\times d}.
+$$
+
+Multiplicar a matriz da frase por $E$ produz
+
+$$
+\underbrace{H}_{8\times d}
+=
+\underbrace{X}_{8\times 12}
+\underbrace{E}_{12\times d}.
+$$
+
+A multiplicação está definida porque a quantidade de colunas de $X$ é igual à
+quantidade de linhas de $E$. O resultado possui oito linhas, uma para cada
+\textit{token} da pergunta, e $d$ colunas, uma para cada componente dos vetores.
+
+Para compreender o que ocorre, considere o elemento $h_{ij}$:
+
+$$
+h_{ij}=\sum_{k=1}^{12}x_{ik}e_{kj}.
+$$
+
+Suponha que o \textit{token} localizado na posição $i$ da frase corresponda ao
+elemento $r$ do vocabulário. Na linha $i$ da matriz $X$, temos $x_{ir}=1$ e
+todos os demais elementos são nulos. Portanto,
+
+$$
+h_{ij}
+=
+0e_{1j}
++\cdots
++1e_{rj}
++\cdots
++0e_{12j}
+=
+e_{rj}.
+$$
+
+Isso mostra que a linha $i$ de $H$ é exatamente a linha $r$ de $E$. Assim, a
+multiplicação seleciona, na ordem da frase, as linhas de $E$ correspondentes aos
+oito \textit{tokens}.
+
+O resultado $H$ é, em geral, uma matriz densa: cada linha passa a ser um vetor
+numérico associado a um \textit{token} da pergunta.
+
+Durante o treinamento, os valores de $E$ são ajustados a partir de dados. Em
+arquiteturas modernas, essas representações ainda recebem informação de posição
+e passam por muitas outras transformações. Mesmo assim, as operações
+fundamentais continuam envolvendo matrizes: multiplicações, somas e
+transformações lineares.
+
+\begin{conexaoia}[O produto $XE$ como seleção de linhas]
+	Considere uma versão reduzida, com três \textit{tokens}, um vocabulário de quatro
+	elementos e vetores com duas componentes:
+	
+	$$
+	X=
+	\begin{pmatrix}
+		0 & 1 & 0 & 0\\
+		0 & 0 & 0 & 1\\
+		1 & 0 & 0 & 0
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	E=
+	\begin{pmatrix}
+		0{,}2 & 0{,}5\\
+		-0{,}1 & 0{,}7\\
+		0{,}4 & -0{,}3\\
+		0{,}8 & 0{,}1
+	\end{pmatrix}.
+	$$
+	
+	Então,
+	
+	$$
+	XE=
+	\begin{pmatrix}
+		-0{,}1 & 0{,}7\\
+		0{,}8 & 0{,}1\\
+		0{,}2 & 0{,}5
+	\end{pmatrix}.
+	$$
+	
+	A primeira linha de $X$ seleciona a segunda linha de $E$; a segunda linha
+	seleciona a quarta; e a terceira linha seleciona a primeira.
+\end{conexaoia}
+
+\subsubsection*{Linhas do produto como combinações de linhas}
+
+A seleção de linhas é um caso particular de um fato geral. Para quaisquer
+matrizes compatíveis, a linha $i$ do produto $XE$ é
+$$
+x_{i1}\,(\text{linha }1\text{ de }E)
++x_{i2}\,(\text{linha }2\text{ de }E)
++\cdots
++x_{in}\,(\text{linha }n\text{ de }E).
+$$
+Ou seja, cada linha de $XE$ é uma \textbf{combinação} das linhas de $E$, com
+pesos dados pela linha correspondente de $X$. Na codificação
+\textit{one-hot}, um único peso vale $1$ e os demais valem $0$; por isso, a
+combinação se reduz à cópia de uma linha. Essa leitura do produto será
+retomada no estudo de sistemas lineares e de espaços vetoriais.
+
+\begin{conexaoia}[Da palavra à frase: a média dos \textit{embeddings}]
+	Uma forma simples de representar uma frase inteira por um único vetor é
+	calcular a média dos \textit{embeddings} de seus \textit{tokens}. No
+	exemplo reduzido acima, a média dos vetores da segunda e da quarta linhas
+	de $E$ é obtida pela linha de pesos
+	$$
+	\begin{pmatrix}0 & \tfrac12 & 0 & \tfrac12\end{pmatrix}
+	E
+	=\tfrac12(-0{,}1;\ 0{,}7)+\tfrac12(0{,}8;\ 0{,}1)
+	=(0{,}35;\ 0{,}4).
+	$$
+	Modelos de \textit{embeddings} de sentenças utilizam operações desse tipo
+	para produzir um vetor por frase \cite{reimers2019sentence}. Vetores
+	assim construídos serão comparados nos capítulos sobre vetores e sobre o
+	espaço $\mathbb{R}^n$.
+\end{conexaoia}
+
+\begin{atencao}[Representação matemática e implementação]
+	A expressão $H=XE$ descreve matematicamente a transformação da codificação
+	\textit{one-hot} em \textit{embeddings}. Na implementação computacional, geralmente
+	não é necessário construir explicitamente a grande matriz esparsa $X$.
+	
+	Os índices dos \textit{tokens} podem ser utilizados para acessar diretamente as
+	linhas correspondentes de $E$. Essa forma é mais eficiente, mas representa a
+	mesma seleção descrita pelo produto $XE$.
+\end{atencao}
+
+\begin{atividade}[Calculando produtos de matrizes]
+	Considere as matrizes
+	
+	$$
+	A=
+	\begin{pmatrix}
+		1 & -1 & 2\\
+		0 & 3 & 1
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	B=
+	\begin{pmatrix}
+		2 & 1\\
+		1 & 0\\
+		-1 & 4
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}
+		\item Verifique se o produto $AB$ está definido e determine sua ordem.
+		
+		\item Calcule $AB$.
+		
+		\item Verifique se $BA$ está definido. Em caso afirmativo, determine sua ordem
+		e calcule o produto.
+		
+		\item Compare $AB$ e $BA$. Esses resultados permitem afirmar que a
+		multiplicação de matrizes é comutativa?
+		
+		\item Considere as matrizes
+		
+		$$
+		X=
+		\begin{pmatrix}
+			0 & 1 & 0 & 0\\
+			0 & 0 & 0 & 1\\
+			1 & 0 & 0 & 0
+		\end{pmatrix}
+		\qquad\text{e}\qquad
+		E=
+		\begin{pmatrix}
+			0{,}2 & 0{,}5\\
+			-0{,}1 & 0{,}7\\
+			0{,}4 & -0{,}3\\
+			0{,}8 & 0{,}1
+		\end{pmatrix}.
+		$$
+		
+		Calcule $XE$ e explique por que as linhas aparecem nessa ordem.
+		
+		\item Se $X$ possui ordem $8\times 12$ e $E$ possui ordem $12\times d$,
+		determine a ordem de $XE$ e interprete o significado de suas linhas.
+		
+		\item Com a mesma matriz $E$ do item 5, calcule
+		$$
+		\begin{pmatrix}\tfrac13 & \tfrac13 & \tfrac13 & 0\end{pmatrix}E
+		$$
+		e explique, em termos das linhas de $E$, o que o resultado representa.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	No produto de matrizes, cada elemento da resposta combina uma linha da primeira
+	matriz com uma coluna da segunda. A compatibilidade entre as ordens determina
+	se o produto pode ser realizado.
+\end{frasechave}
+
+% ------------------------------------------------------------
+\subsection*{Transposição}
+\label{subsec:transposicao}
+% ------------------------------------------------------------
+
+Transpor uma matriz significa trocar ordenadamente suas linhas por colunas. Essa
+operação permite reorganizar os dados sem modificar seus valores.
+
+\subsubsection*{Definição}
+
+Seja $A=(a_{ij})$ uma matriz de ordem $m\times n$. A
+\textbf{matriz transposta} de $A$, indicada por $A^{T}$, é a matriz de ordem
+$n\times m$ obtida transformando cada linha de $A$ em uma coluna de $A^{T}$.
+
+Formalmente,
+
+$$
+(A^{T})_{ij}=a_{ji}.
+$$
+
+Se
+
+$$
+A=
+\begin{pmatrix}
+	1 & 2 & -1\\
+	3 & 0 & 4
+\end{pmatrix},
+$$
+
+então
+
+$$
+A^{T}=
+\begin{pmatrix}
+	1 & 3\\
+	2 & 0\\
+	-1 & 4
+\end{pmatrix}.
+$$
+
+A primeira linha de $A$ tornou-se a primeira coluna de $A^{T}$, e a segunda
+linha de $A$ tornou-se a segunda coluna de $A^{T}$.
+
+Observe também a alteração da ordem:
+
+$$
+A_{2\times 3}
+\quad\longrightarrow\quad
+A^{T}_{3\times 2}.
+$$
+
+\begin{atencao}[Transpor não significa calcular uma nova informação]
+	A transposição não altera os valores da matriz. Ela modifica somente a posição
+	ocupada por cada elemento.
+	
+	Em particular, o elemento que ocupava a posição $(i,j)$ em $A$ passa a ocupar
+	a posição $(j,i)$ em $A^{T}$.
+\end{atencao}
+
+\subsubsection*{Matrizes simétricas}
+
+Uma matriz quadrada $A$ é denominada \textbf{simétrica} quando
+
+$$
+A^{T}=A.
+$$
+
+Isso ocorre quando os elementos localizados em posições opostas em relação à
+diagonal principal são iguais:
+
+$$
+a_{ij}=a_{ji}.
+$$
+
+Por exemplo,
+
+$$
+S=
+\begin{pmatrix}
+	2 & -1 & 0\\
+	-1 & 3 & 4\\
+	0 & 4 & 1
+\end{pmatrix}
+$$
+
+é simétrica, pois
+
+$$
+S^{T}=
+\begin{pmatrix}
+	2 & -1 & 0\\
+	-1 & 3 & 4\\
+	0 & 4 & 1
+\end{pmatrix}
+=S.
+$$
+
+Toda matriz diagonal é simétrica. Entretanto, nem toda matriz simétrica é
+diagonal.
+
+\begin{conexaoia}[Reorganizando uma matriz de \textit{embeddings}]
+	No problema gerador, a matriz
+	
+	$$
+	H\in\mathbb{R}^{8\times d}
+	$$
+	
+	organiza os oito \textit{tokens} nas linhas e as $d$ componentes dos vetores nas
+	colunas. Sua transposta possui ordem
+	
+	$$
+	H^{T}\in\mathbb{R}^{d\times 8}.
+	$$
+	
+	Em $H^{T}$, cada coluna corresponde a um \textit{token} e cada linha corresponde
+	a uma componente dos vetores.
+	
+	A transposição permite formar, por exemplo, o produto
+	
+	$$
+	HH^{T},
+	$$
+	
+	cujas ordens são
+	
+	$$
+	(8\times d)(d\times 8)=8\times 8.
+	$$
+	
+	Cada elemento dessa matriz combina as representações de dois \textit{tokens}. A
+	interpretação geométrica dessa combinação será estudada posteriormente por meio
+	do produto escalar.
+\end{conexaoia}
+
+\begin{atividade}[Transpondo matrizes]
+	Considere
+	
+	$$
+	A=
+	\begin{pmatrix}
+		2 & -1 & 3\\
+		0 & 4 & 5
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	B=
+	\begin{pmatrix}
+		1 & 2 & 0\\
+		2 & -1 & 4\\
+		0 & 4 & 3
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}
+		\item Determine $A^{T}$ e indique sua ordem.
+		
+		\item Calcule $(A^{T})^{T}$ e compare o resultado com $A$.
+		
+		\item Determine $B^{T}$. A matriz $B$ é simétrica? Justifique.
+		
+		\item É possível calcular $A+A^{T}$? Justifique por meio das ordens.
+		
+		\item Se $E$ possui ordem $12\times d$, determine a ordem de $E^{T}$.
+		
+		\item Determine as ordens dos produtos $EE^{T}$ e $E^{T}E$.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	Transpor uma matriz significa trocar suas linhas por colunas. A matriz muda de
+	orientação, mas conserva os mesmos elementos.
+\end{frasechave}
+
+% ============================================================
+\section{Propriedades das operações}
+\label{sec:propriedades-operacoes}
+% ============================================================
+
+As propriedades algébricas permitem reorganizar e simplificar expressões
+matriciais. Entretanto, não podemos transferir automaticamente para as
+matrizes todas as regras válidas para números reais: cada propriedade precisa
+ser justificada, e a compatibilidade entre as ordens deve ser verificada em
+cada operação. Nesta seção, demonstramos quatro propriedades que mostram as
+técnicas envolvidas; as demais seguem os mesmos argumentos e aparecem como
+atividade.
+
+\subsection*{Adição e multiplicação por escalar}
+
+Sejam $A$, $B$ e $C$ matrizes de mesma ordem e sejam $\alpha$ e $\beta$
+números reais. Então:
+
+\begin{center}
+	\small
+	\begin{tabular}{ll}
+		\toprule
+		$A+B=B+A$ & comutatividade da adição\\
+		$(A+B)+C=A+(B+C)$ & associatividade da adição\\
+		$A+O=A$ & matriz nula\\
+		$A+(-A)=O$ & matriz oposta\\
+		$\alpha(A+B)=\alpha A+\alpha B$ & distributividade em relação à adição de matrizes\\
+		$(\alpha+\beta)A=\alpha A+\beta A$ & distributividade em relação à adição de escalares\\
+		$\alpha(\beta A)=(\alpha\beta)A$ & associatividade\\
+		$1A=A$ \quad e \quad $0A=O$ & escalares $1$ e $0$\\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\begin{tcolorbox}[caderno, title={Demonstração: $A+B=B+A$}, colback=CorClara,
+	colframe=CorPrincipal, colbacktitle=CorPrincipal, coltitle=white]
+	As matrizes $A+B$ e $B+A$ possuem a mesma ordem de $A$ e $B$. Para cada
+	posição $(i,j)$,
+	$$
+	(A+B)_{ij}=a_{ij}+b_{ij}=b_{ij}+a_{ij}=(B+A)_{ij},
+	$$
+	pois a adição de números reais é comutativa. Como as entradas correspondentes
+	são iguais, $A+B=B+A$. \hfill$\square$
+\end{tcolorbox}
+
+Esse argumento é o modelo para todas as propriedades da tabela: como a adição
+e a multiplicação por escalar são feitas \textbf{entrada a entrada}, cada
+propriedade se reduz a uma propriedade dos números reais aplicada em cada
+posição.
+
+\subsection*{Produto de matrizes}
+
+Considerando matrizes com ordens compatíveis, temos:
+
+\begin{center}
+	\small
+	\begin{tabular}{ll}
+		\toprule
+		$A(BC)=(AB)C$ & associatividade\\
+		$A(B+C)=AB+AC$ & distributividade à esquerda\\
+		$(A+B)C=AC+BC$ & distributividade à direita\\
+		$\alpha(AB)=(\alpha A)B=A(\alpha B)$ & compatibilidade com o escalar\\
+		$I_mA=A=AI_n$, \ se $A$ é $m\times n$ & matriz identidade\\
+		$AO_{n\times p}=O_{m\times p}$ \ e \ $O_{q\times m}A=O_{q\times n}$ & matriz nula\\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+No produto, as entradas não são obtidas posição a posição, mas por somas.
+As demonstrações, por isso, manipulam a expressão
+$c_{ij}=\sum_{k}a_{ik}b_{kj}$.
+
+\begin{tcolorbox}[caderno, title={Demonstração: $A(B+C)=AB+AC$}, colback=CorClara,
+	colframe=CorPrincipal, colbacktitle=CorPrincipal, coltitle=white]
+	Sejam $A$ de ordem $m\times n$ e $B$, $C$ de ordem $n\times p$. Os dois lados
+	têm ordem $m\times p$. Para cada posição $(i,j)$,
+	$$
+	\bigl(A(B+C)\bigr)_{ij}
+	=\sum_{k=1}^{n}a_{ik}(b_{kj}+c_{kj})
+	=\sum_{k=1}^{n}a_{ik}b_{kj}+\sum_{k=1}^{n}a_{ik}c_{kj}
+	=(AB)_{ij}+(AC)_{ij}.
+	$$
+	\hfill$\square$
+\end{tcolorbox}
+
+\begin{tcolorbox}[caderno, title={Demonstração: $(AB)C=A(BC)$}, colback=CorClara,
+	colframe=CorPrincipal, colbacktitle=CorPrincipal, coltitle=white]
+	Sejam $A$ de ordem $m\times n$, $B$ de ordem $n\times p$ e $C$ de ordem
+	$p\times q$. Os dois lados têm ordem $m\times q$. Para cada posição $(i,j)$,
+	$$
+	\bigl((AB)C\bigr)_{ij}
+	=\sum_{l=1}^{p}(AB)_{il}\,c_{lj}
+	=\sum_{l=1}^{p}\Bigl(\sum_{k=1}^{n}a_{ik}b_{kl}\Bigr)c_{lj}
+	=\sum_{l=1}^{p}\sum_{k=1}^{n}a_{ik}b_{kl}c_{lj},
+	$$
+	$$
+	\bigl(A(BC)\bigr)_{ij}
+	=\sum_{k=1}^{n}a_{ik}\,(BC)_{kj}
+	=\sum_{k=1}^{n}a_{ik}\Bigl(\sum_{l=1}^{p}b_{kl}c_{lj}\Bigr)
+	=\sum_{k=1}^{n}\sum_{l=1}^{p}a_{ik}b_{kl}c_{lj}.
+	$$
+	As duas expressões somam os mesmos $np$ termos $a_{ik}b_{kl}c_{lj}$, apenas
+	em ordens diferentes. Como somas finitas de números reais podem ser
+	reordenadas, os resultados coincidem. \hfill$\square$
+\end{tcolorbox}
+
+A associatividade permite escrever simplesmente $ABC$. O resultado não depende
+do agrupamento, mas o \textbf{número de operações} pode depender: essa
+diferença é explorada no Exercício 4.
+
+\begin{atencao}[O produto não é comutativo]
+	Mesmo para matrizes quadradas de mesma ordem, em geral $AB\neq BA$. Para
+	$$
+	A=\begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}
+	\qquad\text{e}\qquad
+	B=\begin{pmatrix}1 & 0\\ 1 & 1\end{pmatrix},
+	$$
+	temos
+	$$
+	AB=\begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}
+	\neq
+	\begin{pmatrix}1 & 1\\ 1 & 2\end{pmatrix}=BA.
+	$$
+\end{atencao}
+
+\subsection*{Transposição}
+
+Para matrizes com ordens compatíveis, valem:
+
+\begin{center}
+	\small
+	\begin{tabular}{ll}
+		\toprule
+		$(A^{T})^{T}=A$ & transposta da transposta\\
+		$(A+B)^{T}=A^{T}+B^{T}$ & transposta de uma soma\\
+		$(\alpha A)^{T}=\alpha A^{T}$ & transposta de um produto por escalar\\
+		$(AB)^{T}=B^{T}A^{T}$ & transposta de um produto\\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\begin{tcolorbox}[caderno, title={Demonstração: $(AB)^{T}=B^{T}A^{T}$}, colback=CorClara,
+	colframe=CorPrincipal, colbacktitle=CorPrincipal, coltitle=white]
+	Sejam $A$ de ordem $m\times n$ e $B$ de ordem $n\times p$. Então $AB$ é
+	$m\times p$ e $(AB)^{T}$ é $p\times m$; do outro lado, $B^{T}$ é $p\times n$,
+	$A^{T}$ é $n\times m$ e $B^{T}A^{T}$ é $p\times m$. Para cada posição
+	$(i,j)$, usando $(A^{T})_{kj}=a_{jk}$ e $(B^{T})_{ik}=b_{ki}$,
+	$$
+	\bigl((AB)^{T}\bigr)_{ij}=(AB)_{ji}=\sum_{k=1}^{n}a_{jk}b_{ki},
+	\qquad
+	\bigl(B^{T}A^{T}\bigr)_{ij}=\sum_{k=1}^{n}b_{ki}\,a_{jk}.
+	$$
+	As duas somas são iguais, pois o produto de números reais é comutativo.
+	\hfill$\square$
+\end{tcolorbox}
+
+A demonstração explica por que a ordem dos fatores se inverte: a expressão
+$A^{T}B^{T}$, em geral, nem sequer está definida. Para $A$ de ordem
+$2\times3$ e $B$ de ordem $3\times4$, o produto $A^{T}B^{T}$ exigiria
+multiplicar uma matriz $3\times2$ por uma $4\times3$.
+
+\begin{atividade}[Analisando e demonstrando propriedades]
+	Considere as matrizes $A$ e $B$ do quadro \emph{O produto não é
+		comutativo}.
+	
+	\begin{enumerate}
+		\item Calcule $(AB)^{T}$ e $B^{T}A^{T}$. Compare os resultados com a
+		propriedade demonstrada.
+		
+		\item Simplifique a expressão
+		$$
+		AI_2+O_{2\times 2}.
+		$$
+		
+		\item Classifique cada afirmação como verdadeira ou falsa e justifique:
+		\begin{enumerate}
+			\item se duas matrizes possuem a mesma quantidade de elementos, elas
+			podem ser somadas;
+			\item se $AB$ está definido, então $BA$ também está definido;
+			\item uma matriz e sua transposta possuem a mesma quantidade de
+			elementos;
+			\item para quaisquer matrizes compatíveis, $(AB)^{T}=A^{T}B^{T}$;
+			\item se $A$ é simétrica, então $A^{T}=A$.
+		\end{enumerate}
+		
+		\item Demonstre que $(\alpha+\beta)A=\alpha A+\beta A$ para toda matriz
+		$A$ e quaisquer números reais $\alpha$ e $\beta$.
+		
+		\item Demonstre que $(A+B)^{T}=A^{T}+B^{T}$ para matrizes $A$ e $B$ de
+		mesma ordem.
+		
+		\item Demonstre que, para qualquer matriz $A$, a matriz $A^{T}A$ é
+		quadrada e simétrica.
+	\end{enumerate}
+\end{atividade}
+
+\begin{frasechave}
+	As operações matriciais possuem propriedades semelhantes às dos números
+	reais, mas cada uma precisa ser justificada: a compatibilidade entre as
+	ordens e a ordem dos fatores não podem ser ignoradas.
+\end{frasechave}
+
+% ============================================================
+\section{Retorno ao problema gerador}
+\label{sec:retorno-problema-gerador}
+% ============================================================
+
+\begin{perguntanorteadora}[Pergunta original]
+	Como as matrizes são usadas em Inteligência Artificial?
+\end{perguntanorteadora}
+
+A resposta não é uma operação isolada, mas uma sequência delas. No exemplo
+desenvolvido, a pergunta foi decomposta em oito \textit{tokens} e
+representada pela matriz esparsa $X\in\mathbb{R}^{8\times12}$. Em seguida,
+$$
+\text{pergunta}
+\longrightarrow
+X
+\longrightarrow
+H=XE
+\longrightarrow
+Z=H+P
+\longrightarrow
+Y=ZW,
+$$
+em que:
+\begin{itemize}
+	\item $H=XE\in\mathbb{R}^{8\times d}$ seleciona os \textit{embeddings} dos
+	\textit{tokens}: cada linha de $H$ é uma combinação das linhas de $E$,
+	que, no caso \textit{one-hot}, apenas copia uma delas;
+	\item $Z=H+P$ acrescenta informação posicional, o que só é possível porque
+	$H$ e $P$ têm a mesma ordem;
+	\item $Y=ZW$, com $W\in\mathbb{R}^{d\times r}$, transforma as
+	representações e produz $Y\in\mathbb{R}^{8\times r}$;
+	\item durante o treinamento, os parâmetros são atualizados por
+	$W_{\mathrm{nova}}=W-\eta G$, que combina subtração e multiplicação por
+	escalar;
+	\item a transposição reorganiza as matrizes e permite formar produtos
+	como $HH^{T}$, que comparam as representações dos \textit{tokens}.
+\end{itemize}
+
+\begin{atencao}[Limites do modelo apresentado]
+	Essa sequência é uma representação didática. Um sistema real utiliza
+	vocabulários muito maiores, vetores com centenas de componentes e muitas
+	camadas de transformação. O exemplo não reproduz essa complexidade; ele
+	isola as operações matemáticas fundamentais que a sustentam.
+\end{atencao}
+
+\begin{frasechave}
+	Em Inteligência Artificial, matrizes organizam dados e parâmetros, enquanto
+	as operações matriciais realizam as transformações que permitem processar
+	essas informações.
+\end{frasechave}
+
+% ============================================================
+\section{Exercícios de consolidação}
+\label{sec:exercicios-numericos}
+% ============================================================
+
+Os exercícios desta seção retomam as principais operações estudadas no
+capítulo. Antes de iniciar qualquer cálculo, identifique as ordens das matrizes
+envolvidas e verifique se a operação indicada está definida.
+
+Nos exercícios 1 a 9, apresente os cálculos e justifique as respostas. 
+
+\begin{enumerate}[
+	label=\textbf{Exercício \arabic*.},
+	leftmargin=*,
+	itemsep=1.2em
+	]
+	
+	% ------------------------------------------------------------
+	\item \textbf{Leitura, representação e igualdade de matrizes}
+	
+	Considere a matriz
+	
+	$$
+	A=
+	\begin{pmatrix}
+		2 & -1 &  0 &  4 &  3\\
+		5 &  2 & -3 &  1 &  0\\
+		-2 &  6 &  1 & -1 &  5
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Indique a ordem e a quantidade total de elementos de $A$.
+		
+		\item Escreva a segunda linha e a quarta coluna de $A$.
+		
+		\item Determine os elementos $a_{14}$, $a_{23}$, $a_{31}$ e $a_{35}$.
+		
+		\item Construa a matriz $B=(b_{ij})_{4\times 5}$ definida por
+		
+		$$
+		b_{ij}=2i-j.
+		$$
+		
+		\item Considere
+		
+		$$
+		C=
+		\begin{pmatrix}
+			2 & x & 0 & 4 & 3\\
+			5 & 2 & y & 1 & 0\\
+			-2 & 6 & 1 & z & 5
+		\end{pmatrix}.
+		$$
+		
+		Determine $x$, $y$ e $z$ para que $C=A$.
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Adição e multiplicação por escalar}
+	
+	Considere as matrizes
+	
+	$$
+	A=
+	\begin{pmatrix}
+		1 &  0 & -2 & 3\\
+		4 & -1 &  2 & 0\\
+		-3 &  5 &  1 & 2
+	\end{pmatrix},
+	\qquad
+	B=
+	\begin{pmatrix}
+		2 & -1 &  1 &  0\\
+		0 &  3 & -2 &  4\\
+		1 &  2 &  0 & -1
+	\end{pmatrix}
+	$$
+	
+	\noindent	e
+	
+	$$
+	C=
+	\begin{pmatrix}
+		4 &  2 & 0 & -2\\
+		-2 &  4 & 6 &  0\\
+		0 & -4 & 2 &  8
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Calcule $A+B$ e $A-B$.
+		
+		\item Determine
+		
+		$$
+		D=2A-B+\frac{1}{2}C.
+		$$
+		
+		\item Determine os elementos $d_{14}$, $d_{22}$ e $d_{34}$ sem reescrever
+		toda a matriz $D$.
+		
+		\item Calcule separadamente $2(A+B)$ e $2A+2B$. Compare os resultados e
+		identifique a propriedade verificada.
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Produtos de matrizes não quadradas}
+	
+	Considere
+	
+	$$
+	A=
+	\begin{pmatrix}
+		1 &  2 &  0 & -1\\
+		3 & -1 &  2 &  1\\
+		0 &  4 & -2 &  2
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	B=
+	\begin{pmatrix}
+		2 &  1 &  0\\
+		-1 &  3 &  2\\
+		0 & -2 &  1\\
+		1 &  0 & -1
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Verifique se o produto $AB$ está definido e determine sua ordem.
+		
+		\item Calcule a matriz $AB$.
+		
+		\item Verifique se o produto $BA$ está definido e determine sua ordem.
+		
+		\item Sem calcular toda a matriz $BA$, determine os elementos
+		
+		$$
+		(BA)_{11},\qquad (BA)_{24}
+		\qquad\text{e}\qquad
+		(BA)_{43}.
+		$$
+		
+		\item Simplifique, sem realizar cálculos entrada a entrada,
+		
+		$$
+		I_3A,\qquad AI_4
+		\qquad\text{e}\qquad
+		A+O_{3\times 4}.
+		$$
+		
+		\item Explique por que $AB$ e $BA$ não podem ser iguais neste caso.
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Associatividade e custo dos cálculos}
+	
+	Considere
+	
+	$$
+	A=
+	\begin{pmatrix}
+		1 &  0 &  2 & -1\\
+		0 &  1 & -1 &  2\\
+		2 & -1 &  0 &  1
+	\end{pmatrix},
+	\qquad
+	B=
+	\begin{pmatrix}
+		1 & 0\\
+		0 & 1\\
+		1 & 1\\
+		-1 & 2
+	\end{pmatrix}
+	$$
+	
+	\noindent e
+	
+	$$
+	C=
+	\begin{pmatrix}
+		1 &  2 & 0\\
+		0 & -1 & 1
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Determine as ordens de $AB$, $BC$, $(AB)C$ e $A(BC)$.
+		
+		\item Calcule $(AB)C$.
+		
+		\item Calcule $A(BC)$.
+		
+		\item Compare os resultados e verifique numericamente a associatividade:
+		
+		$$
+		(AB)C=A(BC).
+		$$
+		
+		\item Para calcular o produto de uma matriz $m\times n$ por uma matriz
+		$n\times p$, são necessárias $mnp$ multiplicações de números reais.
+		Determine quantas multiplicações são realizadas em cada uma das estratégias:
+		
+		$$
+		(AB)C
+		\qquad\text{e}\qquad
+		A(BC).
+		$$
+		
+		Qual agrupamento é mais econômico neste exemplo?
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Transposição e matrizes simétricas}
+	
+	Considere
+	
+	$$
+	H=
+	\begin{pmatrix}
+		1 &  0 &  1\\
+		0 &  1 & -1\\
+		1 &  1 &  0\\
+		2 & -1 &  1
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Determine $H^{T}$ e indique sua ordem.
+		
+		\item Determine, antes de calcular, as ordens de $HH^{T}$ e $H^{T}H$.
+		
+		\item Calcule $HH^{T}$.
+		
+		\item Calcule $H^{T}H$.
+		
+		\item Verifique numericamente que as duas matrizes obtidas são simétricas.
+		
+		\item Use as propriedades da transposição para justificar, sem repetir os
+		cálculos, que
+		
+		$$
+		(HH^{T})^{T}=HH^{T}
+		\qquad\text{e}\qquad
+		(H^{T}H)^{T}=H^{T}H.
+		$$
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Selecionando \textit{embeddings} com uma matriz \textit{one-hot}}
+	
+	Considere o vocabulário ordenado
+	
+	$$
+	\mathcal{V}
+	=
+	\bigl(
+	\text{matrizes},
+	\text{em},
+	\text{IA},
+	\text{como},
+	\text{são},
+	\text{usadas},
+	\text{?},
+	\text{artificial}
+	\bigr).
+	$$
+	
+	A sequência
+	
+	$$
+	\text{``Matrizes em IA: como matrizes são usadas?''}
+	$$
+	
+	\noindent é representada, após a simplificação da pontuação, pelos índices
+	
+	$$
+	s=(1,2,3,4,1,5,6,7).
+	$$
+	
+	A matriz \textit{one-hot} $X=(x_{ij})_{8\times 8}$ é definida por
+	
+	$$
+	x_{ij}
+	=
+	\begin{cases}
+		1, & \text{se } j=s_i,\\
+		0, & \text{se } j\neq s_i.
+	\end{cases}
+	$$
+	
+	Considere também a matriz de \textit{embeddings}
+	
+	$$
+	E=
+	\begin{pmatrix}
+		1 &  0 &  2\\
+		0 &  1 &  1\\
+		2 & -1 &  0\\
+		1 &  1 &  0\\
+		0 &  2 & -1\\
+		-1 &  1 &  2\\
+		1 &  0 & -1\\
+		2 &  2 &  1
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Escreva explicitamente a matriz $X$.
+		
+		\item Verifique se o produto $XE$ está definido e determine sua ordem.
+		
+		\item Calcule
+		
+		$$
+		H=XE.
+		$$
+		
+		\item Quais linhas de $H$ são iguais? Explique essa repetição com base na
+		sequência de \textit{tokens}.
+		
+		\item Qual linha de $E$ não foi selecionada por nenhuma linha de $X$? Qual
+		\textit{token} essa linha representa?
+		
+		\item Explique por que o produto $XE$ pode ser interpretado como uma seleção e
+		reorganização das linhas de $E$.
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Informação posicional e transformação das representações}
+	
+	Considere a matriz $H$ obtida no exercício anterior e a matriz de informações
+	posicionais
+	
+	$$
+	P=
+	\begin{pmatrix}
+		0 & 0 & 0\\
+		1 & 0 & 0\\
+		0 & 1 & 0\\
+		0 & 0 & 1\\
+		1 & 1 & 0\\
+		1 & 0 & 1\\
+		0 & 1 & 1\\
+		1 & 1 & 1
+	\end{pmatrix}.
+	$$
+	
+	Uma transformação posterior é representada por
+	
+	$$
+	W=
+	\begin{pmatrix}
+		1 &  0 & 1 & -1\\
+		0 &  1 & 1 &  1\\
+		1 & -1 & 0 &  0
+	\end{pmatrix}.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Verifique se a soma $H+P$ está definida.
+		
+		\item Calcule
+		
+		$$
+		Z=H+P.
+		$$
+		
+		\item Determine a ordem de $Y=ZW$ antes de realizar o produto.
+		
+		\item Calcule a matriz
+		
+		$$
+		Y=ZW.
+		$$
+		
+		\item Quantas linhas e quantas componentes possui a representação de cada
+		\textit{token} antes e depois da multiplicação por $W$?
+		
+		\item É possível calcular $H+W$? Justifique por meio das ordens.
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Atualização de uma matriz de parâmetros}
+	
+	Durante uma etapa simplificada de treinamento, uma matriz de parâmetros é
+	atualizada por
+	
+	$$
+	W_{\mathrm{nova}}=W-\eta G,
+	$$
+	
+	\noindent em que $\eta$ é a taxa de aprendizagem. Considere
+	
+	$$
+	W=
+	\begin{pmatrix}
+		0{,}2 & -0{,}1 &  0{,}4 &  0{,}0 &  0{,}3\\
+		0{,}5 &  0{,}2 & -0{,}2 &  0{,}1 & -0{,}4\\
+		-0{,}3 &  0{,}6 &  0{,}1 & -0{,}5 &  0{,}2\\
+		0{,}0 & -0{,}2 &  0{,}3 &  0{,}4 &  0{,}1
+	\end{pmatrix},
+	$$
+	
+	$$
+	G=
+	\begin{pmatrix}
+		1 & -2 &  0 &  3 & -1\\
+		-1 &  1 &  2 &  0 &  4\\
+		2 &  0 & -1 & -2 &  1\\
+		3 &  1 &  0 & -1 & -2
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	\eta=0{,}05.
+	$$
+	
+	\begin{enumerate}[label=\alph*)]
+		\item Calcule a matriz de correção $\eta G$.
+		
+		\item Determine $W_{\mathrm{nova}}$.
+		
+		\item Quais elementos de $W$ permaneceram inalterados? Explique a relação
+		desses elementos com a matriz $G$.
+		
+		\item Em qual posição ocorreu a alteração de maior valor absoluto?
+		
+		\item Se a taxa de aprendizagem fosse reduzida para $0{,}025$, como seriam
+		afetadas as alterações realizadas nos parâmetros? Responda sem recalcular toda
+		a matriz.
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Analisando criticamente uma resposta produzida por IA}
+	
+	Considere
+	
+	$$
+	A=
+	\begin{pmatrix}
+		1 &  0 & 2 & -1\\
+		2 &  1 & 0 &  3\\
+		0 & -2 & 1 &  1
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	B=
+	\begin{pmatrix}
+		1 &  2\\
+		0 & -1\\
+		2 &  1\\
+		-1 &  0
+	\end{pmatrix}.
+	$$
+	
+	Ao receber a solicitação de calcular $AB$, um sistema de IA apresentou a
+	seguinte resposta:
+	
+	\begin{quote}
+		\small
+		Como $A$ possui ordem $3\times 4$ e $B$ possui ordem $4\times 2$, o produto
+		$AB$ possui ordem $3\times 2$ e é dado por
+		
+		$$
+		AB=
+		\begin{pmatrix}
+			6 & 4\\
+			-1 & 3\\
+			3 & 3
+		\end{pmatrix}.
+		$$
+		
+		O produto $BA$ também está definido, pois a multiplicação de matrizes pode ser
+		realizada nas duas ordens. Além disso,
+		
+		$$
+		(AB)^{T}=A^{T}B^{T}.
+		$$
+	\end{quote}
+	
+	\begin{enumerate}[label=\alph*)]
+		\item A ordem atribuída ao produto $AB$ está correta? Justifique.
+		
+		\item Recalcule $AB$ e identifique o erro numérico da resposta.
+		
+		\item Verifique se o produto $BA$ está definido.
+		
+		\item A igualdade apresentada para a transposta do produto está correta?
+		Escreva a propriedade adequada.
+		
+		\item Calcule $(AB)^{T}$ e $B^{T}A^{T}$ e compare os resultados.
+		
+		\item Classifique os problemas encontrados na resposta como erros de cálculo,
+		de compatibilidade entre ordens ou de aplicação de propriedades.
+	\end{enumerate}
+	
+	
+	
+\end{enumerate}
+
+\input{atividades_computacionais/Atividade_Computacional_01_Operacoes_Matriciais}

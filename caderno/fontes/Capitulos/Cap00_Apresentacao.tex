@@ -1,0 +1,231 @@
+% ============================================================
+% Capítulo 0: Apresentação
+% Depende das macros \disciplina, \sigladisciplina, \tituloprojeto
+% e \subtituloprojeto, definidas no main_caderno_digital.tex.
+% ATENÇÃO: o mapa dos capítulos descreve o caderno APÓS a inclusão
+% do eixo "projeções" (Caps. 3, 4, 5 e 6). Conferir ao final da revisão.
+% ============================================================
+\chapter*{Apresentação}
+\addcontentsline{toc}{chapter}{Apresentação}
+\markboth{Apresentação}{Apresentação}
+
+Este caderno acompanha as aulas de \disciplina\ (\sigladisciplina) das turmas
+de Engenharia de Software (ESO) e do Bacharelado em Inteligência Artificial
+(BIA). Ele foi escrito para ser estudado, e não apenas consultado: definições,
+exemplos e atividades estão organizados para que o estudante construa os conceitos
+antes de usá-los.
+
+\section*{O projeto que orienta o caderno}
+
+O caderno é parte do projeto de ensino \textit{\tituloprojeto: matrizes,
+	projeções e embeddings como contextos para a aprendizagem de Álgebra Linear}.
+A proposta é utilizar situações de representação e processamento de dados,
+muitas delas presentes em sistemas de Inteligência Artificial (IA), como
+\textbf{contextos} para a construção dos conceitos de \sigladisciplina.
+
+O objeto de estudo continua sendo a matemática. O contexto mostra por que um
+conceito é necessário, o que ele permite fazer e onde estão os limites da
+representação construída. Três ideias atravessam o caderno:
+
+\begin{description}[leftmargin=0pt,labelindent=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=0.4em]
+	\item[Matrizes: organizar e transformar dados.]
+	Uma frase pode ser convertida em uma matriz; um conjunto de medições, em um
+	sistema linear; uma transformação, em uma multiplicação por matriz que pode,
+	ou não, ser desfeita.
+	\item[Projeções: decompor, medir e reduzir.]
+	Projetar um vetor significa separar a parte que aponta em uma direção da
+	parte perpendicular a ela. Essa ideia permite medir distâncias, construir
+	bases ortonormais e reduzir a dimensão de uma representação, reconhecendo o
+	que se perde nesse processo.
+	\item[\textit{Embeddings}: representar e comparar.]
+	Palavras e textos podem ser representados por vetores com dezenas ou
+	centenas de componentes. Produto escalar, ângulo e similaridade do cosseno
+	permitem compará-los; os conceitos de base e dimensão permitem compreender o
+	espaço em que eles estão.
+\end{description}
+
+Para as duas turmas, esses contextos têm funções complementares. Em BIA, eles
+antecipam estruturas que reaparecerão em aprendizado de máquina e
+processamento de linguagem. Em ESO, revelam as decisões de implementação, as
+estruturas de dados, os testes e a verificação numérica necessários para que
+esse processamento funcione de forma correta e eficiente.
+
+\section*{Organização do caderno}
+
+Cada capítulo parte de uma pergunta norteadora, desenvolve a linguagem
+matemática necessária para respondê-la e retorna a ela ao final. Nos capítulos
+de natureza geométrica, a construção começa pela geometria, e a aplicação
+aparece quando as ferramentas já estão disponíveis.
+
+\begin{center}
+	\small
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+		\toprule
+		\textbf{Capítulo} & \textbf{Contexto e ideias do projeto} \\
+		\midrule
+		1. Matrizes e operações &
+		Uma pergunta em português é transformada em uma matriz; o produto de
+		matrizes seleciona os \textit{embeddings} dos \textit{tokens}. \\
+		\addlinespace
+		2. Sistemas de equações lineares &
+		Restrições sobre trabalho computacional, energia e água em centros de dados
+		conduzem ao escalonamento e à classificação dos sistemas. \\
+		\addlinespace
+		3. Matriz inversa e determinantes &
+		Quando dados combinados podem ser recuperados? Projeções aparecem como
+		transformações que perdem informação. \\
+		\addlinespace
+		4. Vetores &
+		Produto escalar, projeção ortogonal e similaridade do cosseno: decompor e
+		comparar vetores. \\
+		\addlinespace
+		5. Retas e planos &
+		Distâncias obtidas por projeções sobre direções e vetores normais; planos
+		como fronteiras de decisão para as leituras do sensor. \\
+		\addlinespace
+		6. O espaço vetorial $\mathbb{R}^n$ &
+		Base, dimensão e projeção sobre subespaços: mínimos quadrados e redução
+		de dimensão de \textit{embeddings} reais com 384 componentes. \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+Ao final de cada capítulo há exercícios de consolidação e, em seguida, o
+gabarito correspondente. Alguns capítulos trazem também uma atividade
+computacional, desenvolvida em \textit{notebooks} com Python e a biblioteca
+NumPy \cite{harris2020array}.
+
+\section*{O Projeto Integrador}
+
+Ao longo do semestre, os estudantes desenvolvem em grupo o Projeto Integrador
+(PI), uma atividade avaliativa em duas partes, entregue em \textit{notebooks}
+executáveis.
+
+\begin{description}[leftmargin=0pt,labelindent=0pt,labelwidth=0pt,labelsep=0pt,style=nextline,itemsep=.3em]
+	\item[Parte 1 --- Matrizes e sistemas lineares.] Uma situação-problema
+	simplificada sobre terras raras no Sul de Minas, com dados fictícios e
+	exclusivamente didáticos. O grupo traduz a situação para a forma $AX=B$, em
+	que cada coluna de $A$ corresponde a um lote de material e cada linha a um
+	elemento químico, resolve o sistema por eliminação de Gauss e pela matriz
+	inversa, verifica os resultados e os interpreta no contexto. Mobiliza os
+	Capítulos~1 a~3.
+	\item[Parte 2 --- Vetores e um modelo de IA.] Cada grupo coleta dados reais utilizando o acelerômetro integrado à placa micro:bit V2, representa cada leitura como um vetor de \(\mathbb{R}^3\) e analisa as classes de orientação do sensor por norma, vetor médio, normalização, produto escalar, ângulo e distância.	
+	Em seguida, treina um classificador por vizinhos mais próximos ($k$-NN) e o
+	compara com uma regra geométrica baseada em similaridade. Mobiliza os
+	Capítulos~4 e~5.
+\end{description}
+
+As orientações, os prazos e os critérios de avaliação do PI são publicados em
+documentos próprios a cada semestre. Neste caderno, o PI aparece apenas como
+exemplo de aplicação, nas seções do sensor dos Capítulos~4 e~5 e em algumas
+atividades; o estudo dos capítulos não depende dele.
+
+\section*{Como ler os quadros}
+
+O texto utiliza cinco tipos de quadro, sempre com a mesma função.
+
+\begin{perguntanorteadora}
+	Apresenta a questão que orienta o capítulo ou a seção. Ao final do estudo,
+	convém retornar a ela e verificar se já é possível respondê-la.
+\end{perguntanorteadora}
+
+\begin{atencao}
+	Destaca hipóteses, condições de validade, simplificações do modelo e erros
+	frequentes. Grande parte das dificuldades em \sigladisciplina\ surge de uma
+	condição que foi ignorada.
+\end{atencao}
+
+\begin{conexaoia}
+	Relaciona o conceito estudado a uma situação computacional e indica os limites
+	dessa relação. A matemática é a mesma; a aplicação ajuda a interpretá-la.
+\end{conexaoia}
+
+\begin{atividade}
+	Propõe questões para resolução individual ou discussão em sala antes de
+	prosseguir na leitura.
+\end{atividade}
+
+\begin{frasechave}
+	Resume, em uma frase, a ideia que deve permanecer após o estudo da seção.
+\end{frasechave}
+
+\section*{Gabaritos, computador e ferramentas de IA}
+
+\textbf{Gabaritos.} As respostas servem para conferir um raciocínio já
+realizado. Consultá-las antes de tentar resolver o exercício elimina
+justamente a etapa em que a aprendizagem acontece.
+
+\textbf{Verificação computacional.} O computador é utilizado para verificar
+resultados, trabalhar com dados maiores e explorar casos que seriam longos à
+mão. Ele não substitui a previsão do resultado nem a interpretação do que foi
+calculado.
+
+\textbf{Ferramentas de IA.} Ao longo do caderno, aparecem respostas produzidas
+por ferramentas de IA para serem analisadas criticamente. Essas atividades
+treinam uma habilidade indispensável: verificar hipóteses, ordens das matrizes,
+cálculos e conclusões antes de aceitar uma resposta. Quando o estudante
+utiliza essas ferramentas, a responsabilidade pela correção e pela justificativa
+continua sendo dele.
+
+% ------------------------------------------------------------
+% Declaração de uso de IA. Atualizar a cada nova edição,
+% de acordo com as ferramentas e os procedimentos efetivamente utilizados.
+% ------------------------------------------------------------
+\section*{Declaração de uso de inteligência artificial}
+
+Este caderno propõe que os estudantes analisem criticamente as respostas
+produzidas por ferramentas de IA antes de aceitá-las. Por coerência com essa
+proposta, a autora explicita a participação dessas ferramentas na elaboração
+e na revisão do material.
+
+\textbf{Ferramentas utilizadas.} Ao longo da elaboração do caderno, foi utilizado
+o ChatGPT (OpenAI) como ferramenta de apoio à construção e à revisão dos
+conteúdos e dos recursos computacionais. Na revisão editorial de dezembro de
+2026, foi utilizado também o assistente Claude (Anthropic).
+
+\textbf{Finalidades do uso.} As ferramentas auxiliaram nas seguintes atividades:
+\begin{itemize}[leftmargin=*,itemsep=.15em]
+	\item organização e revisão dos textos, das explicações matemáticas,
+	dos exemplos e das aplicações;
+	\item elaboração e revisão de exercícios, atividades e resoluções comentadas
+	dos gabaritos;
+	\item elaboração e revisão de códigos em \textit{Python}, figuras e
+	\textit{notebooks} das atividades computacionais;
+	\item apoio à conferência de cálculos, exemplos e resultados;
+	\item revisão da estrutura em \LaTeX\ e preparação editorial e gráfica
+	do material para impressão.
+\end{itemize}
+
+\textbf{Autoria e supervisão.} A concepção do projeto de ensino, a definição
+dos objetivos pedagógicos, a seleção e  sequência dos conteúdos, a escolha
+das projeções como eixo articulador, os contextos das aplicações, o Projeto
+Integrador e os critérios de avaliação são decisões da autora. As contribuições
+das ferramentas de IA foram submetidas à sua análise crítica e incorporadas,
+modificadas ou descartadas de acordo com os objetivos do material.
+
+\textbf{Verificação e responsabilidade.} A revisão do conteúdo envolveu a
+análise das definições e dos argumentos matemáticos, a conferência de
+resultados por meio de cálculos manuais e computacionais, a execução de
+\textit{notebooks} e a consulta a referências bibliográficas. Esses procedimentos
+não garantem a ausência de erros. A responsabilidade pela seleção, pela
+interpretação e pelo conteúdo da versão publicada é da autora, e eventuais
+inconsistências podem ser comunicadas pelo endereço indicado na seção final
+da apresentação.
+
+\section*{Apoio Institucional}
+
+Material didático desenvolvido no âmbito do Projeto de Ensino \textbf{\textit{A Geometria Vetorial da Inteligência Artificial: matrizes, projeções e \textit{embeddings} }} \textbf{\textit{como contextos para a aprendizagem de Álgebra Linear}}, contemplado pelo Edital nº 176/2026/UNIFEI/PRG.
+
+\section*{Referências, versão e notificação de erros}
+
+O caderno não substitui os livros-texto da disciplina. As referências
+principais são \cite{boldrini1986algebra} e \cite{santos2014curso}.
+
+Esta é a versão do semestre \semestre. Correções e ajustes decorrentes do uso
+em sala são incorporados a cada nova edição.
+
+\textbf{Notificação de erros.} Erros de conteúdo, de cálculo, de digitação ou
+\textit{links} que não funcionem podem ser notificados pelo e-mail
+\href{mailto:anapereira@unifei.edu.br}{\texttt{anapereira@unifei.edu.br}}.
+Para facilitar a correção, convém indicar o capítulo, a página e o trecho em
+questão.

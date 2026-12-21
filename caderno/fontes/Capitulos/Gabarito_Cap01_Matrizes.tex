@@ -1,0 +1,2439 @@
+\section{Gabarito}
+
+\subsubsection{Respostas — Atividade para pensar e discutir do Problema Gerador}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+	\item A matriz \(X\) possui dimensão \(8\times 12\) porque a pergunta foi
+	decomposta em oito \textit{tokens} e o vocabulário simplificado contém
+	doze palavras.
+	\item Se a palavra \texttt{matrizes} aparecesse duas vezes, a frase teria
+	um \textit{token} adicional. Consequentemente, \(X\) passaria a ter nove
+	linhas e doze colunas.
+	\item A frase possui oito \textit{tokens}. Se cada \textit{token} fosse
+	representado por um \textit{embedding} com quatro componentes, a matriz
+	que reuniria essas representações teria oito linhas e quatro colunas:
+	\(H\in\mathbb{R}^{8\times 4}\).
+	\item Não. A codificação \textit{one-hot} apenas marca, com um único \(1\), qual
+	palavra está representada em cada posição. Como cada palavra recebe um vetor 
+	com o \(1\) em uma posição diferente das demais e zeros no restante, qualquer
+	par de palavras diferentes produz vetores que não compartilham nenhuma 
+	componente. Assim, a representação \textit{one-hot} não oferece nenhuma pista 
+	sobre alguma relação entre \texttt{inteligência} e \texttt{artificial},
+	por exemplo, o fato de aparecerem com frequência nos mesmos contextos. Elas
+	são tratadas como palavras igualmente distintas, assim como qualquer outro
+	par de palavras do vocabulário.
+\end{enumerate}
+
+\subsubsection{Respostas — Identificando estruturas}
+
+\begin{enumerate}
+	\item As ordens das matrizes são:
+	
+	\begin{itemize}
+		\item $A$ possui três linhas e três colunas. Portanto, $A$ é de ordem $3\times 3$;
+		\item $B$ possui uma linha e três colunas. Portanto, $B$ é de ordem $1\times 3$;
+		\item $C$ possui três linhas e três colunas. Portanto, $C$ é de ordem $3\times 3$.
+	\end{itemize}
+	
+	\item As classificações algébricas são:
+	
+	\begin{itemize}
+		\item $A$ é uma matriz quadrada, diagonal, escalar, identidade, triangular
+		superior e triangular inferior;
+		
+		\item $B$ é uma matriz linha e retangular;
+		
+		\item $C$ é uma matriz quadrada e triangular inferior.
+	\end{itemize}
+	
+	\item A matriz
+	
+	$$
+	A=
+	\begin{pmatrix}
+		1 & 0 & 0\\
+		0 & 1 & 0\\
+		0 & 0 & 1
+	\end{pmatrix}
+	$$
+	
+	é diagonal porque todos os elementos que não pertencem à diagonal principal
+	são iguais a zero. Como todos os elementos da diagonal principal são iguais
+	ao mesmo número, neste caso $1$, ela também é uma matriz escalar.
+	
+	Além disso, todos os elementos abaixo da diagonal principal são nulos, o que
+	faz de $A$ uma matriz triangular superior. Todos os elementos acima da
+	diagonal principal também são nulos, de modo que $A$ é simultaneamente uma
+	matriz triangular inferior.
+	
+	Como os elementos da diagonal principal são todos iguais a $1$, $A$ é,
+	especificamente, a matriz identidade de ordem $3$, indicada por $I_3$.
+	
+	\item Não. A classificação de uma matriz como esparsa ou densa não depende
+	somente de sua ordem, mas da quantidade e da proporção de elementos não nulos
+	e do contexto computacional em que a matriz é utilizada.
+	
+	Duas matrizes de mesma ordem podem ter distribuições de elementos muito
+	diferentes. Por exemplo,
+	
+	$$
+	M=
+	\begin{pmatrix}
+		1 & 0 & 0\\
+		0 & 0 & 0\\
+		0 & 0 & 0
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	N=
+	\begin{pmatrix}
+		1 & 2 & 3\\
+		4 & 5 & 6\\
+		7 & 8 & 9
+	\end{pmatrix}
+	$$
+	
+	possuem a mesma ordem, $3\times 3$. Entretanto, $M$ apresenta grande
+	predominância de zeros, enquanto $N$ não possui elementos nulos. Assim, $M$
+	apresenta estrutura esparsa e $N$ apresenta estrutura densa.
+\end{enumerate}
+
+\subsubsection{Respostas — Somando e subtraindo matrizes}
+
+\begin{enumerate}
+	\item Somando os elementos correspondentes de $A$ e $B$, obtemos:
+	
+	$$
+	\begin{aligned}
+		A+B
+		&=
+		\begin{pmatrix}
+			3 & -2 & 1\\
+			0 &  4 & 5
+		\end{pmatrix}
+		+
+		\begin{pmatrix}
+			-1 & 3 & 2\\
+			2 & 0 & 4
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			3+(-1) & -2+3 & 1+2\\
+			0+2    & 4+0  & 5+4
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			2 & 1 & 3\\
+			2 & 4 & 9
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{
+		A+B=
+		\begin{pmatrix}
+			2 & 1 & 3\\
+			2 & 4 & 9
+	\end{pmatrix}}
+	$$
+	
+	\item Subtraindo os elementos correspondentes, temos:
+	
+	$$
+	\begin{aligned}
+		A-B
+		&=
+		\begin{pmatrix}
+			3 & -2 & 1\\
+			0 &  4 & 5
+		\end{pmatrix}
+		-
+		\begin{pmatrix}
+			-1 & 3 & 2\\
+			2 & 0 & 4
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			3-(-1) & -2-3 & 1-2\\
+			0-2    & 4-0  & 5-4
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			4 & -5 & -1\\
+			-2 &  4 &  1
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Invertendo a ordem da subtração:
+	
+	$$
+	\begin{aligned}
+		B-A
+		&=
+		\begin{pmatrix}
+			-1 & 3 & 2\\
+			2 & 0 & 4
+		\end{pmatrix}
+		-
+		\begin{pmatrix}
+			3 & -2 & 1\\
+			0 &  4 & 5
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			-1-3 & 3-(-2) & 2-1\\
+			2-0 & 0-4    & 4-5
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			-4 &  5 &  1\\
+			2 & -4 & -1
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Observe que
+	
+	$$
+	B-A=-(A-B).
+	$$
+	
+	Portanto, a subtração de matrizes não é comutativa: em geral,
+	$A-B\neq B-A$.
+	
+	\item Não é possível calcular $A+C$. A matriz $A$ possui ordem $2\times 3$,
+	enquanto a matriz $C$ possui ordem $3\times 2$.
+	
+	Embora ambas possuam seis elementos, suas entradas não ocupam posições
+	correspondentes. A adição de matrizes está definida somente para matrizes de
+	mesma ordem.
+	
+	\item Partindo da equação
+	
+	$$
+	X+B=A,
+	$$
+	
+	subtraímos $B$ dos dois lados:
+	
+	$$
+	X=A-B.
+	$$
+	
+	Como o valor de $A-B$ já foi calculado, temos:
+	
+	$$
+	\boxed{
+		X=
+		\begin{pmatrix}
+			4 & -5 & -1\\
+			-2 &  4 &  1
+	\end{pmatrix}}
+	$$
+	
+	De fato,
+	
+	$$
+	\begin{pmatrix}
+		4 & -5 & -1\\
+		-2 &  4 &  1
+	\end{pmatrix}
+	+
+	\begin{pmatrix}
+		-1 & 3 & 2\\
+		2 & 0 & 4
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		3 & -2 & 1\\
+		0 &  4 & 5
+	\end{pmatrix}
+	=A.
+	$$
+	
+	\item As matrizes $A$ e $C$ contradizem a afirmação do estudante. Ambas
+	possuem seis elementos, pois
+	
+	$$
+	2\cdot 3=3\cdot 2=6.
+	$$
+	
+	Entretanto, $A$ possui ordem $2\times 3$ e $C$ possui ordem $3\times 2$.
+	Como suas ordens são diferentes, a soma $A+C$ não está definida.
+	
+	Portanto, possuir a mesma quantidade de elementos não é suficiente. Para que
+	duas matrizes possam ser somadas, elas devem possuir a mesma quantidade de
+	linhas e a mesma quantidade de colunas.
+\end{enumerate}
+
+\subsubsection{Respostas — Multiplicando matrizes por escalares}
+
+\begin{enumerate}
+	\item Multiplicando cada elemento de $A$ pelo escalar indicado, obtemos:
+	
+	$$
+	\begin{aligned}
+		3A
+		&=
+		3
+		\begin{pmatrix}
+			2 & -1 & 3\\
+			0 & 4 & -2
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			3\cdot 2 & 3\cdot(-1) & 3\cdot 3\\
+			3\cdot 0 & 3\cdot 4 & 3\cdot(-2)
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			6 & -3 & 9\\
+			0 & 12 & -6
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Para o escalar $-\dfrac{1}{2}$:
+	
+	$$
+	\begin{aligned}
+		-\frac{1}{2}A
+		&=
+		-\frac{1}{2}
+		\begin{pmatrix}
+			2 & -1 & 3\\
+			0 & 4 & -2
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			-1 & \dfrac{1}{2} & -\dfrac{3}{2}\\
+			0 & -2 & 1
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Multiplicando $A$ pelo escalar zero:
+	
+	$$
+	0A=
+	\begin{pmatrix}
+		0 & 0 & 0\\
+		0 & 0 & 0
+	\end{pmatrix}
+	=O_{2\times 3}.
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{
+		3A=
+		\begin{pmatrix}
+			6 & -3 & 9\\
+			0 & 12 & -6
+	\end{pmatrix}}
+	$$
+	
+	$$
+	\boxed{
+		-\frac{1}{2}A=
+		\begin{pmatrix}
+			-1 & \dfrac{1}{2} & -\dfrac{3}{2}\\
+			0 & -2 & 1
+	\end{pmatrix}}
+	$$
+	
+	e
+	
+	$$
+	\boxed{
+		0A=
+		\begin{pmatrix}
+			0 & 0 & 0\\
+			0 & 0 & 0
+	\end{pmatrix}}.
+	$$
+	
+	\item Calculando primeiro a soma das matrizes, temos:
+	
+	$$
+	A+B
+	=
+	\begin{pmatrix}
+		2 & -1 & 3\\
+		0 & 4 & -2
+	\end{pmatrix}
+	+
+	\begin{pmatrix}
+		1 & 3 & -1\\
+		2 & 0 & 5
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		3 & 2 & 2\\
+		2 & 4 & 3
+	\end{pmatrix}.
+	$$
+	
+	Assim,
+	
+	$$
+	\begin{aligned}
+		2(A+B)
+		&=
+		2
+		\begin{pmatrix}
+			3 & 2 & 2\\
+			2 & 4 & 3
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			6 & 4 & 4\\
+			4 & 8 & 6
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Calculando separadamente $2A$ e $2B$, obtemos:
+	
+	$$
+	2A=
+	\begin{pmatrix}
+		4 & -2 & 6\\
+		0 & 8 & -4
+	\end{pmatrix}
+	$$
+	
+	e
+	
+	$$
+	2B=
+	\begin{pmatrix}
+		2 & 6 & -2\\
+		4 & 0 & 10
+	\end{pmatrix}.
+	$$
+	
+	Portanto,
+	
+	$$
+	\begin{aligned}
+		2A+2B
+		&=
+		\begin{pmatrix}
+			4 & -2 & 6\\
+			0 & 8 & -4
+		\end{pmatrix}
+		+
+		\begin{pmatrix}
+			2 & 6 & -2\\
+			4 & 0 & 10
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			6 & 4 & 4\\
+			4 & 8 & 6
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Os resultados são iguais:
+	
+	$$
+	\boxed{
+		2(A+B)=2A+2B=
+		\begin{pmatrix}
+			6 & 4 & 4\\
+			4 & 8 & 6
+	\end{pmatrix}}.
+	$$
+	
+	Esse resultado confirma a propriedade distributiva da multiplicação por
+	escalar em relação à adição de matrizes.
+	
+	\item Partindo da equação
+	
+	$$
+	3X=A,
+	$$
+	
+	multiplicamos os dois lados por $\dfrac{1}{3}$:
+	
+	$$
+	X=\frac{1}{3}A.
+	$$
+	
+	Logo,
+	
+	$$
+	\begin{aligned}
+		X
+		&=
+		\frac{1}{3}
+		\begin{pmatrix}
+			2 & -1 & 3\\
+			0 & 4 & -2
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			\dfrac{2}{3} & -\dfrac{1}{3} & 1\\
+			0 & \dfrac{4}{3} & -\dfrac{2}{3}
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{
+		X=
+		\begin{pmatrix}
+			\dfrac{2}{3} & -\dfrac{1}{3} & 1\\
+			0 & \dfrac{4}{3} & -\dfrac{2}{3}
+	\end{pmatrix}}.
+	$$
+	
+	\item A matriz $-A$ é obtida multiplicando cada elemento de $A$ pelo
+	escalar $-1$:
+	
+	$$
+	-A=(-1)A.
+	$$
+	
+	Essa operação modifica apenas o sinal de cada elemento. Ela não acrescenta
+	nem elimina linhas ou colunas. Portanto, como $A$ possui ordem $2\times 3$,
+	a matriz $-A$ também possui ordem $2\times 3$.
+	
+	\item Sim. Se $\lambda\neq 0$, os elementos nulos de $A$ permanecem nulos,
+	pois
+	
+	$$
+	\lambda\cdot 0=0.
+	$$
+	
+	Além disso, um elemento não nulo não se torna nulo quando multiplicado por
+	um escalar não nulo. Portanto, $\lambda A$ possui elementos nulos exatamente
+	nas mesmas posições de $A$.
+	
+	Consequentemente, a quantidade e a distribuição dos elementos nulos são
+	preservadas. Assim, se $A$ apresenta estrutura esparsa, $\lambda A$ também
+	apresenta a mesma estrutura esparsa para $\lambda\neq 0$.
+	
+	A condição $\lambda\neq 0$ é necessária, pois, se $\lambda=0$, todos os
+	elementos da matriz tornam-se nulos.
+	
+	\item A afirmação está incorreta. Multiplicar uma matriz por $3$ significa
+	multiplicar cada uma de suas entradas pelo número $3$:
+	
+	$$
+	3A=(3a_{ij}).
+	$$
+	
+	Essa operação altera os valores dos elementos, mas não modifica a quantidade
+	de linhas ou de colunas. Como $A$ possui ordem $2\times 3$, a matriz $3A$
+	também possui ordem $2\times 3$.
+	
+	Portanto, multiplicar uma matriz por $3$ não significa repetir ou triplicar
+	suas linhas; significa triplicar o valor de cada entrada.
+\end{enumerate}
+
+% ============================================================
+\subsubsection{Respostas — Calculando produtos de matrizes}
+% ============================================================
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1 & -1 & 2\\
+	0 & 3 & 1
+\end{pmatrix}
+\qquad\text{e}\qquad
+B=
+\begin{pmatrix}
+	2 & 1\\
+	1 & 0\\
+	-1 & 4
+\end{pmatrix}.
+$$
+
+\begin{enumerate}
+	\item A matriz $A$ possui ordem $2\times 3$ e a matriz $B$ possui ordem
+	$3\times 2$.
+	
+	Como a quantidade de colunas de $A$ é igual à quantidade de linhas de $B$,
+	o produto $AB$ está definido:
+	
+	$$
+	(2\times \boxed{3})(\boxed{3}\times 2)=2\times 2.
+	$$
+	
+	Portanto, $AB$ possui ordem $2\times 2$.
+	
+	\item Calculamos cada elemento de $AB$ combinando uma linha de $A$ com uma
+	coluna de $B$:
+	
+	$$
+	\begin{aligned}
+		AB
+		&=
+		\begin{pmatrix}
+			1 & -1 & 2\\
+			0 & 3 & 1
+		\end{pmatrix}
+		\begin{pmatrix}
+			2 & 1\\
+			1 & 0\\
+			-1 & 4
+		\end{pmatrix}
+		\\[0.4cm]
+		&=
+		\begin{pmatrix}
+			1\cdot 2+(-1)\cdot 1+2(-1)
+			&
+			1\cdot 1+(-1)\cdot 0+2\cdot 4
+			\\
+			0\cdot 2+3\cdot 1+1(-1)
+			&
+			0\cdot 1+3\cdot 0+1\cdot 4
+		\end{pmatrix}
+		\\[0.4cm]
+		&=
+		\begin{pmatrix}
+			-1 & 9\\
+			2 & 4
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{
+		AB=
+		\begin{pmatrix}
+			-1 & 9\\
+			2 & 4
+	\end{pmatrix}}.
+	$$
+	
+	\item Para calcular $BA$, observamos que $B$ possui ordem $3\times 2$ e
+	$A$ possui ordem $2\times 3$:
+	
+	$$
+	(3\times \boxed{2})(\boxed{2}\times 3)=3\times 3.
+	$$
+	
+	Logo, o produto $BA$ está definido e possui ordem $3\times 3$.
+	
+	Calculando:
+	
+	$$
+	\begin{aligned}
+		BA
+		&=
+		\begin{pmatrix}
+			2 & 1\\
+			1 & 0\\
+			-1 & 4
+		\end{pmatrix}
+		\begin{pmatrix}
+			1 & -1 & 2\\
+			0 & 3 & 1
+		\end{pmatrix}
+		\\[0.4cm]
+		&=
+		\begin{pmatrix}
+			2\cdot 1+1\cdot 0
+			&
+			2(-1)+1\cdot 3
+			&
+			2\cdot 2+1\cdot 1
+			\\
+			1\cdot 1+0\cdot 0
+			&
+			1(-1)+0\cdot 3
+			&
+			1\cdot 2+0\cdot 1
+			\\
+			(-1)\cdot 1+4\cdot 0
+			&
+			(-1)(-1)+4\cdot 3
+			&
+			(-1)\cdot 2+4\cdot 1
+		\end{pmatrix}
+		\\[0.4cm]
+		&=
+		\begin{pmatrix}
+			2 & 1 & 5\\
+			1 & -1 & 2\\
+			-1 & 13 & 2
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{
+		BA=
+		\begin{pmatrix}
+			2 & 1 & 5\\
+			1 & -1 & 2\\
+			-1 & 13 & 2
+	\end{pmatrix}}.
+	$$
+	
+	\item Os produtos possuem ordens diferentes:
+	
+	$$
+	AB\in\mathbb{R}^{2\times 2}
+	\qquad\text{e}\qquad
+	BA\in\mathbb{R}^{3\times 3}.
+	$$
+	
+	Portanto, eles não podem ser iguais:
+	
+	$$
+	AB\neq BA.
+	$$
+	
+	Esse exemplo mostra que a multiplicação de matrizes não é, em geral,
+	comutativa. A troca da ordem dos fatores pode alterar tanto os elementos quanto
+	a própria ordem da matriz resultante.
+	
+	\item Temos
+	
+	$$
+	X=
+	\begin{pmatrix}
+		0 & 1 & 0 & 0\\
+		0 & 0 & 0 & 1\\
+		1 & 0 & 0 & 0
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	E=
+	\begin{pmatrix}
+		0{,}2 & 0{,}5\\
+		-0{,}1 & 0{,}7\\
+		0{,}4 & -0{,}3\\
+		0{,}8 & 0{,}1
+	\end{pmatrix}.
+	$$
+	
+	Como $X$ possui ordem $3\times 4$ e $E$ possui ordem $4\times 2$, o produto
+	$XE$ está definido e possui ordem $3\times 2$.
+	
+	Calculando:
+	
+	$$
+	\begin{aligned}
+		XE
+		&=
+		\begin{pmatrix}
+			0 & 1 & 0 & 0\\
+			0 & 0 & 0 & 1\\
+			1 & 0 & 0 & 0
+		\end{pmatrix}
+		\begin{pmatrix}
+			0{,}2 & 0{,}5\\
+			-0{,}1 & 0{,}7\\
+			0{,}4 & -0{,}3\\
+			0{,}8 & 0{,}1
+		\end{pmatrix}
+		\\[0.4cm]
+		&=
+		\begin{pmatrix}
+			-0{,}1 & 0{,}7\\
+			0{,}8 & 0{,}1\\
+			0{,}2 & 0{,}5
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{
+		XE=
+		\begin{pmatrix}
+			-0{,}1 & 0{,}7\\
+			0{,}8 & 0{,}1\\
+			0{,}2 & 0{,}5
+	\end{pmatrix}}.
+	$$
+	
+	A primeira linha de $X$ possui o valor $1$ na segunda posição e, por isso,
+	seleciona a segunda linha de $E$. A segunda linha de $X$ seleciona a quarta
+	linha de $E$, enquanto a terceira linha seleciona a primeira.
+	
+	Assim, as linhas de $E$ aparecem na ordem $2$, $4$ e $1$.
+	
+	\item Se $X$ possui ordem $8\times 12$ e $E$ possui ordem $12\times d$, então
+	
+	$$
+	(8\times \boxed{12})(\boxed{12}\times d)=8\times d.
+	$$
+	
+	Logo,
+	
+	$$
+	\boxed{XE\in\mathbb{R}^{8\times d}}.
+	$$
+	
+	A matriz resultante possui oito linhas, uma para cada \textit{token} da
+	pergunta. Cada linha contém o vetor de \textit{embedding}, com $d$ componentes,
+	associado ao \textit{token} correspondente.
+	
+	\item A linha de pesos combina as três primeiras linhas de $E$, cada uma com
+	peso $\tfrac13$:
+	$$
+	\tfrac13(0{,}2;\ 0{,}5)+\tfrac13(-0{,}1;\ 0{,}7)+\tfrac13(0{,}4;\ -0{,}3)
+	=\tfrac13(0{,}5;\ 0{,}9).
+	$$
+	Logo,
+	$$
+	\boxed{
+		\begin{pmatrix}\tfrac13 & \tfrac13 & \tfrac13 & 0\end{pmatrix}E
+		=\left(\tfrac16;\ 0{,}3\right)\approx(0{,}167;\ 0{,}3).}
+	$$
+	O resultado é a \textbf{média} dos \textit{embeddings} dos três primeiros
+	elementos do vocabulário. Diferentemente de uma linha \textit{one-hot}, essa
+	linha de pesos não seleciona uma única linha de $E$: ela produz uma
+	combinação das linhas, como na representação de uma frase pela média dos
+	\textit{embeddings} de seus \textit{tokens}.
+\end{enumerate}
+
+% ============================================================
+\subsubsection{Respostas — Transpondo matrizes}
+% ============================================================
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	2 & -1 & 3\\
+	0 & 4 & 5
+\end{pmatrix}
+\qquad\text{e}\qquad
+B=
+\begin{pmatrix}
+	1 & 2 & 0\\
+	2 & -1 & 4\\
+	0 & 4 & 3
+\end{pmatrix}.
+$$
+
+\begin{enumerate}
+	\item Para determinar $A^{T}$, transformamos as linhas de $A$ em colunas:
+	
+	$$
+	\boxed{
+		A^{T}=
+		\begin{pmatrix}
+			2 & 0\\
+			-1 & 4\\
+			3 & 5
+	\end{pmatrix}}.
+	$$
+	
+	Como $A$ possui ordem $2\times 3$, sua transposta possui ordem $3\times 2$.
+	
+	\item Transpondo novamente $A^{T}$, obtemos
+	
+	$$
+	(A^{T})^{T}
+	=
+	\begin{pmatrix}
+		2 & -1 & 3\\
+		0 & 4 & 5
+	\end{pmatrix}
+	=A.
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{(A^{T})^{T}=A}.
+	$$
+	
+	Esse resultado confirma que transpor uma matriz duas vezes recupera a matriz
+	original.
+	
+	\item Transpondo $B$, temos
+	
+	$$
+	B^{T}
+	=
+	\begin{pmatrix}
+		1 & 2 & 0\\
+		2 & -1 & 4\\
+		0 & 4 & 3
+	\end{pmatrix}.
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{B^{T}=B}.
+	$$
+	
+	A matriz $B$ é simétrica, pois é quadrada e os elementos localizados em
+	posições opostas em relação à diagonal principal são iguais.
+	
+	\item Não é possível calcular $A+A^{T}$, pois
+	
+	$$
+	A\in\mathbb{R}^{2\times 3}
+	\qquad\text{e}\qquad
+	A^{T}\in\mathbb{R}^{3\times 2}.
+	$$
+	
+	Para somar duas matrizes, elas precisam possuir a mesma ordem. Embora $A$ e
+	$A^{T}$ possuam a mesma quantidade de elementos, esses elementos estão
+	distribuídos em quantidades diferentes de linhas e colunas.
+	
+	\item Se
+	
+	$$
+	E\in\mathbb{R}^{12\times d},
+	$$
+	
+	\noindent então sua transposta possui $d$ linhas e $12$ colunas:
+	
+	$$
+	\boxed{E^{T}\in\mathbb{R}^{d\times 12}}.
+	$$
+	
+	\item Para o produto $EE^{T}$, temos
+	
+	$$
+	\underbrace{E}_{12\times d}
+	\underbrace{E^{T}}_{d\times 12}
+	=
+	\underbrace{EE^{T}}_{12\times 12}.
+	$$
+	
+	Logo,
+	
+	$$
+	\boxed{EE^{T}\in\mathbb{R}^{12\times 12}}.
+	$$
+	
+	Para o produto $E^{T}E$, temos
+	
+	$$
+	\underbrace{E^{T}}_{d\times 12}
+	\underbrace{E}_{12\times d}
+	=
+	\underbrace{E^{T}E}_{d\times d}.
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{E^{T}E\in\mathbb{R}^{d\times d}}.
+	$$
+	
+	Os dois produtos estão definidos, mas possuem, em geral, ordens diferentes.
+\end{enumerate}
+
+% ============================================================
+\subsubsection{Respostas — Analisando e demonstrando propriedades}
+% ============================================================
+
+Considere
+
+$$
+A=
+\begin{pmatrix}
+	1 & 1\\
+	0 & 1
+\end{pmatrix}
+\qquad\text{e}\qquad
+B=
+\begin{pmatrix}
+	1 & 0\\
+	1 & 1
+\end{pmatrix}.
+$$
+
+\begin{enumerate}
+	\item Como
+	
+	$$
+	AB=
+	\begin{pmatrix}
+		2 & 1\\
+		1 & 1
+	\end{pmatrix},
+	$$
+	
+	temos
+	
+	$$
+	(AB)^{T}
+	=
+	\begin{pmatrix}
+		2 & 1\\
+		1 & 1
+	\end{pmatrix}.
+	$$
+	
+	Por outro lado,
+	
+	$$
+	B^{T}
+	=
+	\begin{pmatrix}
+		1 & 1\\
+		0 & 1
+	\end{pmatrix}
+	\qquad\text{e}\qquad
+	A^{T}
+	=
+	\begin{pmatrix}
+		1 & 0\\
+		1 & 1
+	\end{pmatrix}.
+	$$
+	
+	Assim,
+	
+	$$
+	\begin{aligned}
+		B^{T}A^{T}
+		&=
+		\begin{pmatrix}
+			1 & 1\\
+			0 & 1
+		\end{pmatrix}
+		\begin{pmatrix}
+			1 & 0\\
+			1 & 1
+		\end{pmatrix}
+		\\[0.3cm]
+		&=
+		\begin{pmatrix}
+			2 & 1\\
+			1 & 1
+		\end{pmatrix}.
+	\end{aligned}
+	$$
+	
+	Portanto,
+	
+	$$
+	\boxed{
+		(AB)^{T}
+		=
+		B^{T}A^{T}
+		=
+		\begin{pmatrix}
+			2 & 1\\
+			1 & 1
+	\end{pmatrix}}.
+	$$
+	
+	O cálculo confirma que, ao transpor um produto, devemos transpor os fatores e
+	inverter sua ordem.
+	
+	\item A matriz identidade é o elemento neutro da multiplicação, portanto,
+	
+	$$
+	AI_2=A.
+	$$
+	
+	A matriz nula é o elemento neutro da adição, logo,
+	
+	$$
+	AI_2+O_{2\times 2}
+	=
+	A+O_{2\times 2}
+	=
+	A.
+	$$
+	
+	Assim,
+	
+	$$
+	\boxed{
+		AI_2+O_{2\times 2}
+		=
+		\begin{pmatrix}
+			1 & 1\\
+			0 & 1
+	\end{pmatrix}}.
+	$$
+	
+	\item
+	
+	\begin{enumerate}
+		\item \textbf{Falsa.}
+		
+		Para que duas matrizes possam ser somadas, elas precisam possuir a mesma
+		ordem, e não apenas a mesma quantidade de elementos.
+		
+		Por exemplo, uma matriz de ordem $2\times 3$ e uma matriz de ordem
+		$3\times 2$ possuem seis elementos cada, mas não podem ser somadas.
+		
+		\item \textbf{Falsa.}
+		
+		O fato de $AB$ estar definido não garante que $BA$ também esteja definido.
+		
+		Por exemplo, se $A$ possui ordem $2\times 3$ e $B$ possui ordem
+		$3\times 4$, então
+		
+		$$
+		(2\times 3)(3\times 4)
+		$$
+		
+		está definido. Entretanto,
+		
+		$$
+		(3\times 4)(2\times 3)
+		$$
+		
+		não está definido, pois $4\neq 2$.
+		
+		\item \textbf{Verdadeira.}
+		
+		Se $A$ possui ordem $m\times n$, então ela possui $mn$ elementos. Sua
+		transposta possui ordem $n\times m$ e, portanto, também possui
+		
+		$$
+		nm=mn
+		$$
+		
+		elementos. A transposição altera as posições dos elementos, mas não modifica
+		sua quantidade.
+		
+		\item \textbf{Falsa.}
+		
+		A propriedade correta é
+		
+		$$
+		(AB)^{T}=B^{T}A^{T}.
+		$$
+		
+		A ordem dos fatores deve ser invertida.
+		
+		Para as matrizes desta atividade,
+		
+		$$
+		(AB)^{T}
+		=
+		\begin{pmatrix}
+			2 & 1\\
+			1 & 1
+		\end{pmatrix},
+		$$
+		
+		enquanto
+		
+		$$
+		A^{T}B^{T}
+		=
+		\begin{pmatrix}
+			1 & 1\\
+			1 & 2
+		\end{pmatrix}.
+		$$
+		
+		Portanto,
+		
+		$$
+		(AB)^{T}\neq A^{T}B^{T}.
+		$$
+		
+		\item \textbf{Verdadeira.}
+		
+		Por definição, uma matriz quadrada $A$ é simétrica quando
+		
+		$$
+		A^{T}=A.
+		$$
+		
+		Logo, se $A$ é simétrica, sua transposta é igual à própria matriz.
+	\end{enumerate}
+	\item Sejam $A=(a_{ij})$ e $\alpha,\beta\in\mathbb{R}$. As matrizes
+	$(\alpha+\beta)A$ e $\alpha A+\beta A$ têm a mesma ordem de $A$ e, para cada
+	posição $(i,j)$,
+	$$
+	\bigl((\alpha+\beta)A\bigr)_{ij}=(\alpha+\beta)a_{ij}
+	=\alpha a_{ij}+\beta a_{ij}
+	=(\alpha A)_{ij}+(\beta A)_{ij}
+	=(\alpha A+\beta A)_{ij},
+	$$
+	pela distributividade dos números reais. Logo,
+	$\boxed{(\alpha+\beta)A=\alpha A+\beta A}$.
+	
+	\item Se $A$ e $B$ são $m\times n$, então $(A+B)^{T}$ e $A^{T}+B^{T}$ são
+	$n\times m$. Para cada posição $(i,j)$,
+	$$
+	\bigl((A+B)^{T}\bigr)_{ij}=(A+B)_{ji}=a_{ji}+b_{ji}
+	=(A^{T})_{ij}+(B^{T})_{ij}=(A^{T}+B^{T})_{ij}.
+	$$
+	Logo, $\boxed{(A+B)^{T}=A^{T}+B^{T}}$.
+	
+	\item Se $A$ é $m\times n$, então $A^{T}$ é $n\times m$ e $A^{T}A$ é
+	$n\times n$, portanto quadrada. Pela propriedade da transposta de um
+	produto e por $(A^{T})^{T}=A$,
+	$$
+	(A^{T}A)^{T}=A^{T}(A^{T})^{T}=A^{T}A.
+	$$
+	Logo, $A^{T}A$ é simétrica. Esse é o argumento que justifica o item (g) da
+	atividade computacional e o item (f) do Exercício 5.
+\end{enumerate}
+
+% ============================================================
+\subsubsection{Respostas — Exercícios de consolidação}
+% ============================================================
+
+\begin{enumerate}[
+	label=\textbf{Exercício \arabic*.},
+	leftmargin=*,
+	itemsep=1.4em
+	]
+	
+	% ------------------------------------------------------------
+	\item \textbf{Leitura, representação e igualdade de matrizes}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item A matriz $A$ possui três linhas e cinco colunas. Portanto,
+		
+		$$
+		\boxed{A\in\mathbb{R}^{3\times 5}}.
+		$$
+		
+		A quantidade total de elementos é
+		
+		$$
+		3\cdot 5=15.
+		$$
+		
+		\item A segunda linha é
+		
+		$$
+		\boxed{
+			\begin{pmatrix}
+				5 & 2 & -3 & 1 & 0
+		\end{pmatrix}}.
+		$$
+		
+		A quarta coluna é
+		
+		$$
+		\boxed{
+			\begin{pmatrix}
+				4\\
+				1\\
+				-1
+		\end{pmatrix}}.
+		$$
+		
+		\item Pela leitura direta da matriz,
+		
+		$$
+		\boxed{
+			a_{14}=4,\qquad
+			a_{23}=-3,\qquad
+			a_{31}=-2,\qquad
+			a_{35}=5}.
+		$$
+		
+		\item Como $b_{ij}=2i-j$, calculamos cada elemento substituindo os valores de
+		$i$ e $j$. Assim,
+		
+		$$
+		\boxed{
+			B=
+			\begin{pmatrix}
+				1 & 0 & -1 & -2 & -3\\
+				3 & 2 &  1 &  0 & -1\\
+				5 & 4 &  3 &  2 &  1\\
+				7 & 6 &  5 &  4 &  3
+		\end{pmatrix}}.
+		$$
+		
+		\item Para que $C=A$, os elementos correspondentes devem ser iguais. Logo,
+		
+		$$
+		x=-1,\qquad y=-3,\qquad z=-1.
+		$$
+		
+		Portanto,
+		
+		$$
+		\boxed{x=-1,\quad y=-3,\quad z=-1}.
+		$$
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Adição e multiplicação por escalar}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item Somando e subtraindo os elementos correspondentes, obtemos
+		
+		$$
+		\boxed{
+			A+B=
+			\begin{pmatrix}
+				3 & -1 & -1 & 3\\
+				4 &  2 &  0 & 4\\
+				-2 &  7 &  1 & 1
+		\end{pmatrix}}
+		$$
+		
+		e
+		
+		$$
+		\boxed{
+			A-B=
+			\begin{pmatrix}
+				-1 & 1 & -3 &  3\\
+				4 & -4 & 4 & -4\\
+				-4 & 3 &  1 &  3
+		\end{pmatrix}}.
+		$$
+		
+		\item Inicialmente,
+		
+		$$
+		2A=
+		\begin{pmatrix}
+			2 &  0 & -4 & 6\\
+			8 & -2 &  4 & 0\\
+			-6 & 10 &  2 & 4
+		\end{pmatrix}
+		$$
+		
+		e
+		
+		$$
+		\frac{1}{2}C=
+		\begin{pmatrix}
+			2 &  1 & 0 & -1\\
+			-1 &  2 & 3 &  0\\
+			0 & -2 & 1 &  4
+		\end{pmatrix}.
+		$$
+		
+		Portanto,
+		
+		$$
+		\boxed{
+			D=2A-B+\frac{1}{2}C
+			=
+			\begin{pmatrix}
+				2 & 2 & -5 &  5\\
+				7 & -3 & 9 & -4\\
+				-7 & 6 &  3 &  9
+		\end{pmatrix}}.
+		$$
+		
+		\item Sem reescrever toda a matriz, podemos calcular:
+		
+		$$
+		d_{14}
+		=
+		2a_{14}-b_{14}+\frac{1}{2}c_{14}
+		=
+		2\cdot 3-0+\frac{1}{2}(-2)
+		=5,
+		$$
+		
+		$$
+		d_{22}
+		=
+		2a_{22}-b_{22}+\frac{1}{2}c_{22}
+		=
+		2(-1)-3+\frac{1}{2}(4)
+		=-3,
+		$$
+		
+		e
+		
+		$$
+		d_{34}
+		=
+		2a_{34}-b_{34}+\frac{1}{2}c_{34}
+		=
+		2\cdot 2-(-1)+\frac{1}{2}(8)
+		=9.
+		$$
+		
+		Assim,
+		
+		$$
+		\boxed{d_{14}=5,\qquad d_{22}=-3,\qquad d_{34}=9}.
+		$$
+		
+		\item Temos
+		
+		$$
+		2(A+B)
+		=
+		\begin{pmatrix}
+			6 & -2 & -2 & 6\\
+			8 &  4 &  0 & 8\\
+			-4 & 14 &  2 & 2
+		\end{pmatrix}.
+		$$
+		
+		Calculando separadamente $2A+2B$, obtemos a mesma matriz. Portanto,
+		
+		$$
+		\boxed{2(A+B)=2A+2B}.
+		$$
+		
+		O resultado verifica a propriedade distributiva da multiplicação por escalar
+		em relação à adição de matrizes.
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Produtos de matrizes não quadradas}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item Como
+		
+		$$
+		A\in\mathbb{R}^{3\times 4}
+		\qquad\text{e}\qquad
+		B\in\mathbb{R}^{4\times 3},
+		$$
+		
+		temos
+		
+		$$
+		(3\times\boxed{4})(\boxed{4}\times 3)=3\times 3.
+		$$
+		
+		Portanto, $AB$ está definido e possui ordem $3\times 3$.
+		
+		\item Calculando os produtos entre as linhas de $A$ e as colunas de $B$,
+		
+		$$
+		\boxed{
+			AB=
+			\begin{pmatrix}
+				-1 &  7 &  5\\
+				8 & -4 & -1\\
+				-2 & 16 &  4
+		\end{pmatrix}}.
+		$$
+		
+		\item Para o produto na ordem contrária,
+		
+		$$
+		(4\times\boxed{3})(\boxed{3}\times 4)=4\times 4.
+		$$
+		
+		Logo, $BA$ também está definido e possui ordem $4\times 4$.
+		
+		\item Calculando apenas os elementos solicitados:
+		
+		$$
+		(BA)_{11}
+		=
+		\begin{pmatrix}
+			2 & 1 & 0
+		\end{pmatrix}
+		\begin{pmatrix}
+			1\\
+			3\\
+			0
+		\end{pmatrix}
+		=2\cdot 1+1\cdot 3+0\cdot 0
+		=5,
+		$$
+		
+		$$
+		(BA)_{24}
+		=
+		\begin{pmatrix}
+			-1 & 3 & 2
+		\end{pmatrix}
+		\begin{pmatrix}
+			-1\\
+			1\\
+			2
+		\end{pmatrix}
+		=1+3+4
+		=8,
+		$$
+		
+		e
+		
+		$$
+		(BA)_{43}
+		=
+		\begin{pmatrix}
+			1 & 0 & -1
+		\end{pmatrix}
+		\begin{pmatrix}
+			0\\
+			2\\
+			-2
+		\end{pmatrix}
+		=0+0+2
+		=2.
+		$$
+		
+		Portanto,
+		
+		$$
+		\boxed{
+			(BA)_{11}=5,\qquad
+			(BA)_{24}=8,\qquad
+			(BA)_{43}=2}.
+		$$
+		
+		\item Usando as propriedades da matriz identidade e da matriz nula,
+		
+		$$
+		\boxed{I_3A=A},
+		\qquad
+		\boxed{AI_4=A}
+		\qquad\text{e}\qquad
+		\boxed{A+O_{3\times 4}=A}.
+		$$
+		
+		\item Embora os dois produtos estejam definidos, suas ordens são diferentes:
+		
+		$$
+		AB\in\mathbb{R}^{3\times 3}
+		\qquad\text{e}\qquad
+		BA\in\mathbb{R}^{4\times 4}.
+		$$
+		
+		Portanto,
+		
+		$$
+		\boxed{AB\neq BA}.
+		$$
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Associatividade e custo dos cálculos}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item As ordens são
+		
+		$$
+		AB:(3\times 4)(4\times 2)=3\times 2,
+		$$
+		
+		$$
+		BC:(4\times 2)(2\times 3)=4\times 3,
+		$$
+		
+		$$
+		(AB)C:(3\times 2)(2\times 3)=3\times 3,
+		$$
+		
+		e
+		
+		$$
+		A(BC):(3\times 4)(4\times 3)=3\times 3.
+		$$
+		
+		\item Primeiro,
+		
+		$$
+		AB=
+		\begin{pmatrix}
+			4 & 0\\
+			-3 & 4\\
+			1 & 1
+		\end{pmatrix}.
+		$$
+		
+		Logo,
+		
+		$$
+		\boxed{
+			(AB)C=
+			\begin{pmatrix}
+				4 &   8 & 0\\
+				-3 & -10 & 4\\
+				1 &   1 & 1
+		\end{pmatrix}}.
+		$$
+		
+		\item Calculando primeiro $BC$,
+		
+		$$
+		BC=
+		\begin{pmatrix}
+			1 &  2 & 0\\
+			0 & -1 & 1\\
+			1 &  1 & 1\\
+			-1 & -4 & 2
+		\end{pmatrix}.
+		$$
+		
+		Então,
+		
+		$$
+		\boxed{
+			A(BC)=
+			\begin{pmatrix}
+				4 &   8 & 0\\
+				-3 & -10 & 4\\
+				1 &   1 & 1
+		\end{pmatrix}}.
+		$$
+		
+		\item Os resultados são iguais:
+		
+		$$
+		\boxed{
+			(AB)C=A(BC)=
+			\begin{pmatrix}
+				4 &   8 & 0\\
+				-3 & -10 & 4\\
+				1 &   1 & 1
+		\end{pmatrix}}.
+		$$
+		
+		Isso verifica numericamente a associatividade da multiplicação matricial.
+		
+		\item Para calcular $(AB)C$, são necessárias
+		
+		$$
+		3\cdot 4\cdot 2=24
+		$$
+		
+		multiplicações para determinar $AB$ e
+		
+		$$
+		3\cdot 2\cdot 3=18
+		$$
+		
+		multiplicações para determinar $(AB)C$. Portanto,
+		
+		$$
+		24+18=42.
+		$$
+		
+		Para calcular $A(BC)$, são necessárias
+		
+		$$
+		4\cdot 2\cdot 3=24
+		$$
+		
+		multiplicações para determinar $BC$ e
+		
+		$$
+		3\cdot 4\cdot 3=36
+		$$
+		
+		multiplicações para determinar $A(BC)$. Portanto,
+		
+		$$
+		24+36=60.
+		$$
+		
+		Assim,
+		
+		$$
+		\boxed{
+			(AB)C:\ 42\text{ multiplicações}
+			\qquad\text{e}\qquad
+			A(BC):\ 60\text{ multiplicações}}.
+		$$
+		
+		O agrupamento $(AB)C$ é mais econômico, embora ambos produzam o mesmo
+		resultado.
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Transposição e matrizes simétricas}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item Transformando as linhas de $H$ em colunas,
+		
+		$$
+		\boxed{
+			H^{T}=
+			\begin{pmatrix}
+				1 &  0 & 1 &  2\\
+				0 &  1 & 1 & -1\\
+				1 & -1 & 0 &  1
+		\end{pmatrix}}.
+		$$
+		
+		Como $H$ possui ordem $4\times 3$, sua transposta possui ordem $3\times 4$.
+		
+		\item Temos
+		
+		$$
+		HH^{T}:(4\times 3)(3\times 4)=4\times 4
+		$$
+		
+		e
+		
+		$$
+		H^{T}H:(3\times 4)(4\times 3)=3\times 3.
+		$$
+		
+		\item O primeiro produto é
+		
+		$$
+		\boxed{
+			HH^{T}=
+			\begin{pmatrix}
+				2 & -1 & 1 &  3\\
+				-1 &  2 & 1 & -2\\
+				1 &  1 & 2 &  1\\
+				3 & -2 & 1 &  6
+		\end{pmatrix}}.
+		$$
+		
+		\item O segundo produto é
+		
+		$$
+		\boxed{
+			H^{T}H=
+			\begin{pmatrix}
+				6 & -1 &  3\\
+				-1 &  3 & -2\\
+				3 & -2 &  3
+		\end{pmatrix}}.
+		$$
+		
+		\item Nas duas matrizes, os elementos situados em posições opostas em relação à
+		diagonal principal são iguais. Portanto,
+		
+		$$
+		\boxed{(HH^{T})^{T}=HH^{T}}
+		$$
+		
+		e
+		
+		$$
+		\boxed{(H^{T}H)^{T}=H^{T}H}.
+		$$
+		
+		Logo, ambas são simétricas.
+		
+		\item Usando a propriedade da transposta do produto,
+		
+		$$
+		(HH^{T})^{T}
+		=
+		(H^{T})^{T}H^{T}
+		=
+		HH^{T}.
+		$$
+		
+		Do mesmo modo,
+		
+		$$
+		(H^{T}H)^{T}
+		=
+		H^{T}(H^{T})^{T}
+		=
+		H^{T}H.
+		$$
+		
+		Assim, a simetria pode ser demonstrada sem repetir os cálculos matriciais.
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Selecionando \textit{embeddings} com uma matriz \textit{one-hot}}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item A sequência de índices é
+		
+		$$
+		s=(1,2,3,4,1,5,6,7).
+		$$
+		
+		Logo,
+		
+		$$
+		\boxed{
+			X=
+			\begin{pmatrix}
+				1&0&0&0&0&0&0&0\\
+				0&1&0&0&0&0&0&0\\
+				0&0&1&0&0&0&0&0\\
+				0&0&0&1&0&0&0&0\\
+				1&0&0&0&0&0&0&0\\
+				0&0&0&0&1&0&0&0\\
+				0&0&0&0&0&1&0&0\\
+				0&0&0&0&0&0&1&0
+		\end{pmatrix}}.
+		$$
+		
+		\item Como
+		
+		$$
+		X\in\mathbb{R}^{8\times 8}
+		\qquad\text{e}\qquad
+		E\in\mathbb{R}^{8\times 3},
+		$$
+		
+		o produto está definido:
+		
+		$$
+		(8\times\boxed{8})(\boxed{8}\times 3)=8\times 3.
+		$$
+		
+		\item Cada linha de $X$ seleciona uma linha de $E$. Assim,
+		
+		$$
+		\boxed{
+			H=XE=
+			\begin{pmatrix}
+				1 &  0 &  2\\
+				0 &  1 &  1\\
+				2 & -1 &  0\\
+				1 &  1 &  0\\
+				1 &  0 &  2\\
+				0 &  2 & -1\\
+				-1 &  1 &  2\\
+				1 &  0 & -1
+		\end{pmatrix}}.
+		$$
+		
+		\item A primeira e a quinta linhas de $H$ são iguais:
+		
+		$$
+		h_{1\cdot}=h_{5\cdot}
+		=
+		\begin{pmatrix}
+			1&0&2
+		\end{pmatrix}.
+		$$
+		
+		Isso ocorre porque o primeiro e o quinto elementos da sequência são iguais a
+		$1$. As duas posições correspondem ao \textit{token} ``matrizes''.
+		
+		\item A oitava linha de $E$ não foi selecionada, pois o índice $8$ não aparece na
+		sequência $s$. Essa linha representa o \textit{token} ``artificial''.
+		
+		\item Cada linha de $X$ possui exatamente um elemento igual a $1$. Ao ser
+		multiplicada por $E$, essa linha conserva somente a linha de $E$ indicada pela
+		posição do valor $1$.
+		
+		Portanto, $XE$ seleciona e reorganiza as linhas de $E$ de acordo com a sequência
+		de \textit{tokens}.
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Informação posicional e transformação das representações}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item As matrizes $H$ e $P$ possuem ordem $8\times 3$. Logo, a soma $H+P$ está
+		definida.
+		
+		\item Somando os elementos correspondentes,
+		
+		$$
+		\boxed{
+			Z=H+P=
+			\begin{pmatrix}
+				1 & 0 & 2\\
+				1 & 1 & 1\\
+				2 & 0 & 0\\
+				1 & 1 & 1\\
+				2 & 1 & 2\\
+				1 & 2 & 0\\
+				-1 & 2 & 3\\
+				2 & 1 & 0
+		\end{pmatrix}}.
+		$$
+		
+		\item Como
+		
+		$$
+		Z\in\mathbb{R}^{8\times 3}
+		\qquad\text{e}\qquad
+		W\in\mathbb{R}^{3\times 4},
+		$$
+		
+		temos
+		
+		$$
+		(8\times\boxed{3})(\boxed{3}\times 4)=8\times 4.
+		$$
+		
+		Portanto,
+		
+		$$
+		Y\in\mathbb{R}^{8\times 4}.
+		$$
+		
+		\item Efetuando o produto,
+		
+		$$
+		\boxed{
+			Y=ZW=
+			\begin{pmatrix}
+				3 & -2 & 1 & -1\\
+				2 &  0 & 2 &  0\\
+				2 &  0 & 2 & -2\\
+				2 &  0 & 2 &  0\\
+				4 & -1 & 3 & -1\\
+				1 &  2 & 3 &  1\\
+				2 & -1 & 1 &  3\\
+				2 &  1 & 3 & -1
+		\end{pmatrix}}.
+		$$
+		
+		\item Antes da multiplicação, existem oito linhas, uma para cada
+		\textit{token}, e cada representação possui três componentes.
+		
+		Depois da multiplicação, continuam existindo oito linhas, mas cada representação
+		passa a possuir quatro componentes:
+		
+		$$
+		\boxed{8\times 3\longrightarrow 8\times 4}.
+		$$
+		
+		A multiplicação por $W$ altera a dimensão da representação, mas não a quantidade
+		de \textit{tokens}.
+		
+		\item Não é possível calcular $H+W$, pois
+		
+		$$
+		H\in\mathbb{R}^{8\times 3}
+		\qquad\text{e}\qquad
+		W\in\mathbb{R}^{3\times 4}.
+		$$
+		
+		Como as matrizes não possuem a mesma ordem, a soma não está definida.
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Atualização de uma matriz de parâmetros}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item Multiplicando cada elemento de $G$ por $\eta=0{,}05$,
+		
+		$$
+		\boxed{
+			\eta G=
+			\begin{pmatrix}
+				0{,}05 & -0{,}10 &  0     &  0{,}15 & -0{,}05\\
+				-0{,}05 &  0{,}05 &  0{,}10 & 0       &  0{,}20\\
+				0{,}10 &  0       & -0{,}05 & -0{,}10 & 0{,}05\\
+				0{,}15 &  0{,}05 &  0       & -0{,}05 & -0{,}10
+		\end{pmatrix}}.
+		$$
+		
+		\item Subtraindo a matriz de correção,
+		
+		$$
+		\boxed{
+			W_{\mathrm{nova}}=
+			\begin{pmatrix}
+				0{,}15 &  0       &  0{,}40 & -0{,}15 &  0{,}35\\
+				0{,}55 &  0{,}15 & -0{,}30 &  0{,}10 & -0{,}60\\
+				-0{,}40 &  0{,}60 &  0{,}15 & -0{,}40 &  0{,}15\\
+				-0{,}15 & -0{,}25 &  0{,}30 &  0{,}45 &  0{,}20
+		\end{pmatrix}}.
+		$$
+		
+		\item Os elementos que permaneceram inalterados são
+		
+		$$
+		\boxed{w_{13},\qquad w_{24},\qquad w_{32},\qquad w_{43}}.
+		$$
+		
+		Isso ocorre porque
+		
+		$$
+		g_{13}=g_{24}=g_{32}=g_{43}=0.
+		$$
+		
+		Quando o elemento correspondente de $G$ é zero, a correção $\eta g_{ij}$ também
+		é zero.
+		
+		\item O maior valor absoluto em $G$ é
+		
+		$$
+		|g_{25}|=4.
+		$$
+		
+		Logo, a maior alteração ocorreu na posição $(2,5)$:
+		
+		$$
+		|\eta g_{25}|=0{,}05\cdot 4=0{,}20.
+		$$
+		
+		Nessa posição, o parâmetro passou de $-0{,}4$ para $-0{,}6$.
+		
+		\item A nova taxa seria
+		
+		$$
+		0{,}025=\frac{0{,}05}{2}.
+		$$
+		
+		Portanto, todas as alterações seriam reduzidas à metade. Os elementos
+		correspondentes às entradas nulas de $G$ continuariam inalterados.
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------
+	\item \textbf{Analisando criticamente uma resposta produzida por IA}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item A ordem está correta. Como
+		
+		$$
+		A\in\mathbb{R}^{3\times 4}
+		\qquad\text{e}\qquad
+		B\in\mathbb{R}^{4\times 2},
+		$$
+		
+		temos
+		
+		$$
+		(3\times\boxed{4})(\boxed{4}\times 2)=3\times 2.
+		$$
+		
+		\item Recalculando o produto,
+		
+		$$
+		\begin{aligned}
+			AB
+			&=
+			\begin{pmatrix}
+				1 & 0 & 2 & -1\\
+				2 & 1 & 0 &  3\\
+				0 & -2 & 1 & 1
+			\end{pmatrix}
+			\begin{pmatrix}
+				1 &  2\\
+				0 & -1\\
+				2 &  1\\
+				-1 &  0
+			\end{pmatrix}
+			\\[0.3cm]
+			&=
+			\begin{pmatrix}
+				6 & 4\\
+				-1 & 3\\
+				1 & 3
+			\end{pmatrix}.
+		\end{aligned}
+		$$
+		
+		Portanto,
+		
+		$$
+		\boxed{
+			AB=
+			\begin{pmatrix}
+				6 & 4\\
+				-1 & 3\\
+				1 & 3
+		\end{pmatrix}}.
+		$$
+		
+		O erro está no elemento da terceira linha e da primeira coluna. O valor correto é
+		
+		$$
+		(AB)_{31}
+		=
+		0\cdot 1+(-2)\cdot 0+1\cdot 2+1(-1)
+		=1,
+		$$
+		
+		e não $3$.
+		
+		\item Para calcular $BA$, teríamos
+		
+		$$
+		(4\times\boxed{2})(\boxed{3}\times 4).
+		$$
+		
+		Como $2\neq 3$, o produto $BA$ não está definido.
+		
+		\item A igualdade apresentada está incorreta. A propriedade correta é
+		
+		$$
+		\boxed{(AB)^{T}=B^{T}A^{T}}.
+		$$
+		
+		Ao transpor um produto, devemos inverter a ordem dos fatores.
+		
+		\item Temos
+		
+		$$
+		\boxed{
+			(AB)^{T}
+			=
+			\begin{pmatrix}
+				6 & -1 & 1\\
+				4 &  3 & 3
+		\end{pmatrix}}.
+		$$
+		
+		Por outro lado,
+		
+		$$
+		B^{T}A^{T}
+		=
+		\begin{pmatrix}
+			1 & 0 & 2 & -1\\
+			2 & -1 & 1 & 0
+		\end{pmatrix}
+		\begin{pmatrix}
+			1 & 2 &  0\\
+			0 & 1 & -2\\
+			2 & 0 &  1\\
+			-1 & 3 & 1
+		\end{pmatrix},
+		$$
+		
+		de modo que
+		
+		$$
+		\boxed{
+			B^{T}A^{T}
+			=
+			\begin{pmatrix}
+				6 & -1 & 1\\
+				4 &  3 & 3
+		\end{pmatrix}}.
+		$$
+		
+		Logo,
+		
+		$$
+		\boxed{(AB)^{T}=B^{T}A^{T}}.
+		$$
+		
+		\item Os problemas encontrados são:
+		
+		\begin{itemize}
+			\item \textbf{erro de cálculo}: o elemento $(AB)_{31}$ foi calculado
+			incorretamente;
+			
+			\item \textbf{erro de compatibilidade entre ordens}: afirmou-se que $BA$ estava
+			definido sem verificar as dimensões internas;
+			
+			\item \textbf{erro de aplicação de propriedade}: escreveu-se
+			$(AB)^{T}=A^{T}B^{T}$ sem inverter a ordem dos fatores.
+		\end{itemize}
+		
+		A ordem atribuída a $AB$ foi a única parte correta da resposta analisada.
+		
+	\end{enumerate}
+	
+	% ------------------------------------------------------------	
+\end{enumerate}
+
+\subsubsection{Respostas — Atividade computacional — Operações matriciais}
+
+\begin{enumerate}
+	
+	\item \textbf{Projeto — Operações matriciais em um \textit{notebook}}
+	
+	\begin{enumerate}[label=\alph*)]
+		
+		\item Como os índices matemáticos começam em $1$, os intervalos utilizados no
+		código também devem começar em $1$:
+		
+		\begin{verbatim}
+			import numpy as np
+			
+			A = np.array([
+			[((i + 2*j) % 5) - 2 for j in range(1, 9)]
+			for i in range(1, 13)
+			])
+			
+			B = np.array([
+			[((3*j + k) % 7) - 3 for k in range(1, 7)]
+			for j in range(1, 9)
+			])
+			
+			print(A)
+			print(B)
+			print(A.shape)
+			print(B.shape)
+		\end{verbatim}
+		
+		As matrizes obtidas são
+		
+		$$
+		A=
+		\begin{pmatrix}
+			1&-2& 0& 2&-1& 1&-2& 0\\
+			2&-1& 1&-2& 0& 2&-1& 1\\
+			-2& 0& 2&-1& 1&-2& 0& 2\\
+			-1& 1&-2& 0& 2&-1& 1&-2\\
+			0& 2&-1& 1&-2& 0& 2&-1\\
+			1&-2& 0& 2&-1& 1&-2& 0\\
+			2&-1& 1&-2& 0& 2&-1& 1\\
+			-2& 0& 2&-1& 1&-2& 0& 2\\
+			-1& 1&-2& 0& 2&-1& 1&-2\\
+			0& 2&-1& 1&-2& 0& 2&-1\\
+			1&-2& 0& 2&-1& 1&-2& 0\\
+			2&-1& 1&-2& 0& 2&-1& 1
+		\end{pmatrix}
+		$$
+		
+		e
+		
+		$$
+		B=
+		\begin{pmatrix}
+			1& 2& 3&-3&-2&-1\\
+			-3&-2&-1& 0& 1& 2\\
+			0& 1& 2& 3&-3&-2\\
+			3&-3&-2&-1& 0& 1\\
+			-1& 0& 1& 2& 3&-3\\
+			2& 3&-3&-2&-1& 0\\
+			-2&-1& 0& 1& 2& 3\\
+			1& 2& 3&-3&-2&-1
+		\end{pmatrix}.
+		$$
+		
+		O comando para verificar as ordens retorna
+		
+		\begin{verbatim}
+			(12, 8)
+			(8, 6)
+		\end{verbatim}
+		
+		\item Como
+		
+		$$
+		A\in\mathbb{R}^{12\times 8}
+		\qquad\text{e}\qquad
+		B\in\mathbb{R}^{8\times 6},
+		$$
+		
+		temos
+		
+		$$
+		(12\times\boxed{8})(\boxed{8}\times 6)=12\times 6.
+		$$
+		
+		Logo,
+		
+		$$
+		\boxed{C=AB\in\mathbb{R}^{12\times 6}}.
+		$$
+		
+		\item O produto pode ser calculado por
+		
+		\begin{verbatim}
+			C = A @ B
+			print(C)
+		\end{verbatim}
+		
+		O resultado é
+		
+		$$
+		\boxed{
+			C=
+			\begin{pmatrix}
+				20&  5& -3&-11&-12& -6\\
+				6& 22& 10& -9&-14&-12\\
+				-8& -1& 13& 13& -1& -8\\
+				-12&-14& -9& 10& 22&  6\\
+				-6&-12&-11& -3&  5& 20\\
+				20&  5& -3&-11&-12& -6\\
+				6& 22& 10& -9&-14&-12\\
+				-8& -1& 13& 13& -1& -8\\
+				-12&-14& -9& 10& 22&  6\\
+				-6&-12&-11& -3&  5& 20\\
+				20&  5& -3&-11&-12& -6\\
+				6& 22& 10& -9&-14&-12
+		\end{pmatrix}}.
+		$$
+		
+		\item Como os índices do NumPy começam em zero, usamos
+		
+		\begin{verbatim}
+			print(C[0, 0])
+			print(C[3, 4])
+			print(C[11, 5])
+		\end{verbatim}
+		
+		e obtemos
+		
+		$$
+		\boxed{c_{11}=20,\qquad c_{45}=22,\qquad c_{12,6}=-12}.
+		$$
+		
+		\item A primeira linha de $A$ é
+		
+		$$
+		\begin{pmatrix}
+			1&-2&0&2&-1&1&-2&0
+		\end{pmatrix},
+		$$
+		
+		e a primeira coluna de $B$ é
+		
+		$$
+		\begin{pmatrix}
+			1\\-3\\0\\3\\-1\\2\\-2\\1
+		\end{pmatrix}.
+		$$
+		
+		Portanto,
+		
+		$$
+		\begin{aligned}
+			c_{11}
+			&=
+			1\cdot 1
+			+(-2)(-3)
+			+0\cdot 0
+			+2\cdot 3
+			+(-1)(-1)
+			+1\cdot 2
+			+(-2)(-2)
+			+0\cdot 1
+			\\
+			&=1+6+0+6+1+2+4+0
+			\\
+			&=20.
+		\end{aligned}
+		$$
+		
+		\item A propriedade pode ser testada por
+		
+		\begin{verbatim}
+			teste_transposta = np.array_equal(C.T, B.T @ A.T)
+			print(teste_transposta)
+		\end{verbatim}
+		
+		A saída é
+		
+		\begin{verbatim}
+			True
+		\end{verbatim}
+		
+		Logo,
+		
+		$$
+		\boxed{(AB)^{T}=B^{T}A^{T}}.
+		$$
+		
+		\begin{sloppypar}
+			Como as matrizes possuem somente números inteiros, a comparação exata com
+			\texttt{np.array\_equal} é adequada. Para matrizes com números de ponto
+			flutuante, seria preferível utilizar \texttt{np.allclose}.
+		\end{sloppypar}
+		
+		\item O cálculo
+		
+		\begin{verbatim}
+			D = A.T @ A
+			print(D)
+		\end{verbatim}
+		
+		produz
+		
+		$$
+		D=
+		\begin{pmatrix}
+			25&-14&  2& -2&-11& 25&-14&  2\\
+			-14& 25&-11& -2&  2&-14& 25&-11\\
+			2&-11& 21&-12&  0&  2&-11& 21\\
+			-2& -2&-12& 28&-12& -2& -2&-12\\
+			-11&  2&  0&-12& 21&-11&  2&  0\\
+			25&-14&  2& -2&-11& 25&-14&  2\\
+			-14& 25&-11& -2&  2&-14& 25&-11\\
+			2&-11& 21&-12&  0&  2&-11& 21
+		\end{pmatrix}.
+		$$
+		
+		A simetria pode ser verificada por
+		
+		\begin{verbatim}
+			teste_simetria = np.array_equal(D, D.T)
+			print(teste_simetria)
+		\end{verbatim}
+		
+		A saída é
+		
+		\begin{verbatim}
+			True
+		\end{verbatim}
+		
+		Portanto,
+		
+		$$
+		\boxed{D^{T}=D}.
+		$$
+		
+		Esse resultado também decorre da propriedade
+		
+		$$
+		(A^{T}A)^{T}
+		=
+		A^{T}(A^{T})^{T}
+		=
+		A^{T}A.
+		$$
+		
+		\item O operador
+		
+		\begin{verbatim}
+			A * B
+		\end{verbatim}
+		
+		\noindent não representa a multiplicação matricial. Ele tenta multiplicar os elementos
+		correspondentes das duas matrizes.
+		
+		Neste caso, $A$ possui formato $(12,8)$ e $B$ possui formato $(8,6)$. Como esses
+		formatos não são compatíveis para a multiplicação elemento a elemento, o NumPy
+		produz uma mensagem de erro de \textit{broadcasting}.
+		
+		Já o operador
+		
+		\begin{verbatim}
+			A @ B
+		\end{verbatim}
+		
+		\noindent representa o produto matricial. Ele verifica se a quantidade de colunas de $A$ é
+		igual à quantidade de linhas de $B$ e produz corretamente uma matriz de ordem
+		$12\times 6$.
+		
+		\item Quando as matrizes assumem ordens maiores, os cálculos manuais tornam-se
+		demorados e sujeitos a erros. O \textit{notebook} permite construir as matrizes,
+		executar os produtos e verificar propriedades de maneira rápida e reprodutível. Entretanto, o uso do código não elimina a necessidade de compreender as ordens
+		das matrizes e o significado das operações: essas verificações devem ser
+		realizadas antes da execução computacional.
+		
+\end{enumerate} \end{enumerate}

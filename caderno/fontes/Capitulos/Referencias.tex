@@ -1,0 +1,159 @@
+% ============================================================
+% Referências do Caderno Digital (padrão ABNT NBR 6023)
+% Chaves usadas com \cite{...} nos capítulos. Para citar uma obra no
+% texto, use a chave indicada em cada \bibitem.
+% Conferir edições e acessos a cada nova versão do caderno.
+% ============================================================
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Referências}
+\renewcommand{\bibname}{Referências}
+
+% Título de grupo dentro da lista e nota curta de uso
+\newcommand{\grupobib}[1]{%
+	\item[]\hspace{-\leftmargin}%
+	\parbox{\linewidth}{\vspace{0.9em}{\color{CorPrincipal}\bfseries #1}\vspace{0.2em}}}
+\newcommand{\usobib}[1]{\par{\small\color{CorCinza}#1}}
+
+\begin{thebibliography}{99}
+	
+	% ------------------------------------------------------------
+	\grupobib{Livros-texto da disciplina}
+	% ------------------------------------------------------------
+	
+	\bibitem{boldrini1986algebra}
+	BOLDRINI, J. L.; COSTA, S. I. R.; FIGUEIREDO, V. L.; WETZLER, H. G.
+	\textbf{Álgebra linear}. 3. ed. ampl. e rev. São Paulo: Harbra, 1986.
+	\usobib{Matrizes, sistemas lineares, determinantes e espaços vetoriais; apoio aos Capítulos~1, 2, 3 e 6 deste caderno.}
+	
+	\bibitem{santos2014curso}
+	SANTOS, R. J. \textbf{Um curso de geometria analítica e álgebra linear}.
+	Belo Horizonte: Imprensa Universitária da UFMG, 2014.
+	\usobib{Texto completo da disciplina, disponível gratuitamente na página do autor (todos os capítulos).}
+	
+	\bibitem{camargo2005geometria}
+	CAMARGO, I.; BOULOS, P. \textbf{Geometria analítica}: um tratamento
+	vetorial. 3.~ed. São Paulo: Prentice Hall, 2005.
+	\usobib{Vetores, produtos escalar, vetorial e misto, retas e planos (Caps.~4 e 5).}
+	
+	\bibitem{winterle2014vetores}
+	WINTERLE, P. \textbf{Vetores e geometria analítica}. 2.~ed. São Paulo:
+	Pearson, 2014.
+	\usobib{Exercícios de vetores, retas e planos com resolução comentada (Caps.~4 e 5).}
+	
+	% ------------------------------------------------------------
+	\grupobib{Aprofundamento em Álgebra Linear}
+	% ------------------------------------------------------------
+	
+	\bibitem{anton2012algebra}
+	ANTON, H.; RORRES, C. \textbf{Álgebra linear com aplicações}. 10.~ed.
+	Porto Alegre: Bookman, 2012.
+	\usobib{Projeções ortogonais, bases ortonormais e aplicações (Caps.~4 e 6).}
+	
+	\bibitem{lay2018algebra}
+	LAY, D. C.; LAY, S. R.; McDONALD, J. J. \textbf{Álgebra linear e suas
+		aplicações}. 5.~ed. Rio de Janeiro: LTC, 2018.
+	\usobib{Visão geométrica de sistemas, independência linear e projeções sobre subespaços (Caps.~2, 3 e 6).}
+	
+	\bibitem{lima2001geometria}
+	LIMA, E. L. \textbf{Geometria analítica e álgebra linear}. Rio de Janeiro:
+	IMPA, 2001. (Coleção Matemática Universitária).
+	\usobib{Tratamento mais conceitual, para quem deseja aprofundar as demonstrações.}
+	
+	\bibitem{strang2023introduction}
+	STRANG, G. \textbf{Introduction to linear algebra}. 6.~ed. Wellesley:
+	Wellesley-Cambridge Press, 2023.
+	\usobib{Espaço das colunas, posto e projeções; capítulos finais sobre aprendizado a partir de dados.}
+	
+	% ------------------------------------------------------------
+	\grupobib{Álgebra Linear para dados e Inteligência Artificial}
+	% ------------------------------------------------------------
+	
+	\bibitem{boyd2018introduction}
+	BOYD, S.; VANDENBERGHE, L. \textbf{Introduction to applied linear algebra}:
+	vectors, matrices, and least squares. Cambridge: Cambridge University
+	Press, 2018.
+	\usobib{Vetores e matrizes como representação de dados; distâncias, ângulos e mínimos quadrados.}
+	
+	\bibitem{deisenroth2020mathematics}
+	DEISENROTH, M. P.; FAISAL, A. A.; ONG, C. S. \textbf{Mathematics for
+		machine learning}. Cambridge: Cambridge University Press, 2020.
+	\usobib{Produto interno, projeções e redução de dimensão na perspectiva do aprendizado de máquina (Caps.~4 e 6).}
+	
+	\bibitem{strang2019learning}
+	STRANG, G. \textbf{Linear algebra and learning from data}. Wellesley:
+	Wellesley-Cambridge Press, 2019.
+	\usobib{Leitura avançada: como as ideias do curso sustentam métodos de aprendizado.}
+	
+	% ------------------------------------------------------------
+	\grupobib{\textit{Embeddings} e representação de linguagem}
+	% ------------------------------------------------------------
+	
+	\bibitem{mikolov2013efficient}
+	MIKOLOV, T.; CHEN, K.; CORRADO, G.; DEAN, J. Efficient estimation of word
+	representations in vector space. \textbf{arXiv}, 1301.3781, 2013.
+	\usobib{Origem dos \textit{embeddings} de palavras aprendidos a partir de textos (Caps.~1 e 4).}
+	
+	\bibitem{vaswani2017attention}
+	VASWANI, A. \textit{et al.} Attention is all you need. \textit{In}:
+	ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS, 30., 2017, Long Beach.
+	\textbf{Proceedings} [...]. Red Hook: Curran Associates, 2017.
+	\usobib{Arquitetura em que \textit{embeddings} e codificação posicional são somados (Cap.~1).}
+	
+	\bibitem{reimers2019sentence}
+	REIMERS, N.; GUREVYCH, I. Sentence-BERT: sentence embeddings using Siamese
+	BERT-networks. \textit{In}: CONFERENCE ON EMPIRICAL METHODS IN NATURAL
+	LANGUAGE PROCESSING, 2019, Hong Kong. \textbf{Proceedings} [...].
+	Hong Kong: ACL, 2019. p.~3982--3992.
+	\usobib{Vetores de sentenças comparados pela similaridade do cosseno (Caps.~4 e 6).}
+	
+	\bibitem{reimers2020making}
+	REIMERS, N.; GUREVYCH, I. Making monolingual sentence embeddings
+	multilingual using knowledge distillation. \textit{In}: CONFERENCE ON
+	EMPIRICAL METHODS IN NATURAL LANGUAGE PROCESSING, 2020, Online.
+	\textbf{Proceedings} [...]. [\textit{S.~l.}]: ACL, 2020. p.~4512--4525.
+	\usobib{Origem do modelo multilíngue usado no \textit{notebook} do Cap.~6.}
+	
+	\bibitem{bolukbasi2016man}
+	BOLUKBASI, T.; CHANG, K.-W.; ZOU, J.; SALIGRAMA, V.; KALAI, A. Man is to
+	computer programmer as woman is to homemaker? Debiasing word embeddings.
+	\textit{In}: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS, 29., 2016,
+	Barcelona. \textbf{Proceedings} [...]. Red Hook: Curran Associates, 2016.
+	\usobib{Retirada de uma direção de \textit{embeddings} por projeção ortogonal (Cap.~4).}
+	
+	\bibitem{gonen2019lipstick}
+	GONEN, H.; GOLDBERG, Y. Lipstick on a pig: debiasing methods cover up
+	systematic gender biases in word embeddings but do not remove them.
+	\textit{In}: CONFERENCE OF THE NORTH AMERICAN CHAPTER OF THE ASSOCIATION FOR
+	COMPUTATIONAL LINGUISTICS, 2019, Minneapolis. \textbf{Proceedings} [...].
+	Minneapolis: ACL, 2019. p.~609--614.
+	\usobib{Limites da retirada de uma direção de \textit{embeddings} (Cap.~4).}
+	
+	\bibitem{jurafsky2025speech}
+	JURAFSKY, D.; MARTIN, J. H. \textbf{Speech and language processing}.
+	3.~ed. (versão preliminar). Disponível em:
+	\url{https://web.stanford.edu/~jurafsky/slp3/}. Acesso em: 3 dez. 2026.
+	\usobib{Capítulo sobre vetores e \textit{embeddings}: similaridade do cosseno aplicada a palavras.}
+	
+	% ------------------------------------------------------------
+	\grupobib{Contextos dos problemas e ferramentas computacionais}
+	% ------------------------------------------------------------
+	
+	\bibitem{iea2025energy}
+	INTERNATIONAL ENERGY AGENCY. \textbf{Energy and AI}. Paris: IEA, 2025.
+	Disponível em: \url{https://www.iea.org/reports/energy-and-ai}.
+	Acesso em: 3 dez. 2026.
+	\usobib{Demanda de energia de centros de dados, contexto do problema gerador (Cap.~2).}
+	
+	\bibitem{li2023thirsty}
+	LI, P.; YANG, J.; ISLAM, M. A.; REN, S. Making AI less ``thirsty'':
+	uncovering and addressing the secret water footprint of AI models.
+	\textbf{arXiv}, 2304.03271, 2023.
+	\usobib{Uso de água no resfriamento de centros de dados (Cap.~2).}
+	
+	\bibitem{harris2020array}
+	HARRIS, C. R. \textit{et al.} Array programming with NumPy.
+	\textbf{Nature}, v.~585, p.~357--362, 2020.
+	\usobib{Biblioteca utilizada nas verificações e atividades computacionais.}
+	
+\end{thebibliography}
