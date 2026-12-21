@@ -45,6 +45,8 @@ Examine seis respostas simuladas de IA. Para cada uma, identifique os passos que
 
 ## Para docentes
 
+[Guia de aplicação](https://anapereira-bot.github.io/geometria-vetorial-ia/docente/) · [Fontes LaTeX do Caderno](caderno/fontes/)
+
 | Projeto ou atividade | Executar | Consultar |
 | --- | --- | --- |
 | Terras Raras | [Abrir no Colab](https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/projetos/terras-raras/PI1_Terras_Raras_Resolvido.ipynb) | [Notebook resolvido](docente/projetos/terras-raras/PI1_Terras_Raras_Resolvido.ipynb) |
