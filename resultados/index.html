@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados da aplicação 2026.2 · Geometria Vetorial da IA</title>
+<meta name="claude:search" content="Relato dos resultados agregados da aplicação 2026.2 da disciplina Geometria Analítica e Álgebra Linear (GAAL) nas turmas BIA e ESO da UNIFEI Pouso Alegre: perfil das turmas, diagnóstico inicial, desempenho por bloco de conteúdo, projetos integradores Terras Raras e Do sensor ao vetor, e o que orienta a próxima edição. Gráficos de barras comparando as duas turmas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a26);--ink:light-dark(#263238,#e4ecf2);--soft:light-dark(#5b6b7e,#a9b8c6);--navy:#123B5D;--teal:light-dark(#187A8A,#4fb7c6);--gold:#E3A72F;--card:light-dark(#ffffff,#132433);--line:light-dark(#d9e3ea,#24394b);--clara:light-dark(#EEF4F7,#16293a);--amarela:light-dark(#FFF7E2,#33290f);
+--nd:light-dark(#187A8A,#4fb7c6);--pr:light-dark(#B7791F,#E3A72F);--dy:light-dark(#5B4BA6,#a598e6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* topo */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(79,183,198,.22),transparent 70%),radial-gradient(40% 60% at 10% 110%,rgba(227,167,47,.18),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:44px;padding-bottom:56px}
+.crumb{font-size:14px;color:#b9cadb;margin-bottom:22px}.crumb a{color:#d7e6f2;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.tag-pi{display:inline-block;background:rgba(79,183,198,.18);color:#9fe3ec;border:1px solid rgba(79,183,198,.45);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:900;margin:14px 0 6px}
+.hero h1 span{color:#7fd3de}
+.hero .sub{color:#c6d6e4;font-size:19px;margin:0 0 18px}
+.hero .q{font-size:20px;line-height:1.45;margin:0 0 26px;max-width:34em}
+.hero .q b{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--gold);color:#1b2530}.btn.s{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.t{background:var(--teal);color:#fff}
+.mat{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.hero svg{width:100%;height:auto}
+@keyframes col{0%,22%{opacity:1}30%,100%{opacity:0}}
+.hl{opacity:0;animation:col 9s infinite}
+.hl.b{animation-delay:3s}.hl.c{animation-delay:6s}
+@keyframes lab{0%,22%{opacity:1}30%,100%{opacity:.35}}
+.lb{opacity:.35;animation:lab 9s infinite}.lb.b{animation-delay:3s}.lb.c{animation-delay:6s}
+
+/* seções */
+section{padding:64px 0}
+section.alt{background:var(--clara)}
+.kick{color:var(--teal);font-weight:900;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;color:light-dark(var(--navy),#fff);margin-bottom:14px}
+.lead{font-size:19px;color:var(--soft);max-width:46em;margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:19px;margin-bottom:8px}
+.el{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sym{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;flex:none;position:relative}
+.sym small{position:absolute;top:4px;left:6px;font-size:10px;font-weight:700;opacity:.85}
+.nd{background:var(--nd)}.pr{background:var(--pr)}.dy{background:var(--dy)}
+.aviso{margin-top:22px;background:var(--amarela);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px}
+
+/* tabela de lotes */
+table.lotes{border-collapse:separate;border-spacing:0;width:100%;max-width:560px;font-size:17px;margin:6px 0 0}
+.lotes th,.lotes td{padding:9px 10px;white-space:nowrap;text-align:center;border-bottom:1px solid var(--line)}
+.lotes thead th{font-size:14px;color:var(--soft);font-weight:700}
+.lotes tbody th{text-align:left}
+.lotes td.nd-t{color:var(--nd);font-weight:700}.lotes td.pr-t{color:var(--pr);font-weight:700}.lotes td.dy-t{color:var(--dy);font-weight:700}
+
+/* desafio */
+.lab{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:start}
+.ctrl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sl{margin-bottom:18px}
+.sl label{display:flex;justify-content:space-between;font-weight:700}
+.sl output{font-variant-numeric:tabular-nums;color:var(--teal);font-size:20px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.bar{margin-bottom:16px}
+.bar .top{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar .top b{font-variant-numeric:tabular-nums}
+.track{position:relative;height:22px;background:var(--clara);border-radius:6px;overflow:visible}
+.fill{height:100%;border-radius:6px;width:0;transition:width .25s}
+.alvo{position:absolute;top:-5px;bottom:-5px;width:3px;background:light-dark(#1b2530,#fff);border-radius:2px}
+.alvo::after{content:"meta";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--soft)}
+.status{margin-top:8px;padding:14px 16px;border-radius:10px;background:var(--clara);font-size:16px;min-height:3.2em}
+.status.ok{background:light-dark(#E6F5EE,#123326);border:1px solid light-dark(#7cc4a1,#2f7a57)}
+.eq{margin-top:18px;font-size:16px;overflow-x:auto}
+.mini{font-size:14px;color:var(--soft)}
+button.lnk{background:none;border:0;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+details.gauss{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+details.gauss summary{cursor:pointer;font-weight:900;padding:14px 0;color:light-dark(var(--navy),#fff)}
+.passo{border-left:3px solid var(--teal);padding:2px 0 2px 16px;margin:14px 0}
+.passo b{color:var(--teal)}
+
+/* etapas */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b2530;font-weight:900;display:grid;place-items:center}
+.step h3{font-size:18px;margin:8px 0 6px}
+.step p{margin:0;font-size:16px;color:var(--soft)}
+.curso{border-top:5px solid var(--teal)}.curso.eso{border-top-color:var(--gold)}
+.curso .sig{font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--teal)}.curso.eso .sig{color:var(--pr)}
+
+/* materiais */
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mat-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .15s,transform .15s}
+.mat-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.mat-card .ic{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.mat-card h3{font-size:18px;margin:6px 0 4px;color:light-dark(var(--navy),#fff)}
+.mat-card p{margin:0;font-size:15px;color:var(--soft)}
+ul.extra{margin:0;padding-left:1.2em}ul.extra li{margin:6px 0}
+
+footer{background:var(--navy);color:#cfdbe6;font-size:15px}
+footer .wrap{padding-top:28px;padding-bottom:30px;display:grid;gap:10px}
+footer a{color:#7fd3de}footer b{color:#fff}
+
+@media (max-width:860px){
+ .hero .wrap,.lab,.grid2{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr;row-gap:26px}
+ .hero svg{max-width:420px;margin:0 auto;display:block}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}section{padding:48px 0}}
+
+.hero .wrap{grid-template-columns:1fr}.hero .q{max-width:42em}
+.tab{width:100%;border-collapse:collapse;margin:20px 0 8px;font-size:16px;background:var(--card);border-radius:14px;overflow:hidden}
+.tab th,.tab td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.tab th:first-child,.tab td:first-child{text-align:left}
+.tab thead th{background:light-dark(#E6F4F6,#12333a);color:light-dark(var(--navy),#fff);font-weight:900}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:22px 0}
+.chart h3{margin:0 0 6px;font-size:19px;color:light-dark(var(--navy),#fff)}
+.leg2{display:flex;gap:18px;font-size:14px;color:var(--soft);margin-bottom:12px}
+.leg2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+i.b,.bar.b>div{background:#187A8A} i.e,.bar.e>div{background:#E3A72F}
+.row{display:grid;grid-template-columns:minmax(180px,34%) 1fr;gap:14px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.lab{font-size:15px}
+.pair{display:grid;gap:4px}
+.bar{position:relative;height:18px;background:light-dark(#eef2f6,#22303d);border-radius:5px}
+.bar>div{height:100%;border-radius:5px}
+.bar span{position:absolute;right:6px;top:0;font-size:12.5px;font-weight:900;line-height:18px;font-variant-numeric:tabular-nums}
+.nota{font-size:15px;color:var(--soft);margin-top:10px}
+.achado{border-left:5px solid var(--gold);background:var(--card);border-radius:0 14px 14px 0;padding:16px 20px;margin:22px 0;font-size:18px}
+.achado b{color:light-dark(var(--navy),#fff)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{margin:0 0 8px;font-size:21px;color:light-dark(var(--navy),#fff)}
+.box ul{margin:8px 0 0;padding-left:1.2em}.box li{margin:5px 0}
+.big{font-size:34px;font-weight:900;color:var(--teal);line-height:1}
+ol.prox{padding-left:1.3em}ol.prox li{margin:8px 0}
+@media (max-width:860px){.duo{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:4px}.tab{font-size:14px}.tab th,.tab td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="crumb"><a href="https://sites.google.com/unifei.edu.br/geometria-vetorial">Geometria Vetorial da IA</a> › <a href="https://sites.google.com/unifei.edu.br/geometria-vetorial/sobre-o-projeto">Sobre o projeto</a> › Resultados 2026.2</div>
+<span class="tag-pi">Relato de aplicação</span>
+<h1>Resultados da aplicação <span>2026.2</span></h1>
+<p class="sub">MATPA2703 · Geometria Analítica e Álgebra Linear · BIA e ESO</p>
+<p class="q">O que as duas turmas fizeram, onde avançaram e onde tropeçaram ao longo do semestre. <b>Todos os dados são agregados por turma</b>, sem identificação de estudantes. As notas oficiais são as do SIGAA, consolidadas em 28/12/2026.</p>
+</div>
+</div>
+</header>
+<main>
+<section>
+<div class="wrap">
+<p class="kick">As turmas</p>
+<h2>Pontos de partida e trajetórias diferentes</h2>
+<p class="lead">As duas turmas cursaram o mesmo programa, com aplicações contextualizadas para cada curso. Elas começaram em condições diferentes e terminaram com composições diferentes. Por isso, os números abaixo descrevem cada turma e não devem ser lidos como uma comparação entre cursos.</p>
+<table class="tab">
+<thead><tr><th></th><th>BIA</th><th>ESO</th></tr></thead>
+<tbody>
+<tr><td>Matriculados no início (17/08)</td><td>31</td><td>22</td></tr>
+<tr><td>Na pauta final</td><td>24</td><td>21</td></tr>
+<tr><td>Deixaram de frequentar (reprovação por média e falta)</td><td>5</td><td>0</td></tr>
+<tr><td>Diagnóstico inicial: média (respondentes)</td><td>3,6 de 7 (17)</td><td>4,3 de 7 (15)</td></tr>
+<tr><td>Aprovação na pauta final</td><td>58% (14 de 24)</td><td>86% (18 de 21)</td></tr>
+<tr><td>Aprovação entre estudantes frequentes</td><td>74% (14 de 19)</td><td>86% (18 de 21)</td></tr>
+<tr><td>Nota final média, estudantes frequentes</td><td>6,2</td><td>7,4</td></tr>
+</tbody>
+</table>
+<p class="nota">“Estudantes frequentes” exclui quem foi reprovado por média e falta. A nota final vai de 0 a 10.</p>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<p class="kick">Antes da primeira aula</p>
+<h2>Diagnóstico inicial</h2>
+<p class="lead">Questionário individual e não pontuado, com sete questões, respondido por 32 dos 53 matriculados. A maioria reconhecia matrizes; poucos dominavam norma e ortogonalidade, que são a base da similaridade usada em IA.</p>
+<div class="chart"><h3>Acerto por questão no diagnóstico inicial</h3><div class="leg2"><span><i class="b"></i>BIA</span><span><i class="e"></i>ESO</span></div><div class="row"><div class="lab">Ordem de uma matriz</div><div class="pair"><div class="bar b"><div style="width:100.0%"></div><span>100%</span></div><div class="bar e"><div style="width:93.0%"></div><span>93%</span></div></div></div><div class="row"><div class="lab">Produto de matrizes</div><div class="pair"><div class="bar b"><div style="width:76.0%"></div><span>76%</span></div><div class="bar e"><div style="width:100.0%"></div><span>100%</span></div></div></div><div class="row"><div class="lab">Sistema na forma matricial</div><div class="pair"><div class="bar b"><div style="width:47.0%"></div><span>47%</span></div><div class="bar e"><div style="width:80.0%"></div><span>80%</span></div></div></div><div class="row"><div class="lab">Operações com vetores</div><div class="pair"><div class="bar b"><div style="width:47.0%"></div><span>47%</span></div><div class="bar e"><div style="width:80.0%"></div><span>80%</span></div></div></div><div class="row"><div class="lab">Norma de um vetor</div><div class="pair"><div class="bar b"><div style="width:35.0%"></div><span>35%</span></div><div class="bar e"><div style="width:13.0%"></div><span>13%</span></div></div></div><div class="row"><div class="lab">Ortogonalidade</div><div class="pair"><div class="bar b"><div style="width:18.0%"></div><span>18%</span></div><div class="bar e"><div style="width:20.0%"></div><span>20%</span></div></div></div><div class="row"><div class="lab">O espaço ℝⁿ</div><div class="pair"><div class="bar b"><div style="width:35.0%"></div><span>35%</span></div><div class="bar e"><div style="width:40.0%"></div><span>40%</span></div></div></div></div>
+<div class="duo">
+<div class="box"><div class="big">15 de 32</div><p>declararam pouca ou nenhuma experiência com Python ou Colab: 12 de 15 na ESO e 3 de 17 na BIA.</p></div>
+<div class="box"><div class="big">9 de 32</div><p>nunca tinham estudado Álgebra Linear ou Geometria Analítica. Outros 18 só no ensino médio.</p></div>
+</div>
+<p class="nota">Não houve diagnóstico final neste semestre. Por isso, este relato descreve o desempenho ao longo da disciplina, e não mede ganho de aprendizagem.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="kick">Bloco 1 · matrizes, sistemas e inversa</p>
+<h2>Calcular não é o mesmo que compreender</h2>
+<div class="achado">Na AC01, a maioria acertou o código. Bem menos estudantes explicaram o que o código fazia, e ainda menos conseguiram aplicar o raciocínio numa situação modificada. <b>Código verificável não substitui justificativa matemática.</b></div>
+<div class="chart"><h3>AC01 · notebook de matrizes: proporção de estudantes com acerto</h3><div class="leg2"><span><i class="b"></i>BIA</span><span><i class="e"></i>ESO</span></div><div class="row"><div class="lab">Código e resultados corretos</div><div class="pair"><div class="bar b"><div style="width:65.0%"></div><span>65%</span></div><div class="bar e"><div style="width:90.0%"></div><span>90%</span></div></div></div><div class="row"><div class="lab">Respostas conceituais corretas</div><div class="pair"><div class="bar b"><div style="width:24.0%"></div><span>24%</span></div><div class="bar e"><div style="width:67.0%"></div><span>67%</span></div></div></div><div class="row"><div class="lab">Transferência para uma situação modificada</div><div class="pair"><div class="bar b"><div style="width:35.0%"></div><span>35%</span></div><div class="bar e"><div style="width:24.0%"></div><span>24%</span></div></div></div></div>
+<p class="nota">AC01: 38 notebooks corrigidos (17 BIA, 21 ESO).</p>
+<div class="chart"><h3>AT1 · subitens selecionados (aproveitamento médio)</h3><div class="leg2"><span><i class="b"></i>BIA</span><span><i class="e"></i>ESO</span></div><div class="row"><div class="lab">Gauss–Jordan na matriz aumentada</div><div class="pair"><div class="bar b"><div style="width:34.0%"></div><span>34%</span></div><div class="bar e"><div style="width:84.0%"></div><span>84%</span></div></div></div><div class="row"><div class="lab">Conjunto solução na forma vetorial</div><div class="pair"><div class="bar b"><div style="width:26.0%"></div><span>26%</span></div><div class="bar e"><div style="width:41.0%"></div><span>41%</span></div></div></div><div class="row"><div class="lab">Sistema homogêneo: solução não trivial sem novo escalonamento</div><div class="pair"><div class="bar b"><div style="width:8.0%"></div><span>8%</span></div><div class="bar e"><div style="width:26.0%"></div><span>26%</span></div></div></div><div class="row"><div class="lab">Resolver AX + C = D com a inversa</div><div class="pair"><div class="bar b"><div style="width:14.0%"></div><span>14%</span></div><div class="bar e"><div style="width:26.0%"></div><span>26%</span></div></div></div><div class="row"><div class="lab">Análise crítica de respostas de IA (Q4)</div><div class="pair"><div class="bar b"><div style="width:69.0%"></div><span>69%</span></div><div class="bar e"><div style="width:66.0%"></div><span>66%</span></div></div></div></div>
+<p class="nota">AT1: aproveitamento médio de cada subitem entre os registros de correção. A Q4 pedia para avaliar conclusões de uma IA sobre sistemas lineares.</p>
+<p>O padrão se repete: <b>o procedimento vai melhor que a interpretação</b>. Os itens mais difíceis exigiam dar o passo seguinte ao cálculo, por exemplo, ler as variáveis livres como solução do sistema homogêneo, ou isolar X respeitando a ordem do produto de matrizes. Na BIA, as questões de análise crítica de respostas de IA tiveram aproveitamento maior que as de cálculo.</p>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<p class="kick">Bloco 2 · vetores, retas e planos, ℝⁿ</p>
+<h2>Do produto escalar à geometria no espaço</h2>
+<div class="chart"><h3>AT2 · aproveitamento médio por questão</h3><div class="leg2"><span><i class="b"></i>BIA</span><span><i class="e"></i>ESO</span></div><div class="row"><div class="lab">Operações com vetores no plano</div><div class="pair"><div class="bar b"><div style="width:69.0%"></div><span>69%</span></div><div class="bar e"><div style="width:57.0%"></div><span>57%</span></div></div></div><div class="row"><div class="lab">Colinearidade de pontos</div><div class="pair"><div class="bar b"><div style="width:54.0%"></div><span>54%</span></div><div class="bar e"><div style="width:80.0%"></div><span>80%</span></div></div></div><div class="row"><div class="lab">Reta no espaço e interseção com plano</div><div class="pair"><div class="bar b"><div style="width:34.0%"></div><span>34%</span></div><div class="bar e"><div style="width:30.0%"></div><span>30%</span></div></div></div><div class="row"><div class="lab">Produto escalar, módulo e ângulo</div><div class="pair"><div class="bar b"><div style="width:53.0%"></div><span>53%</span></div><div class="bar e"><div style="width:62.0%"></div><span>62%</span></div></div></div><div class="row"><div class="lab">Produto vetorial (área) e produto misto (volume)</div><div class="pair"><div class="bar b"><div style="width:16.0%"></div><span>16%</span></div><div class="bar e"><div style="width:32.0%"></div><span>32%</span></div></div></div><div class="row"><div class="lab">Similaridade do cosseno e distância</div><div class="pair"><div class="bar b"><div style="width:59.0%"></div><span>59%</span></div><div class="bar e"><div style="width:52.0%"></div><span>52%</span></div></div></div><div class="row"><div class="lab">Bônus: reta como interseção de planos</div><div class="pair"><div class="bar b"><div style="width:41.0%"></div><span>41%</span></div><div class="bar e"><div style="width:80.0%"></div><span>80%</span></div></div></div></div>
+<p class="nota">AT2: aproveitamento médio por questão entre quem fez a prova (17 BIA, 20 ESO).</p>
+<p>Os melhores aproveitamentos ficaram nos subitens de operações básicas: componentes, módulo e produto escalar. O desempenho cai quando o cálculo precisa virar outra grandeza: <b>do produto vetorial à área, do produto misto ao volume, do produto escalar ao ângulo, da reta à interseção com o plano</b>. É o mesmo padrão do primeiro bloco, agora na geometria.</p>
+<p>Na AT3, sobre o espaço vetorial ℝⁿ, o aproveitamento médio entre quem fez a prova foi de 71% na BIA (13 estudantes) e 66% na ESO (19 estudantes).</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="kick">Projetos integradores</p>
+<h2>Dois projetos, 13 grupos em cada</h2>
+<div class="duo">
+<div class="box"><h3><a href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/terras-raras/">Terras raras no Sul de Minas</a></h3>
+<p>Sistema linear 3×3 resolvido por Gauss e pela inversa, com verificação no código. 13 grupos (7 BIA, 6 ESO).</p>
+<ul><li>Nota máxima: 1 de 7 grupos na BIA e 5 de 6 na ESO.</li>
+<li>Média entre estudantes frequentes: 81% na BIA e 98% na ESO.</li>
+<li>Dificuldades: conferir que o vetor de metas é o do próprio grupo; manter a conta manual e o código coerentes, sem ignorar uma verificação que retorna <code>False</code>; mostrar o Gauss–Jordan passo a passo; explicar por que uma matriz 7×10 não tem inversa.</li></ul></div>
+<div class="box"><h3><a href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/sensor-ao-vetor/">Do sensor ao vetor</a></h3>
+<p>Coleta real com a micro:bit, vetores em ℝ³, normas, ângulos e classificação por k-NN, com apresentação oral. 13 grupos (7 BIA, 6 ESO).</p>
+<ul><li>Média entre estudantes frequentes, parte escrita: 97% na BIA e 100% na ESO.</li>
+<li>Apresentação oral: 85% na BIA e 94% na ESO.</li>
+<li>9 dos 13 grupos tiveram arquivos com mais de 840 leituras, porque a sequência de coleta reiniciava ao religar a placa. Identificar as duplicidades, preservar o arquivo bruto e justificar a seleção virou parte do trabalho com dados reais.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<p class="kick">Próxima edição</p>
+<h2>O que estes resultados orientam</h2>
+<ol class="prox">
+<li><b>Prever antes de calcular.</b> Pedir a previsão matemática antes do código e validar por substituição, propriedades e resíduos.</li>
+<li><b>Tratar uma verificação que falha como sinal para revisar.</b> Exigir concordância entre a conta manual, o código e o teste numérico.</li>
+<li><b>Retomar os pontos de passagem do bloco 1:</b> sistema homogêneo e variáveis livres, equação matricial AX + C = D e sistemas retangulares.</li>
+<li><b>No bloco 2,</b> trabalhar mais a passagem do cálculo para a grandeza geométrica: área, volume, ângulo e interseção.</li>
+<li><b>Aplicar o diagnóstico final</b> para comparar com o inicial.</li>
+</ol>
+<p class="nota">Limites deste relato: dados descritivos de duas turmas em um semestre, sem grupo de comparação. Os percentuais por questão vêm das planilhas de correção; as notas por instrumento vêm do SIGAA.</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div><b>Geometria Vetorial da IA</b> · UNIFEI — Campus Pouso Alegre · Projeto de Ensino, Edital nº 176/2026/UNIFEI/PRG</div>
+<div><b>Como citar o Caderno:</b> PEREIRA, Ana P. P. <i>Caderno Digital de Geometria Analítica e Álgebra Linear</i>: a geometria vetorial da inteligência artificial. 1. ed. Pouso Alegre: UNIFEI, 2026. <a href="https://doi.org/10.5281/zenodo.25092556">DOI 10.5281/zenodo.25092556</a>.</div>
+<div>Conteúdo didático sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>.</div>
+</div>
+</footer>
+</body>
+</html>
