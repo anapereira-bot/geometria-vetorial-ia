@@ -143,6 +143,7 @@ footer a{color:#7fd3de}footer b{color:#fff}
 .nota{margin-top:18px;font-size:15px;color:var(--soft)}
 @media (max-width:860px){.duo{grid-template-columns:1fr}.lbl{min-width:100%}.etapa{grid-template-columns:1fr}}
 .org .step::before{display:none}.org .step{padding-top:20px}
+.caso{margin:4px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--clara);padding:10px 14px}.caso summary{cursor:pointer;font-weight:900;color:var(--teal)}.caso p{margin:10px 0 0;font-size:15px;color:inherit}
 </style>
 </head>
 <body>
@@ -205,6 +206,11 @@ footer a{color:#7fd3de}footer b{color:#fff}
 <div class="grp"><a class="chip " href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/terras-raras/" target="_blank" rel="noopener">Página do projeto</a><a class="chip " href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/terras-raras/PI1_Rubrica_de_avaliacao.pdf" target="_blank" rel="noopener">Rubrica</a><a class="chip d" href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/projetos/terras-raras/PI1_Terras_Raras_Resolvido.ipynb" target="_blank" rel="noopener">Notebook resolvido</a></div></div>
 <div class="box" id="pi2"><h3>Do sensor ao vetor</h3><p>Depois de vetores: norma, produto escalar e ângulo.</p>
 <ul><li>Um kit micro:bit V2 por grupo, com <i>firmware</i> guiado e ficha de coleta.</li><li>Sem placas, a base sintética de 840 leituras permite fazer toda a análise.</li><li>Orientações, entregas e rubricas da apresentação oral estão no mesmo PDF.</li></ul>
+<details class="caso"><summary>Arquivos com mais de 840 leituras: espere por isso</summary>
+<p>Em 2026.2, <b>9 dos 13 grupos</b> entregaram arquivos com mais de 840 leituras, de 860 a 1.480. Não é falha do sensor. Quando a placa é desligada e religada, a sequência de coleta recomeça em +X1, mas as leituras gravadas antes continuam na memória. Exemplo: 1.440 leituras = 600 de uma primeira sessão, interrompida antes dos desafios, + 840 de uma segunda sessão completa.</p>
+<p><b>Como perceber:</b> a base completa tem 840 linhas, e cada combinação de <code>fase</code>, <code>codigo</code>, <code>repeticao</code> e <code>leitura</code> aparece uma única vez. Chaves repetidas com valores diferentes indicam mais de uma sessão no arquivo.</p>
+<p><b>Como foi conduzido:</b> os grupos foram orientados a preservar o CSV bruto, identificar as duplicidades, selecionar os registros válidos e justificar o procedimento no <i>notebook</i>. A rubrica considerou essa situação, sem desconto automático pela ocorrência de duplicidades. O problema virou uma etapa de tratamento e validação de dados experimentais reais.</p>
+</details>
 <div class="grp"><a class="chip " href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/sensor-ao-vetor/" target="_blank" rel="noopener">Página do projeto</a><a class="chip " href="https://anapereira-bot.github.io/geometria-vetorial-ia/projetos/sensor-ao-vetor/PI2_Orientacoes_atividades_entregas_e_rubricas.pdf" target="_blank" rel="noopener">Orientações e rubricas</a><a class="chip " href="https://github.com/anapereira-bot/geometria-vetorial-ia/blob/main/projetos/kit-microbit/LEIA_ME.txt" target="_blank" rel="noopener">Leia-me do kit</a><a class="chip d" href="https://colab.research.google.com/github/anapereira-bot/geometria-vetorial-ia/blob/main/docente/projetos/sensor-ao-vetor/PI2_Notebook_Resolvido_Professora_Sensor_IA.ipynb" target="_blank" rel="noopener">Notebook resolvido</a></div></div>
 </div>
 </div>
